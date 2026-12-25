@@ -58,7 +58,7 @@ export const earlySteps: readonly StoryStep[] = [
     id: "ethio-step-refuge",
     year: 615,
     title: "The King Who Listened",
-    narration: "Now the travellers come the other way. In Mecca the followers of a new prophet are beaten and shunned, and some cross the sea to ask a Christian king for shelter. Envoys arrive with gifts to fetch them back. The king hears both sides, tradition says, and hands the gifts back. The refugees stay.",
+    narration: "Now the travellers come the other way. In Mecca the followers of a new prophet are beaten and shunned, and some cross the sea to ask a Christian king for shelter. Envoys arrive with gifts to fetch them back. The king hears both sides, tradition says, hands the gifts back and lets the refugees stay.",
     target: [39.4, 17.6],
     altitude: 1.3,
     tilt: 14,

@@ -22,7 +22,7 @@ export const story: StoryTranslation = {
     },
     "ethio-step-refuge": {
       title: "Le roi qui a écouté",
-      narration: "Les voyageurs viennent maintenant de l’autre rive. À La Mecque, les disciples d’un nouveau prophète sont battus et mis à l’écart, et certains passent la mer pour demander asile à un roi chrétien. Des envoyés arrivent avec des cadeaux pour les reprendre. Le roi entend les deux parties, dit la tradition, et rend les cadeaux. Les réfugiés restent.",
+      narration: "Les voyageurs viennent maintenant de l’autre rive. À La Mecque, les disciples d’un nouveau prophète sont battus et mis à l’écart, et certains passent la mer pour demander asile à un roi chrétien. Des envoyés arrivent avec des cadeaux pour les reprendre. Le roi entend les deux parties, dit la tradition, rend les cadeaux et laisse rester les réfugiés.",
     },
     "ethio-step-lalibela": {
       act: "Une foi taillée dans le roc",
@@ -44,7 +44,7 @@ export const story: StoryTranslation = {
     },
     "ethio-step-gondar": {
       title: "La cour s’arrête",
-      narration: "Pendant des siècles, la capitale de l’Éthiopie a été une ville de tentes, qui repartait quand le bois venait à manquer. En 1636, Fasilidas s’installe à Gondar et y élève un château aux tours rondes. Il vient de renvoyer les jésuites et de fermer ses ports aux prêtres d’Europe. Scribes, peintres et marchands arrivent, et restent deux cents ans.",
+      narration: "Pendant des siècles, la capitale de l’Éthiopie a été une ville de tentes, qui repartait quand le bois venait à manquer. En 1636, Fasilidas s’installe à Gondar et y élève un château aux tours rondes. Il a renvoyé les jésuites et demandé aux gouverneurs de la côte de refouler les prêtres d’Europe. Scribes, peintres et marchands arrivent, et restent deux cents ans.",
     },
     "ethio-step-maqdala": {
       act: "Face aux empires",

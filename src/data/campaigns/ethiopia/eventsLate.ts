@@ -97,7 +97,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     whyHere: "Maychew commands a pass on the only good road from Eritrea to the capital. South of it, the retreating army had to cross the open shore of Lake Ashenge, in full view of the planes.",
     keyFigures: ["Haile Selassie", "Pietro Badoglio"],
     primarySource: {
-      excerpt: "Soldiers, women, children, cattle, rivers, lakes and pastures were drenched continually with this deadly rain.",
+      excerpt: "...soldiers, women, children, cattle, rivers, lakes and pastures were drenched continually with this deadly rain.",
       attribution: "Haile Selassie, address to the League of Nations, 30 June 1936",
     },
   },

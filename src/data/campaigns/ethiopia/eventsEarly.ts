@@ -29,7 +29,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     whyHere: "The town stood at the head of a deep gulf sheltered by islands. Behind it a steep trail climbed over 2,000 metres to the cool plateau, about eight days' walk from Aksum according to the merchant's guide.",
     keyFigures: ["Zoskales"],
     primarySource: {
-      excerpt: "From that place to the city of the people called Auxumites there is a five days' journey more; to that place all the ivory is brought from the country beyond the Nile.",
+      excerpt: "From that place to the city of the people called Auxumites there is a five days' journey more; to that place all the ivory is brought from the country beyond the Nile...",
       attribution: "Periplus of the Erythraean Sea, 4 (1st century), trans. Wilfred H. Schoff",
     },
     schematic: {
@@ -136,7 +136,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     whyHere: "The soft red volcanic rock of Lasta can be cut with iron chisels and hardens in the air. Its remote slopes, above 2,400 metres, were far from the coast that the old kingdom had lost.",
     keyFigures: ["Gebre Meskel Lalibela", "Meskel Kibra"],
     primarySource: {
-      excerpt: "I weary of writing more about these buildings, because it seems to me that I shall not be believed if I write more.",
+      excerpt: "I weary of writing more about these buildings, because it seems to me that I shall not be believed if I write more...",
       attribution: "Francisco Álvares, Portuguese priest who visited in the 1520s, trans. Lord Stanley of Alderley (1881)",
     },
   },

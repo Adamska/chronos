@@ -1,0 +1,65 @@
+{
+ "io-step-periplus": {
+  "image": "a92c73b9fe",
+  "en": "The Periplus Sea, Abraham Ortelius, 1597",
+  "fr": "La mer du Périple, Abraham Ortelius, 1597",
+  "page": "https://commons.wikimedia.org/wiki/File:PeriplusAncientMap.jpg",
+  "licence": "Public domain"
+ },
+ "io-step-oc-eo": {
+  "image": "d54b453a92",
+  "en": "Vishnu from Óc Eo, Mekong delta",
+  "fr": "Vishnou d'Óc Eo, delta du Mékong",
+  "page": "https://commons.wikimedia.org/wiki/File:Visnu_Oc_Eo.jpg",
+  "licence": "Public domain"
+ },
+ "io-step-chola": {
+  "image": "6003f895f0",
+  "en": "Royal seal of Rajendra Chola I",
+  "fr": "Sceau royal de Rajendra Chola Ier",
+  "page": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Chola_King_Rajendra_I_(Extracted)_(Then_made_transparent).png",
+  "licence": "Public domain"
+ },
+ "io-step-geniza": {
+  "image": "de93e70a9e",
+  "en": "Solomon Schechter among the Cairo Geniza fragments, about 1898",
+  "fr": "Solomon Schechter parmi les fragments de la Geniza du Caire, vers 1898",
+  "page": "https://commons.wikimedia.org/wiki/File:Solomon_Schechter_studying_the_fragments_of_the_Cairo_Genizah%2C_c._1898.jpg",
+  "licence": "Public domain"
+ },
+ "io-step-majapahit": {
+  "image": "22f3e73e34",
+  "en": "Relief from Trowulan, capital of Majapahit",
+  "fr": "Relief de Trowulan, capitale de Majapahit",
+  "page": "https://commons.wikimedia.org/wiki/File:Plate_V_No_22_Relief_of_Majapahit_in_Trowulan.jpg",
+  "licence": "CC0"
+ },
+ "io-step-kilwa": {
+  "image": "c531f55d3c",
+  "en": "Kilwa, Civitates orbis terrarum, 1572",
+  "fr": "Kilwa, Civitates orbis terrarum, 1572",
+  "page": "https://commons.wikimedia.org/wiki/File:City_of_Kilwa%2C_1572.jpg",
+  "licence": "Public domain"
+ },
+ "io-step-treasure-fleets": {
+  "image": "f0dcf2a015",
+  "en": "The tribute giraffe from Bengal, 1414",
+  "fr": "La girafe offerte par le Bengale, 1414",
+  "page": "https://commons.wikimedia.org/wiki/File:Tribute_Giraffe_with_Attendant.jpg",
+  "licence": "Public domain"
+ },
+ "io-step-calicut": {
+  "image": "60560c8dce",
+  "en": "The palace of the Zamorin of Calicut, engraving, 1604",
+  "fr": "Le palais du zamorin de Calicut, gravure, 1604",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Palace_of_the_Zamorin_of_Calicut_(cropped).jpg",
+  "licence": "Public domain"
+ },
+ "io-step-da-gama": {
+  "image": "f5b7266195",
+  "en": "Vasco da Gama before the Zamorin of Calicut, Veloso Salgado, 1898",
+  "fr": "Vasco de Gama devant le zamorin de Calicut, Veloso Salgado, 1898",
+  "page": "https://commons.wikimedia.org/wiki/File:Vasco_da_Gama_perante_o_Samorim_de_Calecute.png",
+  "licence": "Public domain"
+ }
+}

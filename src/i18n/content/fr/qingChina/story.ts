@@ -57,7 +57,7 @@ export const story: StoryTranslation = {
     },
     "qing-step-taiping": {
       title: "Le frère de Jésus",
-      narration: "Hong Xiuquan a échoué quatre fois aux examens, puis rêvé qu’il était le frère cadet de Jésus. Des Hakkas pauvres et des mineurs du Sud le suivent\u00a0; en 1853, il fait de Nankin sa capitale. Des terres pour tous, plus d’opium, plus de pieds bandés. Suivent onze ans de guerre et au moins 20 millions de morts, surtout de faim et de maladie.",
+      narration: "Hong Xiuquan échoue encore et encore aux examens. Dans la fièvre, il a des visions, et en conclut qu’il est le frère cadet de Jésus. Des Hakkas pauvres et des mineurs du Sud le suivent\u00a0; en 1853, il fait de Nankin sa capitale. Des terres pour tous, plus d’opium, plus de pieds bandés. Suivent onze ans de guerre et au moins 20 millions de morts, surtout de faim et de maladie.",
     },
     "qing-step-palace": {
       title: "Les cendres du Yuanmingyuan",

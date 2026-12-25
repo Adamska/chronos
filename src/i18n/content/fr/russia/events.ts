@@ -1,0 +1,81 @@
+import type { EventTranslation } from "@/i18n/contentTypes";
+
+export const events: Readonly<Record<string, EventTranslation>> = {
+  "russia-novgorod": {
+    title: "Riourik appelé à Novgorod",
+    place: "Gorodichtché de Riourik, près de Novgorod",
+    summary: "À l’année 862, la Chronique des temps passés raconte que des peuples slaves et finnois du Nord invitèrent un chef varègue, Riourik, à les gouverner. Les fouilles d’une place forte voisine de Novgorod ont livré, côte à côte, des objets scandinaves et slaves de ce siècle.",
+    context: "La chronique fut composée à Kyiv quelque 250 ans plus tard, pour donner un ancêtre commun à ses princes, et les historiens traitent cette invitation avec prudence. Les Rous, d’abord des marchands et guerriers scandinaves, se mêlèrent en quelques générations aux populations qu’ils gouvernaient.",
+    whyHere: "Le Volkhov quitte ici le lac Ilmen pour gagner la Baltique. Par de courts portages, les bateaux passaient vers le Dniepr et la mer Noire, ou vers la Volga et les monnaies d’argent du monde musulman.",
+    schematic: {
+      westLabel: "Les forêts du Nord",
+      eastLabel: "Byzance et le califat",
+      eastbound: ["fourrures", "miel et cire", "captifs réduits en esclavage"],
+      westbound: ["monnaies d’argent", "soie", "verre", "vin"],
+    },
+  },
+  "russia-baptism": {
+    title: "Le baptême dans le Dniepr",
+    place: "Kyiv, Ukraine",
+    summary: "Vers 988, Volodymyr, grand-prince de Kyiv, adopta la religion de Constantinople, épousa Anne, la sœur de l’empereur, et fit baptiser les habitants de sa capitale dans le fleuve. Le vieux dieu de bois, Péroun, fut traîné dans les rues et jeté à l’eau.",
+    context: "La Rus’ de Kyiv s’étendait de la Baltique à la steppe\u00a0: une famille de principautés plutôt qu’un État unique. L’Ukraine, la Biélorussie et la Russie s’en réclament toutes, et son histoire reste disputée. Les livres d’Église en slavon donnèrent à toutes ses villes une langue écrite commune.",
+    whyHere: "Kyiv se dresse sur de hautes falaises à la lisière de la forêt et de la steppe, juste en aval du confluent des grands affluents du Dniepr. Chaque été, ses bateaux s’y rassemblaient avant de franchir ensemble les rapides vers la mer Noire et Constantinople.",
+  },
+  "russia-mongols": {
+    title: "Batu Khan prend Kyiv d’assaut",
+    place: "Kyiv, Ukraine",
+    summary: "Au début de décembre 1240, l’armée de Batu, petit-fils de Gengis Khan, perça les murs de Kyiv. Les derniers défenseurs se réfugièrent dans l’église de la Dîme, qui s’effondra sur eux. La plus grande partie de la ville brûla et une grande part de ses habitants fut tuée ou emmenée captive.",
+    context: "Riazan et Vladimir étaient tombées dans l’hiver de 1237 à 1238, quand les rivières gelées servaient de routes aux cavaliers. Les princes survivants allèrent chercher leurs titres auprès du khan et payèrent tribut pendant plus de deux siècles. Les Mongols laissèrent à l’Église orthodoxe ses terres et ne lui prirent aucun impôt.",
+    whyHere: "Kyiv était la dernière grande ville avant la steppe ouverte, qui nourrit les troupeaux mongols jusqu’en Hongrie. Batu fit avancer ses machines de siège devant la porte des Lachs, là où le terrain était le plus plat.",
+  },
+  "russia-ugra": {
+    title: "Deux armées face à l’Ougra",
+    place: "Rivière Ougra, près de Kalouga",
+    summary: "À l’automne 1480, Akhmat, khan de la Grande Horde, et Ivan III de Moscou s’observèrent pendant des semaines de part et d’autre de l’Ougra. En novembre, la glace venant et son allié lituanien absent, le khan rentra chez lui. Moscou ne lui paya plus de tribut.",
+    context: "Deux ans plus tôt, Ivan avait annexé Novgorod, une république marchande, et emporté la cloche qui appelait ses citoyens à l’assemblée. Des centaines de familles de propriétaires furent déportées. Ivan avait épousé une nièce du dernier empereur byzantin et commençait à employer le titre de tsar.",
+    whyHere: "L’Ougra et l’Oka formaient le fossé sud de Moscou. Les gués pouvaient être tenus avec des canons et des archers tant que l’eau coulait\u00a0; une fois la rivière gelée, les cavaliers passaient partout.",
+    schematic: { steps: ["Moscou lève le tribut du khan", "Elle absorbe ses voisines", "La Horde éclate en khanats rivaux", "Les paiements cessent après 1480"] },
+  },
+  "russia-kazan": {
+    title: "Ivan IV prend Kazan",
+    place: "Kazan, Tatarstan",
+    summary: "Le 2 octobre 1552, après six semaines de siège, les sapeurs d’Ivan IV firent sauter les murs de Kazan, capitale d’un khanat musulman de la Volga. La plupart des hommes trouvés dans la ville furent tués, les femmes et les enfants partagés comme captifs.",
+    context: "Le khanat réunissait Tatars, Tchouvaches, Maris et Oudmourtes. La régente Süyümbike avait été emmenée à Moscou l’année précédente avec son petit garçon, et la tradition tatare la pleure encore. Les mosquées furent abattues, les Tatars installés hors des murs, et les campagnes se battirent encore des années.",
+    whyHere: "Kazan dominait une petite rivière près de son confluent avec la Volga et taxait le trafic entre les forêts du Nord et la Caspienne. Qui la prenait tenait la route d’Astrakhan, prise en 1556, et celle de l’Oural.",
+  },
+  "russia-yermak": {
+    title: "Iermak dans la capitale du khan",
+    place: "Qachliq, près de Tobolsk, Sibérie",
+    summary: "À l’automne 1582, Iermak et quelques centaines de Cosaques, engagés par les marchands Stroganov, franchirent l’Oural par les rivières et battirent le khan de Sibérie Koutchoum près de sa capitale, Qachliq. Des mousquets affrontaient des arcs, avec dans chaque camp des hommes de plusieurs peuples.",
+    context: "Des communautés khantys et mansis payaient tribut à Koutchoum\u00a0; certaines le payèrent désormais aux nouveaux venus. Koutchoum ne céda pas\u00a0: ses hommes surprirent Iermak en 1585, et celui-ci se noya dans l’Irtych. Le khan combattit depuis la steppe jusqu’en 1598, refusant les offres d’un domaine à Moscou.",
+    whyHere: "Le Tobol rejoint ici l’Irtych, qui coule vers l’Ob et l’Arctique. Dans un pays de marais et de forêts, tenir les confluents suffisait à contrôler les déplacements sur des centaines de kilomètres.",
+  },
+  "russia-troubles": {
+    title: "Une milice libère Moscou",
+    place: "Moscou",
+    summary: "À l’automne 1612, une armée de volontaires levée à Nijni Novgorod par le boucher Kouzma Minine et menée par le prince Pojarski força la garnison polonaise de Moscou à se rendre. En 1613, une assemblée choisit pour tsar un garçon de seize ans, Michel Romanov.",
+    context: "L’ancienne dynastie s’était éteinte en 1598. À partir de 1601, trois ans de récoltes perdues tuèrent des centaines de milliers de personnes, peut-être deux millions. Plusieurs hommes prétendirent tour à tour être Dimitri, le fils mort d’Ivan IV, paysans et Cosaques se soulevèrent, et des armées suédoises et polonaises entrèrent dans le pays.",
+    whyHere: "Les Polonais tenaient le Kremlin et le quartier fortifié voisin, sur une colline au-dessus de la Moskova. Pojarski campa près de la rivière, à l’ouest, en travers de la seule route par où une armée de secours pouvait apporter des vivres.",
+    schematic: { steps: ["La dynastie s’éteint", "Famine à partir de 1601", "Faux Dimitri et révoltes", "Des armées étrangères à Moscou", "Une assemblée élit un Romanov"] },
+  },
+  "russia-yasak": {
+    title: "Des otages contre des zibelines à Obdorsk",
+    place: "Obdorsk, aujourd’hui Salekhard, sur l’Ob",
+    summary: "Quand le prince nénètse Posko Khouleïev apporta des fourrures à un fort russe en 1649, des agents lui offrirent du vin, puis l’enchaînèrent comme otage. Retenir un chef ou un enfant était le moyen habituel d’obtenir des peuples de Sibérie le iassak, le tribut en zibelines.",
+    context: "Les Cosaques fondèrent Iakoutsk en 1632 et virent le Pacifique en 1639. Sakhas, Évenks, Bouriates, Ioukaguirs et Tchouktches se battirent, négocièrent ou partirent plus loin, et la variole tua des communautés entières. Colons et agents vécurent aussi parmi eux, apprirent d’eux et se marièrent dans leurs familles.",
+    whyHere: "Obdorsk se trouvait près de l’embouchure de l’Ob, là où les éleveurs de rennes descendaient de la toundra pour commercer. Un fort sur le fleuve pouvait attendre les nomades aux rares passages obligés, mais jamais les suivre dans le Grand Nord.",
+    schematic: {
+      westLabel: "Moscou",
+      eastLabel: "Peuples de Sibérie",
+      eastbound: ["fer et chaudrons", "farine", "perles de verre", "variole"],
+      westbound: ["zibeline", "renard et hermine", "ivoire de morse", "itinéraires et guides"],
+    },
+  },
+  "russia-petersburg": {
+    title: "Pierre fonde une ville sur le marais",
+    place: "Saint-Pétersbourg",
+    summary: "En mai 1703, en pleine guerre contre la Suède, Pierre Ier commença une forteresse sur une île de la Neva. En moins de dix ans, Saint-Pétersbourg avait remplacé Moscou comme capitale, avec un chantier naval, des avenues droites et des façades de pierre.",
+    context: "Pierre avait travaillé dans des chantiers navals hollandais et anglais. Il taxa les barbes, imposa aux nobles l’habit occidental et le service de l’État, et se fit appeler empereur à partir de 1721. Des dizaines de milliers de paysans, de forçats et de prisonniers de guerre furent envoyés chaque année sur le chantier\u00a0; des milliers y moururent, sans que personne n’en tienne le compte.",
+    whyHere: "La Neva ouvrait à la Russie une porte sur la Baltique, dans un pays où se trouvaient déjà des villages ingriens et finnois. Arkhangelsk, son seul port de mer jusque-là, était pris par les glaces la moitié de l’année. Le prix\u00a0: un sol bas et gorgé d’eau, des crues et de la pierre venue de loin.",
+  },
+};

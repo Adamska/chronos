@@ -20,7 +20,7 @@ const lateSteps: readonly StoryStep[] = [
     id: "ethio-step-gondar",
     year: 1636,
     title: "The Court Stops Moving",
-    narration: "For centuries the capital of Ethiopia was a city of tents, which moved on when the firewood ran out. In 1636 Fasilides settles at Gondar and builds a castle with round towers. He has just sent the Jesuits away and closed his ports to priests from Europe. The scribes, painters and traders come, and stay for two hundred years.",
+    narration: "For centuries the capital of Ethiopia was a city of tents, which moved on when the firewood ran out. In 1636 Fasilides settles at Gondar and builds a castle with round towers. He has sent the Jesuits away and asked the governors of the coast to turn back priests from Europe. The scribes, painters and traders come, and stay for two hundred years.",
     target: [37.9, 13.2],
     altitude: 0.9,
     tilt: 26,
