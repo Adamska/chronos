@@ -10,6 +10,7 @@ import { Meanwhile } from "@/components/story/Meanwhile";
 import { OldMapOffer } from "@/components/story/OldMapOffer";
 import { Portrait } from "@/components/story/Portrait";
 import { ReportLink } from "@/components/story/ReportLink";
+import { StepDoubt } from "@/components/story/StepDoubt";
 import { StepImage } from "@/components/story/StepImage";
 import { StoryControls } from "@/components/story/StoryControls";
 import { StoryEnding } from "@/components/story/StoryEnding";
@@ -91,6 +92,7 @@ export function StoryPanel() {
           <KeyNumberFigure step={step} />
           <JourneyScale campaign={campaign} stepId={step.id} />
           <LinkedNarration campaign={campaign} story={story} step={step} />
+          <StepDoubt step={step} />
           <BeforeAfter step={step} />
           <OldMapOffer stepId={step.id} />
           {figures.length > 0 ? (

@@ -119,7 +119,7 @@ void main() {
   color *= mix(vec3(0.17, 0.18, 0.22), vec3(1.1, 1.05, 0.98), smoothstep(-0.25, 0.85, light));
 
   vec3 halfVector = normalize(uSunDirection + viewDirection);
-  color += uFoam * pow(max(dot(worldNormal, halfVector), 0.0), 26.0) * mix(0.1, 0.035, land);
+  color += mix(vec3(0.34, 0.56, 0.6), uFoam, land) * pow(max(dot(worldNormal, halfVector), 0.0), 26.0) * mix(0.085, 0.035, land);
 
   float facing = clamp(dot(worldNormal, viewDirection), 0.0, 1.0);
   float limb = 1.0 - facing;

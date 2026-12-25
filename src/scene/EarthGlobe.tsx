@@ -32,7 +32,7 @@ const createEarthMaterial = () =>
       uReveal: { value: 0 },
       uTime: { value: 0 },
       uRatio: { value: 1 },
-      uDeep: { value: new Color("#0d181d") },
+      uDeep: { value: new Color("#112a35") },
       uShelf: { value: new Color("#223a3f") },
       uFoam: { value: new Color("#cdbf98") },
       uInk: { value: new Color("#1b130b") },

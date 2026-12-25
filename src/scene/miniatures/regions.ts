@@ -32,7 +32,18 @@ export function regionOf(point: LonLat): Region {
 
 const ISLAMIC: ReadonlySet<Region> = new Set(["egypt", "mesopotamia", "persia", "arabia"]);
 const WESTERN: ReadonlySet<Region> = new Set(["europe", "mediterranean", "northAmerica"]);
-const FAMILIES: ReadonlySet<string> = new Set(["sumer", "polis", "castrum", "medina", "changan", "edo", "stonetown", "altepetl", "llacta", "colonia", "millcity", "metropolis", "nagara", "ksour"]);
+const FAMILIES: ReadonlySet<string> = new Set(["sumer", "polis", "castrum", "medina", "changan", "edo", "stonetown", "altepetl", "llacta", "colonia", "boulevard", "millcity", "metropolis", "nagara", "ksour"]);
+
+const WORKSHOPS: readonly (readonly [west: number, east: number, south: number, north: number])[] = [
+  [-6, 0.6, 52.2, 56.5],
+  [6, 8.4, 50.8, 52],
+  [2.6, 5.8, 50.2, 51.1],
+  [17, 20, 50, 52],
+  [-90, -74.5, 39.6, 43.6],
+  [134, 136, 34, 35.4],
+];
+
+const industrial = (point: LonLat): boolean => WORKSHOPS.some(([west, east, south, north]) => inside(point, west, east, south, north));
 
 function ancientTown(region: Region, year: number, [lon, lat]: LonLat): ModelId | null {
   if (region === "egypt" && year < 350) return year < -2670 ? "village" : year < -300 ? "pyramids" : "temple";
@@ -46,7 +57,7 @@ function ancientTown(region: Region, year: number, [lon, lat]: LonLat): ModelId 
 function family(point: LonLat, year: number, thousands: number): ModelId {
   const region = regionOf(point);
   if (year >= 1920 && thousands > 900) return "metropolis";
-  if (year >= 1830 && thousands > 250 && (WESTERN.has(region) || (region === "japan" && year > 1890))) return "millcity";
+  if (year >= 1830 && thousands > 250 && (WESTERN.has(region) || (region === "japan" && year > 1890))) return industrial(point) ? "millcity" : region === "japan" ? "edo" : "boulevard";
   const ancient = ancientTown(region, year, point);
   if (ancient) return ancient;
   if (ISLAMIC.has(region)) return year >= 680 ? "medina" : "village";

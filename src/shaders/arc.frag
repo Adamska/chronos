@@ -1,4 +1,7 @@
 #define SPREAD 2.3
+#define GILT vec3(0.93, 0.72, 0.36)
+#define BRICK vec3(0.36, 0.055, 0.03)
+#define NIGHT vec3(0.02, 0.05, 0.075)
 
 uniform float uTime;
 uniform vec3 uPaper;
@@ -50,11 +53,14 @@ void main() {
   float rim = 1.0 - smoothstep(0.6 * pixel, 1.8 * pixel, edge);
   float chevron = fract((vAlong - uTime * 0.02) / (vWidth * 9.0) + lane / (vWidth * 9.0));
   float march = smoothstep(0.0, 0.08, chevron) * (1.0 - smoothstep(0.08, 0.34, chevron)) * vSolid * (1.0 - vMeasured);
-  vec3 color = mix(vColor, vColor * 0.62, rim * vSolid);
+  float inked = max(vSolid, vFlown);
+  vec3 stroke = mix(mix(GILT, BRICK, ashore), vColor, inked);
+  vec3 casingTone = mix(mix(NIGHT, uPaper, ashore), uPaper, inked);
+  vec3 color = mix(stroke, stroke * 0.62, rim * vSolid);
   color = mix(color, uPaper, march * 0.16 + vSelected * 0.12);
-  color = mix(uPaper, color, inside);
+  color = mix(casingTone, color, inside);
   float fade = mix(smoothstep(0.0, vWidth * 5.0, vAlong), smoothstep(0.0, vLength * mix(0.16, 0.01, vMeasured), vAlong), vSolid);
-  float alpha = mix(casing * 0.34, 0.9, inside) * fade * vFacing * smoothstep(0.0, 0.12, vPresence);
+  float alpha = mix(casing * mix(0.62, 0.34, inked), mix(0.96, 0.9, inked), inside) * fade * vFacing * smoothstep(0.0, 0.12, vPresence);
   gl_FragColor = vec4(color, alpha);
   #include <colorspace_fragment>
 }

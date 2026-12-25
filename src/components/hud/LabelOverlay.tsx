@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { FigureMedallion } from "@/components/hud/FigureMedallion";
 import { cityTitle } from "@/data/cityTitles";
 import { type LabelKind, labelNodes } from "@/scene/labelModel";
+import { cargoLine } from "@/scene/routeLabels";
 import { useVisibleLabels } from "@/scene/SmartLabels";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
@@ -15,6 +16,7 @@ const KIND_CLASS: Record<LabelKind, string> = {
   chokepoint: "map-tag-strait",
   city: "map-tag-city",
   figure: "map-medal",
+  route: "map-tag-route",
 };
 
 const LINE_LIMIT = 24;
@@ -63,9 +65,15 @@ export function LabelOverlay() {
             if (label.event) select({ kind: "event", id: label.event.id });
             else if (label.figure) useChronosStore.getState().showFigure(label.figure.id);
             else if (label.world) useAtlasStore.getState().showWorldEvent(label.world.id);
+            else if (label.route) useAtlasStore.getState().showWorldEvent(label.route.id);
           }}
         >
-          {label.figure && label.stepId ? <FigureMedallion figure={label.figure} stepId={label.stepId} /> : label.city ? <CityName city={label.city} /> : balanced(label.text)}
+          {label.figure && label.stepId ? <FigureMedallion figure={label.figure} stepId={label.stepId} /> : label.route ? (
+            <>
+              {label.text}
+              <small>{cargoLine(label.route.goods)}</small>
+            </>
+          ) : label.city ? <CityName city={label.city} /> : balanced(label.text)}
         </div>
       ))}
     </div>

@@ -4,7 +4,7 @@ import type { Locale } from "@/i18n/config";
 export function PlateFigure({ plate, locale, side = "right", children }: { readonly plate: StepPlate; readonly locale: Locale; readonly side?: "left" | "right"; readonly children?: React.ReactNode }) {
   const credit = plateCredit(plate, locale);
   return (
-    <figure className="group/plate relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-raised">
+    <figure className="group/plate plate-frame relative w-full shrink-0 overflow-hidden bg-raised">
       <img key={plate.image} src={plateUrl(plate)} alt={plate[locale]} decoding="async" className="image-settle absolute inset-0 size-full object-cover" />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#17130e] via-[#17130e]/5 to-transparent" />
       {children}

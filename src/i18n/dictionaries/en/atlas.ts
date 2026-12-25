@@ -1,5 +1,4 @@
 export const atlas = {
-  "shell.loading": "Unrolling the map",
   "graphics.title": "Graphics paused",
   "graphics.body": "Your browser reclaimed the graphics card, which happens when memory runs low or the device sleeps.",
   "graphics.reload": "Reload the globe",

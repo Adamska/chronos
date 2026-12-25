@@ -25,7 +25,7 @@ function WikipediaImage({ campaign, step }: { readonly campaign: ChronicleCampai
   const portrait = image ? image.height > image.width : false;
 
   return (
-    <figure className="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-raised">
+    <figure className="plate-frame relative w-full shrink-0 overflow-hidden bg-raised">
       {waiting ? null : (
         <img
           key={image?.source ?? "cover"}

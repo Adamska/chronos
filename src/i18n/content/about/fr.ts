@@ -37,6 +37,7 @@ export const aboutFr: AboutContent = {
       title: "Figurines et musique",
       paragraphs: [
         "Les petits navires, les armées et les bâtiments ont été modélisés pour Chronos. Ils montrent le genre de chose qui se passe, pas son portrait : une galère vaut pour une flotte, un bourg fortifié pour toute ville de sa région et de son temps.",
+        "Chaque modèle est choisi selon le lieu et la date, mais le recueil n’en compte que deux cents environ. Un costume, une arme ou un toit peuvent donc dater d’un siècle voisin ou venir d’un peuple proche. Les figurines sont agrandies des centaines de fois et leur nombre ne dit rien de l’effectif réel.",
         "La musique est improvisée par la page dans un mode qui évoque la région. Ce n’est pas une reconstitution.",
       ],
     },

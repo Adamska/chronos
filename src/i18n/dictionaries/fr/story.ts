@@ -24,6 +24,8 @@ export const story: Record<keyof typeof english, string> = {
   "embed.open": "Ouvrir dans Chronos",
   "story.act": "Acte {number}. {title}",
   "story.actNumber": "Acte {number}",
+  "story.doubt.debated": "Ce que l’on ignore",
+  "story.doubt.approximate": "Une date ou un chiffre approché",
   "story.more": "En savoir plus sur cet événement",
   "story.exploreEra": "Explorer cette époque dans l’atlas",
   "story.steps": "Étapes du récit",

@@ -37,6 +37,7 @@ export const aboutEn: AboutContent = {
       title: "Figures and music",
       paragraphs: [
         "The small ships, armies and buildings were modelled for Chronos. They show the kind of thing that happened, not a portrait of it: a galley stands for a fleet, a walled town for any city of its region and time.",
+        "Each model is chosen for its place and date, but there are only about two hundred of them. A costume, a weapon or a roof may therefore come from a neighbouring century or a related people. The figures are drawn hundreds of times too large, and how many you see says nothing about real numbers.",
         "The music is improvised by the page in a mode that evokes the region. It is not a reconstruction.",
       ],
     },

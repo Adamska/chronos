@@ -12,15 +12,15 @@ interface Tone {
 const tone = (year: number, paper: readonly [number, number, number], deep: string, shelf: string, dots: number): Tone => ({ year, paper: new Vector3(...paper), deep: new Color(deep), shelf: new Color(shelf), dots });
 
 const TONES: readonly Tone[] = [
-  tone(-500, [1.05, 0.985, 0.9], "#121a1b", "#2b3d3a", 0),
-  tone(350, [1.05, 0.985, 0.9], "#121a1b", "#2b3d3a", 0),
-  tone(700, [1.04, 1, 0.92], "#0e191e", "#263a3d", 0),
-  tone(1400, [1.04, 1, 0.92], "#0e191e", "#263a3d", 0),
-  tone(1560, [1, 1, 0.97], "#0b1a28", "#1f3c4d", 0),
-  tone(1800, [1, 1, 0.97], "#0b1a28", "#1f3c4d", 0),
-  tone(1850, [1.02, 0.99, 0.94], "#101a24", "#2a4049", 0.25),
-  tone(1905, [1.02, 0.99, 0.94], "#101a24", "#2a4049", 0.35),
-  tone(1930, [0.95, 0.96, 0.96], "#12171b", "#2c373d", 1),
+  tone(-500, [1.05, 0.985, 0.9], "#17292b", "#2b3d3a", 0),
+  tone(350, [1.05, 0.985, 0.9], "#17292b", "#2b3d3a", 0),
+  tone(700, [1.04, 1, 0.92], "#122932", "#263a3d", 0),
+  tone(1400, [1.04, 1, 0.92], "#122932", "#263a3d", 0),
+  tone(1560, [1, 1, 0.97], "#0e293d", "#1f3c4d", 0),
+  tone(1800, [1, 1, 0.97], "#0e293d", "#1f3c4d", 0),
+  tone(1850, [1.02, 0.99, 0.94], "#142838", "#2a4049", 0.25),
+  tone(1905, [1.02, 0.99, 0.94], "#142838", "#2a4049", 0.35),
+  tone(1930, [0.95, 0.96, 0.96], "#18262e", "#2c373d", 1),
 ];
 
 const shift = { paper: new Vector3(1, 1, 1), deep: new Color(), shelf: new Color(), dots: 0 };

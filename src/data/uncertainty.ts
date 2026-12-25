@@ -1,3 +1,6 @@
+import { ANCIENT_NOTES } from "@/data/uncertainty/ancient";
+import { LATER_NOTES } from "@/data/uncertainty/later";
+
 export type CertaintyLevel = "established" | "approximate" | "debated";
 
 export interface UncertaintyNote {
@@ -6,6 +9,8 @@ export interface UncertaintyNote {
 }
 
 export const UNCERTAINTY: Readonly<Record<string, UncertaintyNote>> = {
+  ...ANCIENT_NOTES,
+  ...LATER_NOTES,
   "silk-kanishka": { level: "debated", note: "Kanishka's accession is usually placed around 127 CE, but chronologies of the Kushan kings have ranged over several decades." },
   "silk-sogdian-letters": { level: "approximate", note: "The letters are dated by internal references to the fall of Luoyang in 311; the precise date of writing is inferred." },
   "silk-talas": { level: "debated", note: "The story that Chinese prisoners taken at Talas taught papermaking to Samarkand appears centuries later; paper was probably known in Central Asia before 751." },

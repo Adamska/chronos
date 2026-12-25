@@ -8,9 +8,9 @@ import { localChokepoint, localCityName } from "@/i18n/reference";
 import type { CityRecord } from "@/types/atlas";
 import type { ChronicleCampaign, HistoricalEvent } from "@/types/chronicle";
 import type { KeyFigure } from "@/types/story";
-import type { WorldEvent } from "@/types/world";
+import type { TradeRoute, WorldEvent } from "@/types/world";
 
-export type LabelKind = "event" | "chokepoint" | "city" | "world" | "figure";
+export type LabelKind = "event" | "chokepoint" | "city" | "world" | "figure" | "route";
 
 export interface LabelSpec {
   readonly id: string;
@@ -23,6 +23,8 @@ export interface LabelSpec {
   readonly world?: WorldEvent;
   readonly figure?: KeyFigure;
   readonly stepId?: string;
+  readonly route?: TradeRoute;
+  readonly stops?: readonly Vector3[];
 }
 
 const cache = new WeakMap<ChronicleCampaign, readonly LabelSpec[]>();

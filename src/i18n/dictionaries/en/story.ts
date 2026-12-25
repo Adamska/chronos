@@ -22,6 +22,8 @@ export const story = {
   "embed.open": "Open in Chronos",
   "story.act": "Act {number}. {title}",
   "story.actNumber": "Act {number}",
+  "story.doubt.debated": "What is not known",
+  "story.doubt.approximate": "An approximate date or figure",
   "story.more": "Learn more about this event",
   "story.exploreEra": "Explore this era in the atlas",
   "story.steps": "Story steps",

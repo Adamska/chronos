@@ -1,6 +1,6 @@
 export const MODEL_IDS = [
   "abusimbel", "aircraft", "altepetl", "altepetlb", "angkor", "apadana", "aqueduct", "archers", "armillary", "artisans", "assembly", "ayasofya", "barque",
-  "basil", "battle", "bazaar", "bell", "berlinwall", "bison", "bombard", "borobudur", "broadside", "bronzebattle", "builders", "burning", "cannon", "canoe",
+  "basil", "battle", "bazaar", "bell", "berlinwall", "bison", "bombard", "borobudur", "boulevard", "boulevardb", "broadside", "bronzebattle", "builders", "burning", "cannon", "canoe",
   "caravan", "carrack", "carrier", "castle", "castrum", "castrumb", "cataphracts", "cathedral", "changan", "changanb", "chariot", "chart", "chateau",
   "cliffbuddha", "clipper", "codex", "cog", "coins", "colonia", "coloniab", "colosseum", "container", "continentals", "cothon", "crescent", "crossbows",
   "crown", "crystalpalace", "deathstrip", "dhow", "duomo", "eagles", "edo", "edob", "eiffel", "elephants", "elmina", "emperor", "factory", "farmers",

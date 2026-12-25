@@ -1,4 +1,7 @@
+import { moreUncertaintyNotes } from "@/i18n/reference/fr/uncertaintyMore";
+
 export const uncertaintyNotes: Readonly<Record<string, string>> = {
+  ...moreUncertaintyNotes,
   "silk-kanishka": "L’avènement de Kanishka est généralement placé vers 127, mais les chronologies des rois kouchans ont varié de plusieurs décennies.",
   "silk-sogdian-letters": "Les lettres sont datées grâce à leurs allusions à la chute de Luoyang en 311 ; la date précise de leur rédaction est déduite.",
   "silk-talas": "Le récit selon lequel des prisonniers chinois capturés à Talas auraient enseigné la fabrication du papier à Samarcande n’apparaît que des siècles plus tard ; le papier était probablement connu en Asie centrale avant 751.",

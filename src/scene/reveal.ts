@@ -17,8 +17,6 @@ const hurry = (): void => {
   hurried = true;
 };
 
-export const globeReveal = (): number => progress;
-
 export const figuresAwake = (): number => {
   const share = Math.min(1, Math.max(0, (progress - 0.62) / 0.38));
   return share * share * (3 - 2 * share);
