@@ -6,6 +6,7 @@ import type { ArcKind, HistoricalEvent, LonLat } from "@/types/chronicle";
 type Rule = readonly [pattern: RegExp, model: ModelId, from?: number, to?: number];
 
 const LANDMARKS: readonly Rule[] = [
+  [/destroyed|destruction|sack[_ -]of|great[_ -]fire/, "burning", undefined, 1914],
   [/hannibal|zama/, "elephants"],
   [/columb(?:us|ian)|guanahani/, "carrack"],
   [/long[_ -]march|trail[_ -]of[_ -]tears|exodus|great[_ -]trek/, "walkers"],
@@ -24,6 +25,7 @@ const LANDMARKS: readonly Rule[] = [
   [/karakorum|kurultai|genghis|temujin|temüjin/, "yurts"],
   [/persepolis|susa|pasargad/, "palace"],
   [/ziggurat|uruk|babylon|\bur\b/, "ziggurat", undefined, 0],
+  [/buddh|kanishka|ashoka|bodh|sanchi|borobudur/, "stupa"],
   [/observatory|astrolabe|astronom|copernic|galile|telescope|celestial|al-khwarizmi|algebra|zero|numeral/, "armillary"],
 ];
 

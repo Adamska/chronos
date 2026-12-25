@@ -3,10 +3,10 @@ import { figures } from "./xuanzangJourneyFigures";
 
 const steps: readonly StoryStep[] = [
   {
-    id: "xuanzang-step-west",
+    id: "xuanzang-step-west", act: "The Forbidden Road",
     year: 629,
     title: "Ten Thousand Miles West",
-    narration: "Between Tang China and the land of the Buddha lay the Gobi, the Taklamakan, the glaciers of the Tian Shan and the passes of the Hindu Kush. In 629 a young monk set out to cross them all, alone and without permission. He would be gone sixteen years, and his account would map Asia for centuries.",
+    narration: "Between Tang China and the land of the Buddha lay the Gobi, the Taklamakan, the glaciers of the Tian Shan and the passes of the Hindu Kush. In 629 a young monk set out to cross them all, alone and without permission. He would be gone sixteen years, and his account remains a major source on seventh-century Asia.",
     target: [85, 33],
     altitude: 2.5,
     tilt: 0,
@@ -45,7 +45,7 @@ const steps: readonly StoryStep[] = [
     id: "xuanzang-step-gaochang",
     year: 630,
     title: "A King Who Held On",
-    narration: "In the sunken Turpan Basin, where underground channels carry snowmelt to the fields, King Qu Wentai of Gaochang welcomed the pilgrim and refused to let him leave. Xuanzang stopped eating until the king gave way. Then Qu Wentai sent him off like a prince, with horses, servants, gold, silk and letters to two dozen rulers.",
+    narration: "In the sunken Turpan Basin, where snowmelt from the Tian Shan waters the fields, King Qu Wentai of Gaochang welcomed the pilgrim and refused to let him leave. Xuanzang stopped eating until the king gave way. Then Qu Wentai sent him off like a prince, with horses, servants, gold, silk and letters to two dozen rulers.",
     target: [89.53, 42.85],
     altitude: 0.9,
     tilt: 25,
@@ -55,10 +55,10 @@ const steps: readonly StoryStep[] = [
     figures: [],
   },
   {
-    id: "xuanzang-step-ice",
+    id: "xuanzang-step-ice", act: "Over the Roof of Asia",
     year: 630,
     title: "Seven Days on the Ice",
-    narration: "After two months at Kucha waiting for the snows to ease, the caravan climbed into the Tian Shan by the Bedel Pass, more than 4,000 metres high. For seven days they crossed glaciers, sleeping on the ice with nowhere dry to camp. By his biography's count, three or four in every ten men died of cold and hunger, with even more of the animals.",
+    narration: "After two months at Kucha waiting for the snows to ease, the caravan climbed into the Tian Shan, probably by the Bedel Pass, more than 4,000 metres high. For seven days they crossed glaciers, sleeping on the ice with nowhere dry to camp. By his biography's count, three or four in every ten men died of cold and hunger, with even more of the animals.",
     target: [78.38, 41.42],
     altitude: 0.8,
     tilt: 35,
@@ -107,7 +107,7 @@ const steps: readonly StoryStep[] = [
     figures: [],
   },
   {
-    id: "xuanzang-step-gandhara",
+    id: "xuanzang-step-gandhara", act: "In the Buddha's Country",
     year: 631,
     title: "The Faded Heartland",
     narration: "Down the Kabul River lay Gandhara, the old gateway to India, where Greek, Indian and Central Asian art had met and Mahayana Buddhism had flourished. Xuanzang found its stupas crumbling and its monasteries empty. Instead of hurrying on, he turned aside to Kashmir and spent about two years studying there.",
@@ -159,7 +159,7 @@ const steps: readonly StoryStep[] = [
     figures: ["xuanzang-fig-harsha"],
   },
   {
-    id: "xuanzang-step-khotan",
+    id: "xuanzang-step-khotan", act: "The Books Come Home",
     year: 644,
     title: "Asking for Pardon",
     narration: "He came back over the Pamirs, by Kashgar, and stopped at Khotan, the jade oasis on the southern rim of the Taklamakan. He had left China as a criminal. From Khotan he wrote to Emperor Taizong, telling of his journey and asking forgiveness, and he taught the city's monks while waiting months for the answer.",

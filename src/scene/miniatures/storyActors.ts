@@ -7,8 +7,8 @@ import { storyFocus } from "@/scene/storyFocus";
 import { revealFactor } from "@/scene/transition";
 import type { ChronicleCampaign, GeoArc } from "@/types/chronicle";
 
-const PLACE_REACH = 50;
-const UNIT_REACH = 40;
+const PLACE_REACH = 60;
+const UNIT_REACH = 46;
 
 function describe(campaign: ChronicleCampaign, arc: GeoArc): string {
   return `${campaign.id} ${arc.id} ${arc.eventId ?? ""} ${(arc.cargo ?? []).join(" ")}`.toLowerCase();
@@ -37,7 +37,7 @@ export function storyActors(campaign: ChronicleCampaign, stepIndex: number, mask
         id: event.id,
         puppets: [{ model: sceneFor(event), medium: "any" }],
         reach: PLACE_REACH,
-        priority: 50 + event.significance,
+        priority: 100 + event.significance,
         anchor: lonLatToVector3(event.coordinates[0], event.coordinates[1]),
         presence: () => ((storyFocus().events.get(event.id) ?? 0) >= 1 ? revealFactor() * (storyFocus().lead === event.id ? 1.12 : 0.92) : 0),
       };
@@ -47,7 +47,7 @@ export function storyActors(campaign: ChronicleCampaign, stepIndex: number, mask
     .flatMap((arc): Actor[] => {
       const track = buildTrack(arc.path, mask);
       const puppets = puppetsFor(campaign, arc);
-      const count = track.length > 0.7 ? 3 : track.length > 0.28 ? 2 : 1;
+      const count = track.length > 0.7 ? 4 : track.length > 0.28 ? 3 : 2;
       return Array.from({ length: count }, (_, index) => ({
         id: `${arc.id}~${index}`,
         puppets,

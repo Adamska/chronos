@@ -10,25 +10,16 @@ import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 import type { GeoArc, LonLat } from "@/types/chronicle";
 
-const CITY_LIMIT = 26;
+const CITY_LIMIT = 48;
 const CREATURES: readonly LonLat[] = [[-38, 34], [-28, -22], [72, -16], [-150, 24], [150, 8], [-110, -26], [4, -36], [-14, 58], [62, 12], [128, -34]];
 
-function staged(): boolean {
-  const { landingOpen, introOpen } = useAtlasStore.getState();
-  return !landingOpen && !introOpen;
+function lively(overlay: "cities" | "trade"): number {
+  const { landingOpen, overlays, baseMap } = useAtlasStore.getState();
+  return landingOpen || useChronosStore.getState().mode === "story" || overlays[overlay] || baseMap === "none" ? 1 : 0;
 }
 
-function cityPresence(): number {
-  if (!staged()) return 0;
-  const { overlays, baseMap } = useAtlasStore.getState();
-  return useChronosStore.getState().mode === "story" || overlays.cities ? 1 : baseMap === "none" ? 1 : 0;
-}
-
-function trafficPresence(): number {
-  if (!staged()) return 0;
-  const { overlays, baseMap } = useAtlasStore.getState();
-  return useChronosStore.getState().mode === "story" || overlays.trade ? 1 : baseMap === "none" ? 1 : 0;
-}
+const cityPresence = (): number => lively("cities");
+const trafficPresence = (): number => lively("trade");
 
 export function cityActors(year: number, life: number): readonly Actor[] {
   return CITIES.map((city) => ({ city, population: populationAt(city, year) }))
@@ -39,7 +30,7 @@ export function cityActors(year: number, life: number): readonly Actor[] {
       return {
         id: `town-${city.id}`,
         puppets: [{ model: settlementModel(city.coordinates, year, population), medium: "any" }],
-        reach: 17 + Math.min(9, Math.log10(Math.max(1, population)) * 3),
+        reach: 20 + Math.min(9, Math.log10(Math.max(1, population)) * 3),
         priority: 30 - index / 10,
         anchor: lonLatToVector3(city.coordinates[0], city.coordinates[1]),
         ambient: true,
@@ -84,7 +75,7 @@ export function creatureActors(year: number): readonly Actor[] {
       priority: 4,
       anchor: lonLatToVector3(at[0], at[1]),
       ambient: true,
-      presence: () => (staged() && Math.sin((performance.now() / 1000 / period) * Math.PI * 2 + index) > -0.1 ? 1 : 0),
+      presence: () => (Math.sin((performance.now() / 1000 / period) * Math.PI * 2 + index) > -0.1 ? 1 : 0),
     };
   });
 }

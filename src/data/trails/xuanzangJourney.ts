@@ -7,7 +7,7 @@ export const xuanzangJourneyTrail: Trail = {
   title: "Xuanzang's Pilgrimage to India",
   subtitle: "Sixteen years and ten thousand miles in search of the true scriptures",
   summary:
-    "In 629 the monk Xuanzang slipped out of Tang China against an imperial travel ban, determined to find reliable Buddhist texts at their source in India. He crossed the Gobi, the Tian Shan and the Hindu Kush, studied for years at Nalanda, and came home in 645 with 657 texts and a travel record that still guides archaeologists.",
+    "In 629, or 627 by another reading of the sources, the monk Xuanzang slipped out of Tang China against an imperial travel ban, determined to find reliable Buddhist texts at their source in India. He crossed the Gobi, the Tian Shan and the Hindu Kush, studied for years at Nalanda, and came home in 645 with 657 texts and a travel record that still guides archaeologists.",
   accent: "#d9a441",
   keywords: [
     "xuanzang",
@@ -60,11 +60,12 @@ export const xuanzangJourneyTrail: Trail = {
       year: 630,
       place: "Gaochang, Turpan Basin",
       coordinates: [89.53, 42.85],
+      via: [[98.5, 39.7], [95.8, 40.5], [93.5, 42.8]],
       title: "The King of Gaochang's Patronage",
       summary:
         "King Qu Wentai, a devout Buddhist, tried to keep Xuanzang as his court teacher and relented only when the monk went on hunger strike. He then equipped him with escorts, horses, gold, silver and letters of introduction to two dozen rulers along the road.",
       whyHere:
-        "The Turpan Basin lies below sea level, and underground channels carry Tian Shan meltwater to its fields, making it one of the richest oases on the northern route. That wealth let a small kingdom bankroll a pilgrim across half of Asia.",
+        "The Turpan Basin lies below sea level, and meltwater from the Tian Shan feeds its fields, making it one of the richest oases on the northern route. That wealth let a small kingdom bankroll a pilgrim across half of Asia.",
       wikipediaSlug: "Gaochang",
       layer: "trade",
       arrivedBy: "exploration",
@@ -75,11 +76,12 @@ export const xuanzangJourneyTrail: Trail = {
       year: 630,
       place: "Bedel Pass, Tian Shan",
       coordinates: [78.38, 41.42],
+      via: [[86.2, 41.8], [82.9, 41.7], [80.3, 41.2]],
       title: "Over the Ice of the Tian Shan",
       summary:
         "After waiting two months at Kucha for the snows to ease, the party crossed the glaciers of the Tian Shan in seven days. His biography records that a large share of the caravan's men and animals died of cold and exposure on the ice.",
       whyHere:
-        "The Bedel Pass, over 4,000 metres high, is the most direct link between the Tarim Basin oases and the grasslands of the Issyk-Kul region. It saved weeks of travel but left travellers exposed to glaciers, avalanches and bitter winds.",
+        "The Bedel Pass, over 4,000 metres high, is where most scholars place his crossing. It is a direct link between the Tarim Basin oases and the grasslands of the Issyk-Kul region. It saved weeks of travel but left travellers exposed to glaciers, avalanches and bitter winds.",
       wikipediaSlug: "Bedel_Pass",
       layer: "trade",
       arrivedBy: "exploration",
@@ -103,6 +105,7 @@ export const xuanzangJourneyTrail: Trail = {
       year: 630,
       place: "Samarkand, Sogdiana",
       coordinates: [66.96, 39.65],
+      via: [[71.4, 42.9], [69.3, 41.3]],
       title: "Among the Merchants of Sogdiana",
       summary:
         "Xuanzang found Samarkand prosperous but largely Zoroastrian and hostile to Buddhist monks. By his own account he won over its ruler, though he soon pressed south through the Iron Gate toward Bactria.",
@@ -117,6 +120,7 @@ export const xuanzangJourneyTrail: Trail = {
       year: 630,
       place: "Bamiyan valley, Hindu Kush",
       coordinates: [67.83, 34.83],
+      via: [[67.0, 38.6], [66.9, 36.75]],
       title: "The Colossal Buddhas of Bamiyan",
       summary:
         "Crossing the Hindu Kush, Xuanzang reached Bamiyan and described its gilded colossal Buddha and its many monasteries. His account became the key evidence for how the statues destroyed in 2001 originally looked.",
@@ -136,6 +140,7 @@ export const xuanzangJourneyTrail: Trail = {
       year: 631,
       place: "Purushapura (Peshawar), Gandhara",
       coordinates: [71.57, 34.01],
+      via: [[69.2, 34.6]],
       title: "The Faded Heartland of Gandhara",
       summary:
         "Descending toward the Indus, Xuanzang found the land where much of Mahayana Buddhism had flourished largely in ruins, its stupas crumbling and its monasteries deserted. He then spent about two years studying in Kashmir.",
@@ -150,6 +155,7 @@ export const xuanzangJourneyTrail: Trail = {
       year: 637,
       place: "Nalanda, Magadha",
       coordinates: [85.44, 25.14],
+      via: [[74.8, 34.1], [75.6, 31.3], [77.7, 27.5], [82.0, 25.4]],
       title: "Student of the Abbot Silabhadra",
       summary:
         "At Nalanda, the greatest monastic university of its day, Xuanzang studied Yogacara philosophy under the aged abbot Silabhadra and mastered Sanskrit learning. He later toured eastern and southern India before returning to teach there.",
@@ -165,6 +171,7 @@ export const xuanzangJourneyTrail: Trail = {
       year: 643,
       place: "Kanyakubja (Kannauj), on the Ganges",
       coordinates: [79.92, 27.06],
+      via: [[88.3, 22.3], [83.0, 17.5], [79.8, 12.8], [74.0, 20.0]],
       title: "Harsha's Great Assembly at Kanauj",
       summary:
         "Emperor Harsha summoned a great religious assembly at his capital at which Xuanzang defended Mahayana doctrine before kings and scholars. Harsha then sent him homeward laden with gifts and a large escort.",
@@ -180,6 +187,7 @@ export const xuanzangJourneyTrail: Trail = {
       year: 644,
       place: "Khotan, southern Tarim Basin",
       coordinates: [79.92, 37.11],
+      via: [[75.6, 31.3], [71.6, 34.0], [69.2, 34.6], [73.0, 37.3], [76.0, 39.4]],
       title: "Waiting for Pardon at Khotan",
       summary:
         "Returning over the Pamirs by way of Kashgar, Xuanzang halted at Khotan and wrote to Emperor Taizong asking forgiveness for his illegal departure. While awaiting the reply he taught the Buddhist community of the city.",
@@ -195,6 +203,7 @@ export const xuanzangJourneyTrail: Trail = {
       year: 645,
       place: "Chang'an, capital of the Tang dynasty",
       coordinates: [108.96, 34.22],
+      via: [[86.0, 38.0], [94.7, 40.1], [102.6, 37.9]],
       title: "Return with 657 Scriptures",
       summary:
         "Crowds lined the streets as Xuanzang returned with hundreds of Sanskrit texts, relics and images. Taizong pardoned him and commissioned his Great Tang Records on the Western Regions, and he spent the rest of his life translating, much of it at the Daci'en Temple, where the Great Wild Goose Pagoda rose in 652 to hold the collection.",

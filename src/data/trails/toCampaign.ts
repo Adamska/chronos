@@ -46,7 +46,7 @@ export function trailToCampaign(trail: Trail): ChronicleCampaign {
       label: `${previous.place} to ${stop.place}`,
       kind: stop.arrivedBy,
       layer: stop.layer,
-      path: [previous.coordinates, stop.coordinates],
+      path: [previous.coordinates, ...(stop.via ?? []), stop.coordinates],
       startYear: previous.year,
       endYear,
       intensity: 0.75,

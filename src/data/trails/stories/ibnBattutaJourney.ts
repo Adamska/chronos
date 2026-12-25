@@ -3,10 +3,10 @@ import { figures } from "./ibnBattutaJourneyFigures";
 
 const steps: readonly StoryStep[] = [
   {
-    id: "battuta-step-setting-out",
+    id: "battuta-step-setting-out", act: "A Pilgrim from Tangier",
     year: 1325,
     title: "A Pilgrim Leaves Tangier",
-    narration: "In June 1325 a 21-year-old legal scholar rode out of Tangier, at the far western tip of the Islamic world, bound for Mecca. He travelled alone, he says, weeping at leaving his parents. Ibn Battuta would not see Morocco again for twenty-four years, and by then he had crossed most of the known world.",
+    narration: "In June 1325 a 21-year-old legal scholar rode out of Tangier, at the far western tip of the Islamic world, bound for Mecca. He travelled alone, he says, weeping at leaving his parents. Ibn Battuta would not see Morocco again for twenty-four years, and by then he had crossed much of Africa, Asia and the edge of Europe.",
     target: [20, 25],
     altitude: 2.5,
     tilt: 0,
@@ -55,7 +55,7 @@ const steps: readonly StoryStep[] = [
     figures: ["battuta-fig-battuta"],
   },
   {
-    id: "battuta-step-kilwa",
+    id: "battuta-step-kilwa", act: "Ever Further",
     year: 1331,
     title: "Down the Swahili Coast",
     narration: "From Aden he sailed south with the monsoon, past Mogadishu and Mombasa, to Kilwa, near the farthest point ships could reach and still return in the same year. Its stone mosques and palaces grew rich on gold traded up the coast from Sofala. He called Kilwa one of the most beautiful and best-built towns in the world.",
@@ -81,7 +81,7 @@ const steps: readonly StoryStep[] = [
     figures: [],
   },
   {
-    id: "battuta-step-delhi",
+    id: "battuta-step-delhi", act: "Judge in India",
     year: 1334,
     title: "The Sultan's Judge",
     narration: "Over the Hindu Kush he came down into India, drawn by the legendary generosity of Muhammad bin Tughluq, sultan of Delhi. The sultan made him a judge with a huge salary. For about eight years Ibn Battuta lived in luxury and fear at a court where the ruler showered gifts and ordered executions with the same ease.",
@@ -120,7 +120,7 @@ const steps: readonly StoryStep[] = [
     figures: [],
   },
   {
-    id: "battuta-step-zaitun",
+    id: "battuta-step-zaitun", act: "East, Then Home",
     year: 1345,
     title: "The Harbour of Zaitun",
     narration: "By way of Ceylon, Bengal and Sumatra he finally reached China. At Zaitun, today's Quanzhou, he saw one of the largest ports in the world, its estuary crowded with great junks, and found a Muslim quarter with its own judge and merchants. His account of northern China is thin and confused, and how far he really went is still debated.",
@@ -159,10 +159,10 @@ const steps: readonly StoryStep[] = [
     figures: ["battuta-fig-abu-inan"],
   },
   {
-    id: "battuta-step-taghaza",
+    id: "battuta-step-taghaza", act: "Over the Sahara",
     year: 1352,
     title: "A Town Built of Salt",
-    narration: "From Sijilmasa he joined a caravan heading into the desert. After weeks of sand he reached Taghaza, a grim mining camp in a waterless land, where the houses and the mosque were built of slabs of rock salt roofed with camel skins. That salt, scarce south of the Sahara, was worth its weight in West African gold.",
+    narration: "From Sijilmasa he joined a caravan heading into the desert. After weeks of sand he reached Taghaza, a grim camp in a waterless land where enslaved miners dug the salt, and where the houses and the mosque were built of slabs of rock salt roofed with camel skins. That salt, scarce south of the Sahara, was traded for West African gold.",
     target: [-5.02, 23.6],
     altitude: 1.1,
     tilt: 20,
@@ -188,7 +188,7 @@ const steps: readonly StoryStep[] = [
     id: "battuta-step-rihla",
     year: 1353,
     title: "A Journey Put into Words",
-    narration: "Ordered home by the sultan, he crossed the Sahara again and was back in Fez by 1354. Abu Inan had his memories taken down by the young scholar Ibn Juzayy, who finished the Rihla in 1355. It describes some 120,000 kilometres of travel, more than any other known traveller before the age of steam.",
+    narration: "Ordered home by the sultan, he crossed the Sahara again and was back in Fez by 1354. Abu Inan had his memories taken down by the young scholar Ibn Juzayy, who finished the Rihla in 1355. Modern estimates put the journeys it describes at close to 120,000 kilometres, though some passages borrow from earlier writers such as Ibn Jubayr, and a few visits are doubted.",
     target: [10, 20],
     altitude: 2.6,
     tilt: 0,

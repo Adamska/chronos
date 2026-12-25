@@ -53,6 +53,7 @@ export const equianoJourneyTrail: Trail = {
       year: 1756,
       place: "Bridgetown, Barbados",
       coordinates: [-59.62, 13.1],
+      via: [[7.0, 3.6], [-4.0, 2.0], [-24.0, 4.0], [-44.0, 9.6]],
       title: "The Middle Passage to Barbados",
       summary:
         "Equiano describes the terror of the slave ship, the stench and crowding below deck, and captives who chose to leap into the sea rather than live in bondage. At Bridgetown the survivors were sold in a scramble that separated families and friends.",
@@ -72,6 +73,7 @@ export const equianoJourneyTrail: Trail = {
       year: 1756,
       place: "A Virginia plantation (location unrecorded)",
       coordinates: [-76.7, 37.3],
+      via: [[-64.0, 18.8], [-72.0, 29.0], [-75.4, 36.8]],
       title: "Sold in Virginia and Renamed",
       summary:
         "Left unsold in Barbados, he was shipped on to Virginia and put to work on a plantation, isolated from anyone who spoke his language. The naval officer Michael Henry Pascal bought him and renamed him Gustavus Vassa, a name he resisted but later used all his life.",
@@ -87,6 +89,7 @@ export const equianoJourneyTrail: Trail = {
       year: 1758,
       place: "Louisbourg, Cape Breton Island",
       coordinates: [-59.99, 45.89],
+      via: [[-74.6, 36.8], [-66.0, 41.0], [-60.0, 44.8]],
       title: "With the Fleet at Louisbourg",
       summary:
         "Still enslaved, Equiano served with Pascal aboard Admiral Boscawen's flagship Namur at the British siege of Louisbourg during the Seven Years' War. He went on to see action at the Battle of Lagos in 1759.",
@@ -102,6 +105,7 @@ export const equianoJourneyTrail: Trail = {
       year: 1762,
       place: "Deptford, on the Thames",
       coordinates: [-0.03, 51.48],
+      via: [[-48.0, 46.6], [-24.0, 49.4], [-5.6, 49.4], [1.2, 50.8], [1.4, 51.5]],
       title: "Betrayed at Deptford",
       summary:
         "Baptized in London and expecting his freedom after years of naval service, Equiano was instead sold by Pascal to a ship's captain bound for the West Indies. He was hurried away without the wages and prize money he believed he had earned.",
@@ -117,6 +121,7 @@ export const equianoJourneyTrail: Trail = {
       year: 1766,
       place: "Plymouth, Montserrat",
       coordinates: [-62.22, 16.71],
+      via: [[1.4, 51.4], [-4.4, 49.4], [-16.0, 38.0], [-32.0, 24.0], [-52.0, 18.0]],
       title: "Buying Freedom in Montserrat",
       summary:
         "Bought by the Quaker merchant Robert King, Equiano worked as a clerk and sailor on trading voyages and saved profits from small ventures of his own. In 1766 he paid King forty pounds for his freedom, while witnessing the brutality inflicted on enslaved people across the islands.",
@@ -132,6 +137,7 @@ export const equianoJourneyTrail: Trail = {
       year: 1773,
       place: "Ice edge north of Svalbard",
       coordinates: [20.5, 80.6],
+      via: [[-52.0, 24.0], [-30.0, 40.0], [-7.0, 49.0], [1.6, 51.6], [3.0, 58.0], [6.0, 68.0], [8.0, 76.0]],
       title: "Toward the North Pole with Phipps",
       summary:
         "As a free man, Equiano sailed with the physician Charles Irving aboard HMS Racehorse on Constantine Phipps's expedition to find a passage over the North Pole. The ships were trapped in the ice and nearly abandoned before winds opened a way out.",
@@ -147,6 +153,7 @@ export const equianoJourneyTrail: Trail = {
       year: 1783,
       place: "London",
       coordinates: [-0.09, 51.52],
+      via: [[8.0, 76.0], [6.0, 68.0], [3.0, 58.0], [1.6, 51.8]],
       title: "Raising the Alarm over the Zong",
       summary:
         "Equiano brought news of the Zong massacre, in which the crew of a slave ship had thrown more than 130 Africans overboard and then claimed for them as lost cargo, to the abolitionist Granville Sharp. The case became a rallying point for the campaign against the slave trade.",
@@ -162,6 +169,7 @@ export const equianoJourneyTrail: Trail = {
       year: 1787,
       place: "Plymouth, England",
       coordinates: [-4.14, 50.37],
+      via: [[1.4, 51.4], [0.6, 50.6], [-3.2, 50.1]],
       title: "The Sierra Leone Resettlement Scheme",
       summary:
         "Appointed commissary for the government-backed resettlement of London's Black Poor in Sierra Leone, Equiano exposed fraud in supplying the expedition and was dismissed before it sailed from Plymouth. The settlers who reached Sierra Leone in 1787 suffered heavy losses to disease.",
@@ -177,6 +185,7 @@ export const equianoJourneyTrail: Trail = {
       year: 1789,
       place: "London",
       coordinates: [-0.14, 51.52],
+      via: [[-3.2, 50.1], [0.6, 50.6], [1.4, 51.4]],
       title: "Publishing The Interesting Narrative",
       summary:
         "Equiano published his autobiography by subscription and sold it himself, touring Britain and Ireland to promote it and the abolitionist cause. It ran through nine editions in his lifetime and made him one of the most prominent Black voices in the debate over the slave trade.",

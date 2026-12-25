@@ -14,6 +14,7 @@ export interface TrailStop {
   readonly wikipediaSlug: string;
   readonly layer: LayerKind;
   readonly arrivedBy: ArcKind;
+  readonly via?: readonly LonLat[];
   readonly keyFigures?: readonly string[];
   readonly primarySource?: PrimarySource;
 }

@@ -47,6 +47,7 @@ export const zhengHeJourneyTrail: Trail = {
       year: 1405,
       place: "Qui Nhon (Vijaya), Champa",
       coordinates: [109.22, 13.78],
+      via: [[122.0, 31.4], [122.6, 28.4], [118.8, 23.6], [112.6, 19.6], [110.4, 15.6]],
       title: "First Landfall in Champa",
       summary:
         "After assembling at the Yangtze mouth and on the Fujian coast, the fleet made its first foreign landfall in the kingdom of Champa. It became the regular opening stop of every voyage.",
@@ -61,6 +62,7 @@ export const zhengHeJourneyTrail: Trail = {
       year: 1406,
       place: "East Java, Majapahit",
       coordinates: [112.75, -7.25],
+      via: [[109.6, 9.6], [107.6, 2.6], [108.2, -4.0], [111.4, -6.0]],
       title: "Caught in a Javanese Civil War",
       summary:
         "Landing in Java during a war between two rival Majapahit kings, around 170 men from the fleet were killed. The victorious king later sent envoys to apologize and pay compensation to the Ming court.",
@@ -75,6 +77,7 @@ export const zhengHeJourneyTrail: Trail = {
       year: 1407,
       place: "Palembang, Sumatra",
       coordinates: [104.76, -2.99],
+      via: [[108.6, -5.2], [106.6, -3.6]],
       title: "Defeat of the Pirate Chen Zuyi",
       summary:
         "On the way home from the first voyage the fleet destroyed the forces of Chen Zuyi, a Chinese pirate leader based at Palembang. He was captured and executed in Nanjing.",
@@ -90,6 +93,7 @@ export const zhengHeJourneyTrail: Trail = {
       year: 1409,
       place: "Malacca, Malay Peninsula",
       coordinates: [102.25, 2.19],
+      via: [[105.6, -1.6], [104.6, 1.2]],
       title: "A Fortified Depot at Malacca",
       summary:
         "Zheng He confirmed Ming protection of the young port of Malacca against Siam and set up a stockaded depot there. Fleets stored goods and regrouped at Malacca while waiting for the monsoon to change.",
@@ -105,6 +109,7 @@ export const zhengHeJourneyTrail: Trail = {
       year: 1411,
       place: "Galle, Ceylon",
       coordinates: [80.22, 6.03],
+      via: [[98.6, 4.6], [95.0, 6.2], [88.0, 5.4]],
       title: "The Trilingual Stele and War in Ceylon",
       summary:
         "Zheng He set up a stele, dated 1409, honouring the Buddha, Allah and a Tamil Hindu deity in Chinese, Persian and Tamil. In 1411 his troops defeated the Ceylonese ruler Alagakkonara and carried him captive to Nanjing.",
@@ -120,6 +125,7 @@ export const zhengHeJourneyTrail: Trail = {
       year: 1414,
       place: "Hormuz, Persian Gulf",
       coordinates: [56.46, 27.1],
+      via: [[76.6, 7.6], [74.6, 13.0], [70.6, 19.8], [60.6, 24.4], [57.4, 25.6]],
       title: "Into the Persian Gulf at Hormuz",
       summary:
         "The fourth voyage pushed beyond India to Hormuz, the great emporium at the mouth of the Persian Gulf. The Muslim interpreter Ma Huan described its markets full of pearls, gems and goods from across Asia.",
@@ -135,6 +141,7 @@ export const zhengHeJourneyTrail: Trail = {
       year: 1415,
       place: "Semudera (Samudera Pasai), northern Sumatra",
       coordinates: [97.15, 5.15],
+      via: [[57.4, 25.6], [62.6, 22.0], [74.0, 10.6], [80.2, 5.2], [90.0, 5.8]],
       title: "Intervention in Semudera",
       summary:
         "Returning from Hormuz, the fleet intervened in a succession struggle at Semudera, defeating the rebel Sekandar and taking him to China. The episode shows how the voyages backed favoured rulers by force.",
@@ -150,6 +157,7 @@ export const zhengHeJourneyTrail: Trail = {
       year: 1418,
       place: "Aden, Rasulid Yemen",
       coordinates: [45.03, 12.79],
+      via: [[90.0, 5.6], [80.2, 5.0], [66.0, 9.6], [53.6, 13.4]],
       title: "Gifts from the Sultan of Aden",
       summary:
         "Squadrons of the fifth and later voyages called at Aden, where the Rasulid sultan received the Ming envoys and sent back tribute that included exotic African animals.",
@@ -164,6 +172,7 @@ export const zhengHeJourneyTrail: Trail = {
       year: 1418,
       place: "Malindi, Swahili coast",
       coordinates: [40.12, -3.22],
+      via: [[51.8, 12.6], [51.8, 9.6], [46.6, 2.2], [42.0, -1.4]],
       title: "The Giraffe from Malindi",
       summary:
         "Malindi had sent a giraffe to China in 1415, which the court hailed as the mythical qilin, a sign of heaven's favour. The fifth voyage carried its envoys home, bringing the fleet to the coast of Africa.",
@@ -178,6 +187,7 @@ export const zhengHeJourneyTrail: Trail = {
       year: 1431,
       place: "Changle, Fujian coast",
       coordinates: [119.52, 25.96],
+      via: [[50.0, 1.0], [66.0, 6.0], [80.2, 5.0], [95.0, 6.0], [98.6, 4.4], [104.6, 1.2], [109.6, 8.0], [112.6, 17.0], [118.6, 23.4]],
       title: "Waiting for the Monsoon at Changle",
       summary:
         "Before the seventh and final voyage Zheng He erected a stele at Changle recording all seven voyages and thanking the sea goddess Tianfei. He had raised a similar inscription at Liujiagang near the Yangtze mouth that same year.",
@@ -193,6 +203,7 @@ export const zhengHeJourneyTrail: Trail = {
       year: 1433,
       place: "Calicut, Malabar Coast",
       coordinates: [75.78, 11.25],
+      via: [[118.6, 23.4], [112.0, 14.6], [107.0, 5.0], [104.6, 1.2], [98.6, 4.4], [90.0, 5.8], [80.2, 5.2], [76.6, 7.6]],
       title: "Death on the Last Voyage",
       summary:
         "Zheng He is usually said to have died in 1433 at Calicut, the fleet's main Indian port, although the place and circumstances are uncertain and he may have been buried at sea. The fleet returned to Nanjing that summer and the voyages were never resumed.",

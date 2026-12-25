@@ -45,6 +45,13 @@ function patchGeometry(field: TerritoryField): BufferGeometry {
   return geometry;
 }
 
+function borderFuzz(year: number): number {
+  if (year < 0) return 0.9;
+  if (year < 1000) return 0.6;
+  if (year < 1600) return 0.3;
+  return 0;
+}
+
 function buildVisual(zone: TerritoryZone): TerritoryVisual {
   const field = buildTerritoryField(zone.polygon);
   const texture = new DataTexture(field.data, field.size, field.size, RedFormat, UnsignedByteType);
@@ -65,6 +72,7 @@ function buildVisual(zone: TerritoryZone): TerritoryVisual {
       uGrowth: { value: 0 },
       uDepth: { value: field.depth },
       uPattern: { value: 0 },
+      uFuzz: { value: borderFuzz(zone.startYear) },
     },
   });
   const mesh = new Mesh(patchGeometry(field), material);

@@ -13,13 +13,15 @@ import { createMiniatureMaterials } from "@/scene/miniatures/materials";
 import { MODEL_SCALE, type ModelId } from "@/scene/miniatures/models";
 import { compose, createPose, locate } from "@/scene/miniatures/pose";
 import { storyActors } from "@/scene/miniatures/storyActors";
+import { wandererActors } from "@/scene/miniatures/wanderers";
 import { useQuality } from "@/scene/quality";
 import { easeToward } from "@/scene/temporal";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 
 const YEAR_BUCKET = 20;
-const AMBIENT_REACH = 3.9;
+const LANDING_YEAR = 1400;
+const AMBIENT_REACH = 4;
 const MAX_STAGED = 64;
 const matrix = new Matrix4();
 const pose = createPose();
@@ -28,7 +30,9 @@ function useCast(): readonly Actor[] {
   const campaign = useChronosStore((state) => state.campaign);
   const story = useChronosStore((state) => state.mode === "story");
   const stepIndex = useChronosStore((state) => state.stepIndex);
-  const bucket = useChronosStore((state) => Math.round(state.year / YEAR_BUCKET) * YEAR_BUCKET);
+  const landing = useAtlasStore((state) => state.landingOpen);
+  const present = useChronosStore((state) => Math.round(state.year / YEAR_BUCKET) * YEAR_BUCKET);
+  const bucket = landing ? LANDING_YEAR : present;
   const { life } = useQuality();
   const [mask, setMask] = useState<Uint8Array | null>(null);
   const [world, setWorld] = useState<WorldData | null>(null);
@@ -42,10 +46,11 @@ function useCast(): readonly Actor[] {
     };
   }, []);
 
-  const main = useMemo(() => (campaign && story && mask ? storyActors(campaign, stepIndex, mask) : []), [campaign, story, stepIndex, mask]);
+  const main = useMemo(() => (campaign && story && !landing && mask ? storyActors(campaign, stepIndex, mask) : []), [campaign, story, landing, stepIndex, mask]);
   const ambient = useMemo(() => [...cityActors(bucket, life), ...creatureActors(bucket)], [bucket, life]);
   const traffic = useMemo(() => (world && mask ? trafficActors(world.arcs, bucket, mask, life) : []), [world, mask, bucket, life]);
-  return useMemo(() => [...main, ...ambient, ...traffic].sort((a, b) => b.priority - a.priority), [main, ambient, traffic]);
+  const wanderers = useMemo(() => (mask ? wandererActors(bucket, mask, life) : []), [mask, bucket, life]);
+  return useMemo(() => [...main, ...ambient, ...traffic, ...wanderers].sort((a, b) => b.priority - a.priority), [main, ambient, traffic, wanderers]);
 }
 
 export function MiniatureStage() {

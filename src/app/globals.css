@@ -54,9 +54,9 @@
     outline-offset: 2px;
   }
 
-  .font-display {
-    font-weight: 600;
-    letter-spacing: -0.005em;
+  .font-display,
+  .font-serif {
+    font-variant-numeric: lining-nums;
   }
 
   ::selection {
@@ -137,7 +137,7 @@
     width: 44px;
     height: 44px;
     flex-shrink: 0;
-    border-radius: 999px;
+    border-radius: 3px;
     color: var(--color-ink-muted);
     transition:
       color var(--motion-move) var(--ease-settle),
