@@ -4,7 +4,7 @@ export const meta: CampaignMetaTranslation = {
   title: "Course à l’espace et géopolitique de la guerre froide",
   subtitle: "Comment déserts, steppes, glaces et îles ont façonné un monde bipolaire",
   summary:
-    "De l’éclair de Trinity en 1945 à la fin de l’Union soviétique en 1991, deux superpuissances se disputèrent missiles, satellites et alliés sur l’ensemble du globe. La géographie décida d’où partaient les fusées, où veillaient les radars et où se traçaient les lignes de front d’un monde divisé.",
+    "De l’éclair de Trinity en 1945 à la fin de l’Union soviétique en 1991, deux superpuissances se disputèrent missiles, satellites et alliés sur l’ensemble du globe. La géographie aida à décider d’où partaient les fusées, où veillaient les radars et où se traçaient les lignes de front d’un monde divisé.",
   keywords: [
     "guerre froide",
     "course à l’espace",

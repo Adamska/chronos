@@ -55,7 +55,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Après avoir franchi l’Hindou Kouch, il servit environ huit ans comme cadi le sultan Muhammad bin Tughluq, aussi brillant qu’imprévisible. En 1342, le sultan l’envoya en ambassade auprès de l’empereur Yuan de Chine.",
     whyHere:
-      "Delhi se dresse sur la Yamuna, là où la crête des Aravalli resserre le passage entre les plaines de l’Indus et du Gange. Envahisseurs et marchands venus d’Asie centrale franchissaient tous ce seuil : qui le tenait tenait l’Inde du Nord.",
+      "Delhi se dresse sur la Yamuna, là où la crête des Aravalli resserre le passage entre les plaines de l’Indus et du Gange. La plupart des armées et des caravanes venues d’Asie centrale franchissaient ce seuil : le tenir comptait beaucoup pour qui voulait régner sur l’Inde du Nord.",
   },
   "battuta-maldives": {
     title: "Cadi des îles Maldives",

@@ -186,7 +186,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     layer: "trade",
     significance: 5,
     wikipediaSlug: "Mansa_Musa",
-    summary: "In 1324 Mansa Musa of Mali crossed the Sahara on pilgrimage to Mecca with thousands of followers and camels loaded with gold. In Cairo he met the Mamluk sultan and gave gold so freely that its value in Egypt was still depressed twelve years later.",
+    summary: "In 1324 Mansa Musa of Mali crossed the Sahara on pilgrimage to Mecca with thousands of followers, many of them enslaved, and camels loaded with gold. In Cairo he met the Mamluk sultan and gave gold so freely that its value in Egypt was still depressed twelve years later.",
     context: "Musa had come to the throne around 1312 and ruled Mali at its height. The scholar al-Umari, who questioned Cairo officials about the visit, recorded the fall in the price of gold. By the end of the journey Musa had spent so much that he borrowed from Cairo merchants to get home.",
     whyHere: "Cairo was the great crossroads of the Islamic world, where the pilgrim caravans from North and West Africa gathered before the long march to Mecca. A rich market and a powerful sultan made it the stage on which Mali's wealth became famous.",
     keyFigures: ["Mansa Musa", "An-Nasir Muhammad", "Al-Umari"],

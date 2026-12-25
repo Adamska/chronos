@@ -13,12 +13,13 @@ const step = (
   arcs: readonly string[],
   territories: readonly string[],
   stepFigures: readonly string[],
-): StoryStep => ({ id, year, title, narration, target, altitude, tilt, events, arcs, territories, figures: stepFigures });
+  act?: string,
+): StoryStep => ({ id, year, title, narration, target, altitude, tilt, events, arcs, territories, figures: stepFigures, ...(act ? { act } : {}) });
 
 const steps: readonly StoryStep[] = [
   step("decol-step-empires-1945", 1945, "Empires at Victory",
     "In 1945 Europe's empires still stretched across Africa and Asia, ruling some 750 million people. Colonial soldiers had fought and died for the Allies, and in San Francisco the new United Nations wrote the self-determination of peoples into its Charter. Across the colonies, people took that promise at its word.",
-    [40.0, 10.0], 2.4, 5, ["decol-un-charter"], [], ["decol-terr-british-india", "decol-terr-aof", "decol-terr-congo"], []),
+    [40.0, 10.0], 2.4, 5, ["decol-un-charter"], [], ["decol-terr-british-india", "decol-terr-aof", "decol-terr-congo"], [], "Promises After Victory"),
   step("decol-step-setif", 1945, "Victory Day in Sétif",
     "On 8 May 1945, as Paris celebrated the defeat of Nazi Germany, Algerians marched through Sétif with a flag of their own. Police opened fire, riots killed about a hundred Europeans, and weeks of reprisals killed thousands of Algerians. For a generation of nationalists the lesson was clear: France would not leave Algeria peacefully.",
     [5.8, 36.3], 0.8, 25, ["decol-setif"], [], ["decol-terr-algeria"], []),
@@ -31,7 +32,7 @@ const steps: readonly StoryStep[] = [
     ["decol-arc-punjab-east", "decol-arc-punjab-west", "decol-arc-bengal"], ["decol-terr-british-india"], ["decol-fig-gandhi"]),
   step("decol-step-kenya", 1952, "Forests of Mount Kenya",
     "In Kenya the cool, fertile highlands had been reserved for white settlers. In 1952 Kikuyu fighters of the Land and Freedom Army, known as Mau Mau, took to the forests of Mount Kenya and the Aberdares. Britain answered with a state of emergency, mass detention camps, torture and more than a thousand hangings.",
-    [37.0, -0.5], 0.9, 25, ["decol-kenya"], [], ["decol-terr-kenya"], []),
+    [37.0, -0.5], 0.9, 25, ["decol-kenya"], [], ["decol-terr-kenya"], [], "Wars of Liberation"),
   step("decol-step-dien-bien-phu", 1954, "The Valley of Dien Bien Phu",
     "France's war in Indochina reached its climax in a remote valley near Laos. The French believed no artillery could cross the mountains around them, but porters and bicycles hauled Giap's guns to the heights. On 7 May 1954 the camp surrendered, and at Geneva France agreed to leave a Vietnam divided at the 17th parallel.",
     [104.0, 21.6], 0.8, 30, ["decol-dien-bien-phu", "decol-indochina"], ["decol-arc-dbp-supply"], ["decol-terr-indochina"], ["decol-fig-ho"]),
@@ -40,7 +41,7 @@ const steps: readonly StoryStep[] = [
     [5.5, 35.5], 1.0, 20, ["decol-algerian-war"], [], ["decol-terr-algeria"], []),
   step("decol-step-bandung-suez", 1956, "From Bandung to Suez",
     "In April 1955 leaders of 29 Asian and African nations met at Bandung, in the hills of Java, and condemned colonialism in all its forms. One of them, Nasser, nationalised the Suez Canal the next year. When Britain, France and Israel invaded Egypt, Washington and Moscow forced them out within weeks.",
-    [70.0, 12.0], 2.4, 5, ["decol-suez", "decol-bandung"], ["decol-arc-bandung-west", "decol-arc-suez-invasion", "decol-arc-canal-route"], [], []),
+    [70.0, 12.0], 2.4, 5, ["decol-suez", "decol-bandung"], ["decol-arc-bandung-west", "decol-arc-suez-invasion", "decol-arc-canal-route"], [], [], "The Winds of Freedom"),
   step("decol-step-ghana", 1957, "Ghana Shows the Way",
     "At midnight on 6 March 1957 the Gold Coast became Ghana, and Kwame Nkrumah told the crowd its freedom meant nothing unless all of Africa was free. Accra became a capital of pan-Africanism: in December 1958 it welcomed activists from across the continent, among them a young Congolese named Patrice Lumumba.",
     [-1.0, 6.5], 1.0, 20, ["decol-ghana"], ["decol-arc-accra-1958"], [], ["decol-fig-nkrumah", "decol-fig-lumumba"]),
@@ -52,7 +53,7 @@ const steps: readonly StoryStep[] = [
     [21.0, -6.0], 1.6, 15, ["decol-congo"], ["decol-arc-lumumba"], ["decol-terr-congo"], ["decol-fig-lumumba"]),
   step("decol-step-evian", 1962, "Algeria Free at Last",
     "After almost eight years of war, French and Algerian negotiators signed the Évian Accords by Lake Geneva in March 1962, and Algeria became independent on 5 July. Some 800,000 settlers crossed the Mediterranean within months, while many harkis left behind were massacred. Hundreds of thousands of Algerians had died.",
-    [4.5, 40.0], 1.5, 15, ["decol-evian", "decol-algerian-war"], ["decol-arc-pieds-noirs"], ["decol-terr-algeria"], []),
+    [4.5, 40.0], 1.5, 15, ["decol-evian", "decol-algerian-war"], ["decol-arc-pieds-noirs"], ["decol-terr-algeria"], [], "The Last Colonial Wars"),
   step("decol-step-guerrillas", 1963, "Cabral's War",
     "Portugal's dictatorship refused even to discuss independence. War broke out in Angola in 1961, in Guinea-Bissau in 1963 and in Mozambique in 1964. In Guinea, the agronomist Amílcar Cabral built a movement that ran schools and clinics in the zones it freed, until he was assassinated in Conakry in 1973.",
     [10.0, -2.0], 2.4, 5, ["decol-portuguese-wars"], ["decol-arc-paigc", "decol-arc-frelimo"],
@@ -62,9 +63,9 @@ const steps: readonly StoryStep[] = [
     [3.0, 15.0], 2.4, 5, ["decol-carnation"], ["decol-arc-retornados"], ["decol-terr-angola", "decol-terr-mozambique"], []),
   step("decol-step-zimbabwe", 1980, "From Rhodesia to Zimbabwe",
     "In southern Africa, white minorities held on longest. In 1965 Rhodesia's settlers declared independence rather than share power, and a long guerrilla war followed, fought from Zambia and, after 1975, from free Mozambique. In April 1980 the Lancaster House agreement gave birth to Zimbabwe, with Robert Mugabe as prime minister.",
-    [30.0, -19.0], 1.3, 20, ["decol-zimbabwe"], [], ["decol-terr-south-africa"], []),
+    [30.0, -19.0], 1.3, 20, ["decol-zimbabwe"], [], ["decol-terr-south-africa"], [], "Southern Africa Free"),
   step("decol-step-mandela", 1994, "One Person, One Vote",
-    "In 1990 Namibia, Africa's last colony, won its independence, and Nelson Mandela walked out of prison after 27 years. Four years later South Africans of every colour queued for hours to vote together, and Mandela became president. Half a century after 1945 the empires had all but gone, though their borders, languages and inequalities endure.",
+    "In 1990 Namibia, often called Africa's last colony though Western Sahara's status is still unresolved, won its independence, and Nelson Mandela walked out of prison after 27 years. Four years later South Africans of every colour queued for hours to vote together, and Mandela became president. Half a century after 1945 the empires had all but gone, though their borders, languages and inequalities endure.",
     [24.0, -26.0], 1.6, 15, ["decol-mandela", "decol-namibia"], ["decol-arc-mandela"], ["decol-terr-south-africa"], ["decol-fig-mandela"]),
 ];
 

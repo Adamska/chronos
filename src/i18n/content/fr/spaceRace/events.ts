@@ -66,7 +66,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "La Corée du Nord envahit le Sud en juin 1950, et une force des Nations unies menée par les États-Unis riposta. L’intervention chinoise déboucha sur une impasse, et l’armistice de 1953 laissa la ligne de front près du 38e parallèle.",
     context:
-      "La Corée avait été partagée en 1945 le long d’un parallèle choisi par deux officiers américains comme limite d’occupation. La guerre mondialisa l’endiguement, fit s’envoler les dépenses militaires américaines et transforma le détroit de Taïwan en front de la guerre froide.",
+      "La Corée avait été partagée en 1945 le long d’un parallèle choisi par deux officiers américains comme limite d’occupation. La guerre mondialisa l’endiguement, fit s’envoler les dépenses militaires américaines et transforma le détroit de Taïwan en front de la guerre froide. Elle tua deux à trois millions de personnes, surtout des civils, et les bombardements américains rasèrent les villes du Nord.",
     whyHere:
       "La péninsule forme un pont terrestre entre la Chine, la Russie et le Japon, et le Yalou marque l’endroit où les armées chinoises pouvaient passer depuis la Mandchourie. Le débarquement surprise d’Incheon tira parti d’un port en eau profonde, soumis à de fortes marées, tout proche des arrières du front.",
     schematic: {
@@ -89,7 +89,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Une chaîne de stations radar tendue à travers l’Arctique de l’Alaska et du Canada, à peu près le long du 69e parallèle, devint opérationnelle en 1957. Elle devait détecter les bombardiers soviétiques approchant de l’Amérique du Nord par le pôle.",
     context:
-      "Les États-Unis et le Canada décidèrent sa construction en 1954 et l’achevèrent en moins de trois ans dans une toundra reculée. Prolongée jusqu’au Groenland, elle fut plus tard remplacée par le Système d’alerte du Nord.",
+      "Les États-Unis et le Canada décidèrent sa construction en 1954 et l’achevèrent en moins de trois ans, en grande partie sur les terres de communautés inuites dont elle bouleversa la vie. Prolongée jusqu’au Groenland, elle fut plus tard remplacée par le Système d’alerte du Nord.",
     whyHere:
       "Sur un globe, le chemin le plus court entre les aérodromes soviétiques et les villes américaines passe au-dessus de l’océan Arctique, et non de l’Atlantique. Une barrière de radars le long du littoral arctique donnait l’alerte très au nord des régions peuplées, tandis que la banquise et la brièveté des étés faisaient de sa construction un exploit logistique.",
   },

@@ -3,7 +3,7 @@ import { figures } from "./storyFigures";
 
 const steps: readonly StoryStep[] = [
   {
-    id: "mongol-step-sea-of-grass",
+    id: "mongol-step-sea-of-grass", act: "Riders of the Steppe",
     year: 1206,
     title: "A Khan on the Onon",
     narration: "A belt of grassland runs eight thousand kilometres across Eurasia, from Manchuria to the Danube. At its eastern end, where the Khentii forests meet open pasture, the steppe tribes gathered in 1206 and acclaimed Temüjin as Genghis Khan. He broke up the old clans and regrouped his riders into units of ten, a hundred and a thousand, loyal to him alone.",
@@ -19,7 +19,7 @@ const steps: readonly StoryStep[] = [
     id: "mongol-step-zhongdu",
     year: 1215,
     title: "Riders Against Walls",
-    narration: "The new army turned first on its rich settled neighbours. Against the Tangut capital the Mongols learned, painfully, that horsemen cannot storm walls. They learned fast: beyond the passes of the Great Wall they broke the Jin field armies, then blockaded Zhongdu until the starving city surrendered in 1215. Captured engineers and scholars now worked for the khan.",
+    narration: "The new army turned first on its rich settled neighbours. Against the Tangut capital the Mongols learned, painfully, that horsemen cannot storm walls. They learned fast: beyond the mountain passes north of Zhongdu they broke the Jin field armies, then blockaded Zhongdu until the starving city surrendered in 1215. Captured engineers and scholars now worked for the khan.",
     target: [112.0, 40.0],
     altitude: 1.3,
     tilt: 20,
@@ -55,7 +55,7 @@ const steps: readonly StoryStep[] = [
     figures: ["mongol-fig-subutai"],
   },
   {
-    id: "mongol-step-karakorum",
+    id: "mongol-step-karakorum", act: "Toward the Danube",
     year: 1235,
     title: "A Capital and a Relay",
     narration: "Genghis died in 1227, and his son Ögedei gave the conquests a centre. In 1235 he walled Karakorum on the Orkhon, a capital of markets, temples, mosques and a church. From it radiated the yam, a chain of relay stations stocked with fresh horses, where a messenger bearing a metal pass could ride up to three hundred kilometres a day.",
@@ -84,7 +84,7 @@ const steps: readonly StoryStep[] = [
     id: "mongol-step-mohi",
     year: 1241,
     title: "Where the Grass Ran Out",
-    narration: "Next came Hungary, the last great plain at the western tip of the steppe. In April 1241 Subutai crossed the Sajó at night and destroyed King Béla's army at Mohi. Europe braced for worse, but a year later the Mongols rode away. The puszta was too small and too wet to feed their herds, and news of Ögedei's death called the princes home.",
+    narration: "Next came Hungary, the last great plain at the western tip of the steppe. In April 1241 Subutai crossed the Sajó at night and destroyed King Béla's army at Mohi. Europe braced for worse, but a year later the Mongols rode away. Why is still debated: Ögedei's death, wet and exhausted pasture, stone castles and heavy losses have all been proposed.",
     target: [22.0, 48.5],
     altitude: 1.2,
     tilt: 25,
@@ -94,7 +94,7 @@ const steps: readonly StoryStep[] = [
     figures: ["mongol-fig-subutai"],
   },
   {
-    id: "mongol-step-baghdad",
+    id: "mongol-step-baghdad", act: "The Empire Splits",
     year: 1258,
     title: "The Fall of the Caliphs",
     narration: "Under the Great Khan Möngke, the empire turned south-west. His brother Hulagu marched across Iran with Chinese siege engineers, took the mountain castles of the Ismailis, then closed on Baghdad. In February 1258 the city surrendered and was sacked, and the last Abbasid caliph was put to death. Five centuries of Abbasid rule from the Tigris were over.",
@@ -133,7 +133,7 @@ const steps: readonly StoryStep[] = [
     figures: ["mongol-fig-kublai"],
   },
   {
-    id: "mongol-step-yuan",
+    id: "mongol-step-yuan", act: "Khan and Emperor",
     year: 1271,
     title: "The Great Yuan",
     narration: "Kublai looked south rather than back to the steppe. In 1271 he took a Chinese dynastic name, Great Yuan, and ruled from his new city of Dadu, which Mongols called Khanbaliq, the city of the khan. Beyond the Yangtze, however, the Southern Song still held the richest, most crowded lands on earth.",
@@ -172,7 +172,7 @@ const steps: readonly StoryStep[] = [
     figures: ["mongol-fig-kublai"],
   },
   {
-    id: "mongol-step-bar-sauma",
+    id: "mongol-step-bar-sauma", act: "Envoys and Last Fleets",
     year: 1287,
     title: "A Monk from Khanbaliq",
     narration: "Across the khanates, roads now ran safely from the Black Sea to China, and traffic flowed both ways. Marco Polo travelled east; Rabban Bar Sauma, a Christian monk born near Khanbaliq, travelled west. In 1287 the Ilkhan sent him to Rome, Paris and Gascony to seek an alliance against the Mamluks. He met kings and a pope, but brought home no army.",
@@ -201,7 +201,7 @@ const steps: readonly StoryStep[] = [
     id: "mongol-step-ming",
     year: 1368,
     title: "Back to the Steppe",
-    narration: "The Yuan lasted less than a century. Floods, plague and rebellion shook China, and in 1368 the Ming armies of Zhu Yuanzhang marched on Dadu. The last Yuan emperor fled north to the grassland his ancestors had left. Yet the roads, envoys and maps of the Mongol age had already drawn Europe and Asia into one connected world.",
+    narration: "The Yuan lasted less than a century. Floods, famine, epidemics and rebellion shook China, and in 1368 the Ming armies of Zhu Yuanzhang marched on Dadu. The last Yuan emperor fled north to the grassland his ancestors had left. Yet the roads, envoys and maps of the Mongol age had left Europe and Asia knowing far more of each other.",
     target: [110.0, 42.0],
     altitude: 1.8,
     tilt: 15,

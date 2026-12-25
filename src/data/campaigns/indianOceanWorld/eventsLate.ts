@@ -65,7 +65,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     summary:
       "By the early fourteenth century Kilwa controlled the export of gold from Sofala, mined in the Zimbabwe plateau. Ibn Battuta visited around 1331, when Sultan al-Hasan ibn Sulaiman was building the great palace of Husuni Kubwa and enlarging the Great Mosque in coral stone.",
     context:
-      "The Swahili towns were Muslim, African and cosmopolitan, speaking a Bantu language rich in Arabic words. Kilwa minted its own copper coins and traded with Arabia, Persia and India, and Chinese porcelain was set into the walls of its mosques and tombs.",
+      "The Swahili towns were Muslim, African and cosmopolitan, speaking a Bantu language rich in Arabic words. Kilwa minted its own copper coins and traded with Arabia, Persia and India, and Chinese porcelain was set into the walls of its mosques and tombs. Enslaved people from the mainland were also among those shipped north.",
     whyHere:
       "Ships from Arabia and India arrived on the northeast monsoon and had to leave on the southwest monsoon a few months later. Kilwa lay near the southern limit of that round trip; Sofala was too far south to reach and return within a season, so its gold came to Kilwa.",
     keyFigures: ["al-Hasan ibn Sulaiman", "Ibn Battuta"],
@@ -139,7 +139,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     summary:
       "Between 1405 and 1433 the eunuch admiral Zheng He led seven voyages of the Ming fleet, reaching Calicut, Hormuz, Aden and the Swahili coast. A stone dated 1409 and found at Galle honours the Buddha, a Hindu god and Allah in Chinese, Tamil and Persian.",
     context:
-      "The Yongle Emperor sent the fleets to display Ming power and draw distant rulers into the tribute system. After 1433 the court ended the voyages, and Chinese seafaring in the Indian Ocean returned to private hands.",
+      "The Yongle Emperor sent the fleets to display Ming power and draw distant rulers into the tribute system. They carried thousands of soldiers: in 1407 they crushed a Chinese strongman at Palembang, and in 1411 they carried off a Sri Lankan ruler, Alagakkonara. After 1433 the court ended the voyages, and Chinese seafaring in the Indian Ocean returned to private hands.",
     whyHere:
       "Galle lies near the southern tip of Sri Lanka, which every ship between the Bay of Bengal and the Arabian Sea had to round. The fleets gathered off Fujian in winter, sailed south on the northeast monsoon and came home on the southwest monsoon.",
     keyFigures: ["Zheng He", "Yongle Emperor", "Ma Huan"],
@@ -199,7 +199,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     summary:
       "After rounding the Cape of Good Hope, Vasco da Gama took on a pilot at Malindi and crossed the Arabian Sea in 23 days on the southwest monsoon, anchoring near Calicut on 20 May 1498. Talks with the Zamorin went badly, and he sailed home in August with a token cargo of spices.",
     context:
-      "The Portuguese arrived as outsiders to a trading world with its own rules, carrying goods nobody at Calicut wanted. Within a few years they returned with warships to impose passes and seize ports, ending the open sea that had lasted for centuries.",
+      "The Portuguese arrived as outsiders to a trading world with its own rules, carrying goods nobody at Calicut wanted. Within a few years they returned with warships to impose passes and seize ports. War at sea was not new here, but the attempt to license all shipping was.",
     whyHere:
       "Calicut was the leading pepper port of Malabar and the landfall for ships crossing from East Africa. Da Gama set out for home before the northeast monsoon had settled, and the return crossing took almost three months and cost about thirty men to scurvy.",
     keyFigures: ["Vasco da Gama", "Manuel I of Portugal", "Paulo da Gama"],

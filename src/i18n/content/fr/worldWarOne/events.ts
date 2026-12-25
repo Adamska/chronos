@@ -17,7 +17,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Assurée du soutien inconditionnel de l’Allemagne, l’Autriche-Hongrie adresse à la Serbie un ultimatum le 23 juillet et lui déclare la guerre le 28, malgré une réponse largement conciliante. En une semaine, la Russie mobilise, l’Allemagne déclare la guerre à la Russie puis à la France, et le Royaume-Uni entre en guerre quand les troupes allemandes pénètrent en Belgique.",
     context:
-      "Chaque état-major avait ses horaires ferroviaires de mobilisation et redoutait qu’un seul jour d’attente n’offre à l’ennemi une avance décisive. Les diplomates qui espéraient une nouvelle guerre balkanique limitée virent les alliances, les horaires et la peur de paraître faible changer une querelle régionale en guerre continentale en cinq semaines.",
+      "Chaque état-major avait ses horaires ferroviaires de mobilisation et redoutait qu’un seul jour d’attente n’offre à l’ennemi une avance décisive. Les diplomates qui espéraient une nouvelle guerre balkanique limitée virent les alliances, les horaires et la peur de paraître faible changer une querelle régionale en guerre continentale en cinq semaines. Le partage des responsabilités reste débattu.",
     whyHere:
       "Vienne voulait écraser la Serbie, pôle d’attraction du nationalisme des Slaves du Sud au sein de son propre empire, tandis que la Russie se voulait protectrice des Slaves et convoitait les Détroits. L’Allemagne, prise en étau entre la France et la Russie, comptait vaincre à l’ouest avant que le géant russe, lent à se mettre en mouvement, n’ait rassemblé ses forces.",
     schematic: {
@@ -67,7 +67,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Les soldats des empires",
     place: "Marseille, France",
     summary:
-      "Fin septembre 1914, les premières divisions indiennes débarquent à Marseille et sont envoyées en hâte dans les tranchées près d’Ypres. Au fil de la guerre, plus d’un million d’Indiens servent outre-mer, ainsi que quelque 200 000 tirailleurs sénégalais venus de toute l’Afrique occidentale, des Australiens et des Néo-Zélandais, des Canadiens, des Sud-Africains et des travailleurs d’Indochine et de Chine.",
+      "Fin septembre 1914, les premières divisions indiennes débarquent à Marseille et sont envoyées en hâte dans les tranchées près d’Ypres. Au fil de la guerre, plus d’un million d’Indiens servent outre-mer, ainsi que des tirailleurs sénégalais recrutés dans toute l’Afrique occidentale, au nombre de 170\u00a0000 à 200\u00a0000, des Australiens et des Néo-Zélandais, des Canadiens, des Sud-Africains et des travailleurs d’Indochine et de Chine.",
     context:
       "La France et le Royaume-Uni puisèrent dans leurs empires soldats, travailleurs et matières premières, souvent par un recrutement très contraignant et parfois par la force. En 1918, le député sénégalais Blaise Diagne mena une campagne de recrutement en Afrique occidentale en échange de promesses de droits largement trahies après la guerre.",
     whyHere:
@@ -103,7 +103,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Le génocide des Arméniens",
     place: "Anatolie orientale et désert syrien",
     summary:
-      "À partir d’avril 1915, le gouvernement ottoman fait arrêter les élites arméniennes de Constantinople, puis déporte les Arméniens d’Anatolie vers le désert syrien. Les hommes sont souvent fusillés sur place\u00a0; femmes, enfants et vieillards meurent dans les marches de la mort ou dans les camps autour de Deir ez-Zor. La plupart des estimations font état d’environ un million de morts.",
+      "À partir d’avril 1915, le gouvernement ottoman fait arrêter les élites arméniennes de Constantinople, puis déporte les Arméniens d’Anatolie vers le désert syrien. Les hommes sont souvent fusillés sur place\u00a0; femmes, enfants et vieillards meurent dans les marches de la mort ou dans les camps autour de Deir ez-Zor. Les estimations vont d’environ 600\u00a0000 à 1,5 million de morts, la plupart se situant autour d’un million.",
     context:
       "Les dirigeants du Comité Union et Progrès au pouvoir, au premier rang desquels le ministre de l’Intérieur Talaat Pacha, accusèrent les Arméniens des défaites face à la Russie et profitèrent de la guerre pour les anéantir en tant que peuple. Les chrétiens assyriens et grecs furent eux aussi massacrés. La plupart des historiens qualifient ces faits de génocide, terme que l’État turc rejette toujours.",
     whyHere:
@@ -115,7 +115,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Le 21 février 1916, l’armée allemande déclenche un bombardement colossal sur les forts de Verdun et prend le fort de Douaumont en quelques jours. Sous Philippe Pétain, les Français tiennent en faisant tourner la plupart de leurs divisions dans la bataille, et en décembre ils ont repris l’essentiel du terrain\u00a0: environ 300 000 hommes sont morts en dix mois.",
     context:
-      "Erich von Falkenhayn avait choisi un objectif que les Français ne pouvaient abandonner, dans l’espoir d’user leur armée, mais les pertes allemandes furent presque aussi lourdes. Pour la France, Verdun devint le symbole de toute la guerre, une bataille que presque chaque poilu a connue à un moment ou à un autre.",
+      "Erich von Falkenhayn affirma plus tard avoir voulu saigner l’armée française, version que les historiens discutent\u00a0; en tout cas, les pertes allemandes furent presque aussi lourdes. Pour la France, Verdun devint le symbole de toute la guerre, une bataille où passèrent la plupart des divisions françaises.",
     whyHere:
       "Verdun se trouvait dans un saillant sur la Meuse, entouré de forts sur des hauteurs boisées, exposé aux canons allemands sur trois côtés. Une seule route et un chemin de fer à voie étroite la reliaient à l’arrière\u00a0: la Voie sacrée, depuis Bar-le-Duc, parcourue par un camion toutes les quelques secondes, maintint la défense en vie.",
   },

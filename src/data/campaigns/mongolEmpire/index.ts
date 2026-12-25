@@ -7,9 +7,9 @@ import { story } from "./story";
 export const mongolEmpireCampaign: ChronicleCampaign = {
   id: "mongol-empire",
   title: "The Mongol Empire & the Steppe Corridor",
-  subtitle: "A grassland highway from Manchuria to Hungary, and where it ran out",
+  subtitle: "A grassland highway from Manchuria to Hungary, and the wars that rode along it",
   summary:
-    "The Eurasian steppe let a nomadic confederation with superb horses, relay stations and engineers drawn from conquered peoples build the largest contiguous land empire in history. Follow the Mongols from the Onon to the Danube, Baghdad and the China Sea, and see why they stopped where the grass gave way to forests, deserts, mountains and seas.",
+    "The Eurasian steppe let a nomadic confederation with superb horses, relay stations and engineers drawn from conquered peoples build the largest contiguous land empire in history. Follow the Mongols from the Onon to the Danube, Baghdad and the China Sea, and see what conquest cost those in its path, and how rivals, distance, climate and quarrels among heirs set its limits.",
   startYear: 1206,
   endYear: 1368,
   accent: "#a8946a",
@@ -72,7 +72,7 @@ export const mongolEmpireCampaign: ChronicleCampaign = {
       id: "mongol-ch-hungary",
       year: 1241,
       title: "The End of the Grass",
-      caption: "Batu breaks Hungary at Mohi, then turns back from a plain too small and too wet to feed his herds.",
+      caption: "Batu breaks Hungary at Mohi, then turns back in 1242, for reasons still debated.",
       target: [24, 49],
       altitude: 1.3,
       tilt: 25,

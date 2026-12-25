@@ -4,7 +4,7 @@ export const meta: CampaignMetaTranslation = {
   title: "La révolution industrielle et les réseaux télégraphiques",
   subtitle: "Le charbon, la vapeur et le fil de cuivre rétrécissent le monde",
   summary:
-    "L’industrialisation commença en Grande-Bretagne, là où gisements de charbon, rivières rapides et ports navigables se côtoyaient. Canaux, chemins de fer et navires à vapeur abolirent ensuite les distances, et les câbles télégraphiques sous-marins firent de la planète un réseau d’information unique, centré sur Londres.",
+    "L’industrialisation s’accéléra d’abord en Grande-Bretagne, où se conjuguaient charbon bon marché, eaux navigables, salaires élevés, capitaux et commerce atlantique\u00a0; les historiens débattent encore du poids de chacun. Canaux, chemins de fer et navires à vapeur abolirent ensuite les distances, et les câbles télégraphiques sous-marins firent de la planète un réseau d’information unique, centré sur Londres.",
   keywords: [
     "révolution industrielle",
     "machine à vapeur",
@@ -36,7 +36,7 @@ export const meta: CampaignMetaTranslation = {
     "ind-ch-steam": {
       title: "La machine de Watt",
       caption:
-        "À Glasgow, le condenseur séparé de James Watt rend la vapeur assez bon marché pour actionner les filatures de Grande-Bretagne.",
+        "À Glasgow, le condenseur séparé de James Watt commence à rendre la vapeur assez bon marché pour actionner les filatures de Grande-Bretagne.",
     },
     "ind-ch-cotton": {
       title: "Le roi Coton",

@@ -2,10 +2,10 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 
 export const story: StoryTranslation = {
   steps: {
-    "crusade-step-call": {
+    "crusade-step-call": { act: "La route de Jérusalem",
       title: "Un appel venu d’Orient",
       narration:
-        "En 1095, l’empereur byzantin Alexis Comnène voit l’Anatolie lui échapper au profit des Turcs seldjoukides, vainqueurs d’une armée byzantine à Manzikert en 1071. Il demande au pape des soldats d’Occident. En novembre, dans un champ aux portes de Clermont, Urbain II répond par bien davantage\u00a0: l’appel à un pèlerinage armé pour délivrer Jérusalem.",
+        "En 1095, l’empereur byzantin Alexis Comnène voit l’Anatolie lui échapper au profit des Turcs seldjoukides, vainqueurs d’une armée byzantine à Manzikert en 1071. Il demande au pape des soldats d’Occident. En novembre, dans un champ aux portes de Clermont, Urbain II répond par bien davantage\u00a0: l’appel à un pèlerinage armé pour prendre Jérusalem aux musulmans.",
     },
     "crusade-step-poor": {
       title: "Des croix sur le Rhin",
@@ -15,14 +15,14 @@ export const story: StoryTranslation = {
     "crusade-step-antioch": {
       title: "D’Anatolie jusqu’à Antioche",
       narration:
-        "Viennent ensuite les armées des princes, des dizaines de milliers de chevaliers, de fantassins et de pèlerins. Avec l’aide byzantine, elles prennent Nicée en juin 1097, puis traversent le plateau anatolien écrasé de chaleur, où la soif tue hommes et chevaux. Devant Antioche, porte de la Syrie, elles endurent huit mois de siège et de faim, entrent grâce à un traître et repoussent une armée de secours musulmane en juin 1098.",
+        "Viennent ensuite les armées des princes, des dizaines de milliers de chevaliers, de fantassins et de pèlerins. Avec l’aide byzantine, elles prennent Nicée en juin 1097, puis traversent le plateau anatolien écrasé de chaleur, où la soif tue hommes et chevaux. Devant Antioche, porte de la Syrie, elles endurent huit mois de siège et de faim, entrent grâce à un complice sur les remparts, massacrent nombre d’habitants et repoussent une armée de secours musulmane en juin 1098.",
     },
     "crusade-step-jerusalem": {
       title: "Jérusalem, juillet 1099",
       narration:
-        "Un an plus tard, quelque 13\u00a0000 combattants atteignent Jérusalem, tenue désormais par les Fatimides d’Égypte. Le bois de navires génois devient tours de siège, et le 15 juillet la muraille cède. S’ensuit un massacre de musulmans et de juifs que les chroniqueurs latins racontent avec fierté et que le monde musulman n’oubliera jamais.",
+        "Un an plus tard, quelque 13\u00a0000 combattants atteignent Jérusalem, tenue désormais par les Fatimides d’Égypte. Le bois de navires génois devient tours de siège, et le 15 juillet la muraille cède. S’ensuit un massacre de musulmans et de juifs que les chroniqueurs latins racontent avec fierté et que pleurent les poètes arabes.",
     },
-    "crusade-step-outremer": {
+    "crusade-step-outremer": { act: "Vivre en Outremer",
       title: "Les Francs d’outre-mer",
       narration:
         "Les vainqueurs appellent leurs nouvelles terres l’Outremer. Quatre États s’étirent d’Édesse à la mer Rouge, où une mince élite latine gouverne chrétiens d’Orient, musulmans et juifs. Ils vivent de la mer\u00a0: les flottes italiennes aident à prendre les ports, Venise obtient un tiers de Tyr en 1124, et de nouveaux ordres militaires, Templiers et Hospitaliers, gardent les routes.",
@@ -42,7 +42,7 @@ export const story: StoryTranslation = {
       narration:
         "La guerre n’arrête jamais le commerce. En 1184, le pèlerin andalou Ibn Jubayr chemine avec une caravane de Damas à Acre et s’émerveille de voir les marchands passer librement entre les armées. Les navires italiens chargent épices, soieries et sucre franc pour l’Europe, et rapportent draps, métaux et pèlerins.",
     },
-    "crusade-step-hattin": {
+    "crusade-step-hattin": { act: "Saladin et Richard",
       title: "Les cornes de Hattin",
       narration:
         "En juillet 1187, Saladin attire l’armée franque à travers les collines desséchées de Galilée. Privée d’eau, elle est encerclée et détruite aux cornes de Hattin, et son roi est fait prisonnier. En trois mois, presque toutes les villes tombent. Jérusalem capitule en octobre, et cette fois ses habitants peuvent racheter leur vie.",
@@ -52,7 +52,7 @@ export const story: StoryTranslation = {
       narration:
         "L’Europe répond par ses rois. Frédéric Barberousse se noie en chemin, mais Richard Cœur de Lion et Philippe Auguste prennent Acre en 1191, après deux ans de siège. Richard l’emporte à Arsouf mais n’attaque jamais Jérusalem, qu’il se sait incapable de garder. En 1192, lui et Saladin, qui ne se rencontrèrent jamais, concluent une trêve à Jaffa.",
     },
-    "crusade-step-1204": {
+    "crusade-step-1204": { act: "Croisades sans Jérusalem",
       title: "Des chrétiens pillent Constantinople",
       narration:
         "La quatrième croisade n’atteint jamais la Terre sainte. Endettée auprès de Venise pour sa flotte, l’armée cingle plutôt vers Constantinople, la plus grande ville chrétienne de son temps. En avril 1204, elle force les murailles et pille églises et palais trois jours durant, puis un empereur latin remplace l’empereur byzantin. La déchirure entre chrétiens d’Orient et d’Occident ne se refermera pas.",
@@ -60,14 +60,14 @@ export const story: StoryTranslation = {
     "crusade-step-heretics": {
       title: "Des croisades plus près de chez soi",
       narration:
-        "La croisade est devenue une arme que les papes peuvent pointer n’importe où. En 1209, les barons du nord de la France marchent contre les cathares du Languedoc et massacrent la population de Béziers. Sur les rives de la Baltique, croisés allemands et chevaliers Teutoniques luttent pendant des décennies pour conquérir et convertir les peuples païens de Livonie et de Prusse.",
+        "Les papes prêchent désormais la croisade en Europe même. En 1209, les barons du nord de la France marchent contre les hérétiques du Languedoc, dits cathares, et massacrent la population de Béziers. Sur les rives de la Baltique, croisés allemands et chevaliers Teutoniques luttent pendant des décennies pour conquérir et convertir les peuples païens de Livonie et de Prusse.",
     },
     "crusade-step-frederick": {
       title: "Jérusalem sans combat",
       narration:
         "Survient alors la plus étrange des croisades. L’empereur Frédéric II, excommunié par le pape, débarque à Acre en 1228 et se contente de négocier. Le sultan al-Kamil d’Égypte, occupé par les rivalités de sa propre famille, lui rend Jérusalem en 1229 pour dix ans. Ni le pape ni bien des musulmans ne pardonnent cet accord, et la ville est reperdue en 1244.",
     },
-    "crusade-step-louis": {
+    "crusade-step-louis": { act: "La reconquête mamelouke",
       title: "Un roi captif sur le Nil",
       narration:
         "Louis IX est convaincu que la route de Jérusalem passe par l’Égypte. En 1249, il prend Damiette, mais à Mansourah les soldats-esclaves du sultan, les Mamelouks, piègent ses chevaliers dans les ruelles de la ville. Louis est capturé puis libéré contre rançon. Quelques semaines plus tard, les Mamelouks assassinent leur propre sultan et prennent l’Égypte pour eux-mêmes.",
@@ -80,7 +80,7 @@ export const story: StoryTranslation = {
     "crusade-step-acre": {
       title: "La chute d’Acre",
       narration:
-        "En mai 1291, une immense armée mamelouke prend Acre d’assaut, et en quelques mois les dernières villes franques de la côte se vident. Deux siècles de croisades au Levant s’achèvent. Il en reste des châteaux, des mémoires blessées entre chrétiens, musulmans et juifs, une Byzance mortellement affaiblie et des marchands italiens rompus au commerce avec l’Orient.",
+        "En mai 1291, une immense armée mamelouke prend Acre d’assaut, et en quelques mois les dernières villes franques de la côte se vident. Deux siècles de croisades au Levant s’achèvent. Il en reste des châteaux, des mémoires blessées entre chrétiens, musulmans et juifs, une Byzance gravement affaiblie et des marchands italiens rompus au commerce avec l’Orient.",
     },
   },
   figures: {

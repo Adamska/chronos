@@ -1,0 +1,83 @@
+import type { EventTranslation } from "@/i18n/contentTypes";
+
+export const events2: Readonly<Record<string, EventTranslation>> = {
+  "renais-geneva": {
+    title: "La Genève de Calvin",
+    place: "Genève",
+    summary: "Chassé en 1538, le réfugié français Jean Calvin revient à Genève en septembre 1541 et donne à son Église un ordre nouveau\u00a0: pasteurs, docteurs, anciens et diacres veillent sur la foi et les mœurs. En 1559, il ouvre une académie qui forme des prédicateurs pour une bonne part de l’Europe.",
+    context: "Calvin a fui les persécutions en France et exposé la foi réformée dans un livre qu’il ne cesse d’enrichir, l’Institution de la religion chrétienne. Genève accueille des milliers de réfugiés, mais a ses propres limites\u00a0: en 1553, la ville brûle le médecin espagnol Michel Servet, qui nie la Trinité.",
+    whyHere: "Genève se trouve là où le Rhône quitte le lac, aux confins de la France, de la Savoie et des pays suisses. Elle vient de s’affranchir du duc de Savoie et de son évêque avec l’aide de Berne\u00a0; les exilés français l’atteignent en quelques jours, puis rentrent discrètement chez eux comme pasteurs.",
+  },
+  "renais-copernicus": {
+    title: "Copernic met la Terre en mouvement",
+    place: "Nuremberg",
+    summary: "En 1543, un imprimeur de Nuremberg publie Des révolutions des sphères célestes, où le chanoine polonais Nicolas Copernic place le Soleil près du centre et fait de la Terre une planète. Il meurt en mai, à peu près au moment où paraît le livre.",
+    context: "Le jeune mathématicien luthérien Rheticus est allé jusqu’à la Baltique convaincre le chanoine catholique de publier. Une préface non signée présente le système comme un simple outil de calcul. L’ouvrage fait d’abord peu de bruit\u00a0; Rome ne le suspend qu’en 1616.",
+    whyHere: "Copernic observe le ciel depuis Frombork, paisible ville épiscopale de la Baltique. Son livre a besoin de Nuremberg, cité de fabricants d’instruments, de mathématiciens et d’imprimeurs habiles, où Johannes Petreius sait composer ses nombreux schémas et tableaux.",
+  },
+  "renais-trent": {
+    title: "Le concile de Trente",
+    place: "Trente, dans les Alpes",
+    summary: "De décembre 1545 à décembre 1563, en trois périodes coupées par la peste, la guerre et les querelles, des évêques catholiques se réunissent à Trente. Ils rejettent la doctrine protestante, définissent les sacrements et ordonnent aux évêques de résider dans leur diocèse et de former leurs prêtres dans des séminaires.",
+    context: "Les appels à réformer l’Église catholique sont plus anciens que Luther. L’empereur veut un concile pour réunir ses sujets\u00a0; les papes craignent d’en perdre la maîtrise. De nouveaux ordres, comme les jésuites approuvés en 1540, portent cette foi renouvelée par leurs écoles et leurs missions jusqu’en Asie et aux Amériques.",
+    whyHere: "Trente se trouve sur la route du col du Brenner, dans le Saint-Empire mais en pays de langue italienne. Le lieu contente les Allemands, qui exigeaient un concile en terre d’Empire, et le pape, dont les évêques peuvent venir d’Italie.",
+    schematic: { steps: ["Les Églises protestantes s’enracinent", "Le concile s’ouvre à Trente", "La doctrine est définie", "Les séminaires forment le clergé", "L’art baroque et les missions se répandent"] },
+  },
+  "renais-augsburg": {
+    title: "La paix d’Augsbourg",
+    place: "Augsbourg",
+    summary: "Le 25 septembre 1555, la diète d’Augsbourg admet que l’Empire abritera deux confessions. Chaque prince peut choisir pour ses terres le catholicisme ou le luthéranisme, et les sujets en désaccord ont le droit de vendre leurs biens et de partir.",
+    context: "Charles Quint a vaincu les princes protestants en 1547, sans pouvoir conserver son avantage. Las, il laisse son frère Ferdinand négocier et abandonne bientôt ses couronnes. Calvinistes et anabaptistes sont exclus de l’accord, une lacune qui pèsera plus tard.",
+    whyHere: "Augsbourg, ville libre d’Empire sur la route entre l’Allemagne et l’Italie, est la cité des Fugger, banquiers des empereurs. Les deux confessions y vivent déjà côte à côte, et c’est là que les luthériens ont présenté leur confession de foi en 1530.",
+  },
+  "renais-iconoclasm": {
+    title: "La furie iconoclaste",
+    place: "Anvers, Pays-Bas",
+    summary: "En août 1566, des foules calvinistes brisent statues, autels et vitraux dans les églises des Pays-Bas, dont la grande cathédrale d’Anvers. Philippe II d’Espagne réplique en envoyant le duc d’Albe avec environ 10\u00a0000 soldats.",
+    context: "Le pain est cher, l’hérésie est punie de mort et la noblesse locale supporte mal d’être gouvernée depuis l’Espagne. Le tribunal d’exception du duc d’Albe prononce plus d’un millier de condamnations à mort. La révolte qu’il voulait éteindre dure, avec une trêve, jusqu’en 1648 et donne naissance à un nouvel État, les Provinces-Unies.",
+    whyHere: "Anvers est le port le plus actif de l’Europe du Nord, où se croisent des marchands de toutes confessions et circulent les livres interdits. Les troupes d’Espagne doivent venir par terre, de Milan par les Alpes, puis la Bourgogne et la Lorraine\u00a0: c’est le futur «\u00a0chemin des Espagnols\u00a0».",
+  },
+  "renais-bartholomew": {
+    title: "Le massacre de la Saint-Barthélemy",
+    place: "Paris",
+    summary: "Dans la nuit du 23 au 24 août 1572, les gardes du roi assassinent les chefs huguenots venus à Paris pour un mariage royal. La tuerie gagne la foule, puis une douzaine d’autres villes. Les estimations vont de 5\u00a0000 à 30\u00a0000 morts en France.",
+    context: "Le mariage du protestant Henri de Navarre avec la sœur du roi devait sceller la paix après dix ans de guerre civile. Le 22 août, un tireur a blessé l’amiral de Coligny. Les historiens débattent encore de la part de Catherine de Médicis et de Charles IX dans la préméditation.",
+    whyHere: "Paris est ardemment catholique, surpeuplée et affamée dans la chaleur d’août. Les nobles huguenots logent près du Louvre, sur la rive droite\u00a0; une fois les portes fermées et les bateaux de la Seine enchaînés, peu d’entre eux peuvent s’échapper.",
+  },
+  "renais-warsaw": {
+    title: "Varsovie jure la paix religieuse",
+    place: "Varsovie, Pologne-Lituanie",
+    summary: "En janvier 1573, alors que le trône est vacant, les nobles de Pologne-Lituanie s’engagent à ne pas verser le sang pour des différences de religion. Le roi qu’ils élisent ensuite, Henri de Valois, frère du roi de France, doit accepter leurs conditions.",
+    context: "La République des Deux Nations réunit catholiques, orthodoxes, luthériens, calvinistes, juifs, musulmans et Arméniens. Le pacte protège surtout la noblesse, et la tolérance recule au siècle suivant, mais en 1573 le contraste avec les nouvelles de Paris est frappant.",
+    whyHere: "Varsovie, sur la Vistule, se situe à peu près à mi-chemin entre Cracovie et Vilnius, commode pour les nobles des deux moitiés de l’union. Un État étendu de la Baltique vers la mer Noire, aux Églises multiples, a de bonnes raisons d’éviter une guerre de Religion.",
+  },
+  "renais-nantes": {
+    title: "L’édit de Nantes",
+    place: "Nantes, Bretagne",
+    summary: "En avril 1598, Henri IV, ancien huguenot devenu catholique pour régner, accorde aux protestants français la liberté de conscience, le culte dans des lieux désignés, l’accès aux charges et des places fortes.",
+    context: "Huit guerres civiles depuis 1562 ont ruiné le royaume. L’édit est une trêve entre les sujets d’un même roi plus qu’une déclaration d’égalité\u00a0: le catholicisme reste la religion de l’État. Richelieu supprime les places fortes en 1629, et Louis XIV révoque l’édit en 1685.",
+    whyHere: "Henri est venu en Bretagne obtenir la soumission de son gouverneur, dernier grand seigneur de la Ligue catholique. Nantes, près de l’embouchure de la Loire, était son bastion\u00a0: y signer montre que le roi tient désormais tout le pays.",
+  },
+  "renais-prague": {
+    title: "Par la fenêtre à Prague",
+    place: "Château de Prague, Bohême",
+    summary: "Le 23 mai 1618, des nobles protestants jettent deux gouverneurs catholiques et leur secrétaire par une fenêtre du château de Prague. Tous trois survivent à une chute d’une vingtaine de mètres. La Bohême se soulève contre les Habsbourg, et la guerre de Trente Ans commence.",
+    context: "L’empereur a garanti la liberté de culte aux protestants de Bohême en 1609, mais deux de leurs temples ont depuis été fermés ou rasés. Les rebelles choisissent un roi calviniste, Frédéric du Palatinat, qui perd Prague après un seul hiver, à la Montagne Blanche, en 1620.",
+    whyHere: "La Bohême est un bassin entouré de montagnes au cœur de l’Empire, riche en argent et en hommes. Son roi est l’un des sept électeurs qui choisissent l’empereur\u00a0: qui tient Prague peut faire basculer l’équilibre entre voix catholiques et protestantes.",
+    schematic: { steps: ["Des temples protestants fermés", "Des gouverneurs défenestrés", "La Bohême élit un roi calviniste", "Défaite à la Montagne Blanche", "Danemark, Suède et France s’en mêlent"] },
+  },
+  "renais-magdeburg": {
+    title: "La destruction de Magdebourg",
+    place: "Magdebourg, sur l’Elbe",
+    summary: "Le 20 mai 1631, l’armée de l’empereur et de la Ligue catholique, menée par Tilly, prend d’assaut Magdebourg, ville protestante alliée à la Suède. L’incendie et le massacre tuent environ 20\u00a0000 personnes, la plupart de ceux qui se trouvaient dans ses murs. Des feuilles imprimées en portent la nouvelle dans toute l’Europe.",
+    context: "Gustave Adolphe de Suède a débarqué en Poméranie en 1630 pour défendre les protestants et sa propre puissance en Baltique, mais il n’arrive pas à temps. À l’automne, il bat Tilly à Breitenfeld. Les armées vivent sur le pays, et la faim et les maladies tuent bien plus que les combats.",
+    whyHere: "Magdebourg garde un passage de l’Elbe, la voie fluviale de la Bohême à Hambourg. Sa possession donnerait aux Suédois une tête de pont au cœur de l’Allemagne, et à l’armée impériale des vivres pour ses soldats affamés.",
+  },
+  "renais-westphalia": {
+    title: "Les traités de Westphalie",
+    place: "Münster et Osnabrück",
+    summary: "Le 24 octobre 1648, des traités signés à Münster mettent fin à la guerre de Trente Ans, après des années de négociations menées là et à Osnabrück. Le calvinisme est reconnu à côté du luthéranisme et du catholicisme, et l’Espagne a accepté quelques mois plus tôt l’indépendance des Provinces-Unies.",
+    context: "On estime les morts de la guerre entre 4,5 et 8 millions, surtout de faim et de maladie. La Suède et la France gagnent des territoires, et les princes gardent une large liberté dans l’Empire. Un souverain ne peut plus imposer simplement un changement de religion, mais les juifs et les petites Églises n’obtiennent rien d’assuré.",
+    whyHere: "Les envoyés catholiques siègent à Münster et la Suède protestante négocie à Osnabrück, à une cinquantaine de kilomètres\u00a0: nul n’a ainsi à céder la préséance. Les deux villes sont déclarées neutres, et des courriers à cheval les relient entre elles et aux capitales.",
+  },
+};

@@ -2,7 +2,7 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 
 export const story: StoryTranslation = {
   steps: {
-    "sahel-step-shore": {
+    "sahel-step-shore": { act: "L’or contre le sel",
       title: "Le rivage du désert",
       narration:
         "En arabe, Sahel signifie rivage\u00a0: c’est la bande de steppe où la mer de sable du Sahara cède la place à la savane. Ici, le Niger s’enfonce vers le nord dans le désert avant de repartir vers l’océan. Vers 300, sur sa plaine inondable, les habitants de Djenné-Djeno vivent déjà dans une ville animée aux maisons de terre, où l’on échange riz, poisson et fer.",
@@ -27,7 +27,7 @@ export const story: StoryTranslation = {
       narration:
         "Pendant ce temps, au Sahara occidental, le prédicateur Abdallah ibn Yassine a fait des nomades sanhaja voilés les Almoravides, un mouvement rigoriste et guerrier. En 1054, ils s’emparent des deux bouts de la route de l’or, Sijilmassa et Aoudaghost. Des auteurs plus tardifs prétendent qu’ils conquièrent le Ghana en 1076\u00a0; les historiens en doutent, mais la puissance du Ghana décline déjà.",
     },
-    "sahel-step-timbuktu": {
+    "sahel-step-timbuktu": { act: "L’empire du Lion",
       title: "Un campement au bord du fleuve",
       narration:
         "Vers 1100, des pasteurs touaregs dressent un campement saisonnier près du Niger, là où le grand fleuve s’avance le plus loin dans le désert. Les chameaux ne peuvent aller plus au sud, ni les pirogues plus au nord. Des marchands s’installent à ce point de rencontre qui, selon les chroniques, prend le nom de Bouctou, la femme qui gardait le camp\u00a0: Tombouctou.",
@@ -42,10 +42,10 @@ export const story: StoryTranslation = {
       narration:
         "La victoire de Soundiata fonde l’empire du Mali. La tradition veut que les clans se soient réunis à Kouroukan Fouga pour se répartir droits et devoirs, et qu’il ait régné depuis Niani, tout près des champs aurifères du Bouré. À cheval sur le haut Niger, le Mali tient l’or à sa source et la grande voie fluviale qui l’emporte vers le nord.",
     },
-    "sahel-step-musa": {
+    "sahel-step-musa": { act: "Le Mali face au monde",
       title: "Un roi au Caire",
       narration:
-        "En 1324, Mansa Moussa, petit-neveu de Soundiata, traverse le Sahara pour aller en pèlerinage à La Mecque, avec des milliers de compagnons et une fortune en or. Au Caire, il se montre si prodigue que, douze ans plus tard, le cours de l’or ne s’en est toujours pas remis. Soudain, tout le monde méditerranéen sait d’où vient l’or.",
+        "En 1324, Mansa Moussa, petit-neveu de Soundiata, traverse le Sahara pour aller en pèlerinage à La Mecque, avec des milliers de personnes, dont beaucoup d’esclaves, et une fortune en or. Au Caire, il se montre si prodigue que, douze ans plus tard, le cours de l’or ne s’en est toujours pas remis. La renommée du Mali gagne la Méditerranée.",
     },
     "sahel-step-mosque": {
       title: "Terre, bois et savoir",
@@ -55,14 +55,14 @@ export const story: StoryTranslation = {
     "sahel-step-battuta": {
       title: "Le regard d’un voyageur",
       narration:
-        "En 1352, le voyageur marocain Ibn Battuta traverse le désert avec une caravane de sel. À Taghaza, il découvre un village où même la mosquée est bâtie en sel. Dans la capitale du Mali, il loue la sûreté des routes et la ferveur de la prière du vendredi, mais peste contre le cadeau de bienvenue du mansa\u00a0: du pain, du bœuf et du lait caillé.",
+        "En 1352, le voyageur marocain Ibn Battuta traverse le désert avec une caravane de sel. À Taghaza, où des esclaves extraient le sel, même la mosquée en est bâtie. Dans la capitale du Mali, il loue la sûreté des routes et la ferveur de la prière du vendredi, mais peste contre le cadeau de bienvenue du mansa\u00a0: du pain, du bœuf et du lait caillé.",
     },
     "sahel-step-atlas": {
       title: "De l’or sur la carte",
       narration:
-        "En 1375, sur l’île de Majorque, le cartographe juif Abraham Cresques peint Mansa Moussa sur l’Atlas catalan\u00a0: un roi couronné sur son trône, brandissant une pépite d’or. Les marchands européens ne peuvent traverser eux-mêmes le Sahara, mais ils se mettent à rêver d’atteindre cet or par la mer. Moins d’un siècle plus tard, les navires portugais longent déjà les côtes africaines.",
+        "En 1375, sur l’île de Majorque, le cartographe juif Abraham Cresques peint Mansa Moussa sur l’Atlas catalan\u00a0: un roi couronné sur son trône, brandissant une pépite d’or. Les marchands européens traversent rarement eux-mêmes le Sahara, mais certains se mettent à rêver d’atteindre cet or par la mer. Moins d’un siècle plus tard, les navires portugais longent déjà les côtes africaines.",
     },
-    "sahel-step-sonni": {
+    "sahel-step-sonni": { act: "Le Songhaï, maître du fleuve",
       title: "Le roi du fleuve",
       narration:
         "Le Mali s’affaiblit au XVe siècle, et des nomades touaregs s’emparent de Tombouctou en 1433. En aval, les Songhaï de Gao trouvent un chef impitoyable. Sonni Ali prend Tombouctou en 1468, avec ses cavaliers sur les rives et ses pirogues de guerre sur l’eau, puis affame Djenné, la cité insulaire du delta intérieur, au terme d’un siège que les chroniqueurs disent interminable.",

@@ -3,6 +3,7 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 export const story: StoryTranslation = {
   steps: {
     "decol-step-empires-1945": {
+      act: "Promesses d’après-guerre",
       title: "Des empires victorieux",
       narration:
         "En 1945, les empires européens s’étendent encore sur l’Afrique et l’Asie et gouvernent quelque 750 millions de personnes. Des soldats coloniaux ont combattu et sont morts pour les Alliés, et à San Francisco la toute nouvelle Organisation des Nations unies inscrit dans sa Charte le droit des peuples à disposer d’eux-mêmes. Dans les colonies, on prend cette promesse au mot.",
@@ -23,6 +24,7 @@ export const story: StoryTranslation = {
         "À minuit, le 14 août 1947, l’Inde britannique devient deux nations, l’Inde et le Pakistan. Une frontière tracée en cinq semaines coupe le Pendjab et le Bengale, et 12 à 20 millions de personnes fuient dans les deux sens au milieu des massacres. Gandhi passe le jour de l’indépendance à jeûner dans Calcutta déchirée par les émeutes\u00a0; en quelques mois, la Birmanie et Ceylan sont libres à leur tour.",
     },
     "decol-step-kenya": {
+      act: "Les guerres de libération",
       title: "Les forêts du mont Kenya",
       narration:
         "Au Kenya, les hautes terres fraîches et fertiles ont été réservées aux colons blancs. En 1952, des combattants kikuyu de l’Armée de la terre et de la liberté, qu’on appelle Mau Mau, gagnent les forêts du mont Kenya et des Aberdare. Le Royaume-Uni répond par l’état d’urgence, des camps de détention massive, la torture et plus d’un millier de pendaisons.",
@@ -38,6 +40,7 @@ export const story: StoryTranslation = {
         "Six mois plus tard, le 1er novembre 1954, un tout nouveau Front de libération nationale frappe dans toute l’Algérie depuis le massif escarpé des Aurès. Paris répond que l’Algérie, c’est la France, et envoie des centaines de milliers d’appelés. La guerre gagne les villes, les camps de regroupement où s’entassent deux millions de villageois et les salles de torture d’Alger.",
     },
     "decol-step-bandung-suez": {
+      act: "Le vent de la liberté",
       title: "De Bandung à Suez",
       narration:
         "En avril 1955, les dirigeants de 29 nations d’Asie et d’Afrique se retrouvent à Bandung, sur les hauteurs de Java, et condamnent le colonialisme sous toutes ses formes. L’un d’eux, Nasser, nationalise le canal de Suez l’année suivante. Quand le Royaume-Uni, la France et Israël envahissent l’Égypte, Washington et Moscou les obligent à repartir en quelques semaines.",
@@ -58,6 +61,7 @@ export const story: StoryTranslation = {
         "Le 30 juin 1960, devant le roi des Belges, le Premier ministre Patrice Lumumba dénonce les humiliations de la colonisation. Quelques jours plus tard, l’armée se mutine et le Katanga, riche en cuivre, fait sécession avec l’appui belge. Destitué puis livré à ses ennemis, Lumumba est fusillé en janvier 1961, victime de la guerre froide et des intérêts belges.",
     },
     "decol-step-evian": {
+      act: "Les dernières guerres coloniales",
       title: "L’Algérie enfin libre",
       narration:
         "Après près de huit ans de guerre, négociateurs français et algériens signent en mars 1962 les accords d’Évian, au bord du lac Léman, et l’Algérie devient indépendante le 5 juillet. Quelque 800 000 Européens traversent la Méditerranée en quelques mois, tandis que de nombreux harkis restés sur place sont massacrés. Des centaines de milliers d’Algériens sont morts.",
@@ -73,6 +77,7 @@ export const story: StoryTranslation = {
         "Le 25 avril 1974, des capitaines portugais las de guerres coloniales ingagnables renversent la dictature, et la foule glisse des œillets dans le canon de leurs fusils. En dix-huit mois, la Guinée-Bissau, le Mozambique, le Cap-Vert, Sao Tomé et l’Angola deviennent indépendants. Des centaines de milliers de colons rentrent par avion, tandis que l’Angola sombre dans une guerre civile attisée par la guerre froide.",
     },
     "decol-step-zimbabwe": {
+      act: "L’Afrique australe libre",
       title: "De la Rhodésie au Zimbabwe",
       narration:
         "En Afrique australe, les minorités blanches tiennent le plus longtemps. En 1965, les colons de Rhodésie proclament l’indépendance plutôt que de partager le pouvoir, et une longue guérilla s’ensuit, menée depuis la Zambie puis, après 1975, depuis le Mozambique libéré. En avril 1980, les accords de Lancaster House donnent naissance au Zimbabwe, avec Robert Mugabe pour Premier ministre.",
@@ -80,7 +85,7 @@ export const story: StoryTranslation = {
     "decol-step-mandela": {
       title: "Une personne, une voix",
       narration:
-        "En 1990, la Namibie, dernière colonie d’Afrique, accède à l’indépendance, et Nelson Mandela sort de prison après 27 ans. Quatre ans plus tard, des Sud-Africains de toutes couleurs font la queue des heures durant pour voter ensemble, et Mandela devient président. Un demi-siècle après 1945, les empires ont presque disparu, mais leurs frontières, leurs langues et leurs inégalités demeurent.",
+        "En 1990, la Namibie, souvent dite dernière colonie d’Afrique bien que le statut du Sahara occidental reste en suspens, accède à l’indépendance, et Nelson Mandela sort de prison après 27 ans. Quatre ans plus tard, des Sud-Africains de toutes couleurs font la queue des heures durant pour voter ensemble, et Mandela devient président. Un demi-siècle après 1945, les empires ont presque disparu, mais leurs frontières, leurs langues et leurs inégalités demeurent.",
     },
   },
   figures: {

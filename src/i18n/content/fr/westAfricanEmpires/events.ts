@@ -139,7 +139,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Le pèlerinage de Mansa Moussa par Le Caire",
     place: "Le Caire, Égypte mamelouke",
     summary:
-      "En 1324, Mansa Moussa, souverain du Mali, traversa le Sahara pour se rendre à La Mecque avec des milliers de compagnons et des chameaux chargés d’or. Au Caire, il rencontra le sultan mamelouk et distribua tant d’or que son cours en Égypte restait déprimé douze ans plus tard.",
+      "En 1324, Mansa Moussa, souverain du Mali, traversa le Sahara pour se rendre à La Mecque avec une suite de milliers de personnes, dont beaucoup d’esclaves, et des chameaux chargés d’or. Au Caire, il rencontra le sultan mamelouk et distribua tant d’or que son cours en Égypte restait déprimé douze ans plus tard.",
     context:
       "Moussa était monté sur le trône vers 1312 et régnait sur un Mali à son apogée. L’érudit al-Omari, qui interrogea des notables du Caire sur cette visite, nota la chute du prix de l’or. À la fin du voyage, Moussa avait tant dépensé qu’il dut emprunter à des marchands cairotes pour rentrer chez lui.",
     whyHere:

@@ -15,7 +15,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Le massacre de Nankin",
     place: "Nankin, Chine",
     summary:
-      "Après la prise de la capitale nationaliste le 13 décembre 1937, les troupes japonaises tuent prisonniers de guerre et civils et commettent des viols de masse pendant environ six semaines. Les estimations vont de plusieurs dizaines de milliers à plus de 200 000 morts\u00a0; le tribunal de Tokyo, après la guerre, retint un bilan supérieur à 200 000.",
+      "Après la prise de la capitale nationaliste le 13 décembre 1937, les troupes japonaises tuent prisonniers de guerre et civils et commettent des viols de masse pendant environ six semaines. Les estimations vont de plusieurs dizaines de milliers à plus de 200 000 morts\u00a0; le tribunal de Tokyo, après la guerre, retint un bilan supérieur à 200\u00a0000, et le chiffre officiel chinois est de 300\u00a0000.",
     context:
       "La bataille de Shanghai, d’août à novembre 1937, avait coûté de lourdes pertes au Japon, dont les armées poursuivent les Chinois en retraite le long du Yangzi. Une poignée d’étrangers, dont l’homme d’affaires allemand John Rabe, crée une zone de sécurité qui abrite quelque 200 000 civils. Le massacre reste une plaie vive dans les relations entre la Chine et le Japon.",
     whyHere:
@@ -76,7 +76,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "De juillet à octobre 1940, la Luftwaffe tente de conquérir la maîtrise du ciel du sud de l’Angleterre pour préparer une invasion. Guidé par le radar, le Fighter Command de la RAF tient bon et, en septembre, Hitler ajourne le débarquement sans date\u00a0; le Blitz sur Londres et d’autres villes dure jusqu’en mai 1941 et tue environ 43 000 civils.",
     context:
-      "Churchill était devenu Premier ministre le 10 mai 1940\u00a0; après la chute de la France, le Royaume-Uni et son empire combattent seuls. Les pilotes venaient de tout le Commonwealth et de l’Europe occupée\u00a0; l’escadrille polonaise 303 compta parmi les plus efficaces.",
+      "Churchill était devenu Premier ministre le 10 mai 1940\u00a0; après la chute de la France, le Royaume-Uni et son empire combattent sans autre grande puissance à leurs côtés. Les pilotes venaient de tout le Commonwealth et de l’Europe occupée\u00a0; l’escadrille polonaise 303 compta parmi les plus efficaces.",
     whyHere:
       "La Manche, large de 33 kilomètres seulement à Douvres, formait un fossé que l’armée allemande ne pouvait franchir sans maîtriser le ciel. Les stations radar Chain Home, le long de la côte, repéraient les raids qui se formaient au-dessus de la France, et un réseau de salles de contrôle dirigeait les chasseurs à leur rencontre.",
   },
@@ -86,7 +86,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Le 22 juin 1941, l’Allemagne et ses alliés envahissent l’Union soviétique avec quelque 3,8 millions d’hommes, sur un front allant de la Baltique à la mer Noire. Trois groupes d’armées foncent sur Leningrad, Moscou et Kiev et encerclent d’immenses armées soviétiques, mais en décembre une contre-offensive les repousse des portes de Moscou.",
     context:
-      "Hitler conçoit la campagne comme une guerre d’anéantissement pour conquérir un «\u00a0espace vital\u00a0». Derrière le front, des unités mobiles de tuerie fusillent les Juifs par centaines de milliers\u00a0; sur quelque 5,7 millions de soldats soviétiques capturés pendant la guerre, environ 3,3 millions meurent en captivité allemande. Staline avait ignoré les avertissements répétés.",
+      "Hitler conçoit la campagne comme une guerre d’anéantissement pour conquérir un «\u00a0espace vital\u00a0». Derrière le front, des unités mobiles de tuerie, des policiers et des auxiliaires locaux fusillent des centaines de milliers de Juifs dès 1941\u00a0; sur quelque 5,7 millions de soldats soviétiques capturés pendant la guerre, environ 3,3 millions meurent en captivité allemande. Staline avait ignoré les avertissements répétés.",
     whyHere:
       "Entre la Baltique et la mer Noire, la plaine s’ouvre vers l’est sans obstacle montagneux, même si les marais du Pripet coupent le front en deux. Moscou était à mille kilomètres de la frontière, et la boue d’automne puis le froid de l’hiver usèrent une armée qui avait prévu une campagne courte.",
   },
@@ -106,7 +106,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Le 7 décembre 1941, les avions de six porte-avions japonais attaquent la flotte américaine du Pacifique à Pearl Harbor, coulant ou endommageant ses huit cuirassés et tuant 2 403 Américains. Dans les heures qui suivent, le Japon frappe aussi la Malaisie, Hong Kong et les Philippines\u00a0; en mai 1942, il tient Singapour, les Indes néerlandaises et la Birmanie.",
     context:
-      "Après l’occupation du sud de l’Indochine par le Japon en juillet 1941, les États-Unis gèlent les avoirs japonais et coupent le pétrole. L’Allemagne et l’Italie déclarent la guerre aux États-Unis le 11 décembre. La reddition de Singapour, le 15 février 1942, envoie en captivité quelque 80 000 soldats britanniques et du Commonwealth, et l’occupation apporte à l’Asie travail forcé et famines.",
+      "Après l’occupation du sud de l’Indochine par le Japon en juillet 1941, les États-Unis gèlent les avoirs japonais et coupent le pétrole. L’Allemagne et l’Italie déclarent la guerre aux États-Unis le 11 décembre. La reddition de Singapour, le 15 février 1942, envoie en captivité quelque 80 000 soldats britanniques et du Commonwealth, et l’occupation apporte à l’Asie travail forcé, esclavage sexuel et famines. Au Bengale, sous domination britannique, la famine tue jusqu’à trois millions de personnes en 1943.",
     whyHere:
       "Lagon abrité au milieu du Pacifique, Pearl Harbor était la base avancée d’où la flotte américaine pouvait frapper le flanc du Japon. Les stratèges japonais voulaient la paralyser le temps de s’emparer du pétrole de Bornéo et de Sumatra, du caoutchouc et de l’étain de Malaisie, à des milliers de kilomètres au sud-ouest.",
     schematic: {

@@ -14,7 +14,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     summary:
       "Columbus returned to Hispaniola with seventeen ships and more than a thousand men, carrying horses, pigs, cattle, wheat and sugarcane, and founded La Isabela at the turn of 1494. It was the first deliberate transfer of an Old World farming system to the Americas.",
     context:
-      "The first voyage had been a reconnaissance; the second was a colonizing expedition that took on animals and cane in the Canary Islands. Pigs and cattle soon ran wild across the island, while epidemics, hunger and forced labour cut the Taíno population by two-thirds within a few years. By about 1516 the first sugar mills were grinding cane near Santo Domingo.",
+      "The first voyage had been a reconnaissance; the second was a colonizing expedition that took on animals and cane in the Canary Islands. Pigs and cattle soon ran wild across the island, while epidemics, hunger and forced labour cut the Taíno population drastically within a few years; how many had lived there before 1492 is still debated. By about 1516 the first sugar mills were grinding cane near Santo Domingo.",
     whyHere:
       "Hispaniola was the first large, well-watered island on the trade-wind route from the Canaries, and its Cibao valley offered grass and warmth with no large native grazers or predators. Livestock multiplied unchecked, turning the island into a breeding station for later expeditions to Cuba and the mainland.",
     keyFigures: ["Christopher Columbus", "Isabella I of Castile", "Bartholomew Columbus"],
@@ -44,7 +44,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     summary:
       "At the end of 1518 the first recorded smallpox epidemic in the Americas broke out on Hispaniola. Officials reported that it killed a large share of the Taíno who had survived a quarter-century of war, forced labour and famine.",
     context:
-      "By the 1510s the encomienda system had already shattered Taíno society, and colonists raided other islands for workers. As Indigenous labour vanished, the Crown licensed the direct shipment of enslaved Africans, binding the Caribbean's future to the Atlantic slave trade.",
+      "By the 1510s the encomienda system had already shattered Taíno society, and colonists raided other islands for workers. As Indigenous labour vanished, the Crown licensed the direct shipment of enslaved Africans, a measure Las Casas himself had once proposed and later bitterly regretted, binding the Caribbean's future to the Atlantic slave trade.",
     whyHere:
       "Santo Domingo was the port of entry for every ship from Seville, so any pathogen that survived the crossing landed here first. Smallpox needs an unbroken chain of new hosts; once crossings grew faster and more crowded, the virus could reach an island where no one had immunity.",
     keyFigures: ["Bartolomé de las Casas", "Charles V, Holy Roman Emperor"],
@@ -125,7 +125,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     significance: 4,
     wikipediaSlug: "Cocoliztli_epidemics",
     summary:
-      "Two waves of a hemorrhagic fever the Nahua called cocoliztli swept New Spain in 1545–1548 and 1576–1580, killing an estimated 5 to 15 million people in the first outbreak and around two million in the second. Ancient DNA from a cemetery at Teposcolula-Yucundaa points to a strain of Salmonella enterica.",
+      "Two waves of a hemorrhagic fever the Nahua called cocoliztli swept New Spain in 1545–1548 and 1576–1580, killing an estimated 5 to 15 million people in the first outbreak and around two million in the second. Ancient DNA from a cemetery at Teposcolula-Yucundaa suggests a strain of Salmonella enterica, but the cause is not settled.",
     context:
       "The epidemics followed smallpox and measles, and forced resettlement into congregated towns brought people and Old World livestock into closer contact. Labour shortages pushed Spain to replace the encomienda with the repartimiento system.",
     whyHere:
@@ -177,7 +177,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     significance: 3,
     wikipediaSlug: "Mezquital_Valley",
     summary:
-      "In the decades after the conquest, Spanish grazing grants filled the Otomí farmlands of the Mezquital Valley with sheep, whose numbers soared in the 1560s and 1570s. Overgrazing and logging stripped the valley and left a landscape of mesquite and erosion.",
+      "In the decades after the conquest, Spanish grazing grants filled the Otomí farmlands of the Mezquital Valley with sheep, whose numbers soared in the 1560s and 1570s. Overgrazing and logging stripped much of the valley to mesquite and eroded soil, though historians debate how far the sheep alone were to blame.",
     context:
       "Cattle, sheep and goats spread across New Spain faster than the colonists who owned them. As epidemics emptied Indigenous villages, viceroys granted the abandoned fields as estancias for livestock.",
     whyHere:
@@ -194,7 +194,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     significance: 5,
     wikipediaSlug: "History_of_the_potato",
     summary:
-      "Potatoes came to Europe as ship's stores from the Andes; a 1567 receipt records a shipment from Gran Canaria to Antwerp, and Seville's Hospital de la Sangre was buying them by 1573. Carolus Clusius painted a specimen in the Low Countries in 1588 and helped spread it through European gardens.",
+      "Potatoes came to Europe as ship's stores from the Andes; a 1567 receipt records a shipment from Gran Canaria to Antwerp, and Seville's Hospital de la Sangre was buying them by 1573. The botanist Carolus Clusius received tubers in Vienna in 1588 and helped spread the plant through European gardens.",
     context:
       "Adoption was slow: Andean varieties formed tubers only under short autumn days, and many farmers feared the plant. Yet an acre of potatoes yielded about three times the calories of grain, and by the 18th century the crop fed much of northern Europe.",
     whyHere:

@@ -3,9 +3,10 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 export const story: StoryTranslation = {
   steps: {
     "cx-step-ark": {
+      act: "Le choc de deux mondes",
       title: "Une arche traverse l’Atlantique",
       narration:
-        "Pendant dix mille ans, les deux moitiés du monde ont vécu séparées, chacune avec ses plantes, ses animaux et ses maladies. Le premier voyage de Colomb, en 1492, les réunit. Un an plus tard, il quitte Cadix avec dix-sept navires chargés de chevaux, de porcs, de bovins, de blé et de canne à sucre\u00a0: toute une ferme de l’Ancien Monde, débarquée sur le rivage d’Hispaniola.",
+        "Pendant quelque dix mille ans, à de rares contacts près, les deux moitiés du monde ont vécu séparées, chacune avec ses plantes, ses animaux et ses maladies. Le premier voyage de Colomb, en 1492, les réunit. Un an plus tard, il quitte Cadix avec dix-sept navires chargés de chevaux, de porcs, de bovins, de blé et de canne à sucre\u00a0: toute une ferme de l’Ancien Monde, débarquée sur le rivage d’Hispaniola.",
     },
     "cx-step-smallpox-hispaniola": {
       title: "Un passager invisible",
@@ -18,6 +19,7 @@ export const story: StoryTranslation = {
         "En 1520, une expédition espagnole venue de Cuba apporte le virus sur la côte du golfe du Mexique. À l’automne, il a gagné Tenochtitlan, la capitale insulaire des Aztèques et l’une des plus grandes villes du monde. Il emporte le nouveau souverain Cuitláhuac et une grande partie de son peuple, des mois avant que Cortés n’assiège la ville.",
     },
     "cx-step-pernambuco": {
+      act: "Sucre, argent et captifs",
       title: "La côte du sucre",
       narration:
         "La canne à sucre exige de la chaleur, de fortes pluies et une terre riche, et le Nordeste brésilien réunit les trois. En 1535, Duarte Coelho arrive comme seigneur du Pernambouc, fonde Olinda et emprunte à Lisbonne de quoi bâtir les premiers moulins à sucre. Cinquante ans plus tard, c’est la plus riche côte sucrière du monde, et ses champs réclament toujours plus de bras.",
@@ -35,7 +37,7 @@ export const story: StoryTranslation = {
     "cx-step-cocoliztli": {
       title: "Maladie et moutons",
       narration:
-        "En Nouvelle-Espagne, l’hécatombe continue. Deux vagues d’une fièvre mortelle que les Nahuas appellent cocoliztli balaient le pays en 1545 et 1576, tuant des millions de personnes. L’ADN ancien d’un cimetière de l’Oaxaca désigne une forme de salmonelle. À mesure que les villages se vident, les troupeaux espagnols se multiplient\u00a0: dans la vallée du Mezquital, les moutons réduisent les champs otomis à des broussailles de mesquite et à une terre ravinée.",
+        "En Nouvelle-Espagne, l’hécatombe continue. Deux vagues d’une fièvre mortelle que les Nahuas appellent cocoliztli balaient le pays en 1545 et 1576, tuant des millions de personnes. L’ADN ancien d’un cimetière de l’Oaxaca suggère, sans le prouver, une forme de salmonelle. À mesure que les villages se vident, les troupeaux espagnols se multiplient\u00a0: dans la vallée du Mezquital, les moutons réduisent les champs otomis à des broussailles de mesquite et à une terre ravinée.",
     },
     "cx-step-luanda": {
       title: "La traversée forcée",
@@ -43,6 +45,7 @@ export const story: StoryTranslation = {
         "La même année, de l’autre côté de l’Atlantique Sud, les Portugais fondent Luanda, en Angola. Elle devient le plus grand port d’embarquement de la traite atlantique. L’Afrique centrale de l’Ouest fournit près de la moitié des 12,5 millions de personnes jetées dans les navires négriers, et le Brésil, avide de bras pour ses champs de canne, reçoit plus de captifs que toute autre destination.",
     },
     "cx-step-new-foods": {
+      act: "Des plantes étrangères s’enracinent",
       title: "D’étranges fruits pour l’Europe",
       narration:
         "Pendant ce temps, l’Europe goûte aux Amériques. La pomme de terre arrive dans les vivres des navires, et dès 1573 un hôpital de Séville en achète. La tomate a atteint Florence en 1548, simple curiosité des jardins ducaux. En 1585, la première cargaison de cacao débarque en Espagne, et le chocolat, adouci de sucre, devient la boisson à la mode de Madrid.",
@@ -60,12 +63,13 @@ export const story: StoryTranslation = {
     "cx-step-kongo-staples": {
       title: "Maïs et manioc en Afrique",
       narration:
-        "Les navires qui emportent les captifs vers l’ouest rapportent aussi des plantes américaines vers l’est. Le manioc du Brésil et le maïs se répandent au Kongo et en Angola, jusqu’à devenir au XVIIe siècle des aliments de tous les jours. En 1624, Nzinga prend le pouvoir au Ndongo et combat pendant des décennies les négriers portugais qui saignent ses terres.",
+        "Les navires qui emportent les captifs vers l’ouest rapportent aussi des plantes américaines vers l’est. Le manioc du Brésil et le maïs se répandent au Kongo et en Angola, jusqu’à devenir au XVIIe siècle des aliments de tous les jours. En 1624, Nzinga prend le pouvoir au Ndongo et combat pendant des décennies les Portugais qui vident ses terres de leurs habitants, tout en vendant elle aussi des captifs pour survivre.",
     },
     "cx-step-bark": {
+      act: "Remèdes, chevaux et moissons",
       title: "Une écorce contre la fièvre",
       narration:
-        "Tous les échanges n’apportent pas la mort. Dans les Andes, les jésuites apprennent que l’écorce du quinquina apaise les fièvres paludéennes. Dans les années 1640, on l’emploie à Rome, ville rongée par le paludisme de ses marais, et le cardinal Juan de Lugo la fait distribuer gratuitement aux pauvres. Son principe actif, la quinine, ouvrira plus tard les tropiques aux armées européennes.",
+        "Tous les échanges n’apportent pas la mort. Dans les Andes, les jésuites apprennent, sans doute de guérisseurs andins, que l’écorce du quinquina apaise les fièvres. Dans les années 1640, on l’emploie à Rome, ville rongée par le paludisme de ses marais, et le cardinal Juan de Lugo la fait distribuer gratuitement aux pauvres. Son principe actif, la quinine, ouvrira plus tard les tropiques aux armées européennes.",
     },
     "cx-step-horses": {
       title: "Les nations du cheval",
@@ -80,7 +84,7 @@ export const story: StoryTranslation = {
     "cx-step-china-uplands": {
       title: "Les collines surpeuplées de la Chine",
       narration:
-        "Vers 1790, le maïs et la patate douce ont fait grimper les paysans chinois sur des pentes jamais labourées, et la population des Qing a triplé pour atteindre quelque 300 millions d’habitants. En 1793, le lettré Hong Liangji avertit que les hommes deviennent trop nombreux pour la terre. Trois siècles après Colomb, les plantes d’un hémisphère nourrissent l’autre, et le surpeuplent.",
+        "Vers 1790, le maïs et la patate douce ont fait grimper les paysans chinois sur des pentes rarement labourées jusque-là, et la population des Qing a triplé pour atteindre quelque 300 millions d’habitants. En 1793, le lettré Hong Liangji avertit que les hommes deviennent trop nombreux pour la terre. Trois siècles après Colomb, les plantes d’un hémisphère nourrissent l’autre, et le surpeuplent.",
     },
   },
   figures: {
@@ -142,7 +146,7 @@ export const story: StoryTranslation = {
         { place: "Pékin", note: "Réussit avec éclat le plus haut concours impérial et entre à l’académie Hanlin." },
         { place: "Guizhou", note: "Commissaire à l’éducation dans le sud-ouest, il écrit des essais avertissant que les hommes deviennent trop nombreux pour la terre." },
         { place: "Ili, Xinjiang", note: "Exilé aux confins de l’ouest pour une lettre critiquant le gouvernement, puis gracié l’année suivante." },
-        { place: "Changzhou, Jiangsu", note: "Meurt chez lui, connu comme poète, géographe et Malthus chinois." },
+        { place: "Changzhou, Jiangsu", note: "Meurt chez lui, connu comme poète et géographe, puis surnommé le «\u00a0Malthus chinois\u00a0», bien qu’il ait écrit avant Malthus." },
       ],
     },
   },

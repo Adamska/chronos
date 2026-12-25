@@ -15,9 +15,9 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "Les mines de sel de Taghaza",
     place: "Taghaza, Sahara central",
     summary:
-      "En plein désert, à Taghaza, des ouvriers taillaient dans le sol des plaques de sel gemme et les chargeaient sur des chameaux, deux plaques par bête. Ibn Battuta y passa en 1352 et trouva un village sinistre, sans un arbre, où même les maisons étaient bâties en sel.",
+      "En plein désert, à Taghaza, des travailleurs asservis taillaient dans le sol des plaques de sel gemme et les chargeaient sur des chameaux, deux plaques par bête. Ibn Battuta y passa en 1352 et trouva un village sinistre, sans un arbre, où même les maisons étaient bâties en sel.",
     context:
-      "Au Sahel, le sel était vital pour supporter la chaleur, et la savane n’en produisait presque pas\u00a0: sur les marchés du Niger, il se vendait plusieurs fois son prix du désert. Les ouvriers de Taghaza dépendaient des caravanes pour la moindre nourriture, apportée de Sijilmassa ou du sud.",
+      "Au Sahel, le sel était vital pour supporter la chaleur, et la savane n’en produisait presque pas\u00a0: sur les marchés du Niger, il se vendait plusieurs fois son prix du désert. Selon Ibn Battuta, seuls y vivaient les esclaves des Massoufa, qui dépendaient des caravanes pour la moindre nourriture, apportée de Sijilmassa ou du sud.",
     whyHere:
       "Taghaza repose sur le fond d’un ancien lac asséché, où d’épaisses couches de sel gemme affleurent sous la surface. Le site se trouvait à peu près à mi-chemin entre Sijilmassa et la boucle du Niger\u00a0: le sel pouvait être chargé sur la route même que suivaient déjà les caravanes de l’or.",
     schematic: {

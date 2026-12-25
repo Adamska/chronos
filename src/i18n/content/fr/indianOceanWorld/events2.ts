@@ -37,7 +37,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Au début du XIVe siècle, Kilwa contrôlait l’exportation de l’or de Sofala, extrait sur le plateau du Zimbabwe. Ibn Battuta s’y rendit vers 1331, alors que le sultan al-Hasan ibn Sulaiman faisait bâtir le grand palais de Husuni Kubwa et agrandir en pierre de corail la Grande Mosquée.",
     context:
-      "Les villes swahilies étaient musulmanes, africaines et cosmopolites, et parlaient une langue bantoue riche en mots arabes. Kilwa frappait sa propre monnaie de cuivre et commerçait avec l’Arabie, la Perse et l’Inde ; de la porcelaine chinoise était enchâssée dans les murs de ses mosquées et de ses tombeaux.",
+      "Les villes swahilies étaient musulmanes, africaines et cosmopolites, et parlaient une langue bantoue riche en mots arabes. Kilwa frappait sa propre monnaie de cuivre et commerçait avec l’Arabie, la Perse et l’Inde ; de la porcelaine chinoise était enchâssée dans les murs de ses mosquées et de ses tombeaux. Des captifs du continent, réduits en esclavage, étaient aussi embarqués vers le nord.",
     whyHere:
       "Les navires d’Arabie et de l’Inde arrivaient avec la mousson du nord-est et devaient repartir avec la mousson du sud-ouest quelques mois plus tard. Kilwa se trouvait près de la limite sud de ce circuit ; Sofala était trop au sud pour qu’on puisse l’atteindre et en revenir en une saison, si bien que son or venait à Kilwa.",
     schematic: {
@@ -81,7 +81,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Entre 1405 et 1433, l’amiral eunuque Zheng He conduisit sept expéditions de la flotte Ming, qui atteignirent Calicut, Ormuz, Aden et la côte swahilie. Une stèle datée de 1409, découverte à Galle, honore le Bouddha, un dieu hindou et Allah, en chinois, en tamoul et en persan.",
     context:
-      "L’empereur Yongle envoya ces flottes pour afficher la puissance Ming et attirer les souverains lointains dans le système tributaire. Après 1433, la cour mit fin aux expéditions, et la navigation chinoise dans l’océan Indien retourna aux mains des particuliers.",
+      "L’empereur Yongle envoya ces flottes pour afficher la puissance Ming et attirer les souverains lointains dans le système tributaire. Elles embarquaient des milliers de soldats : en 1407, elles écrasèrent un chef chinois à Palembang et, en 1411, emmenèrent captif un souverain de Ceylan, Alagakkonara. Après 1433, la cour mit fin aux expéditions, et la navigation chinoise dans l’océan Indien retourna aux mains des particuliers.",
     whyHere:
       "Galle se trouve près de la pointe méridionale du Sri Lanka, que tout navire allant du golfe du Bengale à la mer d’Arabie devait contourner. Les flottes se rassemblaient l’hiver au large du Fujian, descendaient vers le sud avec la mousson du nord-est et rentraient avec la mousson du sud-ouest.",
     schematic: {
@@ -119,7 +119,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Après avoir doublé le cap de Bonne-Espérance, Vasco de Gama embarqua un pilote à Malindi et traversa la mer d’Arabie en 23 jours avec la mousson du sud-ouest, jetant l’ancre près de Calicut le 20 mai 1498. Les pourparlers avec le Zamorin tournèrent mal, et il repartit en août avec une cargaison d’épices symbolique.",
     context:
-      "Les Portugais arrivaient en étrangers dans un monde marchand qui avait ses propres règles, avec des marchandises dont personne ne voulait à Calicut. En quelques années, ils revinrent avec des navires de guerre pour imposer des sauf-conduits et s’emparer de ports, mettant fin à la mer ouverte qui avait duré des siècles.",
+      "Les Portugais arrivaient en étrangers dans un monde marchand qui avait ses propres règles, avec des marchandises dont personne ne voulait à Calicut. En quelques années, ils revinrent avec des navires de guerre pour imposer des sauf-conduits et s’emparer de ports. La guerre navale n’était pas inconnue ici, mais prétendre soumettre toute la navigation à licence l’était.",
     whyHere:
       "Calicut était le premier port du poivre du Malabar et l’atterrage des navires venus d’Afrique orientale. Gama prit le chemin du retour avant que la mousson du nord-est ne soit établie : la traversée dura près de trois mois et coûta une trentaine d’hommes, emportés par le scorbut.",
   },

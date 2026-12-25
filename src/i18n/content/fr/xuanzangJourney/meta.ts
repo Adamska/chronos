@@ -4,7 +4,7 @@ export const meta: CampaignMetaTranslation = {
   title: "Le pèlerinage de Xuanzang en Inde",
   subtitle: "Seize ans et seize mille kilomètres en quête des véritables Écritures",
   summary:
-    "En 629, le moine Xuanzang quitta en secret la Chine des Tang, au mépris d’une interdiction impériale de voyager, résolu à trouver des textes bouddhiques fiables à leur source, en Inde. Il franchit le Gobi, le Tian Shan et l’Hindou Kouch, étudia des années durant à Nalanda et revint en 645 avec 657 textes et un récit de voyage qui guide encore les archéologues.",
+    "En 629, ou 627 selon une autre lecture des sources, le moine Xuanzang quitta en secret la Chine des Tang, au mépris d’une interdiction impériale de voyager, résolu à trouver des textes bouddhiques fiables à leur source, en Inde. Il franchit le Gobi, le Tian Shan et l’Hindou Kouch, étudia des années durant à Nalanda et revint en 645 avec 657 textes et un récit de voyage qui guide encore les archéologues.",
   keywords: [
     "xuanzang",
     "hiuen-tsang",

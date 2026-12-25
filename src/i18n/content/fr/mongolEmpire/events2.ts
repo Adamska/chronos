@@ -99,7 +99,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "L’ambassade de Rabban Bar Sauma en Europe",
     place: "Rome",
     summary:
-      "En 1287, l’ilkhan Arghoun envoya Rabban Bar Sauma, moine ouïghour de l’Église de l’Orient né près de Khanbaliq, rechercher une alliance occidentale contre les Mamelouks. Il visita Constantinople, Rome, Paris et la Gascogne, rencontra Philippe IV de France et Édouard Ier d’Angleterre, et revint en 1288 avec des lettres du pape Nicolas IV, mais sans armée.",
+      "En 1287, l’ilkhan Arghoun envoya Rabban Bar Sauma, moine turc, ouïghour ou öngüt, de l’Église de l’Orient né près de Khanbaliq, rechercher une alliance occidentale contre les Mamelouks. Il visita Constantinople, Rome, Paris et la Gascogne, rencontra Philippe IV de France et Édouard Ier d’Angleterre, et revint en 1288 avec des lettres du pape Nicolas IV, mais sans armée.",
     context:
       "Bar Sauma avait quitté la Chine dans les années 1270 pour un pèlerinage à Jérusalem avec son disciple Markos, devenu patriarche de l’Église de l’Orient. Son récit, conservé en syriaque, offre un rare regard oriental sur l’Europe latine, rédigé à l’époque même où le livre de Marco Polo décrivait l’Asie aux Européens.",
     whyHere:

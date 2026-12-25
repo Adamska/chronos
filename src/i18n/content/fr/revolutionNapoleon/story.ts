@@ -5,6 +5,7 @@ export const story: StoryTranslation = {
   figures,
   steps: {
     "napo-step-versailles": {
+      act: "La chute de l’ordre ancien",
       title: "Un royaume sans le sou",
       narration:
         "En 1789, la France est le royaume le plus peuplé d’Europe, et elle est ruinée. Pour lever de nouveaux impôts, Louis XVI convoque à Versailles les états généraux, réunis pour la première fois depuis 175 ans. En juin, les députés du tiers état déclarent qu’ils sont, à eux seuls, la nation, et jurent de ne pas se séparer sans constitution.",
@@ -17,12 +18,13 @@ export const story: StoryTranslation = {
     "napo-step-saint-domingue": {
       title: "Révolte dans les plaines sucrières",
       narration:
-        "De l’autre côté de l’Atlantique, Saint-Domingue remplit de sucre et de café les navires de Bordeaux et de Nantes, une richesse produite par un demi-million d’esclaves africains. En août 1791, ils se soulèvent et embrasent la plaine du Nord. Leur lutte contraint Paris à abolir l’esclavage en 1794, et un ancien cocher, Toussaint Louverture, en prend la tête.",
+        "De l’autre côté de l’Atlantique, Saint-Domingue remplit de sucre et de café les navires de Bordeaux et de Nantes, une richesse produite par près d’un demi-million d’esclaves, la plupart nés en Afrique. En août 1791, ils se soulèvent et embrasent la plaine du Nord. Leur lutte contraint Paris à abolir l’esclavage en 1794, et un ancien cocher, Toussaint Louverture, en prend la tête.",
     },
     "napo-step-valmy": {
+      act: "La République en guerre",
       title: "Un roi rattrapé, une République née",
       narration:
-        "En juin 1791, la famille royale s’enfuit vers l’est sous un déguisement, mais elle est reconnue et arrêtée à Varennes. Un an plus tard, l’Autriche et la Prusse envahissent la France pour rendre au roi son pouvoir. Sur les hauteurs de Valmy, les artilleurs français les tiennent en respect, et dès le lendemain la France abolit la monarchie.",
+        "En juin 1791, la famille royale s’enfuit vers l’est sous un déguisement, mais elle est reconnue et arrêtée à Varennes. En avril 1792, la France déclare la guerre à l’Autriche, et l’été venu Prussiens et Autrichiens l’envahissent pour rendre au roi son pouvoir. Sur les hauteurs de Valmy, les artilleurs français les tiennent en respect, et dès le lendemain la France abolit la monarchie.",
     },
     "napo-step-terror": {
       title: "Le couperet tombe",
@@ -40,6 +42,7 @@ export const story: StoryTranslation = {
         "En 1798, Bonaparte part pour l’Égypte menacer la route britannique des Indes et bat les Mamelouks en vue des pyramides, avant d’apprendre que Nelson a détruit sa flotte à Aboukir. Bloqué, il regagne la France en 1799 et s’empare du pouvoir par le coup d’État du 18 Brumaire. Quelques mois plus tard, il franchit les Alpes et l’emporte à Marengo.",
     },
     "napo-step-atlantic": {
+      act: "Maître de la France",
       title: "Un empire perdu aux Amériques",
       narration:
         "Devenu Premier consul, Bonaparte envoie une armée rétablir l’autorité française à Saint-Domingue. Toussaint est capturé par ruse et déporté, mais la fièvre jaune et une résistance acharnée anéantissent l’expédition, et le 1er janvier 1804 Haïti proclame son indépendance. Sans l’île, la Louisiane ne sert plus à grand-chose : Bonaparte la vend aux États-Unis.",
@@ -55,6 +58,7 @@ export const story: StoryTranslation = {
         "Le rêve napoléonien d’envahir l’Angleterre sombre à Trafalgar, où la flotte de Nelson écrase les marines française et espagnole au large de l’Andalousie. Mais l’armée a déjà marché de la Manche au Danube. À Austerlitz, le 2 décembre, Napoléon attire Russes et Autrichiens hors d’un plateau et les brise en une seule journée.",
     },
     "napo-step-tilsit": {
+      act: "L’Empire démesuré",
       title: "Maîtres du continent",
       narration:
         "La Prusse s’effondre en un seul jour de bataille, à Iéna et Auerstaedt, en 1806, et depuis Berlin Napoléon ferme les ports d’Europe aux marchandises anglaises. En 1807, sur un radeau au milieu du Niémen, le tsar Alexandre et lui se partagent le continent. De nouveaux États apparaissent sur la carte, mais les contrebandiers font toujours entrer sucre et cotonnades britanniques.",
@@ -70,6 +74,7 @@ export const story: StoryTranslation = {
         "Quand la Russie rompt avec le blocus, Napoléon l’envahit avec la plus grande armée que l’Europe ait jamais vue. Koutouzov l’affronte à Borodino, puis abandonne Moscou, qui brûle, tandis que le tsar refuse de traiter. La retraite dans la neige, la faim et les raids cosaques, puis le passage désespéré de la Bérézina, anéantissent la Grande Armée.",
     },
     "napo-step-leipzig": {
+      act: "L’Europe riposte",
       title: "La bataille des Nations",
       narration:
         "En 1813, la Prusse et l’Autriche rejoignent la Russie et la Suède contre la France. Autour de Leipzig, un demi-million de soldats s’affrontent pendant quatre jours, et les alliés allemands de Napoléon l’abandonnent. Au printemps suivant, les coalisés entrent dans Paris ; l’empereur abdique et reçoit la minuscule île d’Elbe.",

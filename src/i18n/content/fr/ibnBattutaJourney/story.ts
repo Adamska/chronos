@@ -2,10 +2,10 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 
 export const story: StoryTranslation = {
   steps: {
-    "battuta-step-setting-out": {
+    "battuta-step-setting-out": { act: "Un pèlerin de Tanger",
       title: "Un pèlerin quitte Tanger",
       narration:
-        "En juin 1325, un juriste de vingt et un ans quitte Tanger, à l’extrême ouest du monde islamique, pour La Mecque. Il part seul, raconte-t-il, en pleurant de laisser ses parents. Ibn Battuta ne reverra pas le Maroc avant vingt-quatre ans, et entre-temps il aura parcouru la plus grande partie du monde connu.",
+        "En juin 1325, un juriste de vingt et un ans quitte Tanger, à l’extrême ouest du monde islamique, pour La Mecque. Il part seul, raconte-t-il, en pleurant de laisser ses parents. Ibn Battuta ne reverra pas le Maroc avant vingt-quatre ans, et entre-temps il aura parcouru une bonne part de l’Afrique et de l’Asie, et touché l’Europe.",
     },
     "battuta-step-cairo": {
       title: "La mère des cités",
@@ -22,7 +22,7 @@ export const story: StoryTranslation = {
       narration:
         "À l’automne 1326, il accomplit le pèlerinage à La Mecque, dans sa vallée aride du Hedjaz. Il pourrait rentrer chez lui avec honneur. Il décide au contraire de continuer, en se fixant pour règle de ne jamais reprendre deux fois la même route. Les années suivantes, il parcourt l’Irak et la Perse et séjourne longuement dans la ville sainte pour étudier.",
     },
-    "battuta-step-kilwa": {
+    "battuta-step-kilwa": { act: "Toujours plus loin",
       title: "Le long de la côte swahilie",
       narration:
         "D’Aden, il descend vers le sud avec la mousson, passe Mogadiscio et Mombasa, et atteint Kilwa, près de la limite que les navires pouvaient atteindre en revenant la même année. Ses mosquées et ses palais de pierre s’enrichissent de l’or remonté le long de la côte depuis Sofala. Il voit en Kilwa l’une des villes les plus belles et les mieux bâties du monde.",
@@ -32,7 +32,7 @@ export const story: StoryTranslation = {
       narration:
         "Il traverse ensuite l’Anatolie jusqu’à la steppe de la Horde d’or. Là, dit-il, il accompagne une princesse byzantine épouse du khan Ouzbek qui rentre à Constantinople, et rencontre son père l’empereur. Les historiens peinent à faire entrer cette visite dans sa chronologie, rappel que la Rihla fut écrite de mémoire, bien des années plus tard.",
     },
-    "battuta-step-delhi": {
+    "battuta-step-delhi": { act: "Juge en Inde",
       title: "Le cadi du sultan",
       narration:
         "Par l’Hindou Kouch, il descend en Inde, attiré par la générosité légendaire de Muhammad bin Tughluq, sultan de Delhi. Le sultan le nomme cadi avec un salaire énorme. Pendant environ huit ans, Ibn Battuta vit dans le luxe et la peur, à une cour où le souverain distribue les présents et ordonne les exécutions avec la même facilité.",
@@ -47,7 +47,7 @@ export const story: StoryTranslation = {
       narration:
         "N’osant pas reparaître les mains vides devant le sultan, il fait voile vers les Maldives, chapelet d’atolls coralliens posé sur les routes maritimes entre l’Arabie et l’Asie du Sud-Est, dont les cauris servent de monnaie jusqu’au Bengale et en Afrique de l’Ouest. Il s’allie par mariage à la famille régnante et devient grand cadi, mais ses jugements sévères lui valent des ennemis et il repart bientôt.",
     },
-    "battuta-step-zaitun": {
+    "battuta-step-zaitun": { act: "L’Orient, puis le retour",
       title: "Le port de Zaitun",
       narration:
         "Par Ceylan, le Bengale et Sumatra, il atteint enfin la Chine. À Zaitun, l’actuelle Quanzhou, il découvre l’un des plus grands ports du monde, son estuaire encombré de grandes jonques, et un quartier musulman avec son cadi et ses marchands. Son récit de la Chine du Nord est maigre et confus, et l’on débat encore de la distance qu’il parcourut vraiment.",
@@ -62,10 +62,10 @@ export const story: StoryTranslation = {
       narration:
         "En novembre 1349, il atteint Fès, la capitale mérinide nichée dans sa vallée fertile au pied du Moyen Atlas, et entre au service du jeune sultan Abu Inan. Après une brève visite à Grenade, dernier royaume musulman d’al-Andalus, il se lance dans un ultime grand voyage\u00a0: vers le sud, à travers le Sahara.",
     },
-    "battuta-step-taghaza": {
+    "battuta-step-taghaza": { act: "Par-delà le Sahara",
       title: "Une ville bâtie de sel",
       narration:
-        "De Sijilmassa, il rejoint une caravane qui s’enfonce dans le désert. Après des semaines de sable, il atteint Taghaza, sinistre camp minier en terre sans eau, où les maisons et la mosquée sont bâties de dalles de sel gemme couvertes de peaux de chameau. Ce sel, rare au sud du Sahara, s’échange contre l’or de l’Afrique de l’Ouest.",
+        "De Sijilmassa, il rejoint une caravane qui s’enfonce dans le désert. Après des semaines de sable, il atteint Taghaza, sinistre camp en terre sans eau où des esclaves extraient le sel, et où les maisons et la mosquée sont bâties de dalles de sel gemme couvertes de peaux de chameau. Ce sel, rare au sud du Sahara, s’échange contre l’or de l’Afrique de l’Ouest.",
     },
     "battuta-step-mali": {
       title: "La cour de Mansa Souleymane",
@@ -75,7 +75,7 @@ export const story: StoryTranslation = {
     "battuta-step-rihla": {
       title: "Un voyage mis en mots",
       narration:
-        "Rappelé par le sultan, il retraverse le Sahara et rentre à Fès en 1354. Abu Inan fait recueillir ses souvenirs par le jeune lettré Ibn Juzayy, qui achève la Rihla en 1355. Elle décrit quelque 120 000 kilomètres de voyage, plus qu’aucun autre voyageur connu avant l’ère de la vapeur.",
+        "Rappelé par le sultan, il retraverse le Sahara et rentre à Fès en 1354. Abu Inan fait recueillir ses souvenirs par le jeune lettré Ibn Juzayy, qui achève la Rihla en 1355. Les voyages qu’elle décrit approchent 120 000 kilomètres selon les estimations modernes, mais certains passages empruntent à des auteurs antérieurs comme Ibn Jubayr, et quelques étapes sont mises en doute.",
     },
   },
   figures: {

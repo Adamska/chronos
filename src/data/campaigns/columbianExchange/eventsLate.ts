@@ -30,11 +30,11 @@ export const lateEvents: readonly HistoricalEvent[] = [
     significance: 3,
     wikipediaSlug: "History_of_chocolate",
     summary:
-      "Q'eqchi' Maya nobles brought by Dominican friars introduced cacao drinks to the Spanish court in 1544, and the first recorded commercial shipment of cacao reached Spain in 1585. Sweetened with sugar and spiced, chocolate became the fashionable drink of Madrid's elite.",
+      "Q'eqchi' Maya nobles brought by Dominican friars are said to have introduced cacao drinks to the Spanish court in 1544, and the first recorded commercial shipment of cacao reached Spain in 1585. Sweetened with sugar and spiced, chocolate became the fashionable drink of Madrid's elite.",
     context:
       "Spaniards first valued chocolate as medicine, and Philip II's physician Francisco Hernández catalogued its supposed powers. Antonio Colmenero de Ledesma published a treatise on chocolate in Madrid in 1631, and the drink spread to Italy, France and England.",
     whyHere:
-      "Cacao trees grow only in hot, humid lowlands near the equator, such as Soconusco and Tabasco, so Spain could never grow its own. Every cup depended on the fleets from Veracruz, giving Castile a long monopoly on the trade.",
+      "Cacao trees grow only in hot, humid tropical lowlands such as Soconusco and Tabasco, so Spain could never grow its own. Every cup depended on the fleets from Veracruz, giving Castile a long monopoly on the trade.",
     keyFigures: ["Francisco Hernández de Toledo", "Philip II of Spain"],
   },
   {
@@ -98,7 +98,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
   {
     id: "cx-ottoman-tobacco-ban",
     title: "Murad IV Bans Tobacco",
-    year: 1632,
+    year: 1633,
     place: "Istanbul, Ottoman Empire",
     coordinates: [28.98, 41.01],
     layer: "conflict",
@@ -160,7 +160,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     summary:
       "A seven-week Great Frost in the winter of 1739–40 destroyed stored potatoes and grain, and the famine that followed killed between 13 and 20 percent of Ireland's 2.4 million people. Yet the potato kept spreading, and Ireland's population roughly doubled by the end of the century.",
     context:
-      "Landless labourers rented tiny plots where an acre of potatoes and a cow could feed a family. This dependence on a single crop set the stage for the catastrophe of the 1840s.",
+      "Landless labourers rented tiny plots where an acre of potatoes and a cow could feed a family. This dependence on a single crop was one of the causes of the catastrophe of the 1840s.",
     whyHere:
       "Ireland's cool, wet Atlantic climate ripened grain poorly but suited the potato, which grew on bog edges and hillsides in raised ridges. The same mild climate left farmers unprepared for the rare Arctic freeze of 1740.",
     keyFigures: ["Adam Smith", "Hugh Boulter"],

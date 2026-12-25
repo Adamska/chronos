@@ -2,10 +2,10 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 
 export const story: StoryTranslation = {
   steps: {
-    "io-step-winds": {
+    "io-step-winds": { act: "Portés par la mousson",
       title: "Un vent qui change de camp",
       narration:
-        "Chaque été, la mousson du sud-ouest souffle à travers l’océan Indien vers l’Inde\u00a0; chaque hiver, la mousson du nord-est souffle en sens inverse. Les sources grecques attribuent à un pilote nommé Hippalos l’audace d’avoir quitté les côtes pour traverser la mer d’Arabie d’une traite, porté par le vent d’été. Avec un vent fiable à l’aller et un autre au retour, l’océan devient une grande route.",
+        "Chaque été, la mousson du sud-ouest souffle à travers l’océan Indien vers l’Inde\u00a0; chaque hiver, la mousson du nord-est souffle en sens inverse. Marins arabes et indiens connaissent ce rythme bien avant que les sources grecques n’attribuent à un pilote nommé Hippalos la traversée directe de la mer d’Arabie, porté par le vent d’été. Avec un vent fiable à l’aller et un autre au retour, l’océan devient une grande route.",
     },
     "io-step-periplus": {
       title: "Le guide d’un marchand",
@@ -27,7 +27,7 @@ export const story: StoryTranslation = {
       narration:
         "Les navires transportent des idées autant que des marchandises. Frumence, un jeune Syrien de Tyr, est capturé lors d’une escale de son navire dans un port de la mer Rouge, en route vers l’Inde. Il s’élève à la cour d’Aksoum et, vers les années 330, le roi Ezana se fait chrétien sous son influence. Les monnaies aksoumites comptent bientôt parmi les premières au monde à porter la croix.",
     },
-    "io-step-srivijaya": {
+    "io-step-srivijaya": { act: "Les maîtres des détroits",
       title: "Les maîtres des détroits",
       narration:
         "Entre l’Inde et la Chine, tout navire doit franchir les étroits passages autour de Sumatra et y attendre que la mousson tourne. En 682, rapporte une inscription, le souverain de Palembang mène une armée de vingt mille hommes dans une expédition sacrée. Son royaume, Srivijaya, contrôle bientôt les détroits de Malacca et de la Sonde, et s’enrichit en taxant le trafic.",
@@ -47,7 +47,7 @@ export const story: StoryTranslation = {
       narration:
         "La maîtrise des détroits enrichit Srivijaya et attise les convoitises. En 1025, l’empereur tamoul Rajendra Ier lance une flotte depuis la côte de Coromandel à travers le golfe du Bengale. Elle met à sac Kadaram et d’autres ports de Srivijaya et capture leur roi. Une inscription de temple à Thanjavur énumère fièrement plus d’une douzaine de places prises, des îles Nicobar à Sumatra.",
     },
-    "io-step-geniza": {
+    "io-step-geniza": { act: "Marchands des trois rivages",
       title: "Lettres de Mangalore",
       narration:
         "L’océan est aussi un monde de simples négociants. Abraham Ben Yiju, marchand juif venu de Tunisie, vit quelque dix-sept ans à Mangalore, où il expédie du poivre et dirige un atelier de bronze. Ses lettres à ses associés d’Aden et du Caire ont survécu par hasard, dans la réserve d’une synagogue du Vieux-Caire, la Geniza.",
@@ -62,7 +62,7 @@ export const story: StoryTranslation = {
       narration:
         "Kilwa se trouve à la limite sud de la mousson, le port le plus lointain que la plupart des navires d’Arabie peuvent atteindre en revenant avec la mousson suivante. Elle contrôle l’or de Sofala, extrait sur le plateau zimbabwéen. En 1331, Ibn Battuta y trouve le sultan occupé à bâtir un immense palais de corail\u00a0; dix ans plus tard, il est juge aux Maldives, îles qui exportent les cauris servant de monnaie.",
     },
-    "io-step-malacca": {
+    "io-step-malacca": { act: "Malacca et les Ming",
       title: "Un port sur le détroit",
       narration:
         "Vers 1400, Parameswara, prince de Palembang chassé de Singapour, fonde un port à Malacca, sur le passage le plus étroit du détroit. Protégée par la Chine des Ming contre le Siam, la ville devient en quelques décennies le plus grand marché d’Asie du Sud-Est, où se croisent navires du Gujarat, de Java et de Chine. Ses souverains embrassent l’islam, qui se répand avec son commerce.",
@@ -70,9 +70,9 @@ export const story: StoryTranslation = {
     "io-step-treasure-fleets": {
       title: "Les flottes du Trésor",
       narration:
-        "En 1405, l’une des plus grandes flottes que le monde ait jamais vues quitte l’embouchure du Yangzi. Menées par l’amiral eunuque Zheng He, un musulman du Yunnan, ses grandes jonques descendent avec la mousson d’hiver jusqu’à Malacca, Ceylan et Calicut. En sept voyages, elles atteignent Ormuz, Aden et la côte swahilie, rapportant tributs et curiosités, dont une girafe.",
+        "En 1405, l’une des plus grandes flottes que le monde ait jamais vues quitte l’embouchure du Yangzi. Menées par l’amiral eunuque Zheng He, un musulman du Yunnan, ses grandes jonques descendent avec la mousson d’hiver jusqu’à Malacca, Ceylan et Calicut. En sept voyages, elles atteignent Ormuz, Aden et la côte swahilie, rapportant des tributs et une girafe, et usant de la force quand on leur résiste.",
     },
-    "io-step-calicut": {
+    "io-step-calicut": { act: "Des canons au Malabar",
       title: "Calicut et le livre du pilote",
       narration:
         "Après 1433, les flottes chinoises ne reviennent plus, et l’océan retourne à ses marchands. À Calicut, un envoyé persan voit des négociants de tous les rivages commercer en sécurité sous la protection du Zamorin hindou. Vers 1490, le pilote Ahmad ibn Majid, de Julfar, achève un grand manuel des étoiles, des saisons et des routes, le savoir accumulé en quinze siècles de navigation de mousson.",
@@ -80,7 +80,7 @@ export const story: StoryTranslation = {
     "io-step-da-gama": {
       title: "Des étrangers à Calicut",
       narration:
-        "En 1498, trois navires portugais qui ont contourné l’Afrique prennent un pilote à Malindi et traversent la mer d’Arabie en 23 jours, portés par la mousson d’été. Vasco de Gama mouille devant Calicut en mai. Les pourparlers avec le Zamorin tournent mal, mais d’autres flottes suivront, armées de canons. Un océan partagé par tant de peuples depuis quinze siècles va devenir un champ de bataille.",
+        "En 1498, trois navires portugais qui ont contourné l’Afrique prennent un pilote à Malindi et traversent la mer d’Arabie en 23 jours, portés par la mousson d’été. Vasco de Gama mouille devant Calicut en mai. Les pourparlers avec le Zamorin tournent mal, mais d’autres flottes suivront, armées de canons. L’océan a déjà connu la guerre, mais jamais une puissance qui prétende soumettre chaque navire à sa licence.",
     },
   },
   figures: {

@@ -169,7 +169,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     keyFigures: ["An Lushan", "Emperor Xuanzong of Tang", "Yang Guifei", "Guo Ziyi"],
     primarySource: {
       excerpt: "The state is shattered, mountains and rivers remain.",
-      attribution: "Du Fu, \"Spring View\", written in occupied Chang'an, 757",
+      attribution: "Du Fu, \"Spring View\", written in occupied Chang'an, 757, literal translation of the opening line",
     },
     schematic: {
       kind: "causal",

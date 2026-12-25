@@ -58,7 +58,7 @@ export const figures: readonly KeyFigure[] = [
     wikipediaSlug: "Kublai_Khan",
     places: [
       { year: 1215, place: "Mongolian steppe", coordinates: [109.0, 48.0], note: "Born a son of Tolui and Sorghaghtani Beki, a Christian princess who taught him to value Chinese advisers." },
-      { year: 1256, place: "Shangdu, Inner Mongolia", coordinates: [116.18, 42.36], note: "Built a summer capital on the grassland north of the Great Wall, the Xanadu of later legend." },
+      { year: 1256, place: "Shangdu, Inner Mongolia", coordinates: [116.18, 42.36], note: "Built a summer capital on the grassland north of Dadu, the Xanadu of later legend." },
       { year: 1260, place: "Shangdu, Inner Mongolia", coordinates: [116.18, 42.36], note: "Proclaimed Great Khan by his supporters, while a rival assembly chose his brother Ariq Böke." },
       { year: 1271, place: "Dadu (Beijing)", coordinates: [116.39, 39.91], note: "Adopted the dynastic name Great Yuan and ruled from his new walled city of Dadu." },
       { year: 1275, place: "Shangdu, Inner Mongolia", coordinates: [116.18, 42.36], note: "Received the young Venetian Marco Polo, according to Polo's own account." },

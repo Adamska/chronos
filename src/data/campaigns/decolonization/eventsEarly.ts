@@ -10,7 +10,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     layer: "science",
     significance: 4,
     wikipediaSlug: "Charter_of_the_United_Nations",
-    summary: "Fifty nations signed the Charter of the United Nations in June 1945. It proclaimed the self-determination of peoples and made colonial powers report to the new body on the territories they ran, though it stopped short of promising them independence.",
+    summary: "Fifty nations signed the Charter of the United Nations in June 1945. It affirmed the principle of self-determination of peoples and made colonial powers report to the new body on the territories they ran, though it stopped short of promising them independence.",
     context: "Britain, France, the Netherlands, Belgium and Portugal still ruled some 750 million people across Africa, Asia, the Caribbean and the Pacific. Hundreds of thousands of colonial soldiers had fought for the Allies in a war waged in the name of freedom, and they came home expecting a share of it.",
     whyHere: "The conference met on the Pacific coast of the United States, the rising power that had defeated Japan and had little sympathy for European empires. Moving the world's diplomacy from Geneva to America marked the shift away from a Europe ruined by war.",
     keyFigures: ["Jan Smuts", "Edward Stettinius Jr."],

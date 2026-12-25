@@ -67,7 +67,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     context:
       "The Russian armies fell back, avoiding battle and stripping the land, until Kutuzov made a stand at Borodino, about 120 kilometres west of Moscow. Alexander I refused to negotiate even after the city fell. Hunger, cold, typhus and Cossack raids destroyed the Grande Armée, and only a fraction of the men who had entered Russia recrossed the Niemen in December.",
     whyHere:
-      "Borodino lay on the Smolensk road, the main route to Moscow, where streams and low hills gave Kutuzov a defensive line across the invader's path. The sheer distance, some 900 kilometres of poor roads from the Niemen to Moscow, made it impossible to feed such a host, and the early winter turned the retreat into a disaster.",
+      "Borodino lay on the Smolensk road, the main route to Moscow, where streams and low hills gave Kutuzov a defensive line across the invader's path. The sheer distance, some 900 kilometres of poor roads from the Niemen to Moscow, made it impossible to feed such a host: heat, hunger and disease had already cost it more than half its strength before the first snow.",
     keyFigures: ["Napoleon Bonaparte", "Mikhail Kutuzov", "Alexander I of Russia", "Michel Ney"],
     schematic: {
       kind: "causal",

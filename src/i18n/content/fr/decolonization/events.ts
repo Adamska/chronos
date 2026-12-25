@@ -5,7 +5,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "La Charte des Nations unies et les empires de 1945",
     place: "San Francisco, États-Unis",
     summary:
-      "Cinquante nations signèrent la Charte des Nations unies en juin 1945. Elle proclamait le droit des peuples à disposer d’eux-mêmes et obligeait les puissances coloniales à rendre compte des territoires qu’elles administraient, sans toutefois leur promettre l’indépendance.",
+      "Cinquante nations signèrent la Charte des Nations unies en juin 1945. Elle affirmait le principe du droit des peuples à disposer d’eux-mêmes et obligeait les puissances coloniales à rendre compte des territoires qu’elles administraient, sans toutefois leur promettre l’indépendance.",
     context:
       "Le Royaume-Uni, la France, les Pays-Bas, la Belgique et le Portugal gouvernaient encore quelque 750 millions de personnes en Afrique, en Asie, aux Caraïbes et dans le Pacifique. Des centaines de milliers de soldats coloniaux avaient combattu pour les Alliés dans une guerre menée au nom de la liberté, et ils rentraient chez eux bien décidés à en avoir leur part.",
     whyHere:

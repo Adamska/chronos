@@ -7,9 +7,9 @@ import { story } from "./story";
 export const indianOceanWorldCampaign: ChronicleCampaign = {
   id: "indian-ocean-world",
   title: "The Indian Ocean World & the Monsoon Trade",
-  subtitle: "Reversing winds that set the calendar of the first great sea-trading system",
+  subtitle: "Reversing winds that set the calendar of one of the oldest ocean trading worlds",
   summary:
-    "Each summer the southwest monsoon blows toward India, and each winter the northeast monsoon blows back. That reversing wind turned the Indian Ocean into the world's first great sea-trading system, fixing sailing seasons, raising ports where ships waited for the wind to turn, and carrying faiths, languages, crops and building styles from East Africa to China, until Portuguese ships arrived at Calicut in 1498.",
+    "Each summer the southwest monsoon blows toward India, and each winter the northeast monsoon blows back. That reversing wind turned the Indian Ocean into one of the oldest long-distance sea-trading systems, fixing sailing seasons, raising ports where ships waited for the wind to turn, and carrying faiths, languages, crops and building styles from East Africa to China, until Portuguese ships arrived at Calicut in 1498.",
   startYear: -100,
   endYear: 1498,
   accent: "#c2906b",
@@ -125,7 +125,7 @@ export const indianOceanWorldCampaign: ChronicleCampaign = {
       id: "io-ch-gama",
       year: 1498,
       title: "Strangers at Calicut",
-      caption: "Portuguese ships cross from Malindi on the monsoon and anchor off Calicut, and the open sea begins to close.",
+      caption: "Portuguese ships cross from Malindi on the monsoon and anchor off Calicut; warships will follow.",
       target: [72, 8],
       altitude: 1.6,
       tilt: 20,

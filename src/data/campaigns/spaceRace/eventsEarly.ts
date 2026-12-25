@@ -127,7 +127,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     summary:
       "North Korea invaded the South in June 1950, and a United Nations force led by the United States fought back. Chinese intervention produced a stalemate, and the 1953 armistice left the line near the 38th parallel.",
     context:
-      "Korea had been split in 1945 along a parallel picked by two American officers as an occupation boundary. The war globalized containment, sent American defense spending soaring and turned the Taiwan Strait into a Cold War frontier.",
+      "Korea had been split in 1945 along a parallel picked by two American officers as an occupation boundary. The war globalized containment, sent American defense spending soaring and turned the Taiwan Strait into a Cold War frontier. It killed some two to three million people, most of them civilians, as American bombing levelled the cities of the North.",
     whyHere:
       "The peninsula is a land bridge between China, Russia and Japan, and the Yalu River marks where Chinese armies could cross from Manchuria. The surprise landing at Incheon exploited a deep tidal harbor close behind the front.",
     keyFigures: ["Kim Il Sung", "Syngman Rhee", "Douglas MacArthur", "Peng Dehuai"],
@@ -165,7 +165,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     summary:
       "A chain of radar stations strung across Arctic Alaska and Canada, roughly along the 69th parallel, became operational in 1957. It was built to detect Soviet bombers approaching North America over the pole.",
     context:
-      "The United States and Canada agreed to build the line in 1954 and constructed it in remote tundra in under three years. It was extended to Greenland and later replaced by the North Warning System.",
+      "The United States and Canada agreed to build the line in 1954 and constructed it in under three years, largely on the lands of Inuit communities whose lives it upended. It was extended to Greenland and later replaced by the North Warning System.",
     whyHere:
       "On a globe, the shortest path from Soviet airfields to American cities runs over the Arctic Ocean, not across the Atlantic. A fence of radars along the Arctic coast gave warning far north of the populated south, while sea ice and short summers made building it a feat of logistics.",
     keyFigures: ["Dwight D. Eisenhower", "Louis St. Laurent"],

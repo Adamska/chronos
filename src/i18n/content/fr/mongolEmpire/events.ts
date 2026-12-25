@@ -107,7 +107,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     context:
       "On invoque souvent, pour expliquer cette retraite, la nouvelle de la mort d’Ögödei en décembre 1241, bien que Batu ne se soit guère hâté de rentrer pour l’élection. Les historiens soulignent aussi les lourdes pertes mongoles, les châteaux de pierre qui résistèrent et les limites du territoire lui-même.",
     whyHere:
-      "La Grande Plaine hongroise est la poche de steppe la plus occidentale d’Europe, terme naturel de l’autoroute herbeuse, mais elle est trop exiguë pour nourrir longtemps les troupeaux de chevaux d’une armée mongole. L’étude des cernes des arbres suggère qu’un printemps exceptionnellement humide, en 1242, la transforma en grande partie en marécage, réduisant encore pâturages et mobilité.",
+      "La Grande Plaine hongroise est la poche de steppe la plus occidentale d’Europe, terme naturel de l’autoroute herbeuse, et certains historiens doutent qu’elle ait pu nourrir longtemps les troupeaux de chevaux d’une armée mongole. L’étude des cernes des arbres suggère qu’un printemps exceptionnellement humide, en 1242, la transforma en grande partie en marécage, réduisant encore pâturages et mobilité.",
     schematic: {
       steps: [
         "Mohi anéantit l’armée hongroise",

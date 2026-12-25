@@ -1,0 +1,83 @@
+import type { EventTranslation } from "@/i18n/contentTypes";
+
+export const events2: Readonly<Record<string, EventTranslation>> = {
+  "cold-war-indonesia": {
+    title: "Les massacres d’Indonésie",
+    place: "Jakarta, Indonésie",
+    summary: "Après l’échec d’un putsch d’officiers le 1er octobre 1965, l’armée indonésienne accuse le Parti communiste et mène une campagne de tueries à travers les îles. Au moins 500\u00a0000 personnes meurent, en grande partie à Java et à Bali. Le général Suharto prend le pouvoir et le garde trois décennies.",
+    context: "Le parti compte environ trois millions de membres, le plus grand hors de Chine et d’URSS. Parmi les victimes figurent des syndicalistes, des paysans, des enseignants et des Chinois d’Indonésie. Des archives déclassifiées montrent que des responsables américains et britanniques étaient informés et encourageaient l’armée\u00a0; personne n’a été jugé.",
+    whyHere: "L’Indonésie tient les détroits entre l’océan Indien et le Pacifique, et possède pétrole, caoutchouc et étain. À Java, surpeuplée, la terre manque et les querelles sur la réforme agraire divisent déjà les villages\u00a0: les ordres de la capitale y trouvent des voisins prêts à dénoncer leurs voisins.",
+  },
+  "cold-war-prague": {
+    title: "La fin du printemps de Prague",
+    place: "Prague, Tchécoslovaquie",
+    summary: "Dans la nuit du 20 au 21 août 1968, environ 250\u00a0000 soldats d’Union soviétique, de Pologne, de Hongrie et de Bulgarie envahissent la Tchécoslovaquie pour arrêter les réformes d’Alexander Dubček. Les habitants discutent avec les équipages des chars et retournent les panneaux routiers. Au moins 137 civils meurent.",
+    context: "Dubček a levé la censure et parle d’un socialisme à visage humain, tout en restant dans le pacte de Varsovie. Brejnev revendique le droit d’intervenir partout où le socialisme est jugé en danger. La Roumanie refuse de participer, et l’Albanie quitte l’alliance. En 1968, on manifeste aussi à Paris, Mexico et Chicago.",
+    whyHere: "La Tchécoslovaquie s’étire comme un couloir de la frontière soviétique à l’Allemagne de l’Ouest. Moscou craint une brèche dans sa ligne occidentale\u00a0; et comme le pays touche la Pologne, la RDA, la Hongrie et l’Ukraine, les colonnes peuvent atteindre Prague de plusieurs côtés en une nuit.",
+  },
+  "cold-war-nixon": {
+    title: "Nixon à Pékin",
+    place: "Pékin, Chine",
+    summary: "Du 21 au 28 février 1972, Richard Nixon, longtemps farouche anticommuniste, visite la République populaire de Chine et rencontre Mao Zedong. Les deux pays n’ont plus de relations diplomatiques depuis 1949. Trois mois plus tard, Nixon signe à Moscou les premiers accords limitant les armes nucléaires.",
+    context: "La Chine et l’Union soviétique ont rompu sur l’idéologie et la direction du mouvement communiste\u00a0; en 1969, leurs soldats se battent sur une île de l’Oussouri. Mao cherche une protection contre Moscou, Nixon un levier au Viêt Nam. La guerre froide a désormais trois pôles. La question de Taïwan est mise de côté, non résolue.",
+    whyHere: "La Chine partage avec l’Union soviétique une frontière de plus de 4\u00a0000 kilomètres, et Pékin n’est qu’à quelques jours de char des divisions soviétiques de Mongolie. Le Pakistan, ami de la Chine et de l’Amérique, sert de porte dérobée au vol secret d’Henry Kissinger en 1971.",
+  },
+  "cold-war-chile": {
+    title: "Le coup d’État au Chili",
+    place: "Palais de la Moneda, Santiago",
+    summary: "Le 11 septembre 1973, les forces armées chiliennes bombardent le palais présidentiel. Salvador Allende, socialiste élu, prononce un dernier discours à la radio et se tue quand les soldats entrent. Le général Augusto Pinochet gouverne jusqu’en 1990\u00a0; plus de 3\u00a0000 personnes sont tuées ou disparaissent.",
+    context: "Allende a nationalisé le cuivre et redistribué des terres, dans un climat de pénuries, de grèves et de profonde division. En 1970, Nixon a ordonné à la CIA d’essayer de lui barrer la route, puis Washington a coupé les crédits et financé ses adversaires. Les historiens discutent encore de la part américaine dans le putsch lui-même.",
+    whyHere: "Le Chili est une étroite bande entre les Andes et le Pacifique, gouvernée depuis une vallée centrale. Qui tient Santiago et le port de Valparaíso, où la marine se soulève la première, tient le pays. Ses déserts recèlent d’immenses gisements de cuivre, longtemps exploités par des sociétés américaines.",
+  },
+  "cold-war-helsinki": {
+    title: "Les accords d’Helsinki",
+    place: "Helsinki, Finlande",
+    summary: "Le 1er août 1975, les dirigeants de 35 États, dont les États-Unis, le Canada et presque toute l’Europe, signent l’Acte final d’Helsinki. Il reconnaît les frontières de 1945 et engage en retour chaque signataire à respecter les droits de l’homme.",
+    context: "Brejnev croit avoir obtenu la reconnaissance de la carte dessinée par Staline, et ses critiques à l’Ouest le pensent aussi. Mais les journaux de l’Est publient le texte intégral. À Moscou, Prague et Varsovie, des groupes comme la Charte 77 commencent à le rappeler à leurs gouvernements.",
+    whyHere: "La Finlande a une longue frontière avec l’Union soviétique, un traité d’amitié avec Moscou et un parlement démocratique. Restée hors des deux alliances, elle offre avec sa capitale, sur le golfe de Finlande, un lieu acceptable pour toutes les délégations.",
+  },
+  "cold-war-angola": {
+    title: "L’Angola, une guerre importée",
+    place: "Luanda, Angola",
+    summary: "Quand le Portugal s’en va, le 11 novembre 1975, trois mouvements angolais se disputent déjà la capitale. Cuba envoie des soldats et l’Union soviétique des armes au MPLA\u00a0; l’Afrique du Sud envahit le pays, et la CIA arme ses rivaux. Les troupes étrangères sont parties en 1991, mais la guerre dure jusqu’en 2002.",
+    context: "La dictature portugaise est tombée en 1974, et ses dernières colonies d’Afrique deviennent libres en quelques mois. Les estimations des morts pour toute la guerre civile vont de 500\u00a0000 à 800\u00a0000. En 1988, les combats autour de Cuito Cuanavale ouvrent la voie à un accord\u00a0: retrait des Cubains et indépendance de la Namibie.",
+    whyHere: "Luanda s’ouvre sur l’Atlantique Sud\u00a0: navires et avions cubains peuvent l’atteindre directement. L’Angola possède du pétrole en mer et au Cabinda, des diamants au nord-est et une frontière sud avec la Namibie, que l’Afrique du Sud de l’apartheid administre et entend garder.",
+  },
+  "cold-war-afghanistan": {
+    title: "La guerre soviétique en Afghanistan",
+    place: "Kaboul, Afghanistan",
+    summary: "Le 27 décembre 1979, des commandos soviétiques tuent le président afghan Hafizullah Amin et installent un autre communiste à sa place. Quelque 100\u00a0000 soldats soviétiques combattent ensuite les moudjahidines pendant neuf ans. Les derniers repassent le pont-frontière le 15 février 1989.",
+    context: "Un coup d’État communiste a déclenché en 1978 des révoltes dans les campagnes. Les États-Unis, le Pakistan, l’Arabie saoudite et la Chine arment la résistance. On évalue souvent les morts afghans à un ou deux millions, mais les estimations varient, et plus de cinq millions de personnes fuient. Quelque 15\u00a0000 soldats soviétiques meurent, et les Afghans continuent ensuite de se battre entre eux.",
+    whyHere: "La seule bonne route de la frontière soviétique à Kaboul escalade l’Hindou Kouch et passe par le tunnel de Salang, à quelque 3\u00a0400 mètres. Les combattants tendent des embuscades aux convois depuis les pentes, puis franchissent les cols vers le Pakistan, où les attendent armes et refuge.",
+    schematic: { steps: ["Coup d’État communiste en 1978", "Les villages se soulèvent", "Les troupes soviétiques arrivent", "Des armes passent par le Pakistan", "Retrait, puis guerre civile"] },
+  },
+  "cold-war-gdansk": {
+    title: "Solidarność à Gdańsk",
+    place: "Chantier naval Lénine, Gdańsk, Pologne",
+    summary: "En août 1980, les ouvriers du chantier naval de Gdańsk se mettent en grève après le licenciement de la grutière Anna Walentynowicz. Le 31 août, le gouvernement accepte leurs 21 revendications, dont des syndicats libres. Solidarność compte bientôt environ dix millions de membres.",
+    context: "La Pologne est lourdement endettée envers les banques occidentales et vient d’augmenter le prix de la viande. En 1979, la visite du pape polonais Jean-Paul II a montré aux gens combien ils étaient nombreux. Le général Jaruzelski impose l’état de siège en décembre 1981, mais le syndicat survit dans la clandestinité et remporte les élections partiellement libres de juin 1989.",
+    whyHere: "Gdańsk est un port de la Baltique où circulent marins et nouvelles de l’étranger. Son chantier rassemble quelque 16\u00a0000 ouvriers derrière une même porte et garde la mémoire des grévistes abattus en 1970, pour qui la nouvelle grève exige un monument.",
+  },
+  "cold-war-reykjavik": {
+    title: "Deux jours à la maison Höfði",
+    place: "Reykjavik, Islande",
+    summary: "Les 11 et 12 octobre 1986, Ronald Reagan et Mikhaïl Gorbatchev sont près de s’entendre pour supprimer toutes leurs armes nucléaires. Les discussions échouent sur le projet de bouclier spatial de Reagan. Un an plus tard, ils signent un traité interdisant toute une catégorie de missiles.",
+    context: "En 1983, une fausse alerte dans un centre soviétique et un exercice de l’OTAN ont montré combien une guerre pouvait commencer par erreur. La catastrophe de Tchernobyl, en avril 1986, rend le danger concret. Gorbatchev doit réduire les dépenses militaires pour sauver une économie malade.",
+    whyHere: "L’Islande se trouve dans l’Atlantique Nord, à peu près entre Washington et Moscou. Membre de l’OTAN sans armée, elle connaît bien les enjeux\u00a0: le passage qui la sépare de l’Écosse est celui des sous-marins soviétiques vers l’océan.",
+  },
+  "cold-war-wall-falls": {
+    title: "L’ouverture du Mur",
+    place: "Bornholmer Strasse, Berlin",
+    summary: "Au soir du 9 novembre 1989, un porte-parole annonce par erreur que les Allemands de l’Est peuvent franchir la frontière sur-le-champ. La foule afflue et, à la Bornholmer Strasse, l’officier de garde lève la barrière. L’Allemagne est réunifiée en moins d’un an.",
+    context: "Toute l’année, le bloc se desserre. La Pologne vote, la Hongrie ouvre sa frontière avec l’Autriche, et des dizaines de milliers de personnes défilent le lundi à Leipzig. Gorbatchev a fait savoir que les chars soviétiques ne viendraient pas. La Tchécoslovaquie change sans violence\u00a0; en Roumanie, plus de mille personnes meurent.",
+    whyHere: "La Bornholmer Strasse est un pont du nord de la ville, proche des immeubles peuplés de Prenzlauer Berg, d’où l’on gagne le poste de contrôle à pied en quelques minutes. La télévision de Berlin-Ouest, regardée des deux côtés, porte la nouvelle dans tous les salons.",
+    schematic: { steps: ["La Hongrie ouvre sa frontière", "Manifestations du lundi à Leipzig", "Une conférence de presse ambiguë", "La foule aux postes de contrôle", "La barrière se lève"] },
+  },
+  "cold-war-ussr-ends": {
+    title: "La fin de l’Union soviétique",
+    place: "Le Kremlin, Moscou",
+    summary: "Le 8 décembre 1991, les dirigeants de la Russie, de l’Ukraine et de la Biélorussie déclarent que l’Union soviétique n’existe plus. Le 25 décembre, Mikhaïl Gorbatchev démissionne, et le drapeau rouge est amené au Kremlin. Quinze États prennent sa place.",
+    context: "Les réformes ont libéré la parole mais vidé les magasins. Les États baltes réclament l’indépendance perdue en 1940, et les conservateurs qui tentent de prendre le pouvoir en août 1991 reculent devant la foule de Moscou. En décembre, plus de neuf électeurs ukrainiens sur dix choisissent l’indépendance.",
+    whyHere: "L’Union s’étend sur onze fuseaux horaires et plus de cent peuples, tenus ensemble depuis Moscou par un parti, un plan et une armée. Quand le parti lâche prise, les limites tracées à l’intérieur de l’Union pour ses républiques deviennent les frontières de nouveaux pays.",
+  },
+};

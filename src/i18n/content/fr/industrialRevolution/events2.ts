@@ -5,9 +5,9 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "La famine du coton dans le Lancashire",
     place: "Villes cotonnières du Lancashire",
     summary:
-      "La guerre de Sécession tarit l’approvisionnement en coton du Sud, mettant à l’arrêt les filatures du Lancashire et réduisant des centaines de milliers de personnes à l’assistance. Nombre d’ouvriers des filatures n’en soutinrent pas moins publiquement l’Union et l’abolition de l’esclavage.",
+      "La guerre de Sécession tarit l’approvisionnement en coton du Sud, mettant à l’arrêt les filatures du Lancashire et réduisant des centaines de milliers de personnes à l’assistance. L’opinion des villes cotonnières était partagée, mais nombre d’ouvriers soutinrent publiquement l’Union et l’abolition de l’esclavage.",
     context:
-      "Le blocus nordiste et l’embargo décrété par la Confédération elle-même devaient contraindre la Grande-Bretagne à intervenir, mais les entrepôts étaient pleins après la surproduction de 1860, et la Grande-Bretagne resta neutre. Les négociants se tournèrent vers l’Inde et l’Égypte, déclenchant à Bombay un boom spéculatif sur le coton.",
+      "Le blocus nordiste et l’embargo décrété par la Confédération elle-même devaient contraindre la Grande-Bretagne à intervenir, mais les entrepôts étaient pleins après la surproduction de 1860, et la Grande-Bretagne resta neutre. Les négociants se tournèrent vers l’Inde et l’Égypte, déclenchant à Bombay un boom spéculatif sur le coton, dans un pays dont les tisserands avaient perdu des marchés face aux toiles du Lancashire.",
     whyHere:
       "Le Lancashire avait concentré dans un seul comté la filature mondiale du coton, alimentée de manière écrasante par une source unique, de l’autre côté de l’Atlantique. Cette dépendance transforma une guerre outre-océan en famine à Blackburn, Preston et Manchester.",
   },
@@ -25,7 +25,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "L’ouverture du canal de Suez",
     place: "Isthme de Suez, Égypte",
     summary:
-      "Après dix ans de travaux, accomplis en grande partie par des ouvriers égyptiens réquisitionnés, une compagnie à direction française ouvrit un canal à niveau entre la Méditerranée et la mer Rouge. Les navires à destination de l’Inde n’avaient plus à contourner l’Afrique.",
+      "Après dix ans de travaux, accomplis au début surtout par des paysans égyptiens réquisitionnés, une compagnie à direction française ouvrit un canal à niveau entre la Méditerranée et la mer Rouge. Les navires à destination de l’Inde n’avaient plus à contourner l’Afrique.",
     context:
       "Le canal favorisait les navires à vapeur, capables de tenir leur cap malgré les vents contraires de la mer Rouge, et les aida à supplanter la voile sur les routes de l’Orient. La Grande-Bretagne racheta les actions du gouvernement égyptien en 1875 et occupa l’Égypte en 1882 pour sécuriser sa route des Indes.",
     whyHere:
@@ -73,7 +73,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     context:
       "Les colonies dépendaient jusque-là de paquebots-poste qui mettaient des semaines à apporter les nouvelles d’Europe. Des stations relais jalonnaient la ligne, et la ville d’Alice Springs se développa plus tard à côté de l’une d’elles.",
     whyHere:
-      "La ligne suivait l’itinéraire que John McDouall Stuart avait ouvert en 1862, de point d’eau en point d’eau, à travers les monts MacDonnell. Darwin fut choisie parce que la côte nord est la plus proche de Java et des câbles d’Asie.",
+      "La ligne suivait l’itinéraire que John McDouall Stuart avait ouvert en 1862, de point d’eau en point d’eau, à travers les monts MacDonnell et les terres de nombreux peuples aborigènes, dont ses stations accaparèrent les points d’eau. Darwin fut choisie parce que la côte nord est la plus proche de Java et des câbles d’Asie.",
   },
   "ind-tomioka-silk-mill": {
     title: "La filature de soie de Tomioka",
@@ -129,7 +129,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "En août 1914, le SS Ancon effectua le premier transit officiel du canal, reliant l’Atlantique et le Pacifique par des écluses et un lac artificiel. L’ouverture coïncida avec le début de la Première Guerre mondiale en Europe.",
     context:
-      "Une compagnie française dirigée par Ferdinand de Lesseps avait échoué dans les années 1880, vaincue par les maladies et les glissements de terrain. Les États-Unis soutinrent en 1903 la sécession du Panama vis-à-vis de la Colombie, prirent le contrôle d’une zone du canal et construisirent celui-ci sous la direction de George Washington Goethals.",
+      "Une compagnie française dirigée par Ferdinand de Lesseps avait échoué dans les années 1880, vaincue par les maladies et les glissements de terrain. Les États-Unis soutinrent en 1903 la sécession du Panama vis-à-vis de la Colombie, prirent le contrôle d’une zone du canal et construisirent celui-ci avec des dizaines de milliers d’ouvriers, venus surtout des Caraïbes. Plus de 5\u00a0600 travailleurs moururent durant les seules années américaines.",
     whyHere:
       "Le Panama est la terre la plus étroite entre les deux océans. Un barrage sur le Chagres créa le lac Gatún, qui alimente les écluses, et la tranchée de la Culebra entailla le point bas de la ligne de partage des eaux.",
   },

@@ -78,6 +78,10 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     context: "Lancashire's spinning machines had created a voracious demand for raw fibre that India and the Caribbean could not meet. The gin made upland cotton profitable and drove a vast expansion of slavery westward into Alabama, Mississippi and Louisiana.",
     whyHere: "The southern uplands offered a long frost-free growing season and fertile soil, but their green-seed cotton was nearly impossible to clean by hand. Atlantic ports such as Savannah and Charleston, and later New Orleans, shipped bales straight to Liverpool.",
     keyFigures: ["Eli Whitney", "Catharine Littlefield Greene"],
+    primarySource: {
+      excerpt: "A slave never approaches the gin-house with his basket of cotton but with fear.",
+      attribution: "Solomon Northup, Twelve Years a Slave (1853), chapter XII",
+    },
     schematic: {
       kind: "exchange",
       westLabel: "American South",

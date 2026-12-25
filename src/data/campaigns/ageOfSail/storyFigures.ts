@@ -72,7 +72,7 @@ export const figures: readonly KeyFigure[] = [
   {
     id: "sail-fig-magellan",
     name: "Ferdinand Magellan",
-    role: "Portuguese navigator who led the first voyage around the world",
+    role: "Portuguese navigator whose expedition first sailed around the world",
     born: 1480,
     died: 1521,
     wikipediaSlug: "Ferdinand_Magellan",

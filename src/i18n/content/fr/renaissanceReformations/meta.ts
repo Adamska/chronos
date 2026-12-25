@@ -1,0 +1,92 @@
+import type { CampaignMetaTranslation } from "@/i18n/contentTypes";
+
+export const meta: CampaignMetaTranslation = {
+  title: "Renaissance et Réformes",
+  subtitle: "Des ateliers de Florence à la paix de Westphalie",
+  summary:
+    "En Italie, artistes et lettrés reviennent à l’Antiquité, sur le Rhin des imprimeurs tirent les livres par centaines, et à Wittenberg un professeur demande qui a autorité sur les âmes. Suivez la route des images, des textes et des Églises nouvelles, par les fleuves et les cols, et un siècle de guerres avant que l’Europe apprenne, non sans mal, à vivre divisée.",
+  keywords: [
+    "renaissance",
+    "réforme protestante",
+    "florence",
+    "médicis",
+    "brunelleschi",
+    "michel-ange",
+    "gutenberg",
+    "imprimerie",
+    "érasme",
+    "martin luther",
+    "jean calvin",
+    "henri viii",
+    "concile de trente",
+    "contre-réforme",
+    "guerre des paysans",
+    "huguenots",
+    "guerres de religion",
+    "saint-barthélemy",
+    "guerre de trente ans",
+    "westphalie",
+  ],
+  chapters: {
+    "renais-ch-dome": {
+      title: "La coupole de Florence",
+      caption: "Brunelleschi referme une voûte de brique sur un vide que nul ne savait couvrir, et une ville marchande montre ce dont elle est capable.",
+    },
+    "renais-ch-gutenberg": {
+      title: "Lettres de métal",
+      caption: "Dans un atelier au bord du Rhin, les caractères fondus commencent à produire les livres par centaines.",
+    },
+    "renais-ch-theses": {
+      title: "La protestation d’un professeur",
+      caption: "Quatre-vingt-quinze propositions latines, parties d’une petite université saxonne, sont bientôt imprimées dans toute l’Allemagne.",
+    },
+    "renais-ch-supremacy": {
+      title: "Un roi quitte Rome",
+      caption: "Le Parlement fait d’Henri VIII le chef de l’Église anglaise, et les monastères commencent à tomber.",
+    },
+    "renais-ch-trent": {
+      title: "La réponse catholique",
+      caption: "Sur la route du Brenner, des évêques entament dix-huit ans de débats sur la doctrine et la discipline.",
+    },
+    "renais-ch-bartholomew": {
+      title: "Du sang sur la Seine",
+      caption: "Un mariage royal censé apporter la paix s’achève par le meurtre de milliers de huguenots.",
+    },
+    "renais-ch-prague": {
+      title: "La chute par la fenêtre",
+      caption: "Deux gouverneurs tombent au pied du château de Prague, et trente ans de guerre s’ensuivent.",
+    },
+    "renais-ch-westphalia": {
+      title: "Apprendre à vivre divisés",
+      caption: "Dans deux villes neutres, les négociateurs mettent fin à la guerre en acceptant plusieurs Églises dans un même Empire.",
+    },
+  },
+  arcs: {
+    "renais-arc-alps-print": { label: "Les imprimeurs passent les Alpes", cargo: ["caractères de métal", "papier", "bibles"] },
+    "renais-arc-medici": { label: "La route de la banque Médicis vers le nord", cargo: ["lettres de change", "soieries", "alun"] },
+    "renais-arc-crete": { label: "Lettrés et manuscrits grecs vers Venise", cargo: ["manuscrits grecs", "lettrés", "vins doux"] },
+    "renais-arc-marble": { label: "Le marbre de Carrare vers Rome", cargo: ["marbre blanc"] },
+    "renais-arc-erasmus": { label: "Érasme en route pour Bâle", cargo: ["notes de manuscrits", "lettres"] },
+    "renais-arc-theses": { label: "Les thèses gagnent les presses", cargo: ["libelles", "placards"] },
+    "renais-arc-luther-worms": { label: "Le voyage de Luther à Worms" },
+    "renais-arc-denmark": { label: "Les prédicateurs luthériens passent au Danemark", cargo: ["catéchismes", "bibles danoises"] },
+    "renais-arc-landsknechts": { label: "L’armée sans solde marche sur Rome", cargo: ["piquiers", "arquebusiers"] },
+    "renais-arc-jesuits": { label: "Les collèges jésuites au nord des Alpes", cargo: ["professeurs", "catéchismes", "théâtre"] },
+    "renais-arc-pastors": { label: "Les pasteurs de Genève gagnent la France", cargo: ["bibles en français", "psautiers"] },
+    "renais-arc-knox": { label: "John Knox rentre en Écosse" },
+    "renais-arc-spanish-road": { label: "Le chemin des Espagnols", cargo: ["infanterie espagnole", "solde en argent"] },
+    "renais-arc-valois": { label: "Henri de Valois part vers la couronne de Pologne" },
+    "renais-arc-white-mountain": { label: "La Ligue catholique marche sur Prague" },
+    "renais-arc-gustavus": { label: "Gustave Adolphe débarque en Allemagne", cargo: ["infanterie suédoise", "canons légers", "monnaie de cuivre"] },
+  },
+  territories: {
+    "renais-terr-florence": { name: "République de Florence" },
+    "renais-terr-empire": { name: "Saint-Empire romain germanique" },
+    "renais-terr-papal": { name: "États pontificaux" },
+    "renais-terr-england": { name: "Royaume d’Angleterre" },
+    "renais-terr-france": { name: "Royaume de France" },
+    "renais-terr-commonwealth": { name: "République des Deux Nations" },
+    "renais-terr-dutch": { name: "Provinces-Unies" },
+    "renais-terr-sweden": { name: "Royaume de Suède" },
+  },
+};

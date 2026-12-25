@@ -106,6 +106,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     context: "Unable to pay Venice for the fleet it had ordered, the army first attacked the Christian city of Zara for the Venetians, then took up the cause of the exiled prince Alexios Angelos, who promised money and troops. When he failed to pay and was murdered, the crusaders turned on the city itself. Byzantium only regained its capital in 1261.",
     whyHere: "Constantinople held the Bosporus, the hinge between Europe and Asia and between the Black Sea and the Mediterranean. Its land walls had never been breached, but the lower sea walls along the Golden Horn could be reached directly by Venetian ships fitted with assault bridges.",
     keyFigures: ["Enrico Dandolo", "Boniface of Montferrat", "Baldwin I of Constantinople", "Niketas Choniates"],
+    primarySource: { excerpt: "In the alleys, in the streets, in the temples, complaints, weeping, lamentations, grief, the groaning of men, the shrieks of women, wounds, rape, captivity, the separation of those most closely united.", attribution: "Niketas Choniates, History (c. 1207), trans. D. C. Munro (1912)" },
     schematic: { kind: "causal", steps: ["Crusaders owe Venice for ships", "Zara attacked to pay the debt", "Exiled prince promises payment", "Unpaid, the army storms the city", "Latin Empire, Venetian sea empire"] },
   },
   {
@@ -117,7 +118,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     layer: "conflict",
     significance: 3,
     wikipediaSlug: "Albigensian_Crusade",
-    summary: "In 1209 Pope Innocent III turned the crusade against the Cathars, Christian dualists condemned as heretics, and their protectors in southern France. Northern barons stormed Béziers and massacred its inhabitants, and twenty years of war ended by bringing Languedoc under the French crown.",
+    summary: "In 1209 Pope Innocent III turned the crusade against the people later called Cathars, condemned as dualist heretics, and their protectors in southern France. How organised they really were is now debated. Northern barons stormed Béziers and massacred its inhabitants, and twenty years of war ended by bringing Languedoc under the French crown.",
     context: "The same privileges once offered for Jerusalem now rewarded war against Christians in Europe. On the Baltic, crusaders and the Teutonic Knights were meanwhile conquering the pagan Livonians and Prussians, carving out states of their own.",
     whyHere: "Languedoc, between the Rhône and the Pyrenees, was a rich land of towns and trade whose counts of Toulouse looked as much towards Aragon as towards Paris. A crusade gave northern barons and the French king a way into a region they had never truly controlled.",
     keyFigures: ["Pope Innocent III", "Simon de Montfort", "Raymond VI of Toulouse"],

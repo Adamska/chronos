@@ -3,6 +3,7 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 export const story: StoryTranslation = {
   steps: {
     "cold-step-trinity": {
+      act: "De l’alliance à la rivalité",
       title: "Un second soleil",
       narration:
         "Avant l’aube du 16 juillet 1945, dans un désert du Nouveau-Mexique que les Espagnols avaient baptisé Jornada del Muerto, un engin au plutonium posé sur une tour d’acier illumine les montagnes plus fort que le soleil. Trois semaines plus tard, le même modèle détruit Nagasaki. La Seconde Guerre mondiale s’achève, et ses deux grands vainqueurs, les États-Unis et l’Union soviétique, sont déjà rivaux.",
@@ -23,6 +24,7 @@ export const story: StoryTranslation = {
         "En avril 1949, douze nations signent à Washington le traité de l’Atlantique Nord, qui engage les États-Unis à défendre l’Europe occidentale en temps de paix. Le 29 août, l’Union soviétique répond depuis la steppe kazakhe, à Semipalatinsk, avec sa première bombe atomique, étroitement copiée sur Trinity. Le monopole américain n’aura duré que quatre ans.",
     },
     "cold-step-korea": {
+      act: "Le monde se divise",
       title: "Une péninsule divisée",
       narration:
         "La guerre froide devient brûlante en Asie. En juin 1950, la Corée du Nord envahit le Sud en franchissant le 38e parallèle, une ligne tracée en 1945, et une force des Nations unies menée par les États-Unis contre-attaque jusqu’aux abords de la frontière chinoise. Les troupes chinoises déferlent alors par-delà le Yalou. Après trois ans de guerre, l’armistice de 1953 laisse la Corée coupée presque là où tout avait commencé.",
@@ -38,6 +40,7 @@ export const story: StoryTranslation = {
         "Le plus court chemin entre les deux superpuissances ne passe pas par l’Atlantique, mais par le pôle Nord. En 1957 entre donc en service une chaîne de stations radar à travers l’Arctique de l’Alaska et du Canada, à peu près le long du 69e parallèle, pour repérer les bombardiers soviétiques survolant la banquise. Mais les bombardiers sont sur le point de devenir la menace d’hier.",
     },
     "cold-step-sputnik": {
+      act: "La course à l’orbite",
       title: "Des bips venus de l’orbite",
       narration:
         "Le 4 octobre 1957, depuis la steppe kazakhe, à Tiouratam, une fusée R-7 place en orbite le premier satellite artificiel, une sphère polie dont les bips radio s’entendent dans le monde entier. Conçue par Sergueï Korolev, dont le nom reste secret, sa fusée est un missile intercontinental\u00a0: qui peut atteindre l’orbite peut frapper n’importe quelle ville du globe.",
@@ -53,6 +56,7 @@ export const story: StoryTranslation = {
         "Moscou frappe encore. Le 12 avril 1961, Iouri Gagarine, un pilote de 27 ans, s’élève de Baïkonour sur la fusée de Korolev et devient le premier homme dans l’espace. Il fait le tour de la Terre en 108 minutes environ, s’éjecte de sa capsule pendant la descente et se pose en parachute dans un champ de la région de Saratov, près de la Volga. Du jour au lendemain, il est l’homme le plus célèbre du monde.",
     },
     "cold-step-wall": {
+      act: "Au bord du gouffre",
       title: "Un mur à travers Berlin",
       narration:
         "Sur le terrain, l’Allemagne de l’Est se vide de ses habitants par Berlin, sa dernière porte ouverte sur l’Ouest. Dans la nuit du 13 août 1961, avec l’accord de Khrouchtchev, les forces est-allemandes ferment la limite des secteurs avec des barbelés. Le béton les remplace bientôt, et le mur finit par encercler entièrement Berlin-Ouest, tranchant des rues, des familles et toute une ville.",
@@ -63,6 +67,7 @@ export const story: StoryTranslation = {
         "En octobre 1962, des photographies prises par des U-2 américains révèlent des sites de missiles soviétiques en construction dans l’ouest de Cuba, une île à 150 kilomètres à peine de la Floride, qui contourne ainsi les radars de l’Arctique. Kennedy ordonne une quarantaine navale. Pendant treize jours, le monde est au bord de la guerre nucléaire, jusqu’à ce que Khrouchtchev accepte de retirer les missiles.",
     },
     "cold-step-apollo": {
+      act: "De la Lune au bourbier",
       title: "Cap à l’est depuis la Floride",
       narration:
         "Kennedy avait promis un homme sur la Lune avant la fin de la décennie. Le 16 juillet 1969, une Saturn V, la fusée géante de l’équipe de von Braun, s’élève vers l’est au-dessus de l’Atlantique depuis la Floride, emportant Neil Armstrong, Buzz Aldrin et Michael Collins. Quatre jours plus tard, Armstrong et Aldrin marchent sur la Lune\u00a0: la course est gagnée.",
@@ -70,9 +75,10 @@ export const story: StoryTranslation = {
     "cold-step-afghanistan": {
       title: "Dix ans dans les montagnes",
       narration:
-        "La rivalité se poursuit par alliés interposés. En décembre 1979, les troupes soviétiques entrent en Afghanistan, tuent le président Hafizullah Amin et installent Babrak Karmal. Pendant dix ans, elles combattent des moudjahidines armés via le Pakistan, dans des montagnes qui ont déjà usé des empires. L’armée soviétique se retire enfin en février 1989, alors que l’économie soviétique s’essouffle.",
+        "La rivalité se poursuit par alliés interposés. En décembre 1979, les troupes soviétiques entrent en Afghanistan, tuent le président Hafizullah Amin et installent Babrak Karmal. Pendant dix ans, elles combattent des moudjahidines armés via le Pakistan, dans une guerre qui tue peut-être un million d’Afghans et en jette des millions sur les routes de l’exil. L’armée soviétique se retire enfin en février 1989, alors que l’économie soviétique s’essouffle.",
     },
     "cold-step-wall-falls": {
+      act: "La fin des blocs",
       title: "Le Mur s’ouvre",
       narration:
         "Mikhaïl Gorbatchev tente alors de réformer le système soviétique, et il refuse d’envoyer les chars au secours de ses alliés. Dans la nuit du 9 novembre 1989, après l’annonce confuse de nouvelles règles de voyage, la foule force le passage de la Bornholmer Straße et les gardes est-allemands cèdent. Moins d’un an plus tard, l’Allemagne ne forme plus qu’un seul pays.",
@@ -88,7 +94,7 @@ export const story: StoryTranslation = {
       role: "Ingénieur allemand des fusées, bâtisseur de la fusée lunaire américaine",
       places: [
         { place: "Wirsitz, Prusse", note: "Naît dans une famille aristocratique\u00a0; un télescope offert par sa mère éveille sa passion pour l’espace." },
-        { place: "Peenemünde, côte de la Baltique", note: "Devient directeur technique du centre de fusées de l’armée allemande, où naît le V2." },
+        { place: "Peenemünde, côte de la Baltique", note: "Devient directeur technique du centre de fusées de l’armée allemande, où naît le V2. Adhère cette année-là au parti nazi, puis à la SS en 1940." },
         { place: "Mittelwerk, Nordhausen", note: "Ses V2 y sont produits en série par des déportés des camps, qui meurent par milliers." },
         { place: "White Sands, Nouveau-Mexique", note: "Emmené aux États-Unis, il participe au lancement des V2 capturés." },
         { place: "Huntsville, Alabama", note: "S’installe avec son équipe à l’arsenal de Redstone pour construire des missiles." },

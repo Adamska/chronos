@@ -23,7 +23,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Le roi Qu Wentai, bouddhiste fervent, voulut retenir Xuanzang comme maître à sa cour et ne céda que lorsque le moine entama une grève de la faim. Il le pourvut alors d’escortes, de chevaux, d’or, d’argent et de lettres de recommandation pour deux douzaines de souverains rencontrés en chemin.",
     whyHere:
-      "Le bassin de Tourfan s’étend sous le niveau de la mer, et des canaux souterrains conduisent jusqu’à ses champs l’eau de fonte du Tian Shan, ce qui en fait l’une des oasis les plus riches de la route du Nord. Cette prospérité permit à un petit royaume de financer le voyage d’un pèlerin à travers la moitié de l’Asie.",
+      "Le bassin de Tourfan s’étend sous le niveau de la mer, et l’eau de fonte du Tian Shan irrigue ses champs, ce qui en fait l’une des oasis les plus riches de la route du Nord. Cette prospérité permit à un petit royaume de financer le voyage d’un pèlerin à travers la moitié de l’Asie.",
   },
   "xuanzang-bedel": {
     title: "Sur les glaces du Tian Shan",
@@ -31,7 +31,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Après avoir attendu deux mois à Koutcha que les neiges s’apaisent, la troupe franchit en sept jours les glaciers du Tian Shan. Selon sa biographie, une grande partie des hommes et des bêtes de la caravane périt de froid et d’épuisement sur la glace.",
     whyHere:
-      "Le col de Bedel, à plus de 4 000 mètres d’altitude, est la liaison la plus directe entre les oasis du bassin du Tarim et les steppes de la région de l’Issyk-Koul. Il épargnait des semaines de route, mais exposait les voyageurs aux glaciers, aux avalanches et à des vents glacials.",
+      "Le col de Bedel, à plus de 4 000 mètres d’altitude, est l’endroit où la plupart des spécialistes situent sa traversée. C’est une liaison directe entre les oasis du bassin du Tarim et les steppes de la région de l’Issyk-Koul. Il épargnait des semaines de route, mais exposait les voyageurs aux glaciers, aux avalanches et à des vents glacials.",
   },
   "xuanzang-suyab": {
     title: "Audience auprès du khagan des Turcs occidentaux",

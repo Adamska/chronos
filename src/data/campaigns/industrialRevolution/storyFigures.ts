@@ -52,7 +52,7 @@ export const figures: readonly KeyFigure[] = [
   {
     id: "ind-fig-morse",
     name: "Samuel Morse",
-    role: "American painter who built the electric telegraph and its code",
+    role: "American painter who built a practical telegraph and co-created its code",
     born: 1791,
     died: 1872,
     wikipediaSlug: "Samuel_Morse",

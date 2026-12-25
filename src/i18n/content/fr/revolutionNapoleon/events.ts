@@ -43,9 +43,9 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Le soulèvement des esclaves de Saint-Domingue",
     place: "Plaine du Nord, près du Cap-Français, Saint-Domingue",
     summary:
-      "En août 1791, après la cérémonie du Bois-Caïman, les esclaves africains de la plaine du Nord de Saint-Domingue se soulèvent et incendient des centaines de plantations de canne et de café. La révolte contraint le commissaire Léger-Félicité Sonthonax à libérer les esclaves de la colonie en 1793, et en février 1794 la Convention abolit l’esclavage dans toutes les colonies françaises.",
+      "En août 1791, après la cérémonie du Bois-Caïman, les esclaves africains de la plaine du Nord de Saint-Domingue se soulèvent et incendient des centaines de plantations de canne et de café. La révolte contraint le commissaire Léger-Félicité Sonthonax à libérer les esclaves de la colonie en 1793, et en février 1794 la Convention abolit l’esclavage dans toutes les colonies françaises, mais les planteurs des îles de l’océan Indien empêchent l’application du décret.",
     context:
-      "Saint-Domingue, le tiers occidental d’Hispaniola, est la colonie la plus riche du monde : elle fournit une grande part du sucre et du café consommés en Europe grâce au travail de près d’un demi-million d’esclaves. La Révolution parisienne a déjà dressé les uns contre les autres planteurs blancs, libres de couleur et administrateurs royaux. Toussaint Louverture, ancien cocher affranchi, s’impose comme le chef le plus habile des insurgés.",
+      "Saint-Domingue, le tiers occidental d’Hispaniola, est la plus riche colonie de la France : elle fournit une grande part du sucre et du café consommés en Europe grâce au travail de près d’un demi-million d’esclaves. La Révolution parisienne a déjà dressé les uns contre les autres planteurs blancs, libres de couleur et administrateurs royaux. Toussaint Louverture, ancien cocher affranchi, s’impose comme le chef le plus habile des insurgés.",
     whyHere:
       "La plaine du Nord, autour du Cap-Français, était une bande plate et bien arrosée entre les montagnes et la mer, couverte de sucreries où les esclaves étaient infiniment plus nombreux que leurs maîtres. Les mornes boisés qui la dominent offraient un refuge aux insurgés, tandis que la fièvre jaune et le paludisme des basses terres allaient anéantir une armée européenne après l’autre.",
     schematic: {
@@ -71,7 +71,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Le 20 septembre 1792, les armées françaises de Dumouriez et Kellermann arrêtent l’invasion prussienne lors d’une canonnade autour de la butte au moulin de Valmy. Le lendemain, la Convention tout juste élue abolit la monarchie, et la France devient une république.",
     context:
-      "La France a déclaré la guerre à l’Autriche en avril 1792, et la Prusse s’est jointe au conflit. Le manifeste de Brunswick menace Paris de destruction s’il est fait le moindre mal à la famille royale ; les Parisiens répondent en prenant les Tuileries le 10 août, et le roi est déchu. Valmy coûte peu de vies, mais la retraite de l’armée la plus admirée d’Europe donne aux révolutionnaires une immense confiance.",
+      "La France a déclaré la guerre à l’Autriche en avril 1792, et la Prusse s’est jointe au conflit. Le manifeste de Brunswick menace Paris de destruction s’il est fait le moindre mal à la famille royale ; les Parisiens répondent en prenant les Tuileries le 10 août, et l’Assemblée suspend le roi. Valmy coûte peu de vies, mais la retraite de l’armée la plus admirée d’Europe donne aux révolutionnaires une immense confiance.",
     whyHere:
       "Les Prussiens avaient pris Longwy et Verdun et s’engageaient dans l’Argonne boisée, dernier obstacle naturel sur la route de Paris. En tenant les hauteurs de Valmy, les Français se plaçaient en travers de leur ligne de marche et de ravitaillement, et la pluie, la boue et la dysenterie firent le reste.",
   },
@@ -81,7 +81,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Louis XVI est guillotiné le 21 janvier 1793, Marie-Antoinette en octobre. Face à l’invasion étrangère, à la guerre civile et aux émeutes de subsistance, le Comité de salut public gouverne par décrets d’exception : quelque 17 000 personnes sont exécutées après jugement et bien davantage meurent en prison ou dans des tueries sommaires, jusqu’à la chute de Robespierre le 9 Thermidor (27 juillet 1794) et son exécution le lendemain.",
     context:
-      "Les Jacobins chassent leurs rivaux girondins de la Convention en juin 1793, décrètent la levée en masse en août et fixent un maximum pour le prix du pain. La loi des suspects remplit les prisons, et la répression frappe le plus durement les régions insurgées comme la Vendée, Lyon et Nantes. Après Thermidor, le pouvoir passe à des députés plus modérés puis, en 1795, à un Directoire de cinq membres.",
+      "Les Jacobins chassent leurs rivaux girondins de la Convention en juin 1793, décrètent la levée en masse en août et fixent un maximum pour le prix du pain. La loi des suspects remplit les prisons, et la répression frappe le plus durement les régions insurgées\u00a0: la guerre civile en Vendée tue peut-être 170\u00a0000 personnes ou davantage, surtout des habitants de la région. Après Thermidor, le pouvoir passe à des députés plus modérés puis, en 1795, à un Directoire de cinq membres.",
     whyHere:
       "La guillotine se dressait sur la vaste place qui ferme le jardin des Tuileries, à quelques pas de la salle où siégeait la Convention : les exécutions avaient lieu sous les yeux du pouvoir et devant des foules immenses. Les sections radicales de Paris pouvaient faire pression directement sur les députés, comme lorsque des foules armées encerclèrent la Convention pour en chasser les Girondins.",
   },
@@ -101,7 +101,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Débarqué à Alexandrie en juillet 1798 avec quelque 35 000 soldats, Bonaparte remonte le Nil et, le 21 juillet, met en déroute la cavalerie mamelouke de Mourad Bey à Embabeh, les pyramides de Gizeh à l’horizon. Il entre au Caire quelques jours plus tard et entreprend de gouverner l’Égypte comme une colonie française.",
     context:
-      "Le Directoire espère menacer la route britannique des Indes et tenir un général ambitieux loin de Paris. Plus de 150 savants, ingénieurs et artistes accompagnent l’armée et fondent l’Institut d’Égypte au Caire ; en 1799, des soldats français découvrent la pierre de Rosette, qui permettra plus tard à Jean-François Champollion de déchiffrer les hiéroglyphes.",
+      "Le Directoire espère menacer la route britannique des Indes et tenir un général ambitieux loin de Paris. Plus de 150 savants, ingénieurs et artistes accompagnent l’armée et fondent l’Institut d’Égypte au Caire ; en 1799, des soldats français découvrent la pierre de Rosette, qui permettra plus tard à Jean-François Champollion de déchiffrer les hiéroglyphes. Quand Le Caire se soulève en octobre 1798, les canons français bombardent le quartier de la mosquée al-Azhar.",
     whyHere:
       "L’Égypte occupe l’étroit isthme entre la Méditerranée et la mer Rouge, le plus court chemin vers l’océan Indien. Le Nil était la seule route vers le sud depuis la côte, et son mince ruban vert enfermait les deux armées sur la même bande de terre, entre le fleuve et le désert, aux portes du Caire.",
   },
@@ -129,7 +129,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "La vente de la Louisiane",
     place: "La Nouvelle-Orléans",
     summary:
-      "En avril 1803, la France vend aux États-Unis la Louisiane, quelque 2,1 millions de kilomètres carrés entre le Mississippi et les montagnes Rocheuses, pour 15 millions de dollars. La jeune république double à peu près de superficie.",
+      "En avril 1803, la France vend aux États-Unis ses droits sur la Louisiane, quelque 2,1 millions de kilomètres carrés entre le Mississippi et les montagnes Rocheuses, pour 15 millions de dollars. Sur la carte, la jeune république double à peu près de superficie, mais l’essentiel de ces terres appartient à des nations autochtones, que nul ne consulte.",
     context:
       "L’Espagne avait secrètement rétrocédé la Louisiane à la France en 1800, et Bonaparte rêvait d’un empire américain qui nourrirait les îles à sucre des Antilles. L’échec de son armée à Saint-Domingue et l’imminence d’une nouvelle guerre avec la Grande-Bretagne le décident à vendre. Les envoyés du président Thomas Jefferson venaient acheter La Nouvelle-Orléans seule : on leur offrit tout.",
     whyHere:
@@ -149,7 +149,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Le 1er janvier 1804, aux Gonaïves, Jean-Jacques Dessalines proclame l’indépendance d’Haïti, rendant à l’ancienne colonie son nom taïno. C’est le deuxième État indépendant des Amériques après les États-Unis, et le seul né d’une révolte victorieuse d’esclaves.",
     context:
-      "En 1802, Bonaparte envoie son beau-frère Charles Leclerc avec une puissante armée pour rétablir l’autorité française, et l’esclavage est rétabli en Guadeloupe. Toussaint Louverture, capturé par ruse, est déporté en France, où il meurt en 1803 ; mais ses généraux reprennent les armes quand la menace d’un retour à l’esclavage devient évidente, et la fièvre jaune décime l’armée française. La victoire de Dessalines à Vertières, en novembre 1803, met fin à la guerre.",
+      "En 1802, Bonaparte envoie son beau-frère Charles Leclerc avec une puissante armée pour rétablir l’autorité française, et l’esclavage est rétabli en Guadeloupe. Toussaint Louverture, capturé par ruse, est déporté en France, où il meurt en 1803 ; mais ses généraux reprennent les armes quand la menace d’un retour à l’esclavage devient évidente, et la fièvre jaune décime l’armée française. La victoire de Dessalines à Vertières, en novembre 1803, met fin à la guerre. La France ne reconnaît Haïti qu’en 1825, contre une indemnité écrasante.",
     whyHere:
       "Les Gonaïves se trouvent au fond du golfe de la Gonâve, entre les provinces du Nord et de l’Ouest, dans la région où les armées révolutionnaires étaient les plus fortes. L’intérieur montagneux du pays, qui lui a donné son nom, « terre des montagnes », permettait aux insurgés de combattre depuis les hauteurs tandis que la maladie ravageait les troupes européennes dans les plaines côtières.",
   },

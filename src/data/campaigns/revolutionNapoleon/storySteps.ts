@@ -4,6 +4,7 @@ export const earlySteps: readonly StoryStep[] = [
     {
       id: "napo-step-versailles",
       year: 1789,
+      act: "The Old Order Falls",
       title: "A Kingdom Out of Money",
       narration:
         "In 1789 France was the most populous kingdom in Europe, and it was broke. To raise new taxes, Louis XVI summoned the Estates-General to Versailles for the first time in 175 years. In June the commoners' deputies declared that they alone were the nation, and swore not to go home without a constitution.",
@@ -34,7 +35,7 @@ export const earlySteps: readonly StoryStep[] = [
       year: 1791,
       title: "Revolt on the Sugar Plains",
       narration:
-        "Across the Atlantic, Saint-Domingue filled the ships of Bordeaux and Nantes with sugar and coffee, all grown by half a million enslaved Africans. In August 1791 they rose up and set the northern plain ablaze. Their struggle forced Paris to abolish slavery in 1794, and a former coachman, Toussaint Louverture, became its leader.",
+        "Across the Atlantic, Saint-Domingue filled the ships of Bordeaux and Nantes with sugar and coffee, all grown by nearly half a million enslaved people, most of them born in Africa. In August 1791 they rose up and set the northern plain ablaze. Their struggle forced Paris to abolish slavery in 1794, and a former coachman, Toussaint Louverture, became its leader.",
       target: [-72.4, 19.3],
       altitude: 0.9,
       tilt: 25,
@@ -46,9 +47,10 @@ export const earlySteps: readonly StoryStep[] = [
     {
       id: "napo-step-valmy",
       year: 1792,
+      act: "The Republic at War",
       title: "A King Caught, a Republic Born",
       narration:
-        "In June 1791 the royal family fled east in disguise, only to be recognised and stopped at Varennes. A year later Austria and Prussia invaded to restore the king's power. On the hills of Valmy French gunners held them off, and the next day France abolished its monarchy.",
+        "In June 1791 the royal family fled east in disguise, only to be recognised and stopped at Varennes. In April 1792 France declared war on Austria, and that summer the Prussians and Austrians marched in to restore the king's power. On the hills of Valmy French gunners held them off, and the next day France abolished its monarchy.",
       target: [4.6, 49.1],
       altitude: 0.9,
       tilt: 25,

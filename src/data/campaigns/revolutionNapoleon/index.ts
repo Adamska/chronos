@@ -10,7 +10,7 @@ export const revolutionNapoleonCampaign: ChronicleCampaign = {
   title: "The French Revolution and Napoleon",
   subtitle: "From the Estates-General to Saint Helena, a continent redrawn",
   summary:
-    "In 1789 a bankrupt monarchy summoned its subjects to Versailles and unleashed a revolution that toppled a king, abolished slavery in the colonies and set Europe at war for a generation. Follow it from the Bastille and the Terror to Haiti's independence, Napoleon's empire stretching from the Atlantic to the Niemen, the snows of Russia, Waterloo and the map redrawn at Vienna.",
+    "In 1789 a bankrupt monarchy summoned its subjects to Versailles and unleashed a revolution that toppled a king, abolished slavery in the colonies before Bonaparte restored it, and set Europe at war for a generation. Follow it from the Bastille and the Terror to Haiti's independence, Napoleon's empire stretching from the Atlantic to the Niemen, the snows of Russia, Waterloo and the map redrawn at Vienna.",
   startYear: 1789,
   endYear: 1821,
   accent: "#9a6a8f",
@@ -54,7 +54,7 @@ export const revolutionNapoleonCampaign: ChronicleCampaign = {
       id: "napo-ch-saint-domingue",
       year: 1791,
       title: "Fire in Saint-Domingue",
-      caption: "On the sugar plains of the richest colony on Earth, the enslaved rise up and take the Revolution at its word.",
+      caption: "On the sugar plains of France's richest colony, the enslaved rise up and take the Revolution at its word.",
       target: [-72.5, 19.2],
       altitude: 1,
       tilt: 20,

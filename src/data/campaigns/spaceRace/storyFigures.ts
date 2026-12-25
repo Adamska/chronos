@@ -10,7 +10,7 @@ export const figures: readonly KeyFigure[] = [
     wikipediaSlug: "Wernher_von_Braun",
     places: [
       { year: 1912, place: "Wirsitz, Prussia", coordinates: [17.73, 53.16], note: "Born into an aristocratic family; a telescope from his mother fired his passion for space." },
-      { year: 1937, place: "Peenemünde, Baltic coast", coordinates: [13.78, 54.14], note: "Became technical director of the German army's rocket centre, where the V-2 was developed." },
+      { year: 1937, place: "Peenemünde, Baltic coast", coordinates: [13.78, 54.14], note: "Became technical director of the German army's rocket centre, where the V-2 was developed. He joined the Nazi party that year and the SS in 1940." },
       { year: 1944, place: "Mittelwerk, Nordhausen", coordinates: [10.79, 51.5], note: "His V-2s were mass-produced here by concentration camp prisoners, thousands of whom died." },
       { year: 1946, place: "White Sands, New Mexico", coordinates: [-106.4, 32.38], note: "Brought to the United States, he helped launch captured V-2s." },
       { year: 1950, place: "Huntsville, Alabama", coordinates: [-86.59, 34.73], note: "Moved with his team to the Army's Redstone Arsenal to build missiles." },

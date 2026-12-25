@@ -9,7 +9,7 @@ export const spaceRaceCampaign: ChronicleCampaign = {
   title: "Space Race & Cold War Geopolitics",
   subtitle: "How deserts, steppes, ice and islands shaped a bipolar world",
   summary:
-    "From the Trinity flash in 1945 to the end of the Soviet Union in 1991, two superpowers competed for missiles, satellites and allies across the whole globe. Geography decided where rockets flew, where radars watched and where the front lines of a divided world were drawn.",
+    "From the Trinity flash in 1945 to the end of the Soviet Union in 1991, two superpowers competed for missiles, satellites and allies across the whole globe. Geography helped decide where rockets flew, where radars watched and where the front lines of a divided world were drawn.",
   startYear: 1945,
   endYear: 1991,
   accent: "#9cc7e0",

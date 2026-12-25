@@ -17,7 +17,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Cinq navires espagnols commandés par Fernand de Magellan quittèrent Sanlúcar en 1519, se faufilèrent par le détroit de l’extrémité de l’Amérique du Sud et traversèrent le Pacifique ; après la mort de Magellan à Mactan, aux Philippines, Juan Sebastián Elcano ramena la Victoria en septembre 1522 avec 18 hommes.",
     context:
-      "Magellan, navigateur portugais au service de l’Espagne, entendait démontrer que les Moluques se trouvaient dans la moitié castillane du monde en les atteignant par l’ouest. Le voyage révéla un Pacifique bien plus vaste qu’on ne l’avait supposé, ce qui rendait la route occidentale des épices commercialement inutile.",
+      "Magellan, navigateur portugais au service de l’Espagne, entendait démontrer que les Moluques se trouvaient dans la moitié castillane du monde en les atteignant par l’ouest. Le voyage révéla un Pacifique bien plus vaste que les Européens ne l’avaient supposé, ce qui rendait la route occidentale des épices commercialement inutile.",
     whyHere:
       "Le détroit, passage sinueux d’environ 570 kilomètres entre le continent et la Terre de Feu, demanda 38 jours de navigation et fut la seule brèche maritime que la flotte trouva à travers les Amériques. Au-delà, les alizés portèrent les navires vers le nord-ouest à travers un océan si immense que les équipages faillirent mourir de faim.",
     schematic: {
@@ -62,9 +62,9 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "La route du galion de Manille",
     place: "Manille, Luçon",
     summary:
-      "En 1565, Andrés de Urdaneta découvrit une route fiable vers l’est à travers le Pacifique ; à partir de 1571, date de la fondation de la Manille espagnole par Miguel López de Legazpi, des galions relièrent Manille à Acapulco presque chaque année jusqu’en 1815.",
+      "En 1565, Andrés de Urdaneta découvrit une route fiable vers l’est à travers le Pacifique ; à partir de 1571, quand Miguel López de Legazpi s’empara du port musulman de Maynila et fonda la Manille espagnole, des galions relièrent Manille à Acapulco presque chaque année jusqu’en 1815.",
     context:
-      "Des jonques chinoises venaient du Fujian à Manille avec de la soie et de la porcelaine pour les échanger contre l’argent américain, dont la Chine des Ming avait besoin pour sa monnaie et ses impôts. Parce que cette route reliait directement l’argent américain aux marchandises chinoises, certains historiens datent la naissance du commerce mondial de la fondation de Manille, en 1571.",
+      "Des jonques chinoises venaient du Fujian à Manille avec de la soie et de la porcelaine pour les échanger contre l’argent américain, que la Chine des Ming utilisait au poids comme monnaie et exigeait de plus en plus pour l’impôt. Parce que cette route reliait directement l’argent américain aux marchandises chinoises, certains historiens datent la naissance du commerce mondial de la fondation de Manille, en 1571.",
     whyHere:
       "Vers l’ouest, les navires suivaient les alizés du nord-est aux basses latitudes jusqu’à Guam et aux Philippines, mais aucun ne pouvait revenir contre ces vents. Urdaneta mit plutôt le cap loin au nord, à peu près à la latitude du Japon, où le Kuroshio et les vents d’ouest le portèrent jusqu’à la Californie, avant qu’il ne longe la côte vers le sud jusqu’à Acapulco.",
     schematic: {

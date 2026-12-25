@@ -2,9 +2,9 @@ import type { CampaignMetaTranslation } from "@/i18n/contentTypes";
 
 export const meta: CampaignMetaTranslation = {
   title: "L’Empire mongol et le corridor des steppes",
-  subtitle: "Une autoroute herbeuse de la Mandchourie à la Hongrie, et les lieux où elle prenait fin",
+  subtitle: "Une autoroute herbeuse de la Mandchourie à la Hongrie, et les guerres qui la suivirent",
   summary:
-    "La steppe eurasienne permit à une confédération nomade, forte de chevaux remarquables, de relais de poste et d’ingénieurs recrutés parmi les peuples vaincus, de bâtir le plus vaste empire terrestre d’un seul tenant de l’histoire. Suivez les Mongols de l’Onon au Danube, à Bagdad et à la mer de Chine, et découvrez pourquoi ils s’arrêtèrent là où l’herbe cédait la place aux forêts, aux déserts, aux montagnes et aux mers.",
+    "La steppe eurasienne permit à une confédération nomade, forte de chevaux remarquables, de relais de poste et d’ingénieurs recrutés parmi les peuples vaincus, de bâtir le plus vaste empire terrestre d’un seul tenant de l’histoire. Suivez les Mongols de l’Onon au Danube, à Bagdad et à la mer de Chine, et voyez ce que la conquête coûta aux peuples sur son passage, et comment rivaux, distances, climat et querelles d’héritiers en fixèrent les limites.",
   keywords: [
     "empire mongol",
     "gengis khan",
@@ -46,7 +46,7 @@ export const meta: CampaignMetaTranslation = {
     "mongol-ch-hungary": {
       title: "Là où finit l’herbe",
       caption:
-        "Batu écrase la Hongrie à Mohi, puis rebrousse chemin devant une plaine trop exiguë et trop humide pour nourrir ses troupeaux.",
+        "Batu écrase la Hongrie à Mohi, puis rebrousse chemin en 1242, pour des raisons encore débattues.",
     },
     "mongol-ch-ain-jalut": {
       title: "Arrêtés en Galilée",

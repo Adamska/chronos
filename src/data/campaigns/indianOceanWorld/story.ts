@@ -3,10 +3,10 @@ import { figures } from "./storyFigures";
 
 const steps: readonly StoryStep[] = [
   {
-    id: "io-step-winds",
+    id: "io-step-winds", act: "Riding the Monsoon",
     year: -100,
     title: "A Wind That Changes Sides",
-    narration: "Every summer the south-west monsoon blows across the Indian Ocean toward India; every winter the north-east monsoon blows back. Greek sources credit a pilot named Hippalus with daring to leave the coasts and ride the summer wind straight across the Arabian Sea. With a reliable wind out and another home, the ocean became a highway.",
+    narration: "Every summer the south-west monsoon blows across the Indian Ocean toward India; every winter the north-east monsoon blows back. Arab and Indian sailors knew this rhythm long before Greek sources credited a pilot named Hippalus with riding the summer wind straight across the Arabian Sea. With a reliable wind out and another home, the ocean became a highway.",
     target: [62.0, 12.0],
     altitude: 2.4,
     tilt: 5,
@@ -68,7 +68,7 @@ const steps: readonly StoryStep[] = [
     figures: [],
   },
   {
-    id: "io-step-srivijaya",
+    id: "io-step-srivijaya", act: "Lords of the Straits",
     year: 682,
     title: "Masters of the Straits",
     narration: "Between India and China every ship had to pass the narrow straits around Sumatra, and wait there for the monsoon to turn. In 682, an inscription records, the ruler of Palembang led an army of twenty thousand on a sacred expedition. His kingdom, Srivijaya, soon controlled the Strait of Malacca and the Sunda Strait, and grew rich taxing the passing trade.",
@@ -120,7 +120,7 @@ const steps: readonly StoryStep[] = [
     figures: ["io-fig-rajendra"],
   },
   {
-    id: "io-step-geniza",
+    id: "io-step-geniza", act: "Merchants of Three Shores",
     year: 1140,
     title: "Letters from Mangalore",
     narration: "The ocean was also a world of ordinary traders. Abraham Ben Yiju, a Jewish merchant from Tunisia, lived for some seventeen years in Mangalore, shipping pepper and running a bronze workshop. His letters to partners in Aden and Cairo survived by chance, in the storeroom of a synagogue in Old Cairo, the Geniza.",
@@ -159,7 +159,7 @@ const steps: readonly StoryStep[] = [
     figures: ["io-fig-ibn-battuta"],
   },
   {
-    id: "io-step-malacca",
+    id: "io-step-malacca", act: "Malacca and the Ming",
     year: 1400,
     title: "A Port on the Strait",
     narration: "Around 1400 Parameswara, a prince from Palembang driven out of Singapore, founded a port at Malacca, on the narrowest stretch of the strait. Protected by Ming China against Siam, it grew within decades into the greatest market of Southeast Asia, where ships from Gujarat, Java and China met. Its rulers became Muslims, and Islam spread along its trade.",
@@ -175,7 +175,7 @@ const steps: readonly StoryStep[] = [
     id: "io-step-treasure-fleets",
     year: 1405,
     title: "The Treasure Fleets",
-    narration: "In 1405 one of the largest fleets the world had ever seen left the mouth of the Yangtze. Led by the eunuch admiral Zheng He, a Muslim from Yunnan, its great junks rode the winter monsoon to Malacca, Sri Lanka and Calicut. Over seven voyages they reached Hormuz, Aden and the Swahili coast, collecting tribute and curiosities, among them a giraffe.",
+    narration: "In 1405 one of the largest fleets the world had ever seen left the mouth of the Yangtze. Led by the eunuch admiral Zheng He, a Muslim from Yunnan, its great junks rode the winter monsoon to Malacca, Sri Lanka and Calicut. Over seven voyages they reached Hormuz, Aden and the Swahili coast, collecting tribute and a giraffe, and using force when rulers resisted.",
     target: [95.0, 10.0],
     altitude: 2.4,
     tilt: 5,
@@ -185,7 +185,7 @@ const steps: readonly StoryStep[] = [
     figures: ["io-fig-zheng-he"],
   },
   {
-    id: "io-step-calicut",
+    id: "io-step-calicut", act: "Cannon off Malabar",
     year: 1490,
     title: "Calicut and the Pilot's Book",
     narration: "After 1433 the Chinese fleets never returned, and the ocean went back to its merchants. At Calicut, a Persian envoy found traders from every shore working in safety under the Hindu Zamorin. Around 1490 the pilot Ahmad ibn Majid of Julfar finished a great manual of stars, seasons and routes, the knowledge gathered over fifteen centuries of monsoon sailing.",
@@ -201,7 +201,7 @@ const steps: readonly StoryStep[] = [
     id: "io-step-da-gama",
     year: 1498,
     title: "Strangers at Calicut",
-    narration: "In 1498 three Portuguese ships that had rounded Africa took on a pilot at Malindi and crossed the Arabian Sea in 23 days on the summer monsoon. Vasco da Gama anchored off Calicut in May. Talks with the Zamorin went badly, but more fleets would follow, armed with cannon. An ocean shared by many peoples for fifteen centuries was about to be fought over.",
+    narration: "In 1498 three Portuguese ships that had rounded Africa took on a pilot at Malindi and crossed the Arabian Sea in 23 days on the summer monsoon. Vasco da Gama anchored off Calicut in May. Talks with the Zamorin went badly, but more fleets would follow, armed with cannon. The ocean had known war before, but never a power that claimed to license every ship.",
     target: [65.0, 5.0],
     altitude: 2.4,
     tilt: 5,

@@ -161,7 +161,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     significance: 3,
     wikipediaSlug: "Rabban_Bar_Sauma",
     summary:
-      "In 1287 the Ilkhan Arghun sent Rabban Bar Sauma, a Uyghur monk of the Church of the East born near Khanbaliq, to seek a Western alliance against the Mamluks. He visited Constantinople, Rome, Paris and Gascony, met Philip IV of France and Edward I of England, and returned in 1288 with letters from Pope Nicholas IV but no army.",
+      "In 1287 the Ilkhan Arghun sent Rabban Bar Sauma, a Turkic monk, Uyghur or Ongud, of the Church of the East born near Khanbaliq, to seek a Western alliance against the Mamluks. He visited Constantinople, Rome, Paris and Gascony, met Philip IV of France and Edward I of England, and returned in 1288 with letters from Pope Nicholas IV but no army.",
     context:
       "Bar Sauma had left China in the 1270s on a pilgrimage to Jerusalem with his pupil Markos, who became patriarch of the Church of the East. His account, preserved in Syriac, gives a rare view of Latin Europe through eastern eyes, written as Marco Polo's book was describing Asia to Europeans.",
     whyHere:

@@ -3,9 +3,10 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 export const story: StoryTranslation = {
   steps: {
     "sail-step-ceuta": {
+      act: "Vers le grand Atlantique",
       title: "La porte du détroit",
       narration:
-        "En 1415, les océans du monde sont encore des mondes séparés, et l’Europe se tient au bord de l’un d’eux. En août, une flotte portugaise menée par le roi Jean Ier prend d’assaut Ceuta, le port mérinide qui fait face à Gibraltar de l’autre côté du détroit. Parmi les princes se trouve le jeune Henri, qui passera sa vie à lancer des navires toujours plus loin le long des côtes d’Afrique.",
+        "En 1415, navires arabes, indiens, malais et chinois sillonnent chaque année l’océan Indien, tandis que l’Europe se tient au bord d’un Atlantique qu’elle connaît à peine. En août, une flotte portugaise menée par le roi Jean Ier prend d’assaut Ceuta, le port mérinide qui fait face à Gibraltar de l’autre côté du détroit. Parmi les princes se trouve le jeune Henri, qui passera sa vie à lancer des navires toujours plus loin le long des côtes d’Afrique.",
     },
     "sail-step-cape": {
       title: "Au bout de l’Afrique",
@@ -28,6 +29,7 @@ export const story: StoryTranslation = {
         "Le Portugal et la Castille courent désormais après le même trésor. Le 7 juin 1494, à Tordesillas, ils tracent d’un pôle à l’autre une ligne située à 370 lieues à l’ouest des îles du Cap-Vert\u00a0: les terres nouvelles à l’ouest seront castillanes, celles de l’est portugaises. Personne ne demande leur avis aux peuples qui vivent de part et d’autre.",
     },
     "sail-step-monsoon": {
+      act: "Des canons dans l’océan Indien",
       title: "La porte de la mousson",
       narration:
         "En 1497, Vasco de Gama suit la route de Dias autour du Cap, embarque un pilote à Malindi et laisse la mousson du sud-ouest le porter à travers la mer d’Arabie. En mai 1498, il mouille devant Calicut, sur la côte indienne du poivre\u00a0: l’Europe tient enfin sa route maritime vers l’Asie. Deux ans plus tard, la flotte suivante, sous Cabral, s’écarte tant dans l’Atlantique qu’elle bute sur le Brésil.",
@@ -35,7 +37,7 @@ export const story: StoryTranslation = {
     "sail-step-diu": {
       title: "Les canons de Diu",
       narration:
-        "L’océan Indien a déjà ses maîtres, et ils se défendent. Le 3 février 1509, au large de Diu, le vice-roi Francisco de Almeida anéantit au canon une flotte réunissant l’Égypte mamelouke, le Gujarat et Calicut. L’année suivante, Afonso de Albuquerque s’empare de Goa, la perd, puis la reprend pour de bon\u00a0: le Portugal tient sa capitale asiatique.",
+        "L’océan Indien a déjà ses marchands, ses flottes et ses souverains, et ils se défendent. Le 3 février 1509, au large de Diu, le vice-roi Francisco de Almeida anéantit au canon une flotte réunissant l’Égypte mamelouke, le Gujarat et Calicut. L’année suivante, Afonso de Albuquerque s’empare de Goa, la perd, puis la reprend pour de bon\u00a0: le Portugal tient sa capitale asiatique.",
     },
     "sail-step-malacca": {
       title: "La gorge du commerce des épices",
@@ -43,6 +45,7 @@ export const story: StoryTranslation = {
         "Le plan d’Albuquerque est simple et brutal\u00a0: tenir les passages. En 1511, il prend d’assaut Malacca, où se rencontrent les moussons et par où les épices des îles filent vers l’ouest. En 1515, il s’assure d’Ormuz, à l’entrée du golfe Persique, et meurt la même année au large de Goa. Avec une poignée de forteresses, le Portugal entend taxer le commerce de tout un océan.",
     },
     "sail-step-middle-passage": {
+      act: "Captifs, argent et conquêtes",
       title: "Le passage du milieu",
       narration:
         "De l’autre côté de l’Atlantique, les nouvelles colonies réclament des bras, et la population autochtone s’effondre. En 1518, Charles Quint autorise l’envoi d’Africains réduits en esclavage vers les Indes espagnoles. Pendant plus de trois siècles, des millions de captifs sont forcés de traverser l’océan, entassés dans les cales des navires négriers, où beaucoup meurent avant l’arrivée.",
@@ -50,7 +53,7 @@ export const story: StoryTranslation = {
     "sail-step-strait": {
       title: "Le passage du détroit",
       narration:
-        "En 1519, Fernand de Magellan, capitaine portugais au service de l’Espagne, quitte Sanlúcar avec cinq navires pour gagner les îles aux épices par l’ouest. Au pied de l’Amérique du Sud, il se faufile dans un dédale de chenaux jusqu’à un océan bien plus vaste que tout ce qu’on imaginait. Magellan est tué aux Philippines\u00a0; en 1522, Elcano ramène un seul navire, avec dix-huit hommes.",
+        "En 1519, Fernand de Magellan, capitaine portugais au service de l’Espagne, quitte Sanlúcar avec cinq navires pour gagner les îles aux épices par l’ouest. Au pied de l’Amérique du Sud, il se faufile dans un dédale de chenaux jusqu’à un océan bien plus vaste que ne l’imaginaient les Européens. Magellan est tué aux Philippines\u00a0; en 1522, Elcano ramène un seul navire, avec dix-huit hommes.",
     },
     "sail-step-tenochtitlan": {
       title: "La chute de Tenochtitlan",
@@ -68,6 +71,7 @@ export const story: StoryTranslation = {
         "Une bonne part de cet argent traverse le Pacifique. En 1565, le moine navigateur Andrés de Urdaneta trouve la route du retour vers l’est, porté par le Kuroshio et les vents d’ouest jusqu’aux côtes de Californie, puis jusqu’au Mexique. À partir de 1571, date de la fondation de Manille espagnole, des galions relient Acapulco à Manille presque chaque année, échangeant l’argent américain contre la soie chinoise.",
     },
     "sail-step-armada": {
+      act: "Les rivaux du Nord",
       title: "Des brûlots devant Calais",
       narration:
         "L’argent américain fait de Philippe II d’Espagne le roi le plus puissant d’Europe et, en 1588, il lance quelque 130 navires dans la Manche pour escorter une armée d’invasion depuis la Flandre. Devant Calais, les brûlots anglais disloquent la formation de l’Armada. Elle est malmenée à Gravelines, et les tempêtes brisent nombre de ses navires sur le long chemin du retour, autour de l’Écosse et de l’Irlande.",
@@ -75,12 +79,12 @@ export const story: StoryTranslation = {
     "sail-step-voc": {
       title: "La Compagnie et les quarantièmes",
       narration:
-        "En guerre contre l’Espagne, les Néerlandais vont droit à la source des épices. En 1602, leurs compagnies rivales fusionnent en une Compagnie des Indes orientales, la VOC, qui peut bâtir des forts, faire la guerre et signer des traités. Ses navires filent vers l’est poussés par les vents des quarantièmes rugissants, puis remontent vers Java, où Jan Pieterszoon Coen fonde Batavia en 1619.",
+        "En guerre contre l’Espagne, les Néerlandais vont droit à la source des épices. En 1602, leurs compagnies rivales fusionnent en une Compagnie des Indes orientales, la VOC, qui peut bâtir des forts, faire la guerre et signer des traités. Ses navires filent vers l’est poussés par les vents des quarantièmes rugissants, puis remontent vers Java, où Jan Pieterszoon Coen détruit la ville de Jayakarta en 1619 et fonde Batavia sur ses ruines.",
     },
     "sail-step-table-bay": {
       title: "À mi-chemin, la baie de la Table",
       narration:
-        "En 1641, les Néerlandais enlèvent Malacca aux Portugais et, en 1652, Jan van Riebeeck bâtit un fort et des jardins au pied de la montagne de la Table pour ravitailler les équipages à mi-chemin de Batavia. En moins de deux siècles et demi, les marins ont appris les vents de tous les océans et noué les côtes du monde en une seule toile de commerce, de conquêtes et de migrations forcées.",
+        "En 1641, les Néerlandais enlèvent Malacca aux Portugais et, en 1652, Jan van Riebeeck bâtit un fort et des jardins au pied de la montagne de la Table pour ravitailler les équipages à mi-chemin de Batavia. En moins de deux siècles et demi, les pilotes européens, souvent instruits par des marins locaux, ont appris les vents de tous les océans et noué les côtes du monde en une seule toile de commerce, de conquêtes et de migrations forcées.",
     },
   },
   figures: {
@@ -137,7 +141,7 @@ export const story: StoryTranslation = {
     },
     "sail-fig-magellan": {
       name: "Fernand de Magellan",
-      role: "Navigateur portugais qui mena le premier voyage autour du monde",
+      role: "Navigateur portugais dont l’expédition fit le premier tour du monde",
       places: [
         { place: "Nord du Portugal", note: "Naît dans la petite noblesse du nord du royaume." },
         { place: "Malacca", note: "Participe à la prise portugaise du port, porte des îles aux épices." },

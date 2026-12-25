@@ -77,9 +77,9 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     significance: 4,
     wikipediaSlug: "Haitian_Revolution",
     summary:
-      "In August 1791, after a gathering at Bois Caïman, enslaved Africans on the northern plain of Saint-Domingue rose up and burned hundreds of sugar and coffee plantations. The revolt forced the French commissioner Léger-Félicité Sonthonax to free the colony's slaves in 1793, and in February 1794 the National Convention abolished slavery in all French colonies.",
+      "In August 1791, after a gathering at Bois Caïman, enslaved Africans on the northern plain of Saint-Domingue rose up and burned hundreds of sugar and coffee plantations. The revolt forced the French commissioner Léger-Félicité Sonthonax to free the colony's enslaved people in 1793, and in February 1794 the National Convention abolished slavery in all French colonies, though planters in the Indian Ocean islands kept the decree from being applied.",
     context:
-      "Saint-Domingue, the western third of Hispaniola, was the richest colony in the world, producing a large share of Europe's sugar and coffee with the labour of nearly half a million enslaved people. The Revolution in Paris had already set white planters, free people of colour and royal officials against one another. Toussaint Louverture, a formerly enslaved coachman, emerged as the ablest leader of the insurgents.",
+      "Saint-Domingue, the western third of Hispaniola, was France's richest colony, producing a large share of Europe's sugar and coffee with the labour of nearly half a million enslaved people. The Revolution in Paris had already set white planters, free people of colour and royal officials against one another. Toussaint Louverture, a formerly enslaved coachman, emerged as the ablest leader of the insurgents.",
     whyHere:
       "The northern plain around Cap-Français was a flat, well-watered strip between the mountains and the sea, packed with sugar estates where the enslaved vastly outnumbered their masters. The forested mountains behind it gave the rebels refuge, while yellow fever and malaria in the lowlands would destroy one European army after another.",
     keyFigures: ["Toussaint Louverture", "Dutty Boukman", "Léger-Félicité Sonthonax"],
@@ -120,7 +120,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     summary:
       "On 20 September 1792 the French armies of Dumouriez and Kellermann halted a Prussian invasion in an artillery duel around the windmill ridge of Valmy. The next day the newly elected National Convention abolished the monarchy, and France became a republic.",
     context:
-      "France had declared war on Austria in April 1792, and Prussia had joined in. The Brunswick Manifesto threatened Paris with destruction if the royal family came to harm, and Parisians answered by storming the Tuileries on 10 August and deposing the king. Valmy cost few lives, but the retreat of Europe's most admired army gave the revolutionaries immense confidence.",
+      "France had declared war on Austria in April 1792, and Prussia had joined in. The Brunswick Manifesto threatened Paris with destruction if the royal family came to harm, and Parisians answered by storming the Tuileries on 10 August; the Assembly suspended the king. Valmy cost few lives, but the retreat of Europe's most admired army gave the revolutionaries immense confidence.",
     whyHere:
       "The Prussians had taken Longwy and Verdun and were pushing through the wooded Argonne, the last natural barrier on the road to Paris. By holding the heights at Valmy, the French sat across the invaders' line of march and supply, and rain, mud and dysentery did the rest.",
     keyFigures: ["Charles François Dumouriez", "François Christophe de Kellermann", "Duke of Brunswick"],
@@ -143,7 +143,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     summary:
       "Louis XVI was guillotined on 21 January 1793 and Marie Antoinette in October. Facing foreign invasion, civil war and food riots, the Committee of Public Safety ruled by emergency decree: some 17,000 people were officially executed and many more died in prison or in summary killings, until Robespierre was overthrown on 9 Thermidor (27 July 1794) and guillotined the next day.",
     context:
-      "The Jacobins purged their Girondin rivals from the Convention in June 1793, decreed a mass levy of conscripts in August and fixed maximum prices for bread. The Law of Suspects filled the prisons, and repression was harshest in rebel regions such as the Vendée, Lyon and Nantes. After Thermidor, power passed to more moderate deputies and, in 1795, to a five-man Directory.",
+      "The Jacobins purged their Girondin rivals from the Convention in June 1793, decreed a mass levy of conscripts in August and fixed maximum prices for bread. The Law of Suspects filled the prisons, and repression was harshest in rebel regions: the civil war in the Vendée killed perhaps 170,000 people or more, most of them inhabitants of the region. After Thermidor, power passed to more moderate deputies and, in 1795, to a five-man Directory.",
     whyHere:
       "The guillotine stood on the vast square at the western end of the Tuileries gardens, a short walk from the hall where the Convention sat, so executions took place within sight of power and before huge crowds. The radical districts of Paris could press the deputies directly, as they did when armed crowds surrounded the Convention to force the Girondins out.",
     keyFigures: ["Maximilien Robespierre", "Louis XVI", "Marie Antoinette", "Georges Danton"],

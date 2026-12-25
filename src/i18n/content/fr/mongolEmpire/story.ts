@@ -2,7 +2,7 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 
 export const story: StoryTranslation = {
   steps: {
-    "mongol-step-sea-of-grass": {
+    "mongol-step-sea-of-grass": { act: "Les cavaliers de la steppe",
       title: "Un khan sur l’Onon",
       narration:
         "Une ceinture d’herbe court sur huit mille kilomètres à travers l’Eurasie, de la Mandchourie au Danube. À son extrémité orientale, là où les forêts du Khentii rencontrent les pâturages, les tribus de la steppe se rassemblent en 1206 et acclament Temüdjin sous le nom de Gengis Khan. Il brise les vieux clans et regroupe ses cavaliers en unités de dix, cent et mille hommes, fidèles à lui seul.",
@@ -10,7 +10,7 @@ export const story: StoryTranslation = {
     "mongol-step-zhongdu": {
       title: "Des cavaliers contre des murailles",
       narration:
-        "La nouvelle armée se tourne d’abord vers ses riches voisins sédentaires. Devant la capitale tangoute, les Mongols découvrent à leurs dépens que des cavaliers ne prennent pas des remparts. Ils apprennent vite\u00a0: au-delà des passes de la Grande Muraille, ils brisent les armées Jin, puis bloquent Zhongdu jusqu’à ce que la ville affamée se rende en 1215. Ingénieurs et lettrés captifs servent désormais le khan.",
+        "La nouvelle armée se tourne d’abord vers ses riches voisins sédentaires. Devant la capitale tangoute, les Mongols découvrent à leurs dépens que des cavaliers ne prennent pas des remparts. Ils apprennent vite\u00a0: au-delà des cols qui gardent Zhongdu au nord, ils brisent les armées Jin, puis bloquent Zhongdu jusqu’à ce que la ville affamée se rende en 1215. Ingénieurs et lettrés captifs servent désormais le khan.",
     },
     "mongol-step-otrar": {
       title: "Une caravane massacrée à Otrar",
@@ -22,7 +22,7 @@ export const story: StoryTranslation = {
       narration:
         "Deux généraux, Djebé et Subötaï, poursuivent la route avec quelque vingt mille hommes. Ils traversent l’Iran, forcent les cols du Caucase et débouchent sur la steppe au nord de la mer Noire. Sur la Kalka, en mai 1223, ils se retournent contre les princes de la Rus’ lancés à leurs trousses et les écrasent. Puis ils disparaissent vers l’est, riches d’un savoir précieux sur les terres et les armées de l’Occident.",
     },
-    "mongol-step-karakorum": {
+    "mongol-step-karakorum": { act: "Vers le Danube",
       title: "Une capitale et des relais",
       narration:
         "Gengis Khan meurt en 1227, et son fils Ögödei donne un centre aux conquêtes. En 1235, il fait ceindre de murs Karakorum, sur l’Orkhon\u00a0: une capitale de marchés, de temples, de mosquées et même d’une église. De là rayonne le yam, une chaîne de relais garnis de chevaux frais, où un messager muni d’une tablette de métal peut couvrir jusqu’à trois cents kilomètres par jour.",
@@ -35,9 +35,9 @@ export const story: StoryTranslation = {
     "mongol-step-mohi": {
       title: "Là où l’herbe s’arrête",
       narration:
-        "Vient le tour de la Hongrie, dernière grande plaine à la pointe occidentale de la steppe. En avril 1241, Subötaï franchit le Sajó de nuit et anéantit l’armée du roi Béla IV à Mohi. L’Europe s’attend au pire, mais un an plus tard les Mongols repartent. La puszta est trop petite et trop humide pour nourrir leurs troupeaux, et la mort d’Ögödei rappelle les princes au pays.",
+        "Vient le tour de la Hongrie, dernière grande plaine à la pointe occidentale de la steppe. En avril 1241, Subötaï franchit le Sajó de nuit et anéantit l’armée du roi Béla IV à Mohi. L’Europe s’attend au pire, mais un an plus tard les Mongols repartent. Pourquoi\u00a0? On en débat encore\u00a0: mort d’Ögödei, pâtures détrempées, châteaux de pierre, lourdes pertes.",
     },
-    "mongol-step-baghdad": {
+    "mongol-step-baghdad": { act: "L’empire se divise",
       title: "La chute des califes",
       narration:
         "Sous le grand khan Möngke, l’empire se tourne vers le sud-ouest. Son frère Houlagou traverse l’Iran avec des ingénieurs de siège chinois, s’empare des forteresses de montagne des ismaéliens, puis marche sur Bagdad. En février 1258, la ville se rend et est mise à sac, et le dernier calife abbasside est exécuté. Cinq siècles de règne abbasside sur les rives du Tigre prennent fin.",
@@ -52,7 +52,7 @@ export const story: StoryTranslation = {
       narration:
         "La mort de Möngke divise aussi la famille. En 1260, deux assemblées proclament deux grands khans, ses frères Kubilaï et Ariq Böke. Kubilaï tient les terres agricoles de la Chine du Nord et coupe tout simplement Karakorum de son grain\u00a0; en 1264, son frère capitule. L’empire survit, mais sous la forme de quatre khanats qui n’obéiront plus jamais à un seul maître.",
     },
-    "mongol-step-yuan": {
+    "mongol-step-yuan": { act: "Khan et empereur",
       title: "Le Grand Yuan",
       narration:
         "Kubilaï regarde vers le sud plutôt que vers la steppe. En 1271, il adopte un nom dynastique chinois, Grand Yuan, et gouverne depuis sa nouvelle ville de Dadu, que les Mongols appellent Khanbaliq, la ville du khan. Au-delà du Yangzi, pourtant, les Song du Sud tiennent encore les terres les plus riches et les plus peuplées du monde.",
@@ -67,7 +67,7 @@ export const story: StoryTranslation = {
       narration:
         "Maître de la Chine, Kubilaï exige la soumission du Japon et envoie par deux fois des flottes à travers le détroit de Corée jusqu’à la baie de Hakata. En 1281, une armada immense trouve un mur de pierre le long du rivage et des samouraïs qui attaquent ses navires de nuit. Puis un typhon la disperse. Les Japonais l’appellent kamikaze, le vent divin, et la mer devient la limite de l’empire.",
     },
-    "mongol-step-bar-sauma": {
+    "mongol-step-bar-sauma": { act: "Envoyés et dernières flottes",
       title: "Un moine venu de Khanbaliq",
       narration:
         "D’un khanat à l’autre, les routes relient désormais sans danger la mer Noire à la Chine, et l’on y circule dans les deux sens. Marco Polo part vers l’est\u00a0; Rabban Bar Sauma, moine chrétien né près de Khanbaliq, part vers l’ouest. En 1287, l’ilkhan l’envoie à Rome, à Paris et en Gascogne chercher une alliance contre les Mamelouks. Il rencontre des rois et un pape, mais ne ramène aucune armée.",
@@ -80,7 +80,7 @@ export const story: StoryTranslation = {
     "mongol-step-ming": {
       title: "Retour à la steppe",
       narration:
-        "Les Yuan durent moins d’un siècle. Crues, peste et révoltes ébranlent la Chine, et en 1368 les armées Ming de Zhu Yuanzhang marchent sur Dadu. Le dernier empereur Yuan s’enfuit vers le nord, dans les herbes que ses ancêtres avaient quittées. Mais les routes, les ambassades et les cartes de l’âge mongol ont déjà réuni l’Europe et l’Asie en un seul monde.",
+        "Les Yuan durent moins d’un siècle. Crues, famines, épidémies et révoltes ébranlent la Chine, et en 1368 les armées Ming de Zhu Yuanzhang marchent sur Dadu. Le dernier empereur Yuan s’enfuit vers le nord, dans les herbes que ses ancêtres avaient quittées. Mais les routes, les ambassades et les cartes de l’âge mongol ont appris à l’Europe et à l’Asie à mieux se connaître.",
     },
   },
   figures: {
@@ -125,7 +125,7 @@ export const story: StoryTranslation = {
       role: "Grand khan et premier empereur Yuan de Chine",
       places: [
         { place: "Steppe mongole", note: "Naît fils de Tolui et de Sorghaghtani Beki, princesse chrétienne qui lui apprend à écouter les conseillers chinois." },
-        { place: "Shangdu, Mongolie-Intérieure", note: "Fait bâtir une capitale d’été dans la prairie au nord de la Grande Muraille, le Xanadu des légendes." },
+        { place: "Shangdu, Mongolie-Intérieure", note: "Fait bâtir une capitale d’été dans la prairie au nord de Dadu, le Xanadu des légendes." },
         { place: "Shangdu, Mongolie-Intérieure", note: "Proclamé grand khan par ses partisans, tandis qu’une assemblée rivale choisit son frère Ariq Böke." },
         { place: "Dadu (Pékin)", note: "Adopte le nom dynastique de Grand Yuan et règne depuis Dadu, sa nouvelle ville fortifiée." },
         { place: "Shangdu, Mongolie-Intérieure", note: "Reçoit le jeune Vénitien Marco Polo, selon le récit de Polo lui-même." },

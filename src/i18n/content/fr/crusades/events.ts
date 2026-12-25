@@ -5,7 +5,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Urbain II prêche à Clermont",
     place: "Clermont, Auvergne",
     summary:
-      "Le 27 novembre 1095, à la clôture d’un concile, le pape Urbain II harangue une foule réunie dans un champ aux portes de Clermont\u00a0: il appelle les chevaliers d’Occident à partir vers l’est, à secourir leurs frères chrétiens et à délivrer Jérusalem. À ceux qui partiront par dévotion, le voyage tiendra lieu de toute pénitence, et des milliers de fidèles cousent une croix d’étoffe sur leurs vêtements.",
+      "Le 27 novembre 1095, à la clôture d’un concile, le pape Urbain II harangue une foule réunie dans un champ aux portes de Clermont\u00a0: il appelle les chevaliers d’Occident à partir vers l’est, à secourir leurs frères chrétiens et à arracher Jérusalem à la domination musulmane. À ceux qui partiront par dévotion, le voyage tiendra lieu de toute pénitence, et des milliers de fidèles cousent une croix d’étoffe sur leurs vêtements.",
     context:
       "Depuis que les Turcs seldjoukides ont écrasé une armée byzantine à Manzikert en 1071, l’essentiel de l’Anatolie a échappé à Constantinople. En mars 1095, au concile de Plaisance, les envoyés de l’empereur Alexis Ier Comnène demandent au pape des soldats occidentaux\u00a0; Urbain, soucieux d’affirmer son autorité sur la chrétienté latine et de détourner la violence des chevaliers vers l’extérieur, transforme cette requête en un immense pèlerinage armé.",
     whyHere:
@@ -58,7 +58,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "La prise de Jérusalem",
     place: "Jérusalem",
     summary:
-      "Le 15 juillet 1099, après cinq semaines de siège et grâce à des tours construites avec le bois de navires génois, les croisés forcent l’entrée de Jérusalem. Ils massacrent une grande partie de la population musulmane et juive, un carnage rapporté par les auteurs latins comme arabes et dont le monde islamique garda longtemps le souvenir.",
+      "Le 15 juillet 1099, après cinq semaines de siège et grâce à des tours construites avec le bois de navires génois, les croisés forcent l’entrée de Jérusalem. Ils massacrent une grande partie de la population musulmane et juive, un carnage rapporté par des auteurs latins, arabes et hébreux, dont les bilans divergent fortement.",
     context:
       "Les Fatimides d’Égypte avaient repris la ville aux vassaux des Seldjoukides l’année précédente et proposé aux Francs l’accès des pèlerins, ce qu’ils refusèrent. Quelques semaines plus tard, les croisés battent une armée de secours fatimide à Ascalon, et Godefroy de Bouillon prend la tête de Jérusalem en refusant, dit-on, le titre de roi.",
     whyHere:

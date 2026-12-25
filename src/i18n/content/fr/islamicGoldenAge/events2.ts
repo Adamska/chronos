@@ -29,7 +29,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     context:
       "Accompagnant les campagnes ghaznévides au Pendjab, al-Biruni apprit le sanskrit et estima le rayon de la Terre d’après l’abaissement de l’horizon observé depuis un fort perché sur une colline, à Nandana. Son Inde décrivait les chiffres, les calendriers et la philosophie indiens selon leur propre logique, jalon majeur de l’érudition comparée.",
     whyHere:
-      "Ghazni se trouvait sur la grande route entre Kaboul et Kandahar, en tête des cols qui descendent vers la plaine de l’Indus. Les raids de Mahmud par ces cols donnèrent à al-Biruni accès à des savants et à des textes indiens que les auteurs antérieurs de Bagdad n’avaient jamais vus.",
+      "Ghazni se trouvait sur la grande route entre Kaboul et Kandahar, en tête des cols qui descendent vers la plaine de l’Indus. Les raids de Mahmud par ces cols rapportèrent à la ville butin et captifs, et donnèrent à al-Biruni accès à des savants et à des textes indiens que les auteurs antérieurs de Bagdad n’avaient jamais vus.",
   },
   "iga-fall-of-toledo": {
     title: "La Castille prend Tolède",

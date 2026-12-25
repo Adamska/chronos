@@ -15,11 +15,11 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "Le chocolat arrive à la cour d’Espagne",
     place: "Madrid, couronne de Castille",
     summary:
-      "Des nobles mayas q’eqchi’, amenés par des frères dominicains, firent découvrir les boissons cacaotées à la cour d’Espagne en 1544, et la première cargaison commerciale de cacao attestée atteignit l’Espagne en 1585. Sucré et épicé, le chocolat devint la boisson à la mode de l’élite madrilène.",
+      "Des nobles mayas q’eqchi’, amenés par des frères dominicains, auraient fait découvrir les boissons cacaotées à la cour d’Espagne en 1544, et la première cargaison commerciale de cacao attestée atteignit l’Espagne en 1585. Sucré et épicé, le chocolat devint la boisson à la mode de l’élite madrilène.",
     context:
       "Les Espagnols apprécièrent d’abord le chocolat comme remède, et le médecin de Philippe II, Francisco Hernández, en répertoria les vertus supposées. Antonio Colmenero de Ledesma publia à Madrid en 1631 un traité sur le chocolat, et la boisson gagna l’Italie, la France et l’Angleterre.",
     whyHere:
-      "Le cacaoyer ne pousse que dans les basses terres chaudes et humides proches de l’équateur, comme le Soconusco et le Tabasco : l’Espagne ne pouvait donc pas en produire elle-même. Chaque tasse dépendait des flottes de Veracruz, ce qui assura longtemps à la Castille le monopole de ce commerce.",
+      "Le cacaoyer ne pousse que dans les basses terres tropicales chaudes et humides, comme le Soconusco et le Tabasco : l’Espagne ne pouvait donc pas en produire elle-même. Chaque tasse dépendait des flottes de Veracruz, ce qui assura longtemps à la Castille le monopole de ce commerce.",
   },
   "cx-sweet-potato-fujian": {
     title: "La patate douce sauve le Fujian",
@@ -87,7 +87,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Durant l’hiver 1739-1740, un Grand Gel de sept semaines détruisit les réserves de pommes de terre et de céréales, et la famine qui suivit emporta entre 13 et 20 % des 2,4 millions d’Irlandais. La pomme de terre n’en continua pas moins de se répandre, et la population irlandaise avait à peu près doublé à la fin du siècle.",
     context:
-      "Des journaliers sans terre louaient de minuscules parcelles où un acre de pommes de terre et une vache suffisaient à nourrir une famille. Cette dépendance envers une seule culture prépara la catastrophe des années 1840.",
+      "Des journaliers sans terre louaient de minuscules parcelles où un acre de pommes de terre et une vache suffisaient à nourrir une famille. Cette dépendance envers une seule culture fut l’une des causes de la catastrophe des années 1840.",
     whyHere:
       "Le climat atlantique frais et humide de l’Irlande mûrissait mal les céréales, mais convenait à la pomme de terre, cultivée en billons surélevés en bordure des tourbières et sur les coteaux. Ce même climat doux laissa les paysans démunis face au gel arctique exceptionnel de 1740.",
   },

@@ -7,7 +7,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Colomb revint à Hispaniola avec dix-sept navires et plus d’un millier d’hommes, emportant chevaux, porcs, bovins, blé et canne à sucre, et fonda La Isabela au tournant de l’année 1494. Ce fut le premier transfert délibéré d’un système agricole de l’Ancien Monde vers les Amériques.",
     context:
-      "Le premier voyage avait été une reconnaissance ; le second fut une expédition de colonisation, qui embarqua animaux et canne aux Canaries. Porcs et bovins retournèrent bientôt à l’état sauvage à travers l’île, tandis qu’épidémies, faim et travail forcé réduisaient des deux tiers la population taïno en quelques années. Vers 1516, les premiers moulins à sucre broyaient la canne près de Saint-Domingue.",
+      "Le premier voyage avait été une reconnaissance ; le second fut une expédition de colonisation, qui embarqua animaux et canne aux Canaries. Porcs et bovins retournèrent bientôt à l’état sauvage à travers l’île, tandis qu’épidémies, faim et travail forcé réduisaient de façon dramatique la population taïno en quelques années\u00a0; son effectif avant 1492 reste débattu. Vers 1516, les premiers moulins à sucre broyaient la canne près de Saint-Domingue.",
     whyHere:
       "Hispaniola était la première grande île bien arrosée sur la route des alizés depuis les Canaries, et sa vallée du Cibao offrait herbe et chaleur, sans grands herbivores ni prédateurs indigènes. Le bétail s’y multiplia sans frein, faisant de l’île une pépinière d’animaux pour les expéditions ultérieures vers Cuba et le continent.",
     schematic: {
@@ -23,7 +23,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "À la fin de 1518 éclata à Hispaniola la première épidémie de variole attestée dans les Amériques. Selon les rapports des officiers royaux, elle emporta une grande partie des Taïnos qui avaient survécu à un quart de siècle de guerre, de travail forcé et de famine.",
     context:
-      "Dès les années 1510, le système de l’encomienda avait brisé la société taïno, et les colons razziaient d’autres îles pour trouver de la main-d’œuvre. À mesure que disparaissaient les travailleurs autochtones, la Couronne autorisa l’acheminement direct d’Africains réduits en esclavage, liant l’avenir des Caraïbes à la traite atlantique.",
+      "Dès les années 1510, le système de l’encomienda avait brisé la société taïno, et les colons razziaient d’autres îles pour trouver de la main-d’œuvre. À mesure que disparaissaient les travailleurs autochtones, la Couronne autorisa l’acheminement direct d’Africains réduits en esclavage, mesure que Las Casas avait lui-même proposée avant de la regretter amèrement, liant l’avenir des Caraïbes à la traite atlantique.",
     whyHere:
       "Saint-Domingue était le port d’entrée de tous les navires venus de Séville : tout agent pathogène ayant survécu à la traversée y débarquait en premier. La variole a besoin d’une chaîne ininterrompue de nouveaux hôtes ; une fois les traversées devenues plus rapides et plus chargées, le virus put atteindre une île où personne n’était immunisé.",
   },
@@ -67,7 +67,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Les épidémies de cocoliztli",
     place: "Teposcolula-Yucundaa, Oaxaca, Nouvelle-Espagne",
     summary:
-      "Deux vagues d’une fièvre hémorragique que les Nahuas appelaient cocoliztli balayèrent la Nouvelle-Espagne en 1545-1548 et en 1576-1580, tuant selon les estimations de 5 à 15 millions de personnes lors de la première et environ deux millions lors de la seconde. L’ADN ancien d’un cimetière de Teposcolula-Yucundaa désigne une souche de Salmonella enterica.",
+      "Deux vagues d’une fièvre hémorragique que les Nahuas appelaient cocoliztli balayèrent la Nouvelle-Espagne en 1545-1548 et en 1576-1580, tuant selon les estimations de 5 à 15 millions de personnes lors de la première et environ deux millions lors de la seconde. L’ADN ancien d’un cimetière de Teposcolula-Yucundaa suggère une souche de Salmonella enterica, mais la cause n’est pas établie.",
     context:
       "Ces épidémies succédèrent à la variole et à la rougeole, et le regroupement forcé des populations dans des villages de « congrégation » rapprocha les habitants du bétail de l’Ancien Monde. La pénurie de main-d’œuvre poussa l’Espagne à remplacer l’encomienda par le système du repartimiento.",
     whyHere:
@@ -97,7 +97,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Un fléau de moutons dans le Mezquital",
     place: "Vallée du Mezquital, Nouvelle-Espagne",
     summary:
-      "Dans les décennies qui suivirent la conquête, les concessions de pâturage espagnoles remplirent de moutons les terres agricoles otomies de la vallée du Mezquital ; leur nombre explosa dans les années 1560 et 1570. Surpâturage et déboisement dénudèrent la vallée, laissant un paysage de mesquite et d’érosion.",
+      "Dans les décennies qui suivirent la conquête, les concessions de pâturage espagnoles remplirent de moutons les terres agricoles otomies de la vallée du Mezquital ; leur nombre explosa dans les années 1560 et 1570. Surpâturage et déboisement livrèrent une bonne part de la vallée au mesquite et à l’érosion, même si les historiens débattent de la part exacte des moutons.",
     context:
       "Bovins, moutons et chèvres se répandirent à travers la Nouvelle-Espagne plus vite que les colons qui les possédaient. À mesure que les épidémies vidaient les villages indigènes, les vice-rois concédaient les champs abandonnés comme estancias d’élevage.",
     whyHere:
@@ -107,7 +107,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "La pomme de terre arrive à Séville",
     place: "Séville, couronne de Castille",
     summary:
-      "La pomme de terre gagna l’Europe comme provision de bord venue des Andes ; un reçu de 1567 atteste une cargaison expédiée de Grande Canarie à Anvers, et l’Hospital de la Sangre de Séville en achetait dès 1573. Charles de L’Écluse (Carolus Clusius) en peignit un spécimen aux Pays-Bas en 1588 et contribua à la diffuser dans les jardins européens.",
+      "La pomme de terre gagna l’Europe comme provision de bord venue des Andes ; un reçu de 1567 atteste une cargaison expédiée de Grande Canarie à Anvers, et l’Hospital de la Sangre de Séville en achetait dès 1573. Le botaniste Charles de L’Écluse (Carolus Clusius) en reçut des tubercules à Vienne en 1588 et contribua à la diffuser dans les jardins européens.",
     context:
       "Son adoption fut lente : les variétés andines ne formaient de tubercules que sous les jours courts de l’automne, et beaucoup de paysans se méfiaient de la plante. Pourtant, un acre de pommes de terre fournissait environ trois fois plus de calories que les céréales, et au XVIIIe siècle elle nourrissait une grande partie de l’Europe du Nord.",
     whyHere:

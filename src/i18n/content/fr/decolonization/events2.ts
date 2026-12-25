@@ -5,7 +5,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "Le Ghana, phare de l’Afrique",
     place: "Old Polo Ground, Accra",
     summary:
-      "Le 6 mars 1957, la Côte-de-l’Or britannique devint le Ghana, première colonie au sud du Sahara, après le Soudan, à conquérir son indépendance. Kwame Nkrumah, sorti d’une prison britannique six ans plus tôt seulement, en prit la tête et promit d’aider à libérer tout le continent.",
+      "Le 6 mars 1957, la Côte-de-l’Or britannique devint le Ghana, première colonie d’Afrique de l’Ouest à conquérir son indépendance. Kwame Nkrumah, sorti d’une prison britannique six ans plus tôt seulement, en prit la tête et promit d’aider à libérer tout le continent.",
     context:
       "Le Convention People’s Party de Nkrumah avait mobilisé ouvriers, paysans et jeunes par des grèves et des boycotts, et remporté les élections de 1951 alors que son chef était encore en prison. Le nouvel État prit le nom d’un empire ouest-africain médiéval, revendiquant ainsi une histoire plus ancienne que la colonisation.",
     whyHere:
@@ -120,7 +120,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     },
   },
   "decol-namibia": {
-    title: "La Namibie, dernière colonie d’Afrique",
+    title: "La Namibie conquiert son indépendance",
     place: "Windhoek, Namibie",
     summary:
       "Le 21 mars 1990, la Namibie devint indépendante après des élections organisées sous le contrôle de l’ONU, avec le dirigeant de la SWAPO Sam Nujoma pour président. Ainsi prenaient fin plus de soixante-dix ans de domination sud-africaine sur l’ancienne colonie allemande.",

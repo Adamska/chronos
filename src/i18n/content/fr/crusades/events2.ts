@@ -90,7 +90,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "La croisade contre les cathares",
     place: "Béziers, Languedoc",
     summary:
-      "En 1209, le pape Innocent III retourne la croisade contre les cathares, chrétiens dualistes condamnés comme hérétiques, et contre leurs protecteurs du midi de la France. Les barons du Nord prennent Béziers d’assaut et massacrent ses habitants, et vingt ans de guerre finissent par placer le Languedoc sous la couronne de France.",
+      "En 1209, le pape Innocent III retourne la croisade contre ceux qu’on appellera cathares, condamnés comme hérétiques dualistes, et contre leurs protecteurs du midi de la France. Leur degré réel d’organisation est aujourd’hui débattu. Les barons du Nord prennent Béziers d’assaut et massacrent ses habitants, et vingt ans de guerre finissent par placer le Languedoc sous la couronne de France.",
     context:
       "Les privilèges autrefois promis pour Jérusalem récompensaient désormais la guerre contre des chrétiens d’Europe. Sur les bords de la Baltique, croisés et chevaliers Teutoniques conquéraient pendant ce temps les Lives et les Prussiens païens, s’y taillant des États bien à eux.",
     whyHere:

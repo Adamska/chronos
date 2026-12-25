@@ -5,7 +5,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Le Portugal s’empare de Ceuta",
     place: "Ceuta, détroit de Gibraltar",
     summary:
-      "Le 21 août 1415, une expédition portugaise conduite par le roi Jean Ier prit d’assaut Ceuta, port mérinide : ce fut la première conquête européenne durable sur le continent africain.",
+      "Le 21 août 1415, une expédition portugaise conduite par le roi Jean Ier prit d’assaut Ceuta, port mérinide : ce fut la première conquête du Portugal en Afrique. La plupart de ses habitants musulmans furent tués ou chassés.",
     context:
       "Enserré par la Castille sur terre, le Portugal se tourna vers la mer pour le commerce, la gloire et la croisade. Ceuta offrit au jeune prince Henri sa première vision de l’Afrique ; depuis sa base de l’Algarve, près de Sagres et de Lagos, il patronna plus tard les voyages qui descendirent le long des côtes africaines, même si la fameuse « école de navigation » de Sagres relève largement d’une légende tardive.",
     whyHere:
@@ -63,7 +63,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Après avoir doublé le Cap et embarqué un pilote à Malindi, Vasco de Gama traversa la mer d’Arabie et jeta l’ancre devant Calicut en mai 1498, ouvrant la première route entièrement maritime de l’Europe à l’Inde.",
     context:
-      "Calicut, gouvernée par le Zamorin, était un port prospère où les marchands musulmans d’Arabie, d’Égypte et du Gujarat dominaient le commerce au long cours. Les marchandises de Gama ne firent guère impression, mais le poivre et les épices qu’il rapporta en 1499 montrèrent que la route permettait de contourner Venise et la mer Rouge contrôlée par les Mamelouks.",
+      "Calicut, gouvernée par le Zamorin, était un port prospère où les marchands musulmans d’Arabie, d’Égypte et du Gujarat dominaient le commerce au long cours. Les marchandises de Gama ne firent guère impression, mais le poivre et les épices qu’il rapporta en 1499 montrèrent que la route permettait de contourner Venise et la mer Rouge contrôlée par les Mamelouks. Il revint en 1502 avec des canons, brûla un navire plein de pèlerins musulmans et bombarda Calicut.",
     whyHere:
       "La côte de Malabar était le grand jardin à poivre du monde, et ses ports vivaient au rythme de la mousson : celle du sud-ouest portait les navires de l’Afrique orientale à l’Inde en quelques semaines. Gama la saisit à Malindi et traversa en moins de quatre semaines, mais le retour contre le vent prit près de trois mois, et le scorbut emporta des dizaines de ses hommes.",
     schematic: {
@@ -97,7 +97,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Albuquerque prend Goa",
     place: "Goa, côte du Konkan",
     summary:
-      "Afonso de Albuquerque enleva Goa au sultanat de Bijapur en mars 1510, la perdit en quelques mois, puis la reprit définitivement le 25 novembre 1510.",
+      "Afonso de Albuquerque enleva Goa au sultanat de Bijapur en mars 1510, la perdit en quelques mois, puis la reprit définitivement le 25 novembre 1510. Ses hommes massacrèrent alors pendant plusieurs jours les habitants musulmans de la ville.",
     context:
       "Albuquerque entendait dominer l’océan Indien par quelques bases fortifiées plutôt que par de vastes territoires ; Goa devint le cœur de l’Estado da Índia et, à partir de 1530, le siège de ses vice-rois. Depuis ces bases, les Portugais imposaient le cartaz, un sauf-conduit dont les navires asiatiques avaient besoin pour ne pas être saisis.",
     whyHere:

@@ -3,6 +3,7 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 export const story: StoryTranslation = {
   steps: {
     "ww2-step-china": {
+      act: "L’agression sans frein",
       title: "Des coups de feu au pont Marco-Polo",
       narration:
         "Pour la Chine, la Seconde Guerre mondiale commence en 1937, deux ans avant d’atteindre l’Europe. Le Japon tient déjà la Corée et la Mandchourie quand un accrochage nocturne sur un pont proche de Beiping tourne à l’invasion. En décembre, ses troupes ont remonté le Yangzi jusqu’à la capitale, Nankin, où elles massacrent prisonniers et civils pendant des semaines.",
@@ -20,9 +21,10 @@ export const story: StoryTranslation = {
     "ww2-step-london": {
       title: "Londres tient bon",
       narration:
-        "Le 18 juin 1940, un général presque inconnu, Charles de Gaulle, parle sur les ondes de la BBC\u00a0: la bataille de France est perdue, dit-il, mais cette guerre est une guerre mondiale, et rien n’est fini. Le Royaume-Uni de Churchill reste seul. Tout l’été, la Luftwaffe dispute le ciel de la Manche, mais le radar et la chasse anglaise tiennent, et l’invasion n’a jamais lieu.",
+        "Le 18 juin 1940, un général presque inconnu, Charles de Gaulle, parle sur les ondes de la BBC\u00a0: la bataille de France est perdue, dit-il, mais cette guerre est une guerre mondiale, et rien n’est fini. Le Royaume-Uni de Churchill poursuit la lutte, avec les soldats et les ressources de son empire. Tout l’été, la Luftwaffe dispute le ciel de la Manche, mais le radar et la chasse anglaise tiennent, et l’invasion n’a jamais lieu.",
     },
     "ww2-step-barbarossa": {
+      act: "Une guerre sans limites",
       title: "Une guerre d’anéantissement",
       narration:
         "Le 22 juin 1941, Hitler se retourne contre son partenaire. Des millions de soldats allemands et alliés envahissent l’Union soviétique de la Baltique à la mer Noire, menant une guerre d’extermination contre les Juifs, les prisonniers et les civils. Leningrad est encerclée et affamée, mais en décembre la contre-offensive de Joukov rejette les Allemands des portes de Moscou.",
@@ -38,9 +40,10 @@ export const story: StoryTranslation = {
         "Derrière le front, l’assassinat des Juifs d’Europe a commencé par des fusillades de masse dans l’Est occupé. En janvier 1942, des responsables réunis à Wannsee organisent les déportations depuis tous les coins du continent vers les centres de mise à mort de la Pologne occupée. En juillet, à Amsterdam, la famille d’Anne Frank entre dans la clandestinité. À Auschwitz-Birkenau seulement, près d’un million de Juifs seront assassinés.",
     },
     "ww2-step-midway": {
+      act: "L’Axe stoppé",
       title: "Corail, porte-avions et jungle",
       narration:
-        "Six mois après Pearl Harbor, les cryptographes américains apprennent que la flotte japonaise fait route vers Midway, un grain de corail au milieu du Pacifique. Le 4 juin 1942, les bombardiers en piqué américains coulent quatre porte-avions japonais en une seule journée. En août, les Marines débarquent à Guadalcanal\u00a0: commence une lutte épuisante de six mois pour une piste dans la jungle.",
+        "Six mois après Pearl Harbor, les cryptographes américains apprennent que la flotte japonaise fait route vers Midway, un grain de corail au milieu du Pacifique. Le 4 juin 1942, les bombardiers en piqué américains frappent à mort quatre porte-avions japonais en une seule journée. En août, les Marines débarquent à Guadalcanal\u00a0: commence une lutte épuisante de six mois pour une piste dans la jungle.",
     },
     "ww2-step-turn": {
       title: "Le vent tourne",
@@ -58,6 +61,7 @@ export const story: StoryTranslation = {
         "Le 5 juillet 1943, l’Allemagne jette sa dernière grande réserve de chars contre le saillant de Koursk et se brise sur les champs de mines et les tranchées creusées dans la steppe. Cinq jours plus tard, les Alliés débarquent en Sicile. Mussolini tombe en quelques semaines, l’Italie change de camp en septembre, et commence une longue et âpre remontée de la péninsule montagneuse.",
     },
     "ww2-step-normandy": {
+      act: "Libération et ruines",
       title: "Le Débarquement et la Libération",
       narration:
         "Dans toute l’Europe occupée, la Résistance est passée des tracts aux sabotages, et en 1943 Jean Moulin a uni les mouvements français derrière de Gaulle. Le 6 juin 1944, quelque 156 000 soldats alliés débarquent en Normandie. Après plus de dix semaines de durs combats dans le bocage, Paris se soulève contre l’occupant et, le 25 août, de Gaulle se tient dans une capitale libérée.",
@@ -75,12 +79,12 @@ export const story: StoryTranslation = {
     "ww2-step-islands": {
       title: "D’île en île",
       narration:
-        "Dans le Pacifique, les Américains avancent par deux routes\u00a0: par la Nouvelle-Guinée jusqu’aux Philippines, où le golfe de Leyte voit la plus grande bataille navale de l’histoire, et à travers les atolls du Pacifique central. Iwo Jima et Okinawa, aux portes du Japon, sont défendues presque jusqu’au dernier homme, et à Okinawa des dizaines de milliers de civils périssent.",
+        "Dans le Pacifique, les Américains avancent par deux routes\u00a0: par la Nouvelle-Guinée jusqu’aux Philippines, où le golfe de Leyte voit ce que l’on tient souvent pour la plus grande bataille navale de l’histoire, et à travers les atolls du Pacifique central. Iwo Jima et Okinawa, aux portes du Japon, sont défendues presque jusqu’au dernier homme, et à Okinawa des dizaines de milliers de civils périssent.",
     },
     "ww2-step-end": {
       title: "Des cendres et un monde nouveau",
       narration:
-        "En août 1945, des bombardiers américains détruisent Hiroshima et Nagasaki avec des bombes atomiques, qui font plus de 200 000 morts avant la fin de l’année, et l’Union soviétique envahit la Mandchourie. Le Japon capitule le 2 septembre. La guerre a coûté 70 à 85 millions de vies, en majorité civiles, et les vainqueurs fondent les Nations unies pour en préserver les générations futures.",
+        "En août 1945, des bombardiers américains détruisent Hiroshima et Nagasaki avec des bombes atomiques, qui font peut-être de 110\u00a0000 à 210\u00a0000 morts avant la fin de l’année, et l’Union soviétique envahit la Mandchourie. Le Japon capitule le 2 septembre. La guerre a coûté 70 à 85 millions de vies, en majorité civiles, et les vainqueurs fondent les Nations unies pour en préserver les générations futures.",
     },
   },
   figures: {

@@ -2,10 +2,10 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 
 export const story: StoryTranslation = {
   steps: {
-    "xuanzang-step-west": {
+    "xuanzang-step-west": { act: "La route interdite",
       title: "Dix mille lieues vers l’ouest",
       narration:
-        "Entre la Chine des Tang et la terre du Bouddha s’étendent le Gobi, le Taklamakan, les glaciers du Tian Shan et les cols de l’Hindou Kouch. En 629, un jeune moine part les franchir tous, seul et sans autorisation. Son absence durera seize ans, et son récit servira de carte de l’Asie pendant des siècles.",
+        "Entre la Chine des Tang et la terre du Bouddha s’étendent le Gobi, le Taklamakan, les glaciers du Tian Shan et les cols de l’Hindou Kouch. En 629, un jeune moine part les franchir tous, seul et sans autorisation. Son absence durera seize ans, et son récit reste une source majeure sur l’Asie du VIIe siècle.",
     },
     "xuanzang-step-ban": {
       title: "Un moine sans papiers",
@@ -20,12 +20,12 @@ export const story: StoryTranslation = {
     "xuanzang-step-gaochang": {
       title: "Un roi qui le retient",
       narration:
-        "Dans la cuvette de Tourfan, où des canaux souterrains mènent la neige fondue jusqu’aux champs, le roi Qu Wentai de Gaochang accueille le pèlerin et refuse de le laisser repartir. Xuanzang cesse de s’alimenter jusqu’à ce que le roi cède. Qu Wentai le renvoie alors comme un prince, avec chevaux, serviteurs, or, soieries et lettres pour deux douzaines de souverains.",
+        "Dans la cuvette de Tourfan, où la neige fondue du Tian Shan irrigue les champs, le roi Qu Wentai de Gaochang accueille le pèlerin et refuse de le laisser repartir. Xuanzang cesse de s’alimenter jusqu’à ce que le roi cède. Qu Wentai le renvoie alors comme un prince, avec chevaux, serviteurs, or, soieries et lettres pour deux douzaines de souverains.",
     },
-    "xuanzang-step-ice": {
+    "xuanzang-step-ice": { act: "Par-delà les glaciers",
       title: "Sept jours sur la glace",
       narration:
-        "Après deux mois d’attente à Koutcha que la neige faiblisse, la caravane monte dans le Tian Shan par le col de Bedel, à plus de 4 000 mètres. Sept jours durant, elle franchit des glaciers, dormant sur la glace faute du moindre abri sec. Selon sa biographie, trois ou quatre hommes sur dix meurent de froid et de faim, et plus encore de bêtes.",
+        "Après deux mois d’attente à Koutcha que la neige faiblisse, la caravane monte dans le Tian Shan, sans doute par le col de Bedel, à plus de 4 000 mètres. Sept jours durant, elle franchit des glaciers, dormant sur la glace faute du moindre abri sec. Selon sa biographie, trois ou quatre hommes sur dix meurent de froid et de faim, et plus encore de bêtes.",
     },
     "xuanzang-step-khagan": {
       title: "Sous la tente du khagan",
@@ -42,7 +42,7 @@ export const story: StoryTranslation = {
       narration:
         "Haut dans l’Hindou Kouch, dans une vallée où les caravanes font halte avant les cols, Xuanzang découvre les Bouddhas colossaux de Bamiyan taillés dans la falaise, le plus grand étincelant d’or. Il compte des dizaines de monastères et des milliers de moines. Quatorze siècles plus tard, quand les statues sont dynamitées en 2001, ses mots comptent parmi les meilleurs témoins de leur aspect.",
     },
-    "xuanzang-step-gandhara": {
+    "xuanzang-step-gandhara": { act: "Au pays du Bouddha",
       title: "Le berceau déchu",
       narration:
         "En aval de la rivière de Kaboul s’ouvre le Gandhara, antique porte de l’Inde, où l’art grec, indien et centrasiatique s’étaient rencontrés et où le bouddhisme du Grand Véhicule avait fleuri. Xuanzang y trouve des stupas en ruine et des monastères déserts. Au lieu de se hâter, il fait un détour par le Cachemire et y étudie environ deux ans.",
@@ -62,7 +62,7 @@ export const story: StoryTranslation = {
       narration:
         "Sa renommée parvient à Harsha, l’empereur de l’Inde du Nord, qui règne depuis Kanauj, sur le Gange. En 643, Harsha réunit une grande assemblée de rois, de moines et de brahmanes, où Xuanzang défend la doctrine du Grand Véhicule sans que personne, dit-il, ne parvienne à le réfuter. Harsha le renvoie ensuite vers la Chine, chargé de présents, avec un éléphant et une forte escorte.",
     },
-    "xuanzang-step-khotan": {
+    "xuanzang-step-khotan": { act: "Le retour des livres",
       title: "Demander pardon",
       narration:
         "Il revient par les Pamirs et Kachgar, puis fait halte à Khotan, l’oasis du jade, au bord sud du Taklamakan. Il a quitté la Chine en hors-la-loi. De Khotan, il écrit à l’empereur Taizong pour lui conter son voyage et implorer son pardon, et il enseigne aux moines de la ville pendant les longs mois d’attente de la réponse.",

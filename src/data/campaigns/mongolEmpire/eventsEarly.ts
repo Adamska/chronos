@@ -199,7 +199,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     context:
       "News that Ögedei had died in December 1241 is often given as the reason for the retreat, though Batu did not hurry home to the election. Historians also point to heavy Mongol losses, the stone castles that held out, and the limits of the land itself.",
     whyHere:
-      "The Great Hungarian Plain is the westernmost pocket of steppe in Europe, the natural end of the grassland highway, but it is too small to feed a Mongol army's horse herds for long. Tree-ring evidence suggests an unusually wet spring in 1242 turned much of it to marsh, further cutting pasture and mobility.",
+      "The Great Hungarian Plain is the westernmost pocket of steppe in Europe, the natural end of the grassland highway, and some historians doubt it could feed a Mongol army's horse herds for long. Tree-ring evidence suggests an unusually wet spring in 1242 turned much of it to marsh, further cutting pasture and mobility.",
     keyFigures: ["Batu Khan", "Subutai", "Béla IV of Hungary", "Henry II the Pious"],
     schematic: {
       kind: "causal",

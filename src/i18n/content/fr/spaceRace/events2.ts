@@ -25,7 +25,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "L’érection du mur de Berlin",
     place: "Berlin, porte de Brandebourg",
     summary:
-      "Dans la nuit du 13 août 1961, les forces est-allemandes bouclèrent la frontière entre les secteurs avec des barbelés, bientôt remplacés par du béton. Le mur finit par encercler entièrement Berlin-Ouest.",
+      "Dans la nuit du 13 août 1961, les forces est-allemandes bouclèrent la frontière entre les secteurs avec des barbelés, bientôt remplacés par du béton. Le mur finit par encercler entièrement Berlin-Ouest, et au moins 140 personnes y trouvèrent la mort.",
     context:
       "Des millions d’Allemands de l’Est, souvent jeunes et qualifiés, avaient gagné l’Ouest depuis 1949, saignant l’économie est-allemande. Moscou approuva la fermeture comme le moyen le moins risqué d’enrayer l’exode sans affronter les garnisons occidentales.",
     whyHere:
@@ -70,7 +70,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "En avril 1968, la France lança de Kourou sa première fusée, une fusée-sonde Véronique. Le site devint par la suite le port spatial de l’Europe et, à partir de 1979, la base de la famille Ariane.",
     context:
-      "L’indépendance algérienne contraignit la France à abandonner sa base de lancement saharienne d’Hammaguir. En 1964, le gouvernement choisit la Guyane pour s’assurer un accès à l’espace indépendant, hors de l’orbite des deux superpuissances.",
+      "L’indépendance algérienne contraignit la France à abandonner sa base de lancement saharienne d’Hammaguir. En 1964, le gouvernement choisit la Guyane pour s’assurer un accès à l’espace indépendant, hors de l’orbite des deux superpuissances. Plusieurs centaines de familles locales furent expulsées de leurs terres pour faire place à la base.",
     whyHere:
       "Situé vers 5 degrés de latitude nord, Kourou est proche de l’équateur, là où la rotation terrestre apporte le plus de vitesse et où l’orbite géostationnaire est la moins coûteuse à atteindre. L’océan ouvert au nord et à l’est permet aux fusées d’emprunter des trajectoires polaires comme équatoriales, loin des terres habitées.",
   },
@@ -90,7 +90,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Les troupes soviétiques entrèrent en Afghanistan en décembre 1979, tuèrent le président Hafizullah Amin et installèrent Babrak Karmal au pouvoir. Une décennie de guerre contre des moudjahidines armés via le Pakistan s’acheva par le retrait soviétique en février 1989.",
     context:
-      "L’invasion mit fin à la détente, provoqua le boycott des Jeux olympiques de 1980 et valut à la résistance un important soutien clandestin américain, saoudien et pakistanais. Le coût et les pertes de la guerre aggravèrent la crise de l’État soviétique finissant.",
+      "L’invasion mit fin à la détente, provoqua le boycott des Jeux olympiques de 1980 et valut à la résistance un important soutien clandestin américain, saoudien et pakistanais. Entre 500\u00a0000 et deux millions d’Afghans moururent et des millions s’enfuirent, tandis que le coût de la guerre aggravait la crise de l’État soviétique finissant.",
     whyHere:
       "L’Afghanistan bordait l’Asie centrale soviétique le long de l’Amou-Daria, et les convois soviétiques dépendaient d’une route unique franchissant l’Hindou Kouch par le tunnel de Salang. Les montagnes favorisaient la guérilla, tandis que la longue frontière poreuse avec le Pakistan lui offrait refuge et ravitaillement.",
   },
@@ -111,7 +111,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "La dissolution de l’Union soviétique",
     place: "Le Kremlin, Moscou",
     summary:
-      "Après l’échec d’un putsch des conservateurs en août 1991, les républiques proclamèrent leur indépendance l’une après l’autre. Gorbatchev démissionna le 25 décembre et l’Union soviétique cessa officiellement d’exister le lendemain.",
+      "Après l’échec d’un putsch des conservateurs en août 1991, les autres républiques suivirent les pays baltes, qui avaient commencé à se détacher en 1990, et proclamèrent leur indépendance. Gorbatchev démissionna le 25 décembre et l’Union soviétique cessa officiellement d’exister le lendemain.",
     context:
       "Les accords de Minsk-Belovej du 8 décembre, signés par la Russie, l’Ukraine et la Biélorussie, remplacèrent l’Union par une lâche Communauté des États indépendants. Avec elle s’éteignit l’ordre bipolaire qui structurait la politique mondiale depuis 1945.",
     whyHere:

@@ -49,7 +49,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     significance: 4,
     wikipediaSlug: "Berlin_Wall",
     summary:
-      "Overnight on 13 August 1961 East German forces sealed the sector border with barbed wire, soon replaced by concrete. The wall eventually encircled West Berlin completely.",
+      "Overnight on 13 August 1961 East German forces sealed the sector border with barbed wire, soon replaced by concrete. The wall eventually encircled West Berlin completely, and at least 140 people died at it.",
     context:
       "Millions of East Germans had left for the West since 1949, many of them young and skilled, draining the East German economy. Moscow approved the closure as the least risky way to stop the exodus without fighting the Western garrisons.",
     whyHere:
@@ -132,7 +132,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     summary:
       "France launched its first rocket from Kourou, a Véronique sounding rocket, in April 1968. The site later became Europe's spaceport and the home of the Ariane family from 1979.",
     context:
-      "Algerian independence meant France had to give up its Sahara launch base at Hammaguir. The government chose French Guiana in 1964 to secure an independent French route to space outside the two superpowers.",
+      "Algerian independence meant France had to give up its Sahara launch base at Hammaguir. The government chose French Guiana in 1964 to secure an independent French route to space outside the two superpowers. Several hundred local families were moved off their land to make room for the base.",
     whyHere:
       "At about five degrees north, Kourou is close to the equator, where Earth's rotation adds the most speed and geostationary orbits are cheapest to reach. Open ocean to the north and east lets rockets fly both polar and equatorial paths away from populated land.",
     keyFigures: ["Charles de Gaulle"],
@@ -171,7 +171,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     summary:
       "Soviet troops entered Afghanistan in December 1979, killed President Hafizullah Amin and installed Babrak Karmal. A decade of war against mujahideen armed through Pakistan ended with Soviet withdrawal in February 1989.",
     context:
-      "The invasion ended détente, triggered the 1980 Olympic boycott and drew large covert American, Saudi and Pakistani support for the resistance. The war's cost and casualties deepened the crisis of the late Soviet state.",
+      "The invasion ended détente, triggered the 1980 Olympic boycott and drew large covert American, Saudi and Pakistani support for the resistance. Between 500,000 and two million Afghans died and millions fled, while the war's cost deepened the crisis of the late Soviet state.",
     whyHere:
       "Afghanistan bordered Soviet Central Asia along the Amu Darya, and Soviet convoys depended on one road over the Hindu Kush through the Salang Tunnel. The mountains favored guerrillas, while the long, porous Pakistani border gave them sanctuary and supply.",
     keyFigures: ["Leonid Brezhnev", "Babrak Karmal", "Ahmad Shah Massoud", "Mohammad Zia-ul-Haq"],
@@ -207,7 +207,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     significance: 5,
     wikipediaSlug: "Dissolution_of_the_Soviet_Union",
     summary:
-      "After a failed hardline coup in August 1991, the republics declared independence one by one. Gorbachev resigned on 25 December and the Soviet Union formally ceased to exist the next day.",
+      "After a failed hardline coup in August 1991, the remaining republics followed the Baltic states, which had begun to break away in 1990, and declared independence. Gorbachev resigned on 25 December and the Soviet Union formally ceased to exist the next day.",
     context:
       "The Belovezha Accords of 8 December, signed by Russia, Ukraine and Belarus, replaced the Union with a loose Commonwealth of Independent States. The bipolar order that had organized world politics since 1945 ended with it.",
     whyHere:

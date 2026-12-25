@@ -216,5 +216,4 @@ const steps: readonly StoryStep[] = [
     figures: [],
   },
 ];
-
 export const story: StoryLayer = { era: "middle-ages", steps, figures };

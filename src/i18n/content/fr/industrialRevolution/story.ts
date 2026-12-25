@@ -3,6 +3,7 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 export const story: StoryTranslation = {
   steps: {
     "ind-step-canal": {
+      act: "Charbon, eau et vapeur",
       title: "Le charbon par l’eau",
       narration:
         "En 1760, la Grande-Bretagne est un pays de fermes, d’ateliers et de chemins boueux, mais ses collines recèlent du charbon, et rivières comme côtes ne sont jamais loin. En 1761, le duc de Bridgewater ouvre un canal qui relie ses mines de Worsley à Manchester en franchissant l’Irwell sur un aqueduc. Le prix du charbon en ville baisse de moitié environ.",
@@ -18,6 +19,7 @@ export const story: StoryTranslation = {
         "Le coton montre ce que peuvent les machines. En 1771, Richard Arkwright bâtit une filature hydraulique à Cromford, dans une vallée du Derbyshire au torrent rapide, et la fait tourner jour et nuit par équipes, avec des logements pour les familles qui y travaillent. Non loin de là, en 1779, Abraham Darby III coule le premier grand pont de fonte au-dessus des gorges de la Severn.",
     },
     "ind-step-gin": {
+      act: "Le règne du coton",
       title: "Le roi Coton",
       narration:
         "Les filatures du Lancashire réclament toujours plus de coton brut. En 1793, sur une plantation de Géorgie, Eli Whitney construit une égreneuse qui sépare les graines du coton des hautes terres bien plus vite qu’à la main. La culture du coton explose dans le Sud américain, travaillée par des esclaves, et les navires portent les balles de La Nouvelle-Orléans à Liverpool. L’usine et la plantation sont désormais liées.",
@@ -28,6 +30,7 @@ export const story: StoryTranslation = {
         "Manchester devient la capitale mondiale du coton, une ville de cheminées où la plupart des ouvriers n’ont pas le droit de vote. Le 16 août 1819, quelque 60 000 personnes se rassemblent pacifiquement à St Peter’s Field pour réclamer une réforme parlementaire. La cavalerie charge la foule, faisant au moins quinze morts et des centaines de blessés. En souvenir de Waterloo, la presse parle de Peterloo.",
     },
     "ind-step-railway": {
+      act: "Le rail et le fer",
       title: "L’âge du chemin de fer",
       narration:
         "Les canaux sont lents, et les marchands de Liverpool veulent livrer leur coton plus vite à Manchester. En septembre 1830, la première ligne interurbaine ouvre entre les deux villes, tous ses trains tirés par des locomotives à vapeur de George et Robert Stephenson. Le jour de l’inauguration, la Rocket heurte et tue le député William Huskisson. En vingt ans, une fièvre ferroviaire couvre la Grande-Bretagne de lignes.",
@@ -35,7 +38,7 @@ export const story: StoryTranslation = {
     "ind-step-morse": {
       title: "Des points et des traits",
       narration:
-        "De l’autre côté de l’Atlantique, un peintre devenu inventeur veut battre la vitesse du cheval. Le 24 mai 1844, Samuel Morse tape un message depuis le Capitole, à Washington, et Alfred Vail le reçoit à Baltimore, à soixante-cinq kilomètres de là. Un simple code de points et de traits fait de l’électricité un moyen de communication presque instantané, et les fils suivent bientôt les rails à travers le continent.",
+        "Des télégraphes électriques longent les voies ferrées britanniques depuis 1839. De l’autre côté de l’Atlantique, un peintre devenu inventeur en construit un plus simple. Le 24 mai 1844, Samuel Morse tape un message depuis le Capitole, à Washington, et Alfred Vail le reçoit à Baltimore, à soixante-cinq kilomètres de là. Un simple code de points et de traits fait de l’électricité un moyen de communication presque instantané, et les fils suivent bientôt les rails à travers le continent.",
     },
     "ind-step-steel": {
       title: "L’âge de l’acier",
@@ -45,9 +48,10 @@ export const story: StoryTranslation = {
     "ind-step-famine": {
       title: "La famine du coton",
       narration:
-        "Le fil qui reliait le Lancashire au Sud américain se rompt en 1861. La guerre de Sécession coupe l’arrivée du coton sudiste, les filatures se taisent et des centaines de milliers d’ouvriers dépendent des secours. Beaucoup d’entre eux soutiennent pourtant publiquement l’Union et l’abolition de l’esclavage, alors même que la guerre leur coûte leur salaire.",
+        "Le fil qui reliait le Lancashire au Sud américain se rompt en 1861. La guerre de Sécession coupe l’arrivée du coton sudiste, les filatures se taisent et des centaines de milliers d’ouvriers dépendent des secours. L’opinion est partagée, mais beaucoup d’entre eux soutiennent publiquement l’Union et l’abolition de l’esclavage, alors même que la guerre leur coûte leur salaire.",
     },
     "ind-step-cable": {
+      act: "Le monde relié par fil",
       title: "L’Atlantique câblé",
       narration:
         "Les navires emmènent les émigrants de Liverpool à New York par centaines de milliers, mais les nouvelles ne traversent l’océan qu’à la vitesse d’un vapeur. En 1866, le géant de Brunel, le Great Eastern, déroule un câble télégraphique de l’île de Valentia, en Irlande, jusqu’à Heart’s Content, à Terre-Neuve. L’Europe et l’Amérique peuvent désormais se parler en quelques minutes au lieu de plusieurs jours.",
@@ -55,12 +59,12 @@ export const story: StoryTranslation = {
     "ind-step-golden-spike": {
       title: "Le crampon d’or",
       narration:
-        "Le 10 mai 1869, le Central Pacific, construit vers l’est depuis Sacramento à travers la Sierra Nevada, rejoint l’Union Pacific, construit vers l’ouest depuis le Missouri, à Promontory Summit, dans l’Utah. Un crampon d’or unit les rails, et un signal télégraphique transmet les derniers coups de masse aux villes de tout le pays. Traverser le continent ne prend plus des mois, mais une semaine environ.",
+        "Le 10 mai 1869, le Central Pacific, construit depuis Sacramento à travers la Sierra Nevada en grande partie par des milliers d’ouvriers chinois, rejoint l’Union Pacific, construit vers l’ouest depuis le Missouri, à Promontory Summit, dans l’Utah. Un crampon d’or unit les rails, et un signal télégraphique transmet les derniers coups de masse aux villes de tout le pays. Traverser le continent ne prend plus des mois, mais une semaine environ.",
     },
     "ind-step-suez": {
       title: "Le raccourci vers l’Orient",
       narration:
-        "Six mois plus tard, à l’autre bout du monde, une compagnie à direction française inaugure le canal de Suez après dix ans de travaux, accomplis en grande partie par des ouvriers égyptiens réquisitionnés. Les navires passent désormais de la Méditerranée à la mer Rouge sans contourner l’Afrique. Pour les vapeurs en route vers Bombay, le voyage depuis l’Europe raccourcit de milliers de kilomètres.",
+        "Six mois plus tard, à l’autre bout du monde, une compagnie à direction française inaugure le canal de Suez après dix ans de travaux, accomplis au début surtout par des paysans égyptiens réquisitionnés. Les navires passent désormais de la Méditerranée à la mer Rouge sans contourner l’Afrique. Pour les vapeurs en route vers Bombay, le voyage depuis l’Europe raccourcit de milliers de kilomètres.",
     },
     "ind-step-wires": {
       title: "Le système nerveux de l’Empire",
@@ -68,9 +72,10 @@ export const story: StoryTranslation = {
         "Les câbles suivent. En 1870, des lignes partant de Porthcurno, en Cornouailles, par Gibraltar, Malte, l’Égypte et Aden relient directement Londres à Bombay\u00a0: les nouvelles qui mettaient des semaines arrivent le jour même. Deux ans plus tard, un fil unique long de quelque 3 200 kilomètres traverse le désert australien de Darwin à Adélaïde. L’Empire britannique a son système nerveux.",
     },
     "ind-step-tomioka": {
-      title: "Le Japon apprend vite",
+      act: "L’industrie sans frontières",
+      title: "Le Japon bâtit ses filatures",
       narration:
-        "L’industrie n’est plus un monopole occidental. Le Japon de Meiji envoie la mission Iwakura étudier les usines d’Occident et ouvre en 1872 à Tomioka une filature de soie modèle, dotée de machines françaises et dirigée par un ingénieur français, Paul Brunat. Les jeunes femmes qui y sont formées diffusent le dévidage mécanique de la soie dans les filatures de tout le pays.",
+        "Les usines gagnent d’autres régions que l’Europe et l’Amérique du Nord. Le Japon de Meiji envoie la mission Iwakura étudier les usines d’Occident et ouvre en 1872 à Tomioka une filature de soie modèle, dotée de machines françaises et dirigée par un ingénieur français, Paul Brunat. Les jeunes femmes qui y sont formées diffusent le dévidage mécanique de la soie dans les filatures de tout le pays.",
     },
     "ind-step-siberia": {
       title: "Des rails à travers la Sibérie",
@@ -118,7 +123,7 @@ export const story: StoryTranslation = {
       ],
     },
     "ind-fig-morse": {
-      role: "Peintre américain, inventeur du télégraphe électrique et de son code",
+      role: "Peintre américain, auteur d’un télégraphe pratique et coauteur de son code",
       places: [
         { place: "Charlestown, Massachusetts", note: "Naît fils d’un pasteur calviniste et géographe." },
         { place: "Washington", note: "Alors qu’il peint La Fayette, il apprend par une lettre trop lente que sa femme est déjà morte et enterrée." },

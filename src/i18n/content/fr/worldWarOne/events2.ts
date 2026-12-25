@@ -48,7 +48,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Le 16 avril 1917, le général Nivelle lance une grande offensive contre le Chemin des Dames en promettant la percée en deux jours. Elle échoue au prix de lourdes pertes, notamment parmi les tirailleurs sénégalais, et en mai et juin des mutineries gagnent des dizaines de divisions françaises dont les soldats refusent de remonter à l’assaut.",
     context:
-      "Pétain remplace Nivelle, améliore les permissions et l’ordinaire, et promet d’attendre les chars et les Américains\u00a0; les conseils de guerre prononcent plusieurs centaines de condamnations à mort, dont une cinquantaine sont exécutées. La Chanson de Craonne, chantée dans les tranchées, donne une voix à la colère des soldats.",
+      "Pétain remplace Nivelle, améliore les permissions et l’ordinaire, et promet d’attendre les chars et les Américains\u00a0; les conseils de guerre prononcent plusieurs centaines de condamnations à mort, dont moins de cinquante sont exécutées. La Chanson de Craonne, chantée dans les tranchées, donne une voix à la colère des soldats.",
     whyHere:
       "Le Chemin des Dames est une longue crête calcaire aux pentes raides dominant la vallée de l’Aisne, truffée de carrières et de grottes où les Allemands s’abritaient du bombardement. Les assaillants devaient gravir ses flancs sous le feu de défenseurs qui voyaient chacun de leurs mouvements.",
   },
@@ -86,7 +86,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "La pandémie de grippe de 1918",
     place: "Brest, France",
     summary:
-      "Une grippe nouvelle se propage par vagues en 1918 et 1919\u00a0; la plus meurtrière éclate fin août 1918 dans des ports comme Brest, Freetown et Boston. Elle tue au moins 25 millions de personnes, peut-être 50 millions, davantage que la guerre elle-même, et frappe les jeunes adultes avec une violence inhabituelle.",
+      "Une grippe nouvelle se propage par vagues en 1918 et 1919\u00a0; la plus meurtrière éclate fin août 1918 dans des ports comme Brest, Freetown et Boston. Les estimations vont de 17 à 50 millions de morts ou davantage, sans doute plus que la guerre elle-même, et elle frappe les jeunes adultes avec une violence inhabituelle.",
     context:
       "La censure de guerre cachait les foyers dans les pays belligérants\u00a0: la maladie fut donc baptisée du nom de l’Espagne neutre, dont la presse en parlait librement. L’Inde perdit sans doute plus d’habitants que tout autre pays, et la pandémie affaiblit les armées des deux camps dans les derniers mois de la guerre.",
     whyHere:

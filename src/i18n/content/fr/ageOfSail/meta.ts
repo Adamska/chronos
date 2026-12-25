@@ -2,9 +2,9 @@ import type { CampaignMetaTranslation } from "@/i18n/contentTypes";
 
 export const meta: CampaignMetaTranslation = {
   title: "L’âge de la voile et les verrous maritimes du monde",
-  subtitle: "Comment les vents et les mers étroites ont bâti les premiers empires mondiaux",
+  subtitle: "Comment les vents et les mers étroites ont aidé à bâtir les premiers empires mondiaux",
   summary:
-    "Entre 1415 et 1700, quelques régimes de vents et une poignée de détroits et de caps décidèrent de qui pouvait atteindre qui par la mer. Marins portugais, espagnols, néerlandais et anglais apprirent à chevaucher les alizés, les vents d’ouest et les moussons, et leurs empires reposèrent sur la prise des passages entre les océans, de Ceuta et du Cap à Ormuz, Malacca et Manille.",
+    "Entre 1415 et 1700, quelques régimes de vents et une poignée de détroits et de caps décidèrent de qui pouvait atteindre qui par la mer. Marins portugais, espagnols, néerlandais et anglais apprirent à chevaucher les alizés, les vents d’ouest et les moussons, que les équipages arabes, gujaratis et malais utilisaient depuis des siècles, et leurs empires reposèrent sur la prise des passages entre les océans, de Ceuta et du Cap à Ormuz, Malacca et Manille.",
   keywords: [
     "âge de la voile",
     "grandes découvertes",
@@ -56,7 +56,7 @@ export const meta: CampaignMetaTranslation = {
     "sail-ch-strait": {
       title: "Par le détroit",
       caption:
-        "La flotte de Magellan se faufila par le détroit qui s’ouvre au pied de l’Amérique du Sud et déboucha sur un océan bien plus vaste qu’on ne l’avait imaginé.",
+        "La flotte de Magellan se faufila par le détroit qui s’ouvre au pied de l’Amérique du Sud et déboucha sur un océan bien plus vaste que les Européens ne l’avaient imaginé.",
     },
     "sail-ch-pacific": {
       title: "La boucle du Pacifique",

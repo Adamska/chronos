@@ -10,6 +10,7 @@ export const story: StoryLayer = {
     {
       id: "napo-step-atlantic",
       year: 1803,
+      act: "Master of France",
       title: "An Empire Lost in the Americas",
       narration:
         "Now First Consul, Bonaparte sent an army to restore French rule in Saint-Domingue. Toussaint was tricked and deported, but yellow fever and fierce resistance destroyed the expedition, and on 1 January 1804 Haiti declared its independence. Without the island, Louisiana was of little use to France, so Bonaparte sold it to the United States.",
@@ -52,6 +53,7 @@ export const story: StoryLayer = {
     {
       id: "napo-step-tilsit",
       year: 1807,
+      act: "The Empire Overreaches",
       title: "Masters of the Continent",
       narration:
         "Prussia collapsed after one day of battle at Jena and Auerstedt in 1806, and from Berlin Napoleon closed Europe's ports to British goods. In 1807, on a raft in the Niemen, he and Tsar Alexander divided the continent between them. New states appeared on the map, but smugglers kept British sugar and cloth flowing in.",
@@ -94,6 +96,7 @@ export const story: StoryLayer = {
     {
       id: "napo-step-leipzig",
       year: 1813,
+      act: "Europe Strikes Back",
       title: "The Battle of the Nations",
       narration:
         "In 1813 Prussia and Austria joined Russia and Sweden against France. Around Leipzig half a million soldiers fought for four days, and Napoleon's German allies melted away. The next spring the allies entered Paris, and the emperor abdicated and was sent to rule the tiny island of Elba.",

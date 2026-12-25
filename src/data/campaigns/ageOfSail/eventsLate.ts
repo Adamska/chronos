@@ -27,7 +27,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     significance: 5,
     wikipediaSlug: "Magellan_expedition",
     summary: "Five Spanish ships under Ferdinand Magellan left Sanlúcar in 1519, threaded the strait at the tip of South America and crossed the Pacific; after Magellan was killed at Mactan in the Philippines, Juan Sebastián Elcano brought the Victoria home in September 1522 with 18 men.",
-    context: "Magellan, a Portuguese navigator in Spanish service, set out to show that the Spice Islands lay in Castile's half of the world by sailing west to reach them. The voyage revealed a Pacific far wider than anyone had guessed, which made the westward route to the spices commercially useless.",
+    context: "Magellan, a Portuguese navigator in Spanish service, set out to show that the Spice Islands lay in Castile's half of the world by sailing west to reach them. The voyage revealed a Pacific far wider than Europeans had guessed, which made the westward route to the spices commercially useless.",
     whyHere: "The strait, a winding passage of roughly 570 kilometers between the mainland and Tierra del Fuego, took 38 days to navigate and was the only sea gap the fleet found through the Americas. Beyond it the trade winds carried the ships northwest across an ocean so vast that the crews nearly starved.",
     keyFigures: ["Ferdinand Magellan", "Juan Sebastián Elcano", "Antonio Pigafetta", "Lapulapu"],
     primarySource: {
@@ -95,8 +95,8 @@ export const lateEvents: readonly HistoricalEvent[] = [
     layer: "trade",
     significance: 4,
     wikipediaSlug: "Manila_galleon",
-    summary: "In 1565 Andrés de Urdaneta found a reliable eastbound route across the Pacific, and from 1571, when Miguel López de Legazpi founded Spanish Manila, galleons sailed between Manila and Acapulco almost every year until 1815.",
-    context: "Chinese junks came to Manila from Fujian with silk and porcelain to trade for American silver, which Ming China needed for its coinage and taxes. Because the route tied American silver directly to Chinese goods, some historians date the birth of global trade to Manila's founding in 1571.",
+    summary: "In 1565 Andrés de Urdaneta found a reliable eastbound route across the Pacific, and from 1571, when Miguel López de Legazpi took the Muslim port of Maynila and founded Spanish Manila, galleons sailed between Manila and Acapulco almost every year until 1815.",
+    context: "Chinese junks came to Manila from Fujian with silk and porcelain to trade for American silver, which Ming China used by weight as money and increasingly demanded in taxes. Because the route tied American silver directly to Chinese goods, some historians date the birth of global trade to Manila's founding in 1571.",
     whyHere: "Westbound ships rode the northeast trades in low latitudes to Guam and the Philippines, but no ship could sail back against those winds. Urdaneta instead steered far north, to roughly the latitude of Japan, where the Kuroshio Current and the westerlies carried him across to California before he turned south along the coast to Acapulco.",
     keyFigures: ["Andrés de Urdaneta", "Miguel López de Legazpi"],
     schematic: {
@@ -194,5 +194,9 @@ export const lateEvents: readonly HistoricalEvent[] = [
     context: "The post was meant as a refreshment station, not a colony, but from 1657 the VOC released employees as free farmers, pushing settlement onto the grazing lands of the Khoikhoi. Their resistance led to the first Khoikhoi–Dutch war in 1659.",
     whyHere: "Table Bay lies roughly halfway between the Netherlands and Java, where scurvy-ridden crews most needed fresh food. Streams off Table Mountain gave water and the Mediterranean climate suited European crops, though the open bay was exposed to winter northwesterly gales that wrecked many ships.",
     keyFigures: ["Jan van Riebeeck", "Autshumato"],
+    primarySource: {
+      excerpt: "Who should rather in justice give way, the rightful owner or the foreign intruder?",
+      attribution: "Khoikhoi leaders negotiating peace in 1660, as recorded in Jan van Riebeeck's journal (ed. H. B. Thom)",
+    },
   },
 ];

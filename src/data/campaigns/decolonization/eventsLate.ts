@@ -10,7 +10,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     layer: "borders",
     significance: 4,
     wikipediaSlug: "Dominion_of_Ghana",
-    summary: "On 6 March 1957 the British Gold Coast became Ghana, the first colony south of the Sahara after Sudan to win its independence. Kwame Nkrumah, released from a British prison only six years earlier, became its leader and promised to help free the whole continent.",
+    summary: "On 6 March 1957 the British Gold Coast became Ghana, the first colony in West Africa to win its independence. Kwame Nkrumah, released from a British prison only six years earlier, became its leader and promised to help free the whole continent.",
     context: "Nkrumah's Convention People's Party had mobilised workers, farmers and young people with strikes and boycotts, and won the 1951 election while he was still in prison. The new state took its name from a medieval West African empire, a deliberate claim to a history older than colonial rule.",
     whyHere: "The Gold Coast was the world's leading cocoa producer and had a large educated elite trained in mission schools, so it was the colony where Britain could least deny that self-government was ready. Accra, the capital on the coast, faced the Atlantic shipping lanes that carried its cocoa and gold away.",
     keyFigures: ["Kwame Nkrumah", "Charles Arden-Clarke"],
@@ -154,7 +154,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
   },
   {
     id: "decol-namibia",
-    title: "Namibia, Africa's Last Colony",
+    title: "Namibia Wins Its Independence",
     year: 1990,
     place: "Windhoek, Namibia",
     coordinates: [17.08, -22.56],

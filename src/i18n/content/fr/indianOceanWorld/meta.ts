@@ -2,9 +2,9 @@ import type { CampaignMetaTranslation } from "@/i18n/contentTypes";
 
 export const meta: CampaignMetaTranslation = {
   title: "L’océan Indien et le commerce de la mousson",
-  subtitle: "Des vents alternés qui réglaient le calendrier du premier grand système de commerce maritime",
+  subtitle: "Des vents alternés qui réglaient le calendrier de l’un des plus anciens mondes marchands de haute mer",
   summary:
-    "Chaque été, la mousson du sud-ouest souffle vers l’Inde ; chaque hiver, la mousson du nord-est souffle en sens inverse. Ce vent alterné fit de l’océan Indien le premier grand système de commerce maritime du monde : il fixa les saisons de navigation, fit naître des ports où les navires attendaient que le vent tourne, et porta religions, langues, plantes cultivées et styles architecturaux de l’Afrique orientale à la Chine, jusqu’à l’arrivée des navires portugais à Calicut en 1498.",
+    "Chaque été, la mousson du sud-ouest souffle vers l’Inde ; chaque hiver, la mousson du nord-est souffle en sens inverse. Ce vent alterné fit de l’océan Indien l’un des plus anciens systèmes de commerce maritime au long cours : il fixa les saisons de navigation, fit naître des ports où les navires attendaient que le vent tourne, et porta religions, langues, plantes cultivées et styles architecturaux de l’Afrique orientale à la Chine, jusqu’à l’arrivée des navires portugais à Calicut en 1498.",
   keywords: [
     "océan indien",
     "mousson",
@@ -74,7 +74,7 @@ export const meta: CampaignMetaTranslation = {
     "io-ch-gama": {
       title: "Des étrangers à Calicut",
       caption:
-        "Des navires portugais traversent depuis Malindi avec la mousson et mouillent devant Calicut : la mer ouverte commence à se refermer.",
+        "Des navires portugais traversent depuis Malindi avec la mousson et mouillent devant Calicut ; les navires de guerre suivront.",
     },
   },
   arcs: {

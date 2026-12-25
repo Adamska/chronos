@@ -40,7 +40,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Le 5 juillet 1943, l’Allemagne attaque les deux flancs d’un saillant tenu par les Soviétiques autour de Koursk, avec des chars neufs en masse. Prévenue, l’Armée rouge avait creusé de profondes ceintures de champs de mines et de défenses antichars\u00a0; l’attaque s’enlise en une semaine, et les contre-offensives soviétiques reprennent Orel, Belgorod et Kharkov avant la fin août.",
     context:
-      "Le choc de Prokhorovka, le 12 juillet, compte parmi les plus grandes batailles de chars de l’histoire. Hitler arrête l’offensive le 13 juillet, en partie parce que les Alliés viennent de débarquer en Sicile. Après Koursk, l’Allemagne ne lancera plus jamais de grande offensive à l’est.",
+      "Le choc de Prokhorovka, le 12 juillet, a longtemps passé pour la plus grande bataille de chars de l’histoire, mais les archives en ont depuis réduit l’ampleur. Hitler arrête l’offensive le 13 juillet, en partie parce que les Alliés viennent de débarquer en Sicile. Après Koursk, l’Allemagne ne lancera plus jamais de grande offensive à l’est.",
     whyHere:
       "Le saillant s’enfonçait sur quelque 250 kilomètres de large et 160 de profondeur dans les lignes allemandes, entre Orel et Belgorod\u00a0: une forme qui appelait une attaque en tenaille. Le sachant, les chefs soviétiques transformèrent la steppe ouverte et ses ravins en couches successives de tranchées, de canons et de mines.",
   },
@@ -91,7 +91,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "Leyte, Iwo Jima et Okinawa",
     place: "Okinawa, îles Ryūkyū",
     summary:
-      "En octobre 1944, la bataille du golfe de Leyte, la plus grande bataille navale de l’histoire, ramène les Américains aux Philippines et voit les premières attaques kamikazes organisées. Les Marines prennent Iwo Jima en février et mars 1945, puis le 1er avril les forces américaines envahissent Okinawa, où les combats durent jusqu’à la fin juin.",
+      "En octobre 1944, la bataille du golfe de Leyte, souvent tenue pour la plus grande bataille navale de l’histoire, ramène les Américains aux Philippines et voit les premières attaques kamikazes organisées. Les Marines prennent Iwo Jima en février et mars 1945, puis le 1er avril les forces américaines envahissent Okinawa, où les combats durent jusqu’à la fin juin.",
     context:
       "Presque tous les 21 000 défenseurs d’Iwo Jima périssent, ainsi que près de 7 000 Américains. À Okinawa, quelque 12 500 Américains et environ 77 000 à 110 000 soldats japonais sont tués, et les estimations des morts civils okinawaïens vont de 40 000 à 150 000, dont certains poussés au suicide par l’armée japonaise.",
     whyHere:

@@ -5,6 +5,7 @@ const steps: readonly StoryStep[] = [
   {
     id: "ww1-step-two-camps",
     year: 1914,
+    act: "The Road to War",
     title: "Two Armed Camps",
     narration: "In the summer of 1914 Europe ruled much of the world, and it was split in two: Germany and Austria-Hungary on one side, France and Russia on the other, with Britain leaning towards them. On 28 June, in Sarajevo, a 19-year-old Bosnian Serb shot the heir to the Habsburg throne and his wife.",
     target: [16.0, 47.5], altitude: 2.0, tilt: 10,
@@ -23,6 +24,7 @@ const steps: readonly StoryStep[] = [
   {
     id: "ww1-step-two-fronts",
     year: 1914,
+    act: "The War Spreads",
     title: "War on Two Fronts",
     narration: "To avoid fighting France and Russia at once, Germany swung its armies through neutral Belgium, and Britain entered the war. Belgian towns burned and civilians were shot. In the east the Russians struck sooner than expected, but at Tannenberg, among the Masurian lakes, Hindenburg and Ludendorff encircled an entire Russian army.",
     target: [12.0, 51.5], altitude: 2.1, tilt: 10,
@@ -50,6 +52,7 @@ const steps: readonly StoryStep[] = [
   {
     id: "ww1-step-gallipoli",
     year: 1915,
+    act: "Empires in Agony",
     title: "Gallipoli",
     narration: "The Ottoman Empire had joined Germany, and in April 1915 the Allies landed on the Gallipoli peninsula to seize the straits to Constantinople. Australians and New Zealanders came ashore at a cove now named after them. On the ridges above, a lieutenant colonel called Mustafa Kemal held the heights, and after eight months the invaders withdrew.",
     target: [26.6, 40.3], altitude: 0.9, tilt: 25,
@@ -60,7 +63,7 @@ const steps: readonly StoryStep[] = [
     id: "ww1-step-genocide",
     year: 1915,
     title: "The Armenian Genocide",
-    narration: "Behind the lines, the Ottoman government turned on its Armenian subjects. From April 1915 their leaders were arrested, men were killed, and whole communities were marched south over the mountains towards the Syrian desert. Around a million Armenians died, alongside Assyrian and Greek Christians. Historians name it a genocide.",
+    narration: "Behind the lines, the Ottoman government turned on its Armenian subjects. From April 1915 their leaders were arrested, men were killed, and whole communities were marched south over the mountains towards the Syrian desert. Around a million Armenians died, alongside Assyrian and Greek Christians. Most historians name it a genocide.",
     target: [39.5, 37.5], altitude: 1.4, tilt: 15,
     events: ["ww1-armenian-genocide"], arcs: ["ww1-arc-deportations"], territories: ["ww1-terr-ottoman"],
     figures: [],
@@ -68,6 +71,7 @@ const steps: readonly StoryStep[] = [
   {
     id: "ww1-step-1916",
     year: 1916,
+    act: "Armies Worn Down",
     title: "Verdun and the Somme",
     narration: "In 1916 the generals sought victory by attrition. At Verdun the French held for ten months, fed by a single road and a stream of lorries. In July the British and French attacked on the Somme, and the British lost more than 19,000 dead on the first day alone. Together the two battles cost well over a million casualties.",
     target: [4.0, 49.6], altitude: 1.1, tilt: 20,
@@ -113,6 +117,7 @@ const steps: readonly StoryStep[] = [
   {
     id: "ww1-step-1918",
     year: 1918,
+    act: "An Uneasy Peace",
     title: "The Last Gamble",
     narration: "On 21 March 1918 German storm troops broke through near Saint-Quentin and advanced further in days than anyone had in years. The Allies finally placed Foch in overall command. He held, then struck back: from 8 August at Amiens, the Hundred Days drove the exhausted German army back towards the frontier.",
     target: [3.0, 49.9], altitude: 1.0, tilt: 25,
@@ -123,7 +128,7 @@ const steps: readonly StoryStep[] = [
     id: "ww1-step-armistice",
     year: 1918,
     title: "Eleven O'Clock",
-    narration: "At dawn on 11 November 1918, in a railway carriage in the forest of Compiègne, German envoys signed the armistice, and at eleven o'clock the guns fell silent. Some ten million soldiers were dead. Yet a new killer was already travelling the troopships: influenza, which would claim even more lives than the war.",
+    narration: "At dawn on 11 November 1918, in a railway carriage in the forest of Compiègne, German envoys signed the armistice, and at eleven o'clock the guns fell silent. Some ten million soldiers were dead. Yet a new killer was already travelling the troopships: influenza, which would probably claim more lives than the war.",
     target: [2.9, 49.4], altitude: 0.8, tilt: 25,
     events: ["ww1-armistice", "ww1-influenza"], arcs: ["ww1-arc-influenza"], territories: [],
     figures: ["ww1-fig-foch"],

@@ -81,7 +81,7 @@ export const figures: readonly KeyFigure[] = [
       { year: 1790, place: "Beijing", coordinates: [116.39, 39.91], note: "Passed the highest imperial examination with distinction and joined the Hanlin Academy." },
       { year: 1793, place: "Guizhou", coordinates: [106.71, 26.58], note: "Serving as education commissioner in the southwest, he wrote essays warning that people were outgrowing the land." },
       { year: 1799, place: "Ili, Xinjiang", coordinates: [81.32, 43.92], note: "Exiled to the far west for a letter criticising the government, then pardoned the next year." },
-      { year: 1809, place: "Changzhou, Jiangsu", coordinates: [119.97, 31.81], note: "Died at home, remembered as a poet, geographer and China's own Malthus." },
+      { year: 1809, place: "Changzhou, Jiangsu", coordinates: [119.97, 31.81], note: "Died at home, remembered as a poet, geographer and, later, as a 'Chinese Malthus' who wrote before Malthus." },
     ],
   },
 ];

@@ -4,7 +4,7 @@ export const meta: CampaignMetaTranslation = {
   title: "La Révolution française et Napoléon",
   subtitle: "Des états généraux à Sainte-Hélène, un continent redessiné",
   summary:
-    "En 1789, une monarchie en faillite convoque ses sujets à Versailles et déclenche une révolution qui renverse un roi, abolit l’esclavage dans les colonies et plonge l’Europe dans une guerre d’une génération. Suivez-la de la Bastille à la Terreur, de l’indépendance d’Haïti à l’empire de Napoléon étendu de l’Atlantique au Niémen, des neiges de Russie à Waterloo et à la carte redessinée à Vienne.",
+    "En 1789, une monarchie en faillite convoque ses sujets à Versailles et déclenche une révolution qui renverse un roi, abolit l’esclavage dans les colonies avant que Bonaparte ne le rétablisse, et plonge l’Europe dans une guerre d’une génération. Suivez-la de la Bastille à la Terreur, de l’indépendance d’Haïti à l’empire de Napoléon étendu de l’Atlantique au Niémen, des neiges de Russie à Waterloo et à la carte redessinée à Vienne.",
   keywords: [
     "révolution française",
     "napoléon",
@@ -38,7 +38,7 @@ export const meta: CampaignMetaTranslation = {
     "napo-ch-saint-domingue": {
       title: "Saint-Domingue s’embrase",
       caption:
-        "Dans les plaines sucrières de la plus riche colonie du monde, les esclaves se soulèvent et prennent la Révolution au mot.",
+        "Dans les plaines sucrières de la plus riche colonie de la France, les esclaves se soulèvent et prennent la Révolution au mot.",
     },
     "napo-ch-republic": {
       title: "La République en guerre",

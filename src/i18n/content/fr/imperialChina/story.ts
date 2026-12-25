@@ -75,7 +75,7 @@ export const story: StoryTranslation = {
     "china-step-rebellion": {
       title: "La frontière se retourne",
       narration:
-        "En 755, An Lushan, le général à qui l’on a confié les armées de la frontière nord-est, les retourne contre l’empire. Luoyang tombe, puis Chang’an. Le vieil empereur fuit vers le Sichuan et, en chemin, ses soldats le forcent à faire tuer sa bien-aimée Yang Guifei. Huit ans de guerre suivent. Le recensement perd les deux tiers de ses noms, les uns morts, beaucoup d’autres simplement hors de portée de l’État.",
+        "En 755, An Lushan, le général à qui l’on a confié les armées de la frontière nord-est, les retourne contre l’empire. Luoyang tombe, puis Chang’an. Le vieil empereur fuit vers le Sichuan et, en chemin, ses soldats le forcent à faire tuer sa bien-aimée Yang Guifei. Huit ans de guerre suivent, et le recensement perd les deux tiers de ses noms, les uns morts, beaucoup d’autres simplement hors de portée de l’État.",
     },
     "china-step-fall": {
       title: "La fin des Tang",

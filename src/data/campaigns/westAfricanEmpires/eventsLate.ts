@@ -24,8 +24,8 @@ export const lateEvents: readonly HistoricalEvent[] = [
     layer: "trade",
     significance: 3,
     wikipediaSlug: "Taghaza",
-    summary: "In the middle of the desert, workers cut slabs of rock salt from the ground at Taghaza and loaded them onto camels, two slabs to an animal. Ibn Battuta passed through in 1352 and found a bleak village with no trees, where even the houses were built of salt.",
-    context: "People in the Sahel needed salt to survive the heat, and the savanna had almost none, so salt sold for many times its desert price in the markets of the Niger. Taghaza's workers depended on caravans for every scrap of food, carried in from Sijilmasa or from the south.",
+    summary: "In the middle of the desert, enslaved workers cut slabs of rock salt from the ground at Taghaza and loaded them onto camels, two slabs to an animal. Ibn Battuta passed through in 1352 and found a bleak village with no trees, where even the houses were built of salt.",
+    context: "People in the Sahel needed salt to survive the heat, and the savanna had almost none, so salt sold for many times its desert price in the markets of the Niger. Ibn Battuta says that only the slaves of the Massufa lived there; they depended on caravans for every scrap of food, carried in from Sijilmasa or from the south.",
     whyHere: "Taghaza sits on an ancient dried-up lake bed where thick layers of rock salt lie just below the surface. It stood roughly halfway between Sijilmasa and the Niger bend, so the salt could be picked up on the road the gold caravans already travelled.",
     keyFigures: ["Ibn Battuta"],
     primarySource: {
@@ -175,6 +175,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     context: "The Saadian sultan Ahmad al-Mansur, enriched by his victory over the Portuguese in 1578, wanted the gold of the Sahel and control of the Taghaza salt mines. He sent Judar Pasha, a Spanish-born convert, across the Sahara in late 1590; many of his soldiers were renegades and Andalusians trained in European firearms.",
     whyHere: "Tondibi lies on the Niger just north of Gao, the Songhai capital, where Judar's army struck the river after crossing the desert. Songhai cavalry and archers fought in open country where massed gunfire and cannon gave the invaders the advantage.",
     keyFigures: ["Judar Pasha", "Askia Ishaq II", "Ahmad al-Mansur"],
+    primarySource: { excerpt: "All of this changed then: security turned to fear, luxury was changed into affliction and distress, and prosperity became woe and harshness.", attribution: "Al-Sadi of Timbuktu, Tarikh al-Sudan (c. 1655), trans. John Hunwick" },
     schematic: {
       kind: "causal",
       steps: ["Morocco covets salt and gold", "Judar crosses the Sahara", "Firearms win at Tondibi", "Gao and Timbuktu occupied", "Songhai breaks apart"],

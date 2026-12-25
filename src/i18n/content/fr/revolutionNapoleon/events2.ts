@@ -15,7 +15,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "La bataille de Trafalgar",
     place: "Au large du cap Trafalgar",
     summary:
-      "Le 21 octobre 1805, une flotte britannique de 27 vaisseaux de ligne commandée par Horatio Nelson attaque la flotte franco-espagnole de 33 vaisseaux au large du cap Trafalgar, enfonçant sa ligne en deux colonnes. Les alliés perdent 22 navires, les Britanniques aucun, mais Nelson est tué d’une balle de mousquet à l’heure de la victoire.",
+      "Le 21 octobre 1805, une flotte britannique de 27 vaisseaux de ligne commandée par Horatio Nelson attaque la flotte franco-espagnole de 33 vaisseaux au large du cap Trafalgar, enfonçant sa ligne en deux colonnes. Les alliés perdent 18 navires, les Britanniques aucun, mais Nelson est tué d’une balle de mousquet à l’heure de la victoire.",
     context:
       "Napoléon avait massé une armée à Boulogne pour envahir l’Angleterre et envoyé l’amiral Villeneuve aux Antilles pour y attirer la Royal Navy. Le plan échoue, et l’armée a déjà pris la route de l’Est contre l’Autriche quand la bataille est livrée. Trafalgar assure à la Grande-Bretagne la maîtrise des mers jusqu’à la fin de la guerre et pousse Napoléon vers la guerre économique.",
     whyHere:
@@ -88,7 +88,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     context:
       "Les armées russes reculent en évitant la bataille et en dévastant le pays, jusqu’à ce que Koutouzov livre bataille à Borodino, à environ 120 kilomètres à l’ouest de Moscou. Alexandre Ier refuse de négocier, même après la chute de la ville. La faim, le froid, le typhus et les raids cosaques anéantissent la Grande Armée, et seule une fraction des hommes entrés en Russie repasse le Niémen en décembre.",
     whyHere:
-      "Borodino se trouvait sur la route de Smolensk, principal chemin vers Moscou, où des ruisseaux et de basses collines offraient à Koutouzov une ligne de défense en travers de la route de l’envahisseur. L’immensité des distances, quelque 900 kilomètres de mauvaises routes du Niémen à Moscou, rendait impossible le ravitaillement d’une telle armée, et un hiver précoce changea la retraite en désastre.",
+      "Borodino se trouvait sur la route de Smolensk, principal chemin vers Moscou, où des ruisseaux et de basses collines offraient à Koutouzov une ligne de défense en travers de la route de l’envahisseur. L’immensité des distances, quelque 900 kilomètres de mauvaises routes du Niémen à Moscou, rendait impossible le ravitaillement d’une telle armée\u00a0: la chaleur, la faim et la maladie lui avaient déjà coûté plus de la moitié de ses forces avant la première neige.",
     schematic: {
       steps: [
         "La Russie quitte le blocus",

@@ -13,10 +13,14 @@ export const middleEvents: readonly HistoricalEvent[] = [
     summary:
       "Landing at Alexandria in July 1798 with some 35,000 soldiers, Bonaparte marched up the Nile and on 21 July routed the Mamluk cavalry of Murad Bey at Embabeh, with the pyramids of Giza on the horizon. He entered Cairo days later and set about governing Egypt as a French colony.",
     context:
-      "The Directory hoped to threaten Britain's route to India and to keep an ambitious general far from Paris. More than 150 scholars, engineers and artists sailed with the army and founded the Institute of Egypt in Cairo; in 1799 French soldiers found the Rosetta Stone, which later allowed Jean-François Champollion to decipher hieroglyphs.",
+      "The Directory hoped to threaten Britain's route to India and to keep an ambitious general far from Paris. More than 150 scholars, engineers and artists sailed with the army and founded the Institute of Egypt in Cairo; in 1799 French soldiers found the Rosetta Stone, which later allowed Jean-François Champollion to decipher hieroglyphs. When Cairo rose in October 1798, French guns shelled the quarter of the al-Azhar mosque.",
     whyHere:
       "Egypt sits on the narrow isthmus between the Mediterranean and the Red Sea, the shortest link toward the Indian Ocean. The Nile was the only road south from the coast, and its thin green valley squeezed both armies onto the same strip of land between river and desert outside Cairo.",
     keyFigures: ["Napoleon Bonaparte", "Murad Bey", "Louis Desaix"],
+    primarySource: {
+      excerpt: "It was the first of many years of great battles and momentous events, of calamitous occurrences and terrifying calamities, of multiplying evils and successive catastrophes.",
+      attribution: "Abd al-Rahman al-Jabarti of Cairo on the year 1213 (1798-1799), 'Aja'ib al-athar",
+    },
   },
   {
     id: "napo-nile",
@@ -62,7 +66,7 @@ export const middleEvents: readonly HistoricalEvent[] = [
     significance: 4,
     wikipediaSlug: "Louisiana_Purchase",
     summary:
-      "In April 1803 France sold Louisiana, some 2.1 million square kilometres between the Mississippi and the Rocky Mountains, to the United States for 15 million dollars. The deal roughly doubled the size of the young republic.",
+      "In April 1803 France sold its claim to Louisiana, some 2.1 million square kilometres between the Mississippi and the Rocky Mountains, to the United States for 15 million dollars. The deal roughly doubled the size of the young republic on the map, but most of the land was held by Indigenous nations, whom no one consulted.",
     context:
       "Spain had secretly returned Louisiana to France in 1800, and Bonaparte dreamed of an American empire feeding the sugar islands of the Caribbean. The failure of his army in Saint-Domingue and a looming new war with Britain persuaded him to sell. President Thomas Jefferson's envoys had come to buy New Orleans alone and were offered everything.",
     whyHere:
@@ -85,7 +89,7 @@ export const middleEvents: readonly HistoricalEvent[] = [
     summary:
       "On 1 January 1804 at Gonaïves, Jean-Jacques Dessalines proclaimed the independence of Haiti, giving the former colony its Taíno name. It was the second independent state in the Americas after the United States, and the only one born of a successful revolt of enslaved people.",
     context:
-      "In 1802 Bonaparte sent his brother-in-law Charles Leclerc with a large army to restore French control, and slavery was reimposed in Guadeloupe. Toussaint Louverture was seized by a ruse and deported to France, where he died in 1803, but his generals rose again when the threat of re-enslavement became clear, and yellow fever destroyed the French army. Dessalines's victory at Vertières in November 1803 ended the war.",
+      "In 1802 Bonaparte sent his brother-in-law Charles Leclerc with a large army to restore French control, and slavery was reimposed in Guadeloupe. Toussaint Louverture was seized by a ruse and deported to France, where he died in 1803, but his generals rose again when the threat of re-enslavement became clear, and yellow fever destroyed the French army. Dessalines's victory at Vertières in November 1803 ended the war. France recognised Haiti only in 1825, in exchange for a crushing indemnity.",
     whyHere:
       "Gonaïves lies at the head of the Gulf of Gonâve, between the colony's northern and western provinces, in the region where the revolutionary armies were strongest. Haiti's rugged interior, which gave the country its name, 'land of mountains', let the rebels fight from the heights while disease ravaged European troops on the coastal plains.",
     keyFigures: ["Jean-Jacques Dessalines", "Toussaint Louverture", "Charles Leclerc", "Henri Christophe"],
@@ -122,7 +126,7 @@ export const middleEvents: readonly HistoricalEvent[] = [
     significance: 4,
     wikipediaSlug: "Battle_of_Trafalgar",
     summary:
-      "On 21 October 1805 a British fleet of 27 ships of the line under Horatio Nelson attacked the combined French and Spanish fleet of 33 ships off Cape Trafalgar, driving two columns through its line. The allies lost 22 ships and the British none, but Nelson was killed by a musket ball in the hour of victory.",
+      "On 21 October 1805 a British fleet of 27 ships of the line under Horatio Nelson attacked the combined French and Spanish fleet of 33 ships off Cape Trafalgar, driving two columns through its line. The allies lost 18 ships and the British none, but Nelson was killed by a musket ball in the hour of victory.",
     context:
       "Napoleon had massed an army at Boulogne to invade England and sent Admiral Villeneuve to the West Indies to lure the Royal Navy away. The plan failed, and the army had already marched east against Austria before the battle was fought. Trafalgar secured British command of the sea for the rest of the war and pushed Napoleon toward economic warfare.",
     whyHere:

@@ -3,6 +3,7 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 export const story: StoryTranslation = {
   steps: {
     "ww1-step-two-camps": {
+      act: "La marche à la guerre",
       title: "Deux camps armés",
       narration:
         "À l’été 1914, l’Europe domine une grande partie du monde, et elle est coupée en deux\u00a0: l’Allemagne et l’Autriche-Hongrie d’un côté, la France et la Russie de l’autre, le Royaume-Uni penchant vers elles. Le 28 juin, à Sarajevo, un Serbe de Bosnie de 19 ans abat l’héritier du trône des Habsbourg et son épouse.",
@@ -13,6 +14,7 @@ export const story: StoryTranslation = {
         "Vienne, soutenue par Berlin, adresse à la Serbie un ultimatum fait pour être refusé, puis lui déclare la guerre le 28 juillet. La Russie mobilise pour protéger les Serbes, l’Allemagne déclare la guerre à la Russie et à la France, et tous les horaires ferroviaires d’Europe s’enclenchent. À Londres, le ministre des Affaires étrangères regarde s’allumer les réverbères du parc sous sa fenêtre et craint de ne plus les voir briller avant une génération.",
     },
     "ww1-step-two-fronts": {
+      act: "La guerre s’étend",
       title: "La guerre sur deux fronts",
       narration:
         "Pour éviter d’affronter à la fois la France et la Russie, l’Allemagne lance ses armées à travers la Belgique neutre, et le Royaume-Uni entre en guerre. Des villes belges brûlent, des civils sont fusillés. À l’est, les Russes attaquent plus tôt que prévu, mais à Tannenberg, parmi les lacs de Mazurie, Hindenburg et Ludendorff encerclent une armée russe tout entière.",
@@ -28,6 +30,7 @@ export const story: StoryTranslation = {
         "C’est une guerre d’empires. Des divisions indiennes traversent Suez jusqu’à Marseille, puis la boue des Flandres\u00a0; tirailleurs d’Afrique de l’Ouest, travailleurs vietnamiens et chinois suivent. En Afrique orientale, une petite force allemande menée par Lettow-Vorbeck se bat quatre ans durant, tandis que des dizaines de milliers de porteurs africains meurent sous les charges des armées.",
     },
     "ww1-step-gallipoli": {
+      act: "Les empires à l’agonie",
       title: "Les Dardanelles",
       narration:
         "L’Empire ottoman a rejoint l’Allemagne, et en avril 1915 les Alliés débarquent sur la presqu’île de Gallipoli pour s’emparer des détroits menant à Constantinople. Australiens et Néo-Zélandais prennent pied dans une crique qui porte aujourd’hui leur nom. Sur les crêtes, un lieutenant-colonel nommé Mustafa Kemal tient les hauteurs, et au bout de huit mois les envahisseurs se retirent.",
@@ -35,9 +38,10 @@ export const story: StoryTranslation = {
     "ww1-step-genocide": {
       title: "Le génocide des Arméniens",
       narration:
-        "Derrière les lignes, le gouvernement ottoman se retourne contre ses sujets arméniens. À partir d’avril 1915, leurs élites sont arrêtées, les hommes tués, et des communautés entières sont poussées vers le sud, par-delà les montagnes, jusqu’au désert syrien. Environ un million d’Arméniens périssent, ainsi que des chrétiens assyriens et grecs. Les historiens parlent de génocide.",
+        "Derrière les lignes, le gouvernement ottoman se retourne contre ses sujets arméniens. À partir d’avril 1915, leurs élites sont arrêtées, les hommes tués, et des communautés entières sont poussées vers le sud, par-delà les montagnes, jusqu’au désert syrien. Environ un million d’Arméniens périssent, ainsi que des chrétiens assyriens et grecs. La plupart des historiens parlent de génocide.",
     },
     "ww1-step-1916": {
+      act: "Des armées à bout",
       title: "Verdun et la Somme",
       narration:
         "En 1916, les généraux cherchent la victoire par l’usure. À Verdun, les Français tiennent dix mois, ravitaillés par une seule route et un flot ininterrompu de camions. En juillet, Britanniques et Français attaquent sur la Somme, et les Britanniques perdent plus de 19 000 morts dès le premier jour. À elles deux, ces batailles font bien plus d’un million de victimes.",
@@ -63,6 +67,7 @@ export const story: StoryTranslation = {
         "À Brest-Litovsk, en mars 1918, la Russie soviétique abandonne la Pologne, les pays baltes, la Finlande et l’Ukraine\u00a0: un tiers de sa population et l’essentiel de son charbon. Victorieuse à l’est, l’Allemagne envoie des dizaines de divisions vers l’ouest par le rail pour une dernière tentative avant l’arrivée des Américains.",
     },
     "ww1-step-1918": {
+      act: "Une paix inquiète",
       title: "Le dernier coup de dés",
       narration:
         "Le 21 mars 1918, les troupes d’assaut allemandes percent près de Saint-Quentin et avancent plus en quelques jours que quiconque en plusieurs années. Les Alliés confient enfin le commandement d’ensemble à Foch. Il tient, puis contre-attaque\u00a0: à partir du 8 août devant Amiens, les Cent-Jours repoussent l’armée allemande épuisée vers la frontière.",
@@ -70,7 +75,7 @@ export const story: StoryTranslation = {
     "ww1-step-armistice": {
       title: "Onze heures",
       narration:
-        "À l’aube du 11 novembre 1918, dans un wagon en forêt de Compiègne, les plénipotentiaires allemands signent l’armistice, et à onze heures les canons se taisent. Quelque dix millions de soldats sont morts. Mais un nouveau tueur voyage déjà à bord des navires de troupes\u00a0: la grippe, qui fera plus de victimes encore que la guerre.",
+        "À l’aube du 11 novembre 1918, dans un wagon en forêt de Compiègne, les plénipotentiaires allemands signent l’armistice, et à onze heures les canons se taisent. Quelque dix millions de soldats sont morts. Mais un nouveau tueur voyage déjà à bord des navires de troupes\u00a0: la grippe, qui fera sans doute plus de victimes que la guerre.",
     },
     "ww1-step-versailles": {
       title: "La paix dans la galerie des Glaces",

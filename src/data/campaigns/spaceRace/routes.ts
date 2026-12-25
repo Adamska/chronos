@@ -81,7 +81,7 @@ export const arcs: readonly GeoArc[] = [
     label: "Operation Anadyr: Black Sea Ports to Cuba",
     kind: "military",
     layer: "conflict",
-    path: [[33.52, 44.62], [29.05, 41.15], [22.5, 35.8], [-5.6, 35.95], [-50, 26], [-82.75, 23]],
+    path: [[33.52, 44.6], [28.46, 41.16], [23.57, 36.85], [-5.82, 35.96], [-50.46, 28.26], [-82.75, 23.1]],
     startYear: 1962,
     endYear: 1962,
     intensity: 0.7,

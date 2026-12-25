@@ -7,9 +7,9 @@ import { story } from "./story";
 export const ageOfSailCampaign: ChronicleCampaign = {
   id: "age-of-sail",
   title: "Age of Sail & Global Maritime Chokepoints",
-  subtitle: "How winds and narrow seas built the first global empires",
+  subtitle: "How winds and narrow seas helped build the first global empires",
   summary:
-    "Between 1415 and 1700 a few wind systems and a handful of straits and capes decided who could reach whom by sea. Portuguese, Spanish, Dutch and English sailors learned to ride the trade winds, the westerlies and the monsoons, and their empires were built on seizing the narrows between oceans — from Ceuta and the Cape to Hormuz, Malacca and Manila.",
+    "Between 1415 and 1700 a few wind systems and a handful of straits and capes decided who could reach whom by sea. Portuguese, Spanish, Dutch and English sailors learned to ride the trade winds, the westerlies and the monsoons, which Arab, Gujarati and Malay crews had used for centuries, and their empires were built on seizing the narrows between oceans — from Ceuta and the Cape to Hormuz, Malacca and Manila.",
   startYear: 1415,
   endYear: 1700,
   accent: "#6c9bd2",
@@ -91,7 +91,7 @@ export const ageOfSailCampaign: ChronicleCampaign = {
       id: "sail-ch-strait",
       year: 1519,
       title: "Through the Strait",
-      caption: "Magellan's fleet threaded the strait at the foot of South America and entered an ocean far wider than anyone had imagined.",
+      caption: "Magellan's fleet threaded the strait at the foot of South America and entered an ocean far wider than Europeans had imagined.",
       target: [-72.0, -42.0],
       altitude: 2.2,
       tilt: 15,
