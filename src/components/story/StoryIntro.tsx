@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { beginStory } from "@/components/landing/openStory";
 import { readProgress } from "@/components/story/progress";
+import { Cartouche } from "@/components/ui/Engraving";
 import { Icon, PlayIcon } from "@/components/ui/Icon";
 import { useFocusTrap } from "@/components/useFocusTrap";
 import { formatSpan } from "@/data/campaigns/registry";
@@ -48,10 +49,11 @@ export function StoryIntro() {
       </div>
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-abyss via-abyss/85 to-transparent md:hidden" />
       <div className="cascade absolute inset-x-0 bottom-0 max-h-full overflow-y-auto px-6 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-24 md:inset-y-0 md:right-auto md:flex md:w-[46%] md:max-w-[680px] md:flex-col md:justify-end md:pb-16 md:pl-14">
-        <p className="text-[15px] font-medium tabular-nums text-ochre-soft">{formatSpan(campaign.startYear, campaign.endYear)}</p>
-        <h1 className="mt-2 text-balance font-display text-[42px] font-medium leading-[0.98] tracking-[-0.015em] text-ink md:text-[66px]">{campaign.title}</h1>
-        {question ? <p className="mt-5 text-pretty font-display text-[20px] italic leading-snug text-ink md:text-[25px]">{question}</p> : null}
-        <p className="mt-4 text-[14.5px] text-ink-muted">
+        <Cartouche plaque={<p className="font-display text-[17px] font-medium leading-none tabular-nums text-ochre-soft md:text-[21px]">{formatSpan(campaign.startYear, campaign.endYear)}</p>}>
+          <h1 className="text-balance font-display text-[36px] font-medium leading-[0.98] tracking-[-0.015em] text-ink md:text-[58px]">{campaign.title}</h1>
+          {question ? <p className="mt-4 text-pretty font-display text-[19px] italic leading-snug text-ink md:text-[24px]">{question}</p> : null}
+        </Cartouche>
+        <p className="mt-6 text-[14.5px] text-ink-muted">
           {t("intro.meta", { steps: steps.length, minutes: cover?.minutes ?? Math.round(steps.length * 0.5) })}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">

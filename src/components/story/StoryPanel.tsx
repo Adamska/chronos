@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { actAt } from "@/components/story/acts";
 import { BeforeAfter } from "@/components/story/BeforeAfter";
 import { JourneyScale } from "@/components/story/JourneyScale";
@@ -12,6 +13,7 @@ import { ReportLink } from "@/components/story/ReportLink";
 import { StepImage } from "@/components/story/StepImage";
 import { StoryControls } from "@/components/story/StoryControls";
 import { StoryEnding } from "@/components/story/StoryEnding";
+import { useHeldStep } from "@/components/story/useHeldStep";
 import { Sheet } from "@/components/ui/Sheet";
 import { formatYear } from "@/data/campaigns/registry";
 import { storyOf } from "@/data/story";
@@ -39,16 +41,17 @@ export function StoryPanel() {
   const showFigure = useChronosStore((state) => state.showFigure);
   const select = useChronosStore((state) => state.select);
   const stepStory = useChronosStore((state) => state.stepStory);
+  const held = useHeldStep(campaign?.id ?? "", stepIndex);
   if (!campaign) return null;
   const story = storyOf(campaign);
-  const step = story.steps[stepIndex];
+  const step = story.steps[held.index];
   if (!step) return null;
   const figures = story.figures.filter((figure) => step.figures.includes(figure.id));
   const lead = step.events[0];
-  const act = actAt(story.steps, stepIndex);
-  const closesAct = story.steps[stepIndex + 1]?.act !== undefined;
-  const last = stepIndex >= story.steps.length - 1;
-  const elapsed = step.year - (story.steps[stepIndex - 1]?.year ?? step.year);
+  const act = actAt(story.steps, held.index);
+  const closesAct = story.steps[held.index + 1]?.act !== undefined;
+  const last = held.index >= story.steps.length - 1;
+  const elapsed = step.year - (story.steps[held.index - 1]?.year ?? step.year);
 
   return (
     <Sheet
@@ -72,11 +75,11 @@ export function StoryPanel() {
       }
       footer={<StoryControls steps={story.steps} index={stepIndex} />}
     >
-      <article key={step.id}>
+      <article key={step.id} data-leaving={held.leaving} className="step-hold" style={{ "--turn": held.turn } as CSSProperties}>
         <div className="max-md:hidden">
           <StepImage campaign={campaign} step={step} />
         </div>
-        <div className="cascade relative space-y-3.5 px-5 pb-6 pt-1 md:-mt-7">
+        <div className="step-turn relative space-y-4 px-5 pb-6 pt-1 md:-mt-8 md:px-6">
           <div>
             {act ? <p className="mb-1.5 text-[13px] text-ink-muted">{t("story.act", { number: act.number, title: act.title })}</p> : null}
             <p className="text-[14px] font-semibold tabular-nums text-ochre-soft">

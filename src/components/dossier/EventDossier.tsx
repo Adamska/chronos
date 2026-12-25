@@ -90,10 +90,11 @@ function EventBody({ event, campaign }: { readonly event: HistoricalEvent; reado
       </Section>
 
       {event.primarySource ? (
-        <figure className="border-t border-hairline px-5 py-6">
-          <span aria-hidden className="block font-serif text-[64px] leading-[0.5] text-ochre/60">“</span>
-          <blockquote className="mt-2 font-display text-[19px] italic leading-snug text-ink">{event.primarySource.excerpt}</blockquote>
-          <figcaption className="mt-3 tabular-nums text-[13px] text-ink-muted">{event.primarySource.attribution}</figcaption>
+        <figure className="border-t border-hairline px-4 py-6">
+          <div className="parchment px-7 py-7">
+            <blockquote className="font-display text-[21px] font-medium italic leading-[1.32]">{event.primarySource.excerpt}</blockquote>
+            <figcaption className="mt-4 border-t border-[#2a1a0c]/30 pt-2.5 font-serif text-[14.5px] leading-snug text-[#5a4022]">{event.primarySource.attribution}</figcaption>
+          </div>
         </figure>
       ) : null}
 

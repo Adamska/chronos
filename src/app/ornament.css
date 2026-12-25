@@ -1,0 +1,204 @@
+.engraved {
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-ochre-soft);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+}
+
+.engraved path[pathLength] {
+  stroke-dasharray: 1;
+  animation: engrave 1500ms 200ms var(--ease-swift) both;
+}
+
+.engraved-solid {
+  fill: var(--color-ochre-soft);
+  stroke: none;
+  animation: fade-rise 700ms 150ms var(--ease-settle) both;
+}
+
+@keyframes engrave {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.act-card {
+  animation: act-card var(--act-time, 4.2s) linear both;
+}
+
+.act-title {
+  animation: act-title 1100ms 260ms var(--ease-swift) both;
+}
+
+@keyframes act-title {
+  from {
+    clip-path: inset(-10% 100% -20% 0);
+  }
+  to {
+    clip-path: inset(-10% -2% -20% 0);
+  }
+}
+
+@keyframes act-card {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  86% {
+    opacity: 1;
+  }
+}
+
+.step-turn > * {
+  animation: step-turn 520ms var(--ease-settle) both;
+}
+
+.step-turn > :nth-child(2) {
+  animation-delay: 50ms;
+}
+
+.step-turn > :nth-child(3) {
+  animation-delay: 100ms;
+}
+
+.step-turn > :nth-child(n + 4) {
+  animation-delay: 150ms;
+}
+
+@keyframes step-turn {
+  from {
+    opacity: 0;
+    transform: translateX(var(--turn, 18px));
+  }
+}
+
+.step-hold {
+  transition:
+    opacity 130ms linear,
+    transform 130ms var(--ease-swift);
+}
+
+.step-hold[data-leaving="true"] {
+  opacity: 0;
+  transform: translateX(calc(var(--turn, 18px) * -0.6));
+}
+
+.parchment {
+  --edge: polygon(0 1.5%, 7% 0, 18% 1.2%, 31% 0.2%, 46% 1.4%, 60% 0, 74% 1.1%, 88% 0.2%, 100% 1.6%, 99.2% 14%, 100% 29%, 99% 46%, 100% 61%, 99.3% 78%, 100% 98%, 90% 99.6%, 77% 98.7%, 63% 100%, 49% 98.8%, 34% 99.9%, 20% 98.8%, 8% 100%, 0 98.4%, 0.9% 82%, 0 65%, 1% 48%, 0.1% 31%, 0.8% 15%);
+  clip-path: var(--edge);
+  background:
+    radial-gradient(120% 90% at 8% 0%, rgb(146 98 44 / 0.34), transparent 42%),
+    radial-gradient(90% 80% at 100% 100%, rgb(122 78 34 / 0.4), transparent 46%),
+    repeating-linear-gradient(181deg, transparent 0 27px, rgb(122 84 42 / 0.13) 27px 28px),
+    #e6d5ae;
+  color: #2a1a0c;
+}
+
+.gesture {
+  overflow: visible;
+  fill: none;
+  stroke: #fff6e2;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 5px rgb(20 12 4 / 0.9));
+}
+
+.gesture-drag {
+  animation: gesture-drag 2.4s var(--ease-swift) infinite;
+}
+
+.gesture-zoom {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gesture-zoom 2.4s var(--ease-swift) infinite;
+}
+
+.gesture-press {
+  animation: gesture-press 2.4s var(--ease-swift) infinite;
+}
+
+.gesture-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gesture-ring 2.4s var(--ease-settle) infinite;
+}
+
+@keyframes gesture-drag {
+  0%,
+  12% {
+    transform: translateX(64px);
+    opacity: 0;
+  }
+  24% {
+    transform: translateX(64px);
+    opacity: 1;
+  }
+  78% {
+    transform: translateX(-64px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-64px);
+    opacity: 0;
+  }
+}
+
+@keyframes gesture-zoom {
+  0%,
+  15% {
+    transform: scale(0.62);
+    opacity: 0.2;
+  }
+  60%,
+  80% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+}
+
+@keyframes gesture-press {
+  0%,
+  30%,
+  60%,
+  100% {
+    transform: none;
+  }
+  42% {
+    transform: translateY(5px) scale(0.93);
+  }
+}
+
+@keyframes gesture-ring {
+  0%,
+  40% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .engraved path,
+  .engraved-solid,
+  .act-title,
+  .step-turn > *,
+  .gesture * {
+    animation: none;
+  }
+}

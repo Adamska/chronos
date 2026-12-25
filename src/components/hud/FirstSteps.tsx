@@ -1,13 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Gesture, type GestureKind } from "@/components/hud/Gesture";
 import { useCompact } from "@/components/ui/useMediaQuery";
 import { useT } from "@/i18n/I18nProvider";
+import type { MessageKey } from "@/i18n/dictionaries";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 
-const SETTLE_MS = 2500;
 const KEY = "chronos.hint.seen";
+const START_MS = 3600;
+const EACH_MS = 5200;
+const SEQUENCE: readonly GestureKind[] = ["turn", "zoom", "press"];
 
 function wasSeen(): boolean {
   try {
@@ -30,44 +34,49 @@ export function FirstSteps() {
   const compact = useCompact();
   const mode = useChronosStore((state) => state.mode);
   const loaded = useChronosStore((state) => state.campaign !== null);
-  const panelOpen = useAtlasStore((state) => state.panel !== "none");
-  const [open, setOpen] = useState(() => !wasSeen());
+  const busy = useAtlasStore((state) => state.panel !== "none");
+  const selected = useChronosStore((state) => state.selection !== null || state.figureId !== null);
+  const [position, setPosition] = useState(() => (wasSeen() ? SEQUENCE.length : -1));
+  const running = position < SEQUENCE.length && loaded && !busy && !selected;
 
   useEffect(() => {
-    if (!open) return;
-    const mounted = performance.now();
-    const finish = () => {
-      if (performance.now() - mounted < SETTLE_MS) return;
-      remember();
-      setOpen(false);
+    if (!running) return;
+    const advance = () => setPosition((current) => current + 1);
+    const timer = window.setTimeout(advance, position < 0 ? START_MS : EACH_MS);
+    const skip = (event: Event) => {
+      if (position >= 0 && event.target instanceof HTMLCanvasElement) advance();
     };
-    const unsubscribeStory = useChronosStore.subscribe((state, previous) => {
-      if (state.stepIndex !== previous.stepIndex || state.selection !== previous.selection || state.figureId !== previous.figureId) finish();
-    });
-    const unsubscribeAtlas = useAtlasStore.subscribe((state, previous) => {
-      if (state.place !== previous.place || state.worldEventId !== previous.worldEventId) finish();
-    });
+    window.addEventListener("wheel", skip, { passive: true, once: true });
+    window.addEventListener("pointerup", skip);
     return () => {
-      unsubscribeStory();
-      unsubscribeAtlas();
+      window.clearTimeout(timer);
+      window.removeEventListener("wheel", skip);
+      window.removeEventListener("pointerup", skip);
     };
-  }, [open]);
+  }, [running, position]);
 
-  if (!open || !loaded || panelOpen) return null;
-  const last = mode === "atlas" ? "hint.atlas" : compact ? "hint.swipe" : "hint.arrows";
-  const dismiss = () => {
-    remember();
-    setOpen(false);
+  useEffect(() => {
+    if (position >= SEQUENCE.length - 1) remember();
+  }, [position]);
+
+  const kind = SEQUENCE[position];
+  if (!running || !kind) return null;
+  const captions: Readonly<Record<GestureKind, MessageKey>> = {
+    turn: "hint.turn",
+    zoom: compact ? "hint.pinch" : "hint.wheel",
+    press: mode === "atlas" ? "hint.atlas" : "hint.press",
   };
   return (
-    <div className="pointer-events-none absolute inset-x-3 top-[72px] z-10 flex justify-center md:left-[29rem] md:right-5 md:top-[84px]">
-      <div className="fade-rise panel pointer-events-auto flex max-w-xl items-center gap-4 rounded-2xl py-2 pl-5 pr-2 text-[14px] leading-snug text-ink">
-        <p className="flex-1 text-pretty">
-          {t(compact ? "hint.touch" : "hint.mouse")} {t(last)}
-        </p>
-        <button type="button" onClick={dismiss} className="min-h-11 shrink-0 rounded-[3px] px-4 font-semibold text-ochre-soft transition hover:bg-ink/10">
-          {t("hint.done")}
-        </button>
+    <div className="pointer-events-none absolute inset-x-0 bottom-[calc(var(--sheet-height,0px)+48dvh)] top-16 z-10 flex items-end justify-center md:bottom-28 md:left-[29rem]">
+      <div key={kind} role="status" className="fade-rise relative flex flex-col items-center">
+        <div aria-hidden className="absolute -inset-x-24 -inset-y-10 bg-[radial-gradient(closest-side,rgba(11,10,8,0.82),rgba(11,10,8,0.55)_55%,transparent)]" />
+        <Gesture kind={kind} />
+        <p className="relative whitespace-nowrap font-display text-[21px] font-medium text-ink">{t(captions[kind])}</p>
+        <div aria-hidden className="relative mt-3 flex gap-1.5">
+          {SEQUENCE.map((entry, index) => (
+            <span key={entry} className={`size-1.5 rounded-full ${index === position ? "bg-ochre-soft" : "bg-ink/35"}`} />
+          ))}
+        </div>
       </div>
     </div>
   );

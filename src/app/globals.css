@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./ornament.css";
 
 @theme {
   --color-abyss: #0b0a08;
@@ -391,26 +392,6 @@ body:has(.reading-page) {
 
 .cascade > :nth-child(n + 5) {
   animation-delay: 240ms;
-}
-
-@keyframes act-card {
-  0% {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  14%,
-  78% {
-    opacity: 1;
-    transform: none;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-}
-
-.act-card {
-  animation: act-card 4.2s var(--ease-settle) both;
 }
 
 @keyframes image-settle {

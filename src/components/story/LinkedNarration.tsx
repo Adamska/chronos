@@ -10,6 +10,8 @@ import { useChronosStore } from "@/store/useChronosStore";
 import type { ChronicleCampaign } from "@/types/chronicle";
 import type { StoryLayer, StoryStep } from "@/types/story";
 
+const CLINGS = /^[\u00a0\u202f]?[,.;:!?)’'”»]+/;
+
 function TermLink({ term, text }: { readonly term: LinkTerm; readonly text: string }) {
   const hovered = useHoveredMarker();
   const open = () => {
@@ -42,11 +44,23 @@ export function LinkedNarration({ campaign, story, step }: { readonly campaign: 
     return splitHook(step.narration).map((text) => linkText(text, terms, used));
   }, [campaign, story, step, locale]);
   const render = (parts: typeof hook) =>
-    (parts ?? []).map((part, index) => (part.term?.note ? <WordNote key={index} text={part.text} note={part.term.note} /> : part.term ? <TermLink key={index} term={part.term} text={part.text} /> : <span key={index}>{part.text}</span>));
+    (parts ?? []).map((part, index, all) => {
+      const { term, text } = part;
+      const before = all[index - 1]?.term ? CLINGS.exec(text)?.[0] : undefined;
+      if (!term) return <span key={index}>{before ? text.slice(before.length) : text}</span>;
+      const after = CLINGS.exec(all[index + 1]?.text ?? "")?.[0];
+      const link = term.note ? <WordNote text={text} note={term.note} /> : <TermLink term={term} text={text} />;
+      return (
+        <span key={index} className={after ? "whitespace-nowrap" : undefined}>
+          {link}
+          {after}
+        </span>
+      );
+    });
   return (
     <>
-      <p data-narration className="font-display text-[18.5px] font-normal leading-[1.42] text-ink">{render(hook)}</p>
-      {rest && rest.length > 0 ? <p data-narration className="font-serif text-[17px] leading-[1.6] text-ink/85">{render(rest)}</p> : null}
+      <p className="font-display text-[20px] font-medium leading-[1.4] text-ink">{render(hook)}</p>
+      {rest && rest.length > 0 ? <p className="font-serif text-[18px] leading-[1.58] text-ink/90">{render(rest)}</p> : null}
     </>
   );
 }
