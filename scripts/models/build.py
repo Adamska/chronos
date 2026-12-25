@@ -12,12 +12,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
 
+import havoc
 import places
+import sanctuaries
 import ships
 import units
 import wonders
 
-MODELS = {**units.MODELS, **ships.MODELS, **places.MODELS, **wonders.MODELS}
+MODELS = {**units.MODELS, **ships.MODELS, **places.MODELS, **sanctuaries.MODELS, **havoc.MODELS, **wonders.MODELS}
 RAYS = 28
 
 

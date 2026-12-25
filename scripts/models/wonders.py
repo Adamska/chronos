@@ -1,48 +1,11 @@
 import math
 
-from beings import BLUE, BRONZE, DARK, GOLD, IRON, LEATHER, LINEN, OCHRE, RED, WOOD, person
+from beings import BLUE, BRONZE, DARK, GOLD, LEATHER, LINEN, OCHRE, RED, WOOD, person
 from kit import BOB, CLOTH, FLAME, PROPELLER, SMOKE, SWING, Kit
-from places import MARBLE, SLATE, STONE, house
+from havoc import plume
+from places import MARBLE, SLATE, STONE
 
 PAPER = "#d8c79c"
-
-
-def blaze(k, x, y, z, size, seed=0.0):
-    for i, (dx, dy, tall) in enumerate(((0, 0, 1.0), (0.5, 0.2, 0.7), (-0.45, 0.25, 0.75), (0.1, -0.5, 0.65))):
-        with k.move(FLAME, (x + dx * size, y + dy * size, z), i * 0.27 + seed, 0.6):
-            k.lathe([(0.02, 0), (0.42 * size, 0.28 * size * tall), (0.3 * size, 0.8 * size * tall), (0.01, 1.7 * size * tall)], (x + dx * size, y + dy * size, z), ["#d9822b", "#c1531d", "#e8b04a", "#b8431a"][i], 7, crease=70)
-
-
-def plume(k, x, y, z, size, count=5, color="#5f574c", seed=0.0):
-    for i in range(count):
-        with k.move(SMOKE, (x, y, z), i / count + seed, 1.0):
-            k.ball(size, (x, y, z), color, 1)
-
-
-def battle():
-    k = Kit()
-    ours = person(RED, "conical", IRON, "kite", "spear", shield_color=RED, stride=0.5)
-    ours_sword = person("#5c4a34", "conical", IRON, "kite", "sword", shield_color=OCHRE, stride=0.5)
-    theirs = person(BLUE, "conical", BRONZE, "round", "sword", shield_color=BLUE, stride=0.5)
-    theirs_spear = person(LINEN, "conical", BRONZE, "round", "spear", shield_color=BRONZE, stride=0.5)
-    for i, x in enumerate((-0.66, -0.22, 0.24, 0.68)):
-        k.stamp(ours if i % 2 else ours_sword, x, -0.36 - 0.08 * (i % 2), 0, yaw=0.12 * (i - 1.5), phase=i * 0.23)
-        k.stamp(theirs if i % 2 else theirs_spear, x + 0.08, 0.36 + 0.09 * (i % 2), 0, yaw=math.pi + 0.1 * (i - 1.5), phase=i * 0.31 + 0.12)
-    for x, y, color in ((-0.45, -0.95, RED), (0.42, 0.95, BLUE)):
-        k.tube([(x, y, 0), (x, y, 1.75)], 0.022, WOOD, 6)
-        with k.move(CLOTH, (x, y, 1.6), 0, 0.3):
-            k.sheet(lambda u, v, x=x, y=y: (x + 0.02 + u * 0.62, y, 1.72 - v * 0.4 - u * 0.05), 8, 3, color, 0.014)
-    return k
-
-
-def burning():
-    k = Kit()
-    for i, (x, y) in enumerate(((0, 0), (-0.55, 0.3), (0.55, 0.25), (-0.35, -0.5), (0.4, -0.45), (0.05, 0.65))):
-        house(k, x, y, 0.36, 0.48, 0.3 + 0.08 * (i % 2), "#5d4a38", "#3a2a20", i * 1.1, flat=i % 2 == 0)
-    for i, (x, y, size) in enumerate(((0, 0, 0.3), (-0.55, 0.3, 0.2), (0.45, -0.4, 0.23))):
-        blaze(k, x, y, 0.3, size, i * 0.31)
-        plume(k, x, y, 0.75, 0.17, 4, seed=i * 0.13)
-    return k
 
 
 def armillary():
@@ -206,16 +169,6 @@ def stele():
     return k
 
 
-def lighthouse():
-    k = Kit()
-    k.box((1.0, 1.0, 0.24), (0, 0, 0.12), STONE, 0.93)
-    k.box((0.56, 0.56, 0.92), (0, 0, 0.7), MARBLE, 0.82)
-    k.lathe([(0.24, 0), (0.2, 0.42), (0.23, 0.44)], (0, 0, 1.16), MARBLE, 8)
-    k.lathe([(0.14, 0), (0.13, 0.26), (0.17, 0.28), (0.17, 0.31)], (0, 0, 1.6), MARBLE, 12)
-    blaze(k, 0, 0, 1.92, 0.13)
-    return k
-
-
 def whale():
     k = Kit()
     k.sculpt([[((0, 0.75, 0.05), 0.2), ((0, 0.35, 0.18), 0.3), ((0, -0.2, 0.12), 0.25), ((0, -0.7, -0.05), 0.12)]], "#4a5150", 0.045, 520, 0.2)
@@ -244,8 +197,6 @@ def serpent():
 MODELS = {
     "whale": whale,
     "serpent": serpent,
-    "battle": battle,
-    "burning": burning,
     "armillary": armillary,
     "scroll": scroll,
     "crown": crown,
@@ -257,5 +208,4 @@ MODELS = {
     "telegraph": telegraph,
     "moai": moai,
     "stele": stele,
-    "lighthouse": lighthouse,
 }
