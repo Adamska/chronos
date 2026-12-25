@@ -6,6 +6,7 @@ import { Color, DynamicDrawUsage, InstancedBufferAttribute, InstancedBufferGeome
 import { GLYPHS, GLYPH_COLUMNS, type GlyphId, glyphIndex } from "@/data/glyphs";
 import { lonLatToVector3 } from "@/geo/sphericalMath";
 import { facingAmount, hoveredMarker, registerMarkers } from "@/scene/markerRegistry";
+import { stagedReach } from "@/scene/miniatures/actor";
 import { easeToward } from "@/scene/temporal";
 import markerFragment from "@/shaders/marker.frag";
 import markerVertex from "@/shaders/marker.vert";
@@ -107,7 +108,8 @@ export function MarkerField({ items, presence, rank, onSelect }: MarkerFieldProp
         const x = ((projected.x + 1) / 2) * size.width;
         const y = ((1 - projected.y) / 2) * size.height;
         screen.set([x, y, visible], index * 3);
-        let badge = wanted > 0 ? 1 : 0;
+        const staged = stagedReach(items[index]?.id ?? "") > 1;
+        let badge = wanted > 0 && !staged ? 1 : 0;
         if (badge && visible > 0.05) {
           for (let other = 0; badge && other < count; other += 1) {
             if (Math.hypot((accepted[other * 2] ?? 0) - x, (accepted[other * 2 + 1] ?? 0) - y) < SPACING) badge = 0;
@@ -125,7 +127,7 @@ export function MarkerField({ items, presence, rank, onSelect }: MarkerFieldProp
         values[slot] = shown;
         values[slot + 1] = easeToward(before, badge, delta, 9);
         values[slot + 2] = easeToward(values[slot + 2] ?? 0, wanted === 2 ? 1 : 0, delta, 10);
-        values[slot + 3] = waves[index] ?? 0;
+        values[slot + 3] = staged && before < 0.05 ? -1 : (waves[index] ?? 0);
       }
     }
     state.needsUpdate = true;

@@ -12,7 +12,7 @@ import { formatKm } from "@/components/dossier/geoInsights";
 import { formatYear } from "@/data/campaigns/registry";
 import type { PolityProperties } from "@/geo/borderRaster";
 import { nearestCity, polityAt } from "@/geo/placeLookup";
-import { localCityName } from "@/i18n/reference";
+import { cityTitle } from "@/data/cityTitles";
 import { useT } from "@/i18n/I18nProvider";
 import { formatCoordinates } from "@/scene/globeInteraction";
 import { formatPopulation } from "@/scene/cityMetrics";
@@ -62,7 +62,7 @@ function PlaceFacts({ point }: { readonly point: LonLat }) {
       <PlaceExtras point={point} year={year} />
       {city ? (
         <Fact label={t("place.city")}>
-          {localCityName(city.city.id, city.city.name)}
+          {cityTitle(city.city, year)}
           <span className="ml-1.5 tabular-nums text-[13px] text-ink-muted">
             ~{formatPopulation(city.population)} · {formatKm(city.distanceKm)}
           </span>

@@ -5,7 +5,9 @@ import { KNOWN_PERSPECTIVES, perspectiveFor, snapshotFor } from "@/data/knownWor
 import { formatYear } from "@/data/campaigns/registry";
 import { travelModelFor } from "@/geo/travelModels";
 import { useT } from "@/i18n/I18nProvider";
-import { localCityName, localClimatePeriod, localFlowKind, localPerspective, localSnapshotNote, localTravelModel } from "@/i18n/reference";
+import { Ranking } from "@/components/atlas/Ranking";
+import { cityTitle } from "@/data/cityTitles";
+import { localClimatePeriod, localFlowKind, localPerspective, localSnapshotNote, localTravelModel } from "@/i18n/reference";
 import { formatPopulation, largestCities } from "@/scene/cityMetrics";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
@@ -130,20 +132,11 @@ export function EnvironmentCard() {
 
 export function CitiesCard() {
   const year = useChronosStore((state) => Math.round(state.year / 5) * 5);
-  const ranking = largestCities(year, 5);
+  const ranking = largestCities(year, 6);
   const t = useT();
   return (
     <Card title={t("lens.cities.title", { year: formatYear(year) })}>
-      <ol className="space-y-1">
-        {ranking.map((entry, index) => (
-          <li key={entry.city.id} className="flex items-baseline justify-between gap-3 text-[13.5px]">
-            <span className={index === 0 ? "text-ochre-soft" : "text-ink/85"}>
-              {index + 1}. {localCityName(entry.city.id, entry.city.name)}
-            </span>
-            <span className="tabular-nums text-[13px] text-ink-muted">~{formatPopulation(entry.population)}</span>
-          </li>
-        ))}
-      </ol>
+      <Ranking items={ranking.map(({ city, population }) => ({ id: city.id, label: cityTitle(city, year), value: population, text: `~${formatPopulation(population)}` }))} />
       <p className="mt-2 text-[13px] text-ink-faint">{t("lens.cities.note")}</p>
     </Card>
   );

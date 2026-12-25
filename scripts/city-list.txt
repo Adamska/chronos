@@ -1,0 +1,152 @@
+Yin|China|anyang|Yin (Anyang)|Yin (Anyang)|Yinxu
+Linzi|China|linzi|Linzi|Linzi|Linzi
+Handan|China|handan|Handan|Handan|Handan
+Chengdu|China|chengdu|Chengdu|Chengdu|Chengdu
+Suzhou|China|suzhou|Suzhou|Suzhou|Suzhou
+Wuhan|China|wuhan|Wuhan|Wuhan|Wuhan
+Fuzhou|China|fuzhou|Fuzhou|Fuzhou|Fuzhou
+Tianjin|China|tianjin|Tianjin|Tianjin|Tianjin
+Chongqing|China|chongqing|Chongqing|Chongqing|Chongqing
+Datong|China|datong|Datong|Datong|Datong
+Dali|China|dali|Dali|Dali|Dali_City
+Lhasa|China|lhasa|Lhasa|Lhassa|Lhasa
+Hong Kong|China|hong-kong|Hong Kong|Hong Kong|Hong_Kong
+Seoul|Republic of Korea|seoul|Seoul|Séoul|Seoul
+Kaesong|Dem|kaesong|Kaesong|Kaesong|Kaesong
+Pyongyang|Dem|pyongyang|Pyongyang|Pyongyang|Pyongyang
+Nara City|Japan|nara|Nara|Nara|Nara_(city)
+Kamakura|Japan|kamakura|Kamakura|Kamakura|Kamakura
+Nagoya|Japan|nagoya|Nagoya|Nagoya|Nagoya
+Hanoi|Vietnam|hanoi|Hanoi|Hanoï|Hanoi
+Hue|Vietnam|hue|Huế|Huê|Huế
+Bagan|Myanmar|bagan|Bagan|Pagan|Bagan
+Pegu|Myanmar|pegu|Pegu|Pégou|Bago,_Myanmar
+Yangon|Myanmar|yangon|Yangon|Rangoun|Yangon
+Ayutthaya|Thailand|ayutthaya|Ayutthaya|Ayutthaya|Ayutthaya_(city)
+Bangkok|Thailand|bangkok|Bangkok|Bangkok|Bangkok
+Palembang|Indonesia|palembang|Palembang|Palembang|Palembang
+Jakarta|Indonesia|jakarta|Jakarta|Jakarta|Jakarta
+Singapore|Singapore|singapore|Singapore|Singapour|Singapore
+Manila|Philippin|manila|Manila|Manille|Manila
+Anuradhapura|Sri Lanka|anuradhapura|Anuradhapura|Anuradhapura|Anuradhapura
+Polonnaruwa|Sri Lanka|polonnaruwa|Polonnaruwa|Polonnâruvâ|Polonnaruwa
+Harappa|Pakistan|harappa|Harappa|Harappa|Harappa
+Taxilla|Pakistan|taxila|Taxila|Taxila|Taxila
+Peshawar|Pakistan|peshawar|Peshawar|Peshawar|Peshawar
+Lahore|Pakistan|lahore|Lahore|Lahore|Lahore
+Karachi|Pakistan|karachi|Karachi|Karachi|Karachi
+Varanasi|India|varanasi|Varanasi|Bénarès|Varanasi
+Ujjain|India|ujjain|Ujjain|Ujjain|Ujjain
+Kanauji, Kanauj|India|kannauj|Kannauj|Kanauj|Kannauj
+Madurai|India|madurai|Madurai|Maduraï|Madurai
+Thanjavur|India|thanjavur|Thanjavur|Tanjore|Thanjavur
+Gauda|India|gauda|Gauda|Gauda|Gauḍa_(city)
+Bijapur|India|bijapur|Bijapur|Bijapur|Bijapur
+Ahmedabad|India|ahmedabad|Ahmedabad|Ahmedabad|Ahmedabad
+Surat|India|surat|Surat|Surate|Surat
+Hyderabad|India|hyderabad|Hyderabad|Hyderabad|Hyderabad
+Murshidabad|India|murshidabad|Murshidabad|Murshidabad|Murshidabad
+Lucknow|India|lucknow|Lucknow|Lucknow|Lucknow
+Madras|India|chennai|Chennai|Chennai|Chennai
+Balkh|Afghanistan|balkh|Balkh|Balkh|Balkh
+Merv|Turkmenistan|merv|Merv|Merv|Merv
+Bukhara|Uzbekistan|bukhara|Bukhara|Boukhara|Bukhara
+Samarkand|Uzbekistan|samarkand|Samarkand|Samarcande|Samarkand
+Nishapur|Iran|nishapur|Nishapur|Nichapour|Nishapur
+Rayy|Iran|ray|Ray|Rayy|Ray,_Iran
+Tabriz|Iran|tabriz|Tabriz|Tabriz|Tabriz
+Shiraz|Iran|shiraz|Shiraz|Chiraz|Shiraz
+Hormuz|Iran|hormuz|Hormuz|Ormuz|Ormus
+Ecbatana|Iran|ecbatana|Ecbatana|Ecbatane|Ecbatana
+Susa|Iran|susa|Susa|Suse|Susa
+Mashhad|Iran|mashhad|Mashhad|Machhad|Mashhad
+Tehran|Iran|tehran|Tehran|Téhéran|Tehran
+Mari|Syria|mari|Mari|Mari|Mari,_Syria
+Ebla|Syria|ebla|Ebla|Ebla|Ebla
+Hattusa|Turkey|hattusa|Hattusa|Hattusa|Hattusa
+Basra|Iraq|basra|Basra|Bassora|Basra
+Samarra|Iraq|samarra|Samarra|Samarra|Samarra
+Damascus|Syria|damascus|Damascus|Damas|Damascus
+Jerusalem|Israel|jerusalem|Jerusalem|Jérusalem|Jerusalem
+Tyre|Lebanon|tyre|Tyre|Tyr|Tyre,_Lebanon
+Mecca|Saudi Arabia|mecca|Mecca|La Mecque|Mecca
+Antioch|Turkey|antioch|Antioch|Antioche|Antioch
+Ephesus|Turkey|ephesus|Ephesus|Éphèse|Ephesus
+Smyrna|Turkey|smyrna|İzmir|Izmir|İzmir
+Bursa|Turkey|bursa|Bursa|Bursa|Bursa
+Edirne|Turkey|edirne|Edirne|Edirne|Edirne
+Knossos|Greece|knossos|Knossos|Cnossos|Knossos
+Mycenae|Greece|mycenae|Mycenae|Mycènes|Mycenae
+Corinth|Greece|corinth|Corinth|Corinthe|Ancient_Corinth
+Athens|Greece|athens|Athens|Athènes|Athens
+Thessaloniki|Greece|thessaloniki|Thessaloniki|Thessalonique|Thessaloniki
+Syracuse|Greece|syracuse|Syracuse|Syracuse|Syracuse,_Sicily
+Capua|Italy|capua|Capua|Capoue|Capua
+Milan|Italy|milan|Milan|Milan|Milan
+Florence|Italy|florence|Florence|Florence|Florence
+Naples|Italy|naples|Naples|Naples|Naples
+Palermo|Italy|palermo|Palermo|Palerme|Palermo
+Carthage|Tunisia|carthage|Carthage|Carthage|Carthage
+Kairouan|Tunisia|kairouan|Kairouan|Kairouan|Kairouan
+Tunis|Tunisia|tunis|Tunis|Tunis|Tunis
+Algiers|Algiers|algiers|Algiers|Alger|Algiers
+Fez|Morocco|fez|Fez|Fès|Fez,_Morocco
+Marrakech|Morocco|marrakesh|Marrakesh|Marrakech|Marrakesh
+Axum|Ethiopia|aksum|Aksum|Aksoum|Axum
+Gondar|Ethiopia|gondar|Gondar|Gondar|Gondar
+Addis Ababa|Ethiopia|addis-ababa|Addis Ababa|Addis-Abeba|Addis_Ababa
+Dongola|Sudan|dongola|Old Dongola|Dongola|Old_Dongola
+Gao|Mali|gao|Gao|Gao|Gao
+Kano|Nigeria|kano|Kano|Kano|Kano_(city)
+Benin|Nigeria|benin-city|Benin City|Bénin|Benin_City
+Ibadan|Nigeria|ibadan|Ibadan|Ibadan|Ibadan
+Kilwa|Tanzania|kilwa|Kilwa|Kilwa|Kilwa_Kisiwani
+Zanzibar|Tanzania|zanzibar|Zanzibar|Zanzibar|Stone_Town
+Johannesburg|South Afr|johannesburg|Johannesburg|Johannesbourg|Johannesburg
+Cape Town|South Afr|cape-town|Cape Town|Le Cap|Cape_Town
+Kinshasa|Democrati|kinshasa|Kinshasa|Kinshasa|Kinshasa
+Lisbon|Portugal|lisbon|Lisbon|Lisbonne|Lisbon
+Seville|Spain|seville|Seville|Séville|Seville
+Granada|Spain|granada|Granada|Grenade|Granada
+Toledo|Spain|toledo|Toledo|Tolède|Toledo,_Spain
+Madrid|Spain|madrid|Madrid|Madrid|Madrid
+Barcelona|Spain|barcelona|Barcelona|Barcelone|Barcelona
+Trier|Germany|trier|Trier|Trèves|Trier
+Cologne|Germany|cologne|Cologne|Cologne|Cologne
+Hamburg|Germany|hamburg|Hamburg|Hambourg|Hamburg
+Lyon|France|lyon|Lyon|Lyon|Lyon
+Marseille|France|marseille|Marseille|Marseille|Marseille
+Amsterdam|Netherlands|amsterdam|Amsterdam|Amsterdam|Amsterdam
+Antwerp|Belgium|antwerp|Antwerp|Anvers|Antwerp
+Vienna|Austria|vienna|Vienna|Vienne|Vienna
+Prague|Austria|prague|Prague|Prague|Prague
+Budapest|Hungary|budapest|Budapest|Budapest|Budapest
+Warsaw|Poland|warsaw|Warsaw|Varsovie|Warsaw
+Copenhagen|Denmark|copenhagen|Copenhagen|Copenhague|Copenhagen
+Kiev|Ukraine|kyiv|Kyiv|Kyiv|Kyiv
+Novgorod|Russian|novgorod|Novgorod|Novgorod|Veliky_Novgorod
+Saint Petersburg|Russian|saint-petersburg|Saint Petersburg|Saint-Pétersbourg|Saint_Petersburg
+Manchester|United Kingdom|manchester|Manchester|Manchester|Manchester
+Liverpool|United Kingdom|liverpool|Liverpool|Liverpool|Liverpool
+Glasgow|United Kingdom|glasgow|Glasgow|Glasgow|Glasgow
+Dublin|Ireland|dublin|Dublin|Dublin|Dublin
+Boston|United States|boston|Boston|Boston|Boston
+Philadelphia|United States|philadelphia|Philadelphia|Philadelphie|Philadelphia
+Chicago|United States|chicago|Chicago|Chicago|Chicago
+New Orleans|United States|new-orleans|New Orleans|La Nouvelle-Orléans|New_Orleans
+San Francisco|United States|san-francisco|San Francisco|San Francisco|San_Francisco
+Los Angeles|United States|los-angeles|Los Angeles|Los Angeles|Los_Angeles
+Montreal|Canada|montreal|Montreal|Montréal|Montreal
+Cahokia|United States|cahokia|Cahokia|Cahokia|Cahokia
+Tikal|Guatemala|tikal|Tikal|Tikal|Tikal
+Tollan|Mexico|tula|Tula|Tula|Tula_(Mesoamerican_site)
+Havana|Cuba|havana|Havana|La Havane|Havana
+Tiahuanaco|Bolivia|tiwanaku|Tiwanaku|Tiwanaku|Tiwanaku
+Potosi|Bolivia|potosi|Potosí|Potosi|Potosí
+Chanchan|Peru|chan-chan|Chan Chan|Chan Chan|Chan_Chan
+Lima|Peru|lima|Lima|Lima|Lima
+Santiago|Chile|santiago|Santiago|Santiago du Chili|Santiago
+Buenos Aires|Argentina|buenos-aires|Buenos Aires|Buenos Aires|Buenos_Aires
+Rio de Janeiro|Brazil|rio|Rio de Janeiro|Rio de Janeiro|Rio_de_Janeiro
+Sydney|Australia|sydney|Sydney|Sydney|Sydney
+Melbourne|Australia|melbourne|Melbourne|Melbourne|Melbourne

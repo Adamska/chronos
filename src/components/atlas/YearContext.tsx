@@ -1,5 +1,6 @@
 "use client";
 
+import { Ranking } from "@/components/atlas/Ranking";
 import { StoryRow } from "@/components/landing/StoryCard";
 import { openStory } from "@/components/landing/openStory";
 import { formatYear } from "@/data/campaigns/registry";
@@ -12,7 +13,7 @@ import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 import { usePolityStore } from "@/store/usePolityStore";
 
-const TOP = 5;
+const TOP = 6;
 
 export function LargestStates() {
   const t = useT();
@@ -27,24 +28,19 @@ export function LargestStates() {
   return (
     <section>
       <h3 className="eyebrow">{t("atlas.largest", { year: formatYear(year) })}</h3>
-      <ol className="mt-1.5">
-        {largest.map((polity) => (
-          <li key={polity.name}>
-            <button
-              type="button"
-              onClick={() => {
-                requestCamera({ id: `polity-${polity.name}`, year, title: nameOf(polity.name), caption: "", target: [polity.lon, polity.lat], altitude: Math.min(1.9, 0.55 + Math.sqrt(polity.area) / 3200), tilt: 12 });
-                if (useAtlasStore.getState().followed !== polity.name) useAtlasStore.getState().follow(polity.name);
-              }}
-              className="-mx-2 flex min-h-10 w-[calc(100%+1rem)] items-center gap-3 rounded-lg px-2 text-left text-[14px] text-ink transition hover:bg-ink/5"
-            >
-              <span className="size-3 shrink-0 rounded-[3px] ring-1 ring-black/40" style={{ background: colorFor(polity.name) }} />
-              <span className="min-w-0 flex-1 truncate">{nameOf(polity.name)}</span>
-              <span className="shrink-0 text-[13px] tabular-nums text-ink-muted">{format.format(polity.area)} km²</span>
-            </button>
-          </li>
-        ))}
-      </ol>
+      <Ranking
+        items={largest.map((polity) => ({
+          id: polity.name,
+          label: nameOf(polity.name),
+          value: polity.area,
+          text: `${format.format(polity.area)} km²`,
+          color: colorFor(polity.name),
+          onSelect: () => {
+            requestCamera({ id: `polity-${polity.name}`, year, title: nameOf(polity.name), caption: "", target: [polity.lon, polity.lat], altitude: Math.min(1.9, 0.55 + Math.sqrt(polity.area) / 3200), tilt: 12 });
+            if (useAtlasStore.getState().followed !== polity.name) useAtlasStore.getState().follow(polity.name);
+          },
+        }))}
+      />
     </section>
   );
 }

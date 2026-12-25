@@ -12,6 +12,7 @@ varying vec4 vState;
 varying float vFacing;
 
 void main() {
+  if (vState.w < 0.0) discard;
   float d = length(vPoint);
   float aa = fwidth(d);
   float focus = vState.y;
@@ -46,6 +47,16 @@ void main() {
   float rings = max(pulse, select) * (1.0 - disc);
   color = mix(color, uBrass, rings);
   alpha = max(alpha, rings);
+
+  if (focus < 0.99) {
+    vec2 q = vec2(vPoint.x + vPoint.y, vPoint.x - vPoint.y) * 0.7071;
+    vec2 arm = abs(q);
+    float stroke = min(max(arm.x - 4.6, arm.y - 0.75), max(arm.y - 4.6, arm.x - 0.75));
+    float cross = 1.0 - smoothstep(0.0, aa, stroke);
+    float paper = (1.0 - smoothstep(0.0, 1.8 + aa, stroke)) * 0.75;
+    color = mix(mix(uPaper, uInk, cross), color, focus);
+    alpha = mix(max(cross, paper), alpha, focus);
+  }
 
   gl_FragColor = vec4(color, alpha * vFacing * min(1.0, vState.x * 1.5));
   if (gl_FragColor.a < 0.004) discard;

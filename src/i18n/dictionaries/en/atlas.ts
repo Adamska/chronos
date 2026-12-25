@@ -25,7 +25,7 @@ export const atlas = {
   "lens.env.winter": "Winter · northeast monsoon",
   "lens.env.none": "No major climate anomaly is recorded for this year.",
   "lens.cities.title": "Largest cities · {year}",
-  "lens.cities.note": "Estimates after Chandler, Modelski and the UN; ancient figures are uncertain.",
+  "lens.cities.note": "Estimates after Chandler, Modelski (data by Reba et al., 2016) and the UN; ancient figures are uncertain.",
   "lens.compare.text": "Left of the curtain, the borders of {compare}. On the right, those of {year}. Drag it across the globe.",
   "curtain.label": "Curtain between the two dates",
   "lens.compare.slider": "Comparison year",

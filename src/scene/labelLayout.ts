@@ -84,7 +84,8 @@ export function createLabelLayout(count: number): LabelLayout {
     ranked: () => queue.sort((a, b) => (priority[b] ?? 0) - (priority[a] ?? 0)).slice(0, MAX_VISIBLE * 2),
     place: (index, node, x, y, gap, size) => {
       if (used >= MAX_VISIBLE + blocked) return false;
-      if (!widths[index]) {
+      if (!widths[index] || node.dataset.fresh) {
+        delete node.dataset.fresh;
         widths[index] = node.offsetWidth;
         heights[index] = node.offsetHeight;
       }

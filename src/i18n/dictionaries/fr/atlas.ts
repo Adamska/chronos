@@ -27,7 +27,7 @@ export const atlas: Record<keyof typeof en, string> = {
   "lens.env.winter": "Hiver · mousson du nord-est",
   "lens.env.none": "Aucune anomalie climatique majeure n’est attestée pour cette année.",
   "lens.cities.title": "Plus grandes villes · {year}",
-  "lens.cities.note": "Estimations d’après Chandler, Modelski et l’ONU\u00a0; les chiffres anciens restent incertains.",
+  "lens.cities.note": "Estimations d’après Chandler, Modelski (données Reba et al., 2016) et l’ONU\u00a0; les chiffres anciens restent incertains.",
   "lens.compare.text": "À gauche du rideau, les frontières de {compare}. À droite, celles de {year}. Faites-le glisser sur le globe.",
   "curtain.label": "Rideau entre les deux dates",
   "lens.compare.slider": "Année de comparaison",

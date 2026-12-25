@@ -442,3 +442,11 @@ body:has(.reading-page) {
     animation: none;
   }
 }
+
+.ranking-row {
+  transition: transform 520ms var(--ease-settle);
+}
+
+.ranking-bar {
+  transition: transform 420ms linear;
+}

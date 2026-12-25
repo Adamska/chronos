@@ -1,4 +1,7 @@
+import { cityRecordNames } from "@/i18n/reference/fr/cityRecords";
+
 export const cityNames: Readonly<Record<string, string>> = {
+  ...cityRecordNames,
   uruk: "Uruk",
   ur: "Ur",
   memphis: "Memphis",

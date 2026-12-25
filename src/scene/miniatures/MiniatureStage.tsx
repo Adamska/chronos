@@ -6,6 +6,7 @@ import { Matrix4, type PerspectiveCamera } from "three";
 import { type WorldData, loadWorldData } from "@/data/worldLayer";
 import { loadLandMask } from "@/geo/landMask";
 import { getActiveLocale } from "@/i18n/config";
+import { hoveredMarker } from "@/scene/markerRegistry";
 import { type Batch, ModelBatch, addToBatch, flushBatch, resetBatch } from "@/scene/miniatures/ModelBatch";
 import { type Actor, conceal, resetStaging, stage } from "@/scene/miniatures/actor";
 import { cityActors, creatureActors, trafficActors } from "@/scene/miniatures/ambientActors";
@@ -13,6 +14,7 @@ import { createMiniatureMaterials } from "@/scene/miniatures/materials";
 import { MODEL_SCALE, type ModelId, zoomGrowth } from "@/scene/miniatures/models";
 import { SETTLED_AGE, compose, createPose, locate } from "@/scene/miniatures/pose";
 import { storyActors } from "@/scene/miniatures/storyActors";
+import { createWakes } from "@/scene/miniatures/wake";
 import { wandererActors } from "@/scene/miniatures/wanderers";
 import { useQuality } from "@/scene/quality";
 import { easeToward } from "@/scene/temporal";
@@ -58,8 +60,10 @@ export function MiniatureStage() {
   const actors = useCast();
   const models = useMemo(() => [...new Set(actors.flatMap((actor) => actor.puppets.map((puppet) => puppet.model)))].sort(), [actors]);
   const materials = useMemo(() => createMiniatureMaterials(), []);
+  const wakes = useMemo(() => createWakes(materials.clock), [materials]);
   const batches = useMemo(() => new Map<ModelId, Batch>(), []);
   const shown = useMemo(() => new Map<string, number>(), []);
+  const raised = useMemo(() => new Map<string, number>(), []);
   const entered = useMemo(() => new Map<string, number>(), []);
   const occupied = useMemo(() => new Float32Array(MAX_STAGED * 4), []);
 
@@ -71,6 +75,7 @@ export function MiniatureStage() {
     },
     [materials],
   );
+  useEffect(() => () => wakes.dispose(), [wakes]);
 
   useFrame(({ camera, size, gl }, delta) => {
     const { reducedMotion: still, landingOpen, compareYear } = useAtlasStore.getState();
@@ -81,9 +86,11 @@ export function MiniatureStage() {
     gl.getDrawingBufferSize(resolution.value);
     const distance = camera.position.length();
     const compact = (size.width < 768 ? 0.82 : 1) * zoomGrowth(distance - 1);
+    const hovered = hoveredMarker();
     let taken = 0;
     resetStaging();
     batches.forEach(resetBatch);
+    wakes.reset();
     for (const actor of actors) {
       locate(actor, camera as PerspectiveCamera, still ? 11 : time, size.width, size.height, pose);
       const reach = actor.reach * compact;
@@ -111,15 +118,20 @@ export function MiniatureStage() {
       const batch = puppet && batches.get(puppet.model);
       if (!batch) continue;
       const age = still || actor.ambient || actor.track ? SETTLED_AGE : time - (entered.get(actor.id) ?? 0);
-      const pixels = reach * grown * (MODEL_SCALE[puppet.model] ?? 1);
+      const lifted = easeToward(raised.get(actor.id) ?? 0, actor.id === hovered ? 1 : 0, delta, 9);
+      raised.set(actor.id, lifted);
+      const pixels = reach * grown * (MODEL_SCALE[puppet.model] ?? 1) * (1 + lifted * 0.14);
       compose(actor, pose, camera as PerspectiveCamera, pixels, size.height, time, age, matrix);
       addToBatch(batch, matrix, pixels);
+      if (actor.track && !still) wakes.add(matrix, pose.water, grown);
     }
     batches.forEach(flushBatch);
+    wakes.flush();
   });
 
   return (
     <>
+      <primitive object={wakes.mesh} dispose={null} />
       {models.map((model) => (
         <ModelBatch key={model} model={model} materials={materials} batches={batches} />
       ))}

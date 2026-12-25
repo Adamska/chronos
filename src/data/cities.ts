@@ -1,6 +1,7 @@
+import records from "@/data/cityRecords.json";
 import type { CityRecord } from "@/types/atlas";
 
-export const CITIES: readonly CityRecord[] = [
+const LANDMARK_CITIES: readonly CityRecord[] = [
   {
     id: "uruk", name: "Uruk", coordinates: [45.64, 31.32], wikipediaSlug: "Uruk",
     population: [[-3500, 14], [-3100, 40], [-2800, 80], [-2500, 50], [-2000, 30], [-1000, 10], [-300, 20], [300, 1]],
@@ -186,3 +187,5 @@ export const CITIES: readonly CityRecord[] = [
     population: [[1800, 20], [1900, 40], [1950, 330], [1980, 2600], [2000, 7300], [2025, 17000]],
   },
 ];
+
+export const CITIES: readonly CityRecord[] = [...LANDMARK_CITIES, ...(records as unknown as readonly CityRecord[])];

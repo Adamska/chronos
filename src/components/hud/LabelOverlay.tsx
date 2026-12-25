@@ -1,10 +1,13 @@
 "use client";
 
+import { useEffect } from "react";
 import { FigureMedallion } from "@/components/hud/FigureMedallion";
+import { cityTitle } from "@/data/cityTitles";
 import { type LabelKind, labelNodes } from "@/scene/labelModel";
 import { useVisibleLabels } from "@/scene/SmartLabels";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
+import type { CityRecord } from "@/types/atlas";
 
 const KIND_CLASS: Record<LabelKind, string> = {
   event: "map-tag map-tag-event",
@@ -33,6 +36,15 @@ export function balanced(text: string): string {
   return best;
 }
 
+function CityName({ city }: { readonly city: CityRecord }) {
+  const title = useChronosStore((state) => cityTitle(city, state.year));
+  useEffect(() => {
+    const node = labelNodes.get(`city-${city.id}`);
+    if (node) node.dataset.fresh = "true";
+  }, [title, city.id]);
+  return balanced(title);
+}
+
 export function LabelOverlay() {
   const select = useChronosStore((state) => state.select);
   const labels = useVisibleLabels();
@@ -53,7 +65,7 @@ export function LabelOverlay() {
             else if (label.world) useAtlasStore.getState().showWorldEvent(label.world.id);
           }}
         >
-          {label.figure && label.stepId ? <FigureMedallion figure={label.figure} stepId={label.stepId} /> : balanced(label.text)}
+          {label.figure && label.stepId ? <FigureMedallion figure={label.figure} stepId={label.stepId} /> : label.city ? <CityName city={label.city} /> : balanced(label.text)}
         </div>
       ))}
     </div>
