@@ -15,6 +15,8 @@ export const QUALITY_SETTINGS: Record<QualityTier, QualitySettings> = {
   low: { dpr: [0.85, 1.25], stars: 700, life: 0.4, detail: 0.35 },
 };
 
+const STRAINED: QualitySettings = { dpr: [0.5, 0.5], stars: 300, life: 0.2, detail: 0.35 };
+
 const RANK: Record<QualityTier, number> = { low: 0, balanced: 1, high: 2 };
 
 function detectInitialTier(): QualityTier {
@@ -29,15 +31,21 @@ function detectInitialTier(): QualityTier {
 interface QualityState {
   tier: QualityTier;
   pinned: boolean;
+  strained: boolean;
   pin: (tier: QualityTier | null) => void;
   spare: (tier: QualityTier) => void;
+  strain: () => void;
+  relax: () => void;
 }
 
 export const useQualityStore = create<QualityState>()((set) => ({
   tier: detectInitialTier(),
   pinned: false,
+  strained: false,
+  strain: () => set((state) => (state.pinned || state.strained ? {} : { tier: "low", strained: true })),
+  relax: () => set({ strained: false }),
   spare: (tier) => set((state) => (state.pinned || RANK[tier] >= RANK[state.tier] ? {} : { tier })),
-  pin: (tier) => set(tier ? { tier, pinned: true } : { tier: detectInitialTier(), pinned: false }),
+  pin: (tier) => set(tier ? { tier, pinned: true, strained: false } : { tier: detectInitialTier(), pinned: false, strained: false }),
 }));
 
-export const useQuality = (): QualitySettings => QUALITY_SETTINGS[useQualityStore((state) => state.tier)];
+export const useQuality = (): QualitySettings => useQualityStore((state) => (state.strained ? STRAINED : QUALITY_SETTINGS[state.tier]));
