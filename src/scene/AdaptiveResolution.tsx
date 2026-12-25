@@ -1,7 +1,8 @@
 "use client";
 
 import { useFrame, useThree } from "@react-three/fiber";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
+import { useQualityStore } from "@/scene/quality";
 
 const WINDOW = 60;
 const BUDGET_SECONDS = 1 / 50;
@@ -9,11 +10,45 @@ const SLOW_SHARE = 0.35;
 const STEP = 0.85;
 const FLOOR = 0.75;
 const WARMUP_SECONDS = 4;
+const LOW_CHARGE = 0.2;
+
+interface Battery extends EventTarget {
+  readonly level: number;
+  readonly charging: boolean;
+}
+
+function watchBattery(): () => void {
+  let battery: Battery | null = null;
+  let closed = false;
+  const check = () => {
+    if (battery && !battery.charging && battery.level <= LOW_CHARGE) useQualityStore.getState().spare("low");
+  };
+  const source = navigator as Navigator & { getBattery?: () => Promise<Battery> };
+  void source.getBattery?.().then((found) => {
+    if (closed) return;
+    battery = found;
+    found.addEventListener("levelchange", check);
+    found.addEventListener("chargingchange", check);
+    check();
+  }, () => undefined);
+  return () => {
+    closed = true;
+    battery?.removeEventListener("levelchange", check);
+    battery?.removeEventListener("chargingchange", check);
+  };
+}
+
+function lowerDetail(): void {
+  const { tier, spare } = useQualityStore.getState();
+  spare(tier === "high" ? "balanced" : "low");
+}
 
 export function AdaptiveResolution() {
   const setDpr = useThree((state) => state.setDpr);
   const gl = useThree((state) => state.gl);
   const sample = useMemo(() => ({ frames: 0, slow: 0, elapsed: 0 }), []);
+
+  useEffect(watchBattery, []);
 
   useFrame(({ frameloop }, delta) => {
     sample.elapsed += delta;
@@ -25,7 +60,12 @@ export function AdaptiveResolution() {
     sample.frames = 0;
     sample.slow = 0;
     const current = gl.getPixelRatio();
-    if (!struggling || current <= FLOOR) return;
+    if (!struggling) return;
+    if (current <= FLOOR) {
+      sample.elapsed = 0;
+      window.setTimeout(lowerDetail, 0);
+      return;
+    }
     setDpr(Math.max(FLOOR, current * STEP));
     sample.elapsed = WARMUP_SECONDS - 1;
   });

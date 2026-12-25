@@ -1,4 +1,4 @@
-import type { ArcKind, LayerKind, LonLat, PrimarySource } from "@/types/chronicle";
+import type { ArcKind, LayerKind, LonLat, PrimarySource, TerritoryZone } from "@/types/chronicle";
 import type { StoryLayer } from "@/types/story";
 
 export type TrailKind = "thread" | "journey";
@@ -28,6 +28,7 @@ export interface Trail {
   readonly accent: string;
   readonly keywords: readonly string[];
   readonly stops: readonly TrailStop[];
+  readonly territories?: readonly TerritoryZone[];
   readonly story?: StoryLayer;
 }
 

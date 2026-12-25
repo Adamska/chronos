@@ -318,7 +318,6 @@
     transform: scale(1.12);
   }
 
-  .map-medal[data-shown="true"],
   .map-tag-route {
     padding: 2px 8px 3px;
     border-left: 2px solid #8a5a24;
@@ -338,6 +337,7 @@
     color: #5a3d1c;
   }
 
+  .map-medal[data-shown="true"],
   .map-tag-route[data-shown="true"],
   .map-tag-event[data-shown="true"] {
     pointer-events: auto;

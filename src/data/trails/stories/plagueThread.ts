@@ -1,4 +1,5 @@
 import type { StoryLayer, StoryStep } from "@/types/story";
+import { wavesUpTo } from "./plagueWaves";
 import { figures } from "./plagueThreadFigures";
 
 const steps: readonly StoryStep[] = [
@@ -26,7 +27,7 @@ const steps: readonly StoryStep[] = [
     tilt: 30,
     events: ["plague-chuy-valley"],
     arcs: [],
-    territories: [],
+    territories: wavesUpTo(1338),
     figures: [],
   },
   {
@@ -39,7 +40,7 @@ const steps: readonly StoryStep[] = [
     tilt: 20,
     events: ["plague-sarai"],
     arcs: ["thread-plague-leg-1"],
-    territories: [],
+    territories: wavesUpTo(1346),
     figures: ["plague-fig-jani-beg"],
   },
   {
@@ -53,7 +54,7 @@ const steps: readonly StoryStep[] = [
     tilt: 25,
     events: ["plague-caffa"],
     arcs: ["thread-plague-leg-2"],
-    territories: [],
+    territories: wavesUpTo(1346),
     figures: ["plague-fig-jani-beg"],
   },
   {
@@ -66,7 +67,7 @@ const steps: readonly StoryStep[] = [
     tilt: 30,
     events: ["plague-constantinople"],
     arcs: ["thread-plague-leg-3"],
-    territories: [],
+    territories: wavesUpTo(1347),
     figures: ["plague-fig-kantakouzenos"],
   },
   {
@@ -79,7 +80,7 @@ const steps: readonly StoryStep[] = [
     tilt: 30,
     events: ["plague-messina"],
     arcs: ["thread-plague-leg-4"],
-    territories: [],
+    territories: wavesUpTo(1347),
     figures: [],
   },
   {
@@ -92,7 +93,7 @@ const steps: readonly StoryStep[] = [
     tilt: 25,
     events: ["plague-marseille"],
     arcs: ["thread-plague-leg-5"],
-    territories: [],
+    territories: wavesUpTo(1347),
     figures: ["plague-fig-chauliac"],
   },
   {
@@ -106,7 +107,7 @@ const steps: readonly StoryStep[] = [
     tilt: 5,
     events: ["plague-messina", "plague-constantinople", "plague-marseille"],
     arcs: ["thread-plague-leg-3", "thread-plague-leg-4", "thread-plague-leg-5"],
-    territories: [],
+    territories: wavesUpTo(1347),
     figures: [],
   },
   {
@@ -119,7 +120,7 @@ const steps: readonly StoryStep[] = [
     tilt: 30,
     events: ["plague-florence"],
     arcs: ["thread-plague-leg-6"],
-    territories: [],
+    territories: wavesUpTo(1348),
     figures: ["plague-fig-boccaccio"],
   },
   {
@@ -132,7 +133,7 @@ const steps: readonly StoryStep[] = [
     tilt: 25,
     events: ["plague-paris"],
     arcs: ["thread-plague-leg-7"],
-    territories: [],
+    territories: wavesUpTo(1348),
     figures: [],
   },
   {
@@ -146,7 +147,7 @@ const steps: readonly StoryStep[] = [
     tilt: 25,
     events: ["plague-melcombe"],
     arcs: ["thread-plague-leg-8"],
-    territories: [],
+    territories: wavesUpTo(1348),
     figures: [],
   },
   {
@@ -159,7 +160,7 @@ const steps: readonly StoryStep[] = [
     tilt: 25,
     events: ["plague-bergen"],
     arcs: ["thread-plague-leg-9"],
-    territories: [],
+    territories: wavesUpTo(1349),
     figures: [],
   },
   {
@@ -172,7 +173,7 @@ const steps: readonly StoryStep[] = [
     tilt: 20,
     events: ["plague-moscow"],
     arcs: ["thread-plague-leg-10"],
-    territories: [],
+    territories: wavesUpTo(1353),
     figures: ["plague-fig-simeon"],
   },
   {
@@ -185,7 +186,7 @@ const steps: readonly StoryStep[] = [
     tilt: 5,
     events: ["plague-moscow", "plague-bergen"],
     arcs: ["thread-plague-leg-9", "thread-plague-leg-10"],
-    territories: [],
+    territories: wavesUpTo(1353),
     figures: [],
   },
 ];

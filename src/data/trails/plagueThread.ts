@@ -1,5 +1,6 @@
 import type { Trail } from "@/types/atlas";
 import { story } from "./stories/plagueThread";
+import { PLAGUE_WAVES } from "./stories/plagueWaves";
 
 export const plagueThreadTrail: Trail = {
   id: "thread-plague",
@@ -211,5 +212,6 @@ export const plagueThreadTrail: Trail = {
       keyFigures: ["Simeon the Proud", "Theognostus"],
     },
   ],
+  territories: PLAGUE_WAVES,
   story,
 };

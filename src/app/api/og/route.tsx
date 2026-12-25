@@ -5,6 +5,7 @@ import sharp from "sharp";
 import { findCatalogEntry, loadChronicle, localizedEntry } from "@/data/catalog";
 import { formatSpan, formatYear } from "@/data/campaigns/registry";
 import { coverUrl } from "@/data/covers";
+import { plateOf, plateUrl } from "@/data/illustrations";
 import { storyOf } from "@/data/story";
 import { DEFAULT_LOCALE, isLocale } from "@/i18n/config";
 import { translate } from "@/i18n/dictionaries";
@@ -36,7 +37,8 @@ export async function GET(request: Request): Promise<ImageResponse> {
   const campaign = entry && position > 0 ? await loadChronicle(entry.id, locale) : null;
   const step = campaign ? storyOf(campaign).steps[position - 1] : undefined;
   const year = Number(searchParams.get("y"));
-  const image = await backdrop(new URL(entry ? coverUrl(entry.id) : "/maps/countries.webp", origin));
+  const plate = entry && step ? plateOf(entry.id, step.id) : null;
+  const image = await backdrop(new URL(plate ? plateUrl(plate) : entry ? coverUrl(entry.id) : "/maps/countries.webp", origin));
   const date = step ? formatYear(step.year, locale) : entry ? formatSpan(entry.startYear, entry.endYear, locale) : searchParams.has("y") && Number.isFinite(year) ? formatYear(year, locale) : "Chronos";
 
   return new ImageResponse(

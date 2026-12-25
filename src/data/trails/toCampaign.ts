@@ -82,7 +82,7 @@ export function trailToCampaign(trail: Trail): ChronicleCampaign {
     chapters,
     events,
     arcs,
-    territories: [],
+    territories: trail.territories ?? [],
     ...(trail.story ? { story: trail.story } : {}),
   };
 }

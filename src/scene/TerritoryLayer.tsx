@@ -13,6 +13,8 @@ import { revealFactor } from "@/scene/transition";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 
+const UNTRACED: BorderAtlas = new Map();
+
 export function TerritoryLayer() {
   const campaign = useChronosStore((state) => state.campaign);
   const group = useRef<Group>(null);
@@ -24,7 +26,8 @@ export function TerritoryLayer() {
     let current = true;
     atlas.current = null;
     if (campaign && campaign.territories.length > 0) {
-      void loadStoryBorders(campaign.id).then((borders) => {
+      const drawn = campaign.source === "thread" || campaign.source === "journey";
+      void (drawn ? Promise.resolve(UNTRACED) : loadStoryBorders(campaign.id)).then((borders) => {
         if (current) atlas.current = borders;
       });
     }
