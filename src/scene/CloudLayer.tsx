@@ -3,6 +3,7 @@
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import { Color, type Mesh, RepeatWrapping, ShaderMaterial, SphereGeometry, type Texture, TextureLoader } from "three";
+import { figuresAwake } from "@/scene/reveal";
 import { easeToward } from "@/scene/temporal";
 import cloudFragment from "@/shaders/clouds.frag";
 import globeVertex from "@/shaders/globe.vert";
@@ -51,7 +52,7 @@ export function CloudLayer() {
     if (!mesh.current || !uClouds || !uDrift || !uStrength) return;
     const { landingOpen, introOpen, reducedMotion, oldMap } = useAtlasStore.getState();
     const distance = Math.min(1, Math.max(0, (camera.position.length() - NEAR) / (FAR - NEAR)));
-    const wanted = uClouds.value && !oldMap ? (landingOpen || introOpen ? 0.5 : distance * 0.4) : 0;
+    const wanted = uClouds.value && !oldMap ? (landingOpen || introOpen ? 0.32 * figuresAwake() : distance * 0.4) : 0;
     uStrength.value = easeToward(uStrength.value as number, wanted, delta, 1.4);
     if (!reducedMotion) uDrift.value = ((uDrift.value as number) + delta * DRIFT_PER_SECOND) % 1;
     mesh.current.visible = (uStrength.value as number) > 0.01;

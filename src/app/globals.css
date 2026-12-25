@@ -213,6 +213,23 @@
     }
   }
 
+  .globe-sketch {
+    left: 71%;
+    top: 50%;
+    width: min(54.5vw, 94dvh);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    max-width: none;
+  }
+
+  @media (max-width: 767px) {
+    .globe-sketch {
+      left: 50%;
+      top: calc((100dvh - 330px) / 2);
+      width: min(94vw, calc((100dvh - 330px) * 0.94));
+    }
+  }
+
   .map-label {
     position: absolute;
     left: 0;

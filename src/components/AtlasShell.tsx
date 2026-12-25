@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { AmbientSound } from "@/components/atlas/AmbientSound";
 import { PeriodMusic } from "@/components/atlas/PeriodMusic";
 import { GraphicsNotice } from "@/components/atlas/GraphicsNotice";
@@ -9,6 +9,7 @@ import { restoreSharedView, syncUrl } from "@/components/atlas/shareState";
 import { CampaignPalette, SearchPill } from "@/components/hud/CampaignPalette";
 import { HudOverlay } from "@/components/hud/HudOverlay";
 import { LabelOverlay } from "@/components/hud/LabelOverlay";
+import { GlobeSketch } from "@/components/landing/GlobeSketch";
 import { Landing } from "@/components/landing/Landing";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 import { StoryIntro } from "@/components/story/StoryIntro";
@@ -17,13 +18,16 @@ import { pushRecent } from "@/components/hud/recent";
 import { DEFAULT_CHRONICLE_ID, findCatalogEntry, loadChronicle } from "@/data/catalog";
 import { watchErrors } from "@/lib/report";
 import { useT } from "@/i18n/I18nProvider";
+import { useGlobeReveal } from "@/scene/reveal";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 
 function LoadingGlobe() {
   const t = useT();
+  const ready = useGlobeReveal((state) => state.ready);
+  if (ready) return null;
   return (
-    <div className="absolute inset-0 flex items-center justify-center">
+    <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
       <p className="eyebrow animate-pulse">{t("shell.loading")}</p>
     </div>
   );
@@ -39,16 +43,22 @@ function GlobeUnavailable() {
   );
 }
 
-const AtlasCanvas = dynamic(() => import("@/scene/AtlasCanvas"), { ssr: false, loading: () => <LoadingGlobe /> });
+const AtlasCanvas = dynamic(() => import("@/scene/AtlasCanvas"), { ssr: false, loading: () => null });
 
-export function AtlasShell() {
+export function AtlasShell({ arriving }: { readonly arriving: boolean }) {
+  const [greeting, setGreeting] = useState(arriving);
   useEffect(() => {
     if (!useChronosStore.getState().campaign) {
+      if (arriving) useAtlasStore.getState().setLandingOpen(true);
       void restoreSharedView().then(async (restored) => {
+        useAtlasStore.getState().setLandingOpen(!restored);
+        setGreeting(false);
         if (restored) return;
-        useAtlasStore.getState().setLandingOpen(true);
         const fallback = await loadChronicle(DEFAULT_CHRONICLE_ID);
-        if (fallback && !useChronosStore.getState().campaign) useChronosStore.getState().loadCampaign(fallback);
+        const { campaign, cameraRequest, loadCampaign } = useChronosStore.getState();
+        if (!fallback || campaign) return;
+        loadCampaign(fallback);
+        useChronosStore.setState({ cameraRequest });
       });
     }
     const releaseErrors = watchErrors();
@@ -74,17 +84,18 @@ export function AtlasShell() {
       unsubscribeChronos();
       unsubscribeAtlas();
     };
-  }, []);
+  }, [arriving]);
 
   return (
     <main className="relative h-dvh w-full overflow-hidden bg-abyss">
       <ErrorBoundary name="AtlasCanvas" fallback={<GlobeUnavailable />}>
         <AtlasCanvas />
       </ErrorBoundary>
+      {arriving ? <GlobeSketch /> : <LoadingGlobe />}
       <LabelOverlay />
-      <HudOverlay search={<SearchPill />} />
+      {greeting ? null : <HudOverlay search={<SearchPill />} />}
       <StoryIntro />
-      <Landing />
+      <Landing greeting={greeting} />
       <CampaignPalette />
       <GraphicsNotice />
       <AmbientSound />

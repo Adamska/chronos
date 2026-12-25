@@ -2,6 +2,7 @@ import { lonLatToVector3 } from "@/geo/sphericalMath";
 import type { Actor } from "@/scene/miniatures/actor";
 import { shipFor, travellerFor } from "@/scene/miniatures/casting";
 import { buildTrack } from "@/scene/miniatures/route";
+import { figuresAwake } from "@/scene/reveal";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 import type { LonLat } from "@/types/chronicle";
@@ -38,7 +39,8 @@ function loopAround([lon, lat, width, height]: Haunt, seed: number): readonly Lo
 
 function presence(): number {
   const { landingOpen, overlays, baseMap } = useAtlasStore.getState();
-  return landingOpen || useChronosStore.getState().mode === "story" || overlays.trade || baseMap === "none" ? 1 : 0;
+  if (landingOpen) return figuresAwake();
+  return useChronosStore.getState().mode === "story" || overlays.trade || baseMap === "none" ? 1 : 0;
 }
 
 function wander(haunt: Haunt, index: number, year: number, mask: Uint8Array, afloat: boolean): Actor {

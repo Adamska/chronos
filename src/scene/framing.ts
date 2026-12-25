@@ -21,11 +21,12 @@ const FILL = 0.7;
 const GLOBE_FILL = 0.94;
 const MIN_ALTITUDE = 0.46;
 const MAX_ALTITUDE = 4.4;
+const POSTER_ALTITUDE = 6.8;
 
 export function farthestAltitude(width: number, height: number, area: FreeArea): number {
   const free = Math.max(200, Math.min(width - area.left - area.right, height - area.bottom - area.top));
   const apparent = Math.atan(GLOBE_FILL * (free / height) * HALF_FOV_TAN);
-  return Math.min(MAX_ALTITUDE, 1 / Math.sin(apparent) - 1);
+  return Math.min(useAtlasStore.getState().landingOpen ? POSTER_ALTITUDE : MAX_ALTITUDE, 1 / Math.sin(apparent) - 1);
 }
 
 export function altitudeToFit(radiusDegrees: number, width: number, height: number, area: FreeArea): number {
@@ -46,7 +47,7 @@ export function freeArea(width: number): FreeArea {
   const { landingOpen, introOpen, place, worldEventId, recording, presenting } = useAtlasStore.getState();
   if (recording) return { left: 0, right: 0, bottom: 0, top: 0 };
   if (presenting) return { left: 0, right: 0, bottom: 260, top: 0 };
-  if (landingOpen) return { left: width < DESKTOP_MIN_WIDTH ? 0 : width * 0.44, right: 0, bottom: width < DESKTOP_MIN_WIDTH ? 330 : 0, top: 0 };
+  if (landingOpen) return { left: width < DESKTOP_MIN_WIDTH ? 0 : width * 0.42, right: 0, bottom: width < DESKTOP_MIN_WIDTH ? 330 : 0, top: 0 };
   if (introOpen) return { left: width < DESKTOP_MIN_WIDTH ? 0 : width * 0.44, right: 0, bottom: width < DESKTOP_MIN_WIDTH ? 300 : 0, top: 0 };
   if (width < DESKTOP_MIN_WIDTH) return { left: 0, right: 0, bottom: useSheetStore.getState().height, top: TOP_BAR };
   const { mode, figureId, selection } = useChronosStore.getState();

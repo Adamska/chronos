@@ -17,8 +17,9 @@ export function ViewOffset() {
     const goalY = (area.bottom - area.top) / 2;
     const settled = Math.abs(goalX - offset.x) < EPSILON && Math.abs(goalY - offset.y) < EPSILON;
     if (settled && offset.width === size.width && offset.height === size.height) return;
-    offset.x = settled ? goalX : easeToward(offset.x, goalX, delta, 3.2);
-    offset.y = settled ? goalY : easeToward(offset.y, goalY, delta, 3.2);
+    const instant = settled || offset.width === 0;
+    offset.x = instant ? goalX : easeToward(offset.x, goalX, delta, 3.2);
+    offset.y = instant ? goalY : easeToward(offset.y, goalY, delta, 3.2);
     offset.width = size.width;
     offset.height = size.height;
     (camera as PerspectiveCamera).setViewOffset(size.width, size.height, offset.x, offset.y, size.width, size.height);

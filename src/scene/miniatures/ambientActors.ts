@@ -4,6 +4,7 @@ import { routePresence } from "@/data/worldLayer";
 import { lonLatToVector3 } from "@/geo/sphericalMath";
 import { populationAt } from "@/scene/cityMetrics";
 import type { Actor } from "@/scene/miniatures/actor";
+import { figuresAwake } from "@/scene/reveal";
 import { shipFor, travellerFor } from "@/scene/miniatures/casting";
 import { cityIcon } from "@/scene/miniatures/landmarks";
 import { settlementModel } from "@/scene/miniatures/regions";
@@ -19,7 +20,8 @@ function lively(overlay: "cities" | "trade"): number {
   if (overlay === "trade" && solemnStep()) return 0;
   const { landingOpen, overlays, baseMap, oldMap } = useAtlasStore.getState();
   if (oldMap) return 0;
-  return landingOpen || useChronosStore.getState().mode === "story" || overlays[overlay] || baseMap === "none" ? 1 : 0;
+  if (landingOpen) return figuresAwake();
+  return useChronosStore.getState().mode === "story" || overlays[overlay] || baseMap === "none" ? 1 : 0;
 }
 
 const cityPresence = (): number => lively("cities");
@@ -79,7 +81,7 @@ export function creatureActors(year: number): readonly Actor[] {
       priority: 4,
       anchor: lonLatToVector3(at[0], at[1]),
       ambient: true,
-      presence: () => (Math.sin((performance.now() / 1000 / period) * Math.PI * 2 + index) > -0.1 ? 1 : 0),
+      presence: () => (Math.sin((performance.now() / 1000 / period) * Math.PI * 2 + index) > -0.1 ? figuresAwake() : 0),
     };
   });
 }

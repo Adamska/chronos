@@ -124,7 +124,7 @@ export function CameraDirector() {
       ref={controls}
       makeDefault
       minDistance={sharp ? 1.26 : 1.34}
-      maxDistance={5.5}
+      maxDistance={narrow ? 7.9 : 5.5}
       smoothTime={USER_SMOOTH_TIME}
       draggingSmoothTime={0.12}
       dollySpeed={0.6}

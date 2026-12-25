@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { LanguageSwitch } from "@/components/hud/LanguageSwitch";
 import { Logo } from "@/components/hud/Logo";
+import { LandingPins } from "@/components/landing/LandingPins";
 import { StoryCard } from "@/components/landing/StoryCard";
 import { openStory } from "@/components/landing/openStory";
 import { readProgress } from "@/components/story/progress";
@@ -19,13 +20,23 @@ import type { LonLat } from "@/types/chronicle";
 import { ERAS } from "@/types/story";
 
 const ERA_KEYS = { antiquity: "era.antiquity", "middle-ages": "era.middleAges", "early-modern": "era.earlyModern", modern: "era.modern" } as const;
-const HOME: LonLat = [28, 30];
+const HOME: LonLat = [28, 24];
+const WHOLE_GLOBE = 90;
 const PREVIEW_DELAY_MS = 140;
 const DAY_MS = 86_400_000;
 const PICKS = 3;
 
+const NOTHING: Readonly<Record<string, number>> = {};
+let saved: Readonly<Record<string, number>> | null = null;
+
+const subscribeNever = () => () => {
+  saved = null;
+};
+const savedProgress = () => (saved ??= readProgress());
+const noProgress = () => NOTHING;
+
 function look(at: LonLat, id: string): void {
-  useChronosStore.getState().requestCamera({ id, year: 0, title: "", caption: "", target: at, altitude: 2.75, tilt: 0 });
+  useChronosStore.getState().requestCamera({ id, year: 0, title: "", caption: "", target: at, altitude: 2.75, tilt: 0, extent: WHOLE_GLOBE });
 }
 
 function unfinished(progress: Readonly<Record<string, number>>, id: string): number {
@@ -33,9 +44,9 @@ function unfinished(progress: Readonly<Record<string, number>>, id: string): num
   return step > 0 && step < (COVERS[id]?.steps ?? 0) - 1 ? step : 0;
 }
 
-export function Landing() {
+export function Landing({ greeting }: { readonly greeting: boolean }) {
   const open = useAtlasStore((state) => state.landingOpen);
-  if (!open) return null;
+  if (!open && !greeting) return null;
   return <LandingPage />;
 }
 
@@ -46,9 +57,8 @@ function LandingPage() {
   const stories = useRef<HTMLElement>(null);
   const timer = useRef(0);
   const [today] = useState(() => Math.floor(Date.now() / DAY_MS));
-  const [progress] = useState(readProgress);
+  const progress = useSyncExternalStore(subscribeNever, savedProgress, noProgress);
   const paletteOpen = useChronosStore((state) => state.paletteOpen);
-  const loaded = useChronosStore((state) => state.campaignNonce > 0);
   const catalog = useMemo(() => CATALOG.map((entry) => localizedEntry(entry, locale)), [locale]);
   const featured = FEATURED_STORIES.flatMap((id) => catalog.filter((entry) => entry.id === id));
   const started = catalog.filter((entry) => unfinished(progress, entry.id) > 0).slice(0, 3);
@@ -57,10 +67,9 @@ function LandingPage() {
   useFocusTrap(root, !paletteOpen);
 
   useEffect(() => {
-    if (!loaded) return;
     look(HOME, "landing");
     return () => window.clearTimeout(timer.current);
-  }, [loaded]);
+  }, []);
 
   const preview = (entry: CatalogEntry) => {
     window.clearTimeout(timer.current);
@@ -76,11 +85,13 @@ function LandingPage() {
     store.setMode("atlas");
     look(HOME, "atlas-home");
   };
+  const opening = started[0] ?? featured[today % Math.max(1, featured.length)];
+  const resumeAt = opening ? unfinished(progress, opening.id) : 0;
   const card = (entry: CatalogEntry, large = false) => <StoryCard key={entry.id} entry={entry} large={large} saved={unfinished(progress, entry.id)} onOpen={enter} onPreview={preview} />;
 
   return (
     <div ref={root} role="dialog" aria-modal="true" aria-label={t("landing.aria")} className="pointer-events-auto absolute inset-0 z-40 overflow-y-auto overscroll-contain">
-      <div aria-hidden className="pointer-events-none fixed inset-0 bg-gradient-to-t from-abyss via-abyss/60 via-35% to-transparent md:bg-[linear-gradient(90deg,rgb(11_10_8/0.9),rgb(11_10_8/0.5)_38%,transparent_58%)]" />
+      <div aria-hidden className="pointer-events-none fixed inset-0 bg-gradient-to-t from-abyss via-abyss/60 via-35% to-transparent md:bg-[linear-gradient(90deg,rgb(11_10_8/0.82),rgb(11_10_8/0.35)_36%,transparent_50%)]" />
       <header className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-5 py-4 md:px-12 md:py-7">
         <Logo />
         <div className="flex items-center gap-2">
@@ -91,22 +102,37 @@ function LandingPage() {
         </div>
       </header>
 
-      <section className="relative flex min-h-[86dvh] flex-col justify-end px-5 pb-10 md:min-h-[78dvh] md:justify-center md:px-12 md:pb-0">
-        <div className="cascade max-w-[620px]">
-          <h1 className="text-balance font-display text-[46px] font-medium leading-[0.98] tracking-[-0.02em] text-ink md:text-[80px]">{t("landing.headline")}</h1>
-          <p className="mt-5 max-w-[34rem] text-pretty font-serif text-[18.5px] leading-[1.5] text-ink/90 md:text-[21px]">{t("landing.lede")}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <button type="button" autoFocus className="button-primary" onClick={() => stories.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
-              {t("landing.cta.stories")}
+      <section className="relative flex min-h-dvh flex-col justify-end px-5 pb-8 md:justify-center md:px-12 md:pb-0">
+        <LandingPins entries={[...featured, ...others]} onOpen={enter} />
+        <div className="cascade pointer-events-none relative max-w-[42vw] max-md:max-w-none">
+          <h1 className="text-balance font-display text-[50px] font-medium leading-[0.94] tracking-[-0.025em] text-ink md:text-[clamp(64px,7.4vw,128px)]">{t("landing.headline")}</h1>
+          <p className="mt-5 max-w-[31rem] text-pretty font-serif text-[18px] leading-[1.45] text-ink/90 md:mt-7 md:text-[21px]">{t("landing.lede")}</p>
+          {opening ? (
+            <div className="pointer-events-auto mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 md:mt-9">
+              <button type="button" className="button-primary" onClick={() => enter(opening)}>
+                {t(resumeAt > 0 ? "landing.cta.resume" : "landing.cta.begin")}
+                <Icon name="next" className="size-4" />
+              </button>
+              <span className="text-[14px] leading-snug text-ink-muted">
+                <span className="block font-display text-[17px] text-ink">{opening.title}</span>
+                {resumeAt > 0
+                  ? t("landing.progress", { step: resumeAt + 1, total: COVERS[opening.id]?.steps ?? 0 })
+                  : t("landing.meta", { steps: COVERS[opening.id]?.steps ?? 0, minutes: COVERS[opening.id]?.minutes ?? 0 })}
+              </span>
+            </div>
+          ) : null}
+          <div className="pointer-events-auto mt-6 flex flex-wrap gap-x-7 text-[15px]">
+            <button type="button" className="min-h-11 text-ochre-soft underline-offset-4 hover:underline" onClick={() => stories.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+              {t("landing.cta.stories", { count: catalog.length })}
             </button>
-            <button type="button" className="button-quiet" onClick={enterAtlas}>
+            <button type="button" className="min-h-11 text-ochre-soft underline-offset-4 hover:underline" onClick={enterAtlas}>
               {t("landing.cta.atlas")}
             </button>
           </div>
         </div>
       </section>
 
-      <main ref={stories} className="relative scroll-mt-0 bg-gradient-to-b from-transparent to-abyss/80 to-[260px] px-5 pb-[max(4rem,env(safe-area-inset-bottom))] md:px-12">
+      <main ref={stories} className="relative scroll-mt-0 bg-gradient-to-b from-transparent to-abyss/92 to-[320px] px-5 pb-[max(4rem,env(safe-area-inset-bottom))] pt-16 md:px-12">
         <div className="mx-auto max-w-[1400px] space-y-14 pt-2">
           {started.length > 0 ? (
             <section>

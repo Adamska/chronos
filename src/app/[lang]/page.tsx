@@ -29,6 +29,7 @@ export async function generateMetadata({ params, searchParams }: { params: Param
   };
 }
 
-export default function HomePage() {
-  return <AtlasShell />;
+export default async function HomePage({ searchParams }: { searchParams: SearchParams }) {
+  const query = await searchParams;
+  return <AtlasShell arriving={query.c === undefined && query.m !== "atlas"} />;
 }

@@ -68,7 +68,8 @@ void main() {
   float texel = max(length(vec2(length(dx), length(dy))) * 8192.0, 1e-4);
   float coast = (fields.r - 0.5) * 80.0;
   float river = (fields.g - 0.5) * 28.0;
-  float land = smoothstep(-0.7, 0.7, coast / texel);
+  float pen = clamp(length(vec2(dFdx(coast), dFdy(coast))), texel * 0.3, texel);
+  float land = smoothstep(-0.7, 0.7, coast / pen);
 
   float code = texture2D(uRelief, vec2(uv.x, 1.0 - uv.y)).r * 255.0;
   float depth = clamp((127.0 - code) / 127.0, 0.0, 1.0);
@@ -118,7 +119,7 @@ void main() {
   ground *= mix(0.8, 1.0, smoothstep(0.0, 9.0, coast));
 
   vec3 color = mix(ocean, ground, land);
-  float shoreline = 1.0 - smoothstep(0.55, 1.45, abs(coast) / texel);
+  float shoreline = 1.0 - smoothstep(0.7, 1.7, abs(coast) / pen);
   color = mix(color, uInk, shoreline * mix(0.85, 0.35, smoothstep(1.0, 4.0, texel)));
 
   vec3 worldNormal = normalize(vWorldNormal);
@@ -135,10 +136,21 @@ void main() {
 
   if (uReveal < 0.999) {
     float reach = acos(clamp(dot(worldNormal, normalize(cameraPosition)), -1.0, 1.0)) / PI;
-    float front = uReveal * 1.45 - reach;
-    float trace = 1.0 - smoothstep(0.35, 1.2, abs(coast) / texel);
-    vec3 sketch = uDeep * 0.35 + uFoam * trace * 0.75;
-    color = mix(sketch * smoothstep(0.0, 0.2, front), color, smoothstep(0.32, 0.75, front));
+    vec2 turned = mat2(0.8, 0.6, -0.6, 0.8) * degrees;
+    float wander = (grain(degrees * 0.05) + grain(turned * 0.13) * 0.6 + grain(turned.yx * 0.5) * 0.3 + grain(degrees * 2.3) * 0.12 - 1.0) * 0.17;
+    float lines = uReveal * 2.6 - reach - wander;
+    float wash = uReveal * 1.62 - 0.78 - reach * 0.62 - wander;
+    float trace = 1.0 - smoothstep(0.3, 1.25, abs(coast) / pen);
+    float relief = smoothstep(14.0, 38.0, coast) * smoothstep(0.1, 0.42, clamp(shade, 0.0, 1.0));
+    vec3 sketch = uDeep * mix(0.28, 0.5, land * smoothstep(0.0, 0.5, lines)) + uFoam * trace * 0.72;
+    sketch += uFoam * lattice * 0.1 * (1.0 - land * 0.5);
+    sketch += uFoam * riverWidth * land * 0.42 * smoothstep(0.1, 0.3, lines);
+    sketch += uFoam * relief * 0.26 * smoothstep(0.35, 0.8, lines);
+    sketch += uFoam * waterline * exp(-reachPixels / 19.0) * step(coast, -0.6) * 0.3 * smoothstep(0.2, 0.6, lines);
+    sketch *= 0.45 + 0.55 * facing;
+    float laid = smoothstep(0.0, 0.16, wash);
+    color = mix(sketch, color, laid);
+    color += vec3(0.95, 0.68, 0.32) * smoothstep(0.0, 0.07, wash) * (1.0 - smoothstep(0.07, 0.2, wash)) * 0.26 * facing;
   }
   gl_FragColor = vec4(color, 1.0);
   #include <colorspace_fragment>

@@ -4,6 +4,7 @@ import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
 import { AdditiveBlending, BackSide, Color, ShaderMaterial, SphereGeometry } from "three";
 import { handleGlobeClick, handleGlobeHover, handleGlobeLeave } from "@/scene/globeInteraction";
+import { advanceReveal } from "@/scene/reveal";
 import { coastUniform } from "@/scene/sharedTextures";
 import { advanceSun, sunDirectionUniform } from "@/scene/solar";
 import { useEarthTextures } from "@/scene/useEarthTextures";
@@ -15,7 +16,6 @@ import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 
 const SHELL_RADIUS = 1.12;
-const REVEAL_SECONDS = 2.6;
 
 const createEarthMaterial = () =>
   new ShaderMaterial({
@@ -89,7 +89,10 @@ export function EarthGlobe() {
     const { uReveal: reveal, uTime: time, uRatio } = earthMaterial.uniforms;
     if (uRatio) uRatio.value = gl.getPixelRatio();
     if (time && !useAtlasStore.getState().reducedMotion) time.value = (time.value as number) + Math.min(delta, 0.05);
-    if (reveal && ready) reveal.value = useAtlasStore.getState().reducedMotion ? 1 : Math.min(1, (reveal.value as number) + Math.min(delta, 0.05) / REVEAL_SECONDS);
+    if (reveal && ready && (reveal.value as number) < 1) {
+      const { landingOpen, reducedMotion } = useAtlasStore.getState();
+      reveal.value = advanceReveal(delta, landingOpen, reducedMotion);
+    }
   });
 
   return (
