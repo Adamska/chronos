@@ -16,13 +16,15 @@ const matrix = new Matrix4();
 const scale = new Vector3();
 const INK = new Color("#241709");
 const CROWN = new Color("#8c2f1e");
+const GROWN_FROM = 1.1;
+const shrink = (altitude: number): number => Math.min(1, Math.max(altitude, 0.06) / GROWN_FROM) ** 0.86;
 
 export function CityLayer() {
   const citiesOn = useAtlasStore((state) => state.overlays.cities);
   const atlasMode = useChronosStore((state) => state.mode === "atlas");
   const visible = citiesOn && atlasMode;
   const mesh = useRef<InstancedMesh>(null);
-  const geometry = useMemo(() => new RingGeometry(0.74, 1, 40), []);
+  const geometry = useMemo(() => new RingGeometry(0.84, 1, 48), []);
   const material = useMemo(() => new MeshBasicMaterial({ transparent: true, opacity: 0.8, depthWrite: false, toneMapped: false }), []);
   const anchors = useMemo(
     () =>
@@ -32,7 +34,7 @@ export function CityLayer() {
       }),
     [],
   );
-  const state = useMemo(() => ({ lastYear: Number.NaN, leader: -1, settled: false }), []);
+  const state = useMemo(() => ({ lastYear: Number.NaN, leader: -1, settled: false, zoom: 1 }), []);
   const radii = useMemo(() => ({ target: new Float32Array(CITIES.length), current: new Float32Array(CITIES.length) }), []);
 
   useEffect(
@@ -49,7 +51,7 @@ export function CityLayer() {
     radii.current.fill(0);
   }, [visible, state, radii]);
 
-  useFrame((_, delta) => {
+  useFrame(({ camera }, delta) => {
     const instances = mesh.current;
     if (!instances || !visible) return;
     const year = Math.round(useChronosStore.getState().year);
@@ -72,6 +74,11 @@ export function CityLayer() {
         state.leader = leader;
       }
     }
+    const zoom = shrink(camera.position.length() - 1);
+    if (Math.abs(zoom - state.zoom) > 0.004) {
+      state.zoom = zoom;
+      state.settled = false;
+    }
     if (state.settled) return;
     let moving = false;
     anchors.forEach((anchor, index) => {
@@ -80,7 +87,7 @@ export function CityLayer() {
       const settledRadius = Math.abs(radius - target) < 1e-5 ? target : radius;
       if (settledRadius !== target) moving = true;
       radii.current[index] = settledRadius;
-      matrix.compose(anchor.position, anchor.orientation, scale.set(settledRadius, settledRadius, settledRadius));
+      matrix.compose(anchor.position, anchor.orientation, scale.setScalar(settledRadius * state.zoom));
       instances.setMatrixAt(index, matrix);
     });
     state.settled = !moving;
