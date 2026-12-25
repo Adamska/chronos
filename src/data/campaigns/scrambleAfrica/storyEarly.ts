@@ -59,7 +59,7 @@ export const earlySteps: readonly StoryStep[] = [
     id: "scramble-step-berlin",
     year: 1885,
     title: "Around a Table in Berlin",
-    narration: "In the winter of 1884 diplomats from fourteen states sit down before a map of Africa in Bismarck's palace. Not one African is in the room. They do not carve up the continent there, but they write the rules of the race. When it ends in February 1885, Leopold owns a country some seventy times the size of Belgium.",
+    narration: "In the winter of 1884 diplomats from fourteen states sit down before a map of Africa in Bismarck's palace. Not one African is in the room. They do not carve up the continent there, but they write the rules of the race. When it ends in February 1885, Leopold owns a country more than seventy times the size of Belgium.",
     target: [15, 24],
     altitude: 2.3,
     tilt: 6,

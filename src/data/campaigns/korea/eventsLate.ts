@@ -21,7 +21,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
   },
   {
     id: "korea-namhan",
-    title: "King Injo Kneels in the Snow",
+    title: "King Injo Kneels at Samjeondo",
     year: 1637,
     place: "Samjeondo, on the Han River",
     coordinates: [127.1, 37.51],
@@ -49,7 +49,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
   },
   {
     id: "korea-donghak",
-    title: "The Peasants Rise at Gobu",
+    title: "The Peasant Army Falls at Ugeumchi",
     year: 1894,
     place: "Ugeumchi pass, near Gongju",
     coordinates: [127.11, 36.44],
@@ -112,7 +112,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     significance: 5,
     wikipediaSlug: "Division_of_Korea",
     summary: "On the night of 10 August 1945 two American officers, given half an hour and a small map, proposed the 38th parallel as the limit between Soviet and American occupation. In 1948 two rival states were proclaimed on either side of it.",
-    context: "Japan's surrender ended a colonial rule that had banned Korean from schools and sent hundreds of thousands to forced labour, and many women to army brothels. Koreans were not consulted about the division. Kim Ku went to Pyongyang in 1948 to plead for one country. On Jeju Island the repression of a revolt that year killed about 30,000 people.",
+    context: "Japan's surrender ended a colonial rule that had banned Korean from schools and sent hundreds of thousands to forced labour, and many women to army brothels. Koreans were not consulted about the division. Kim Ku went to Pyongyang in 1948 to plead for one country. On Jeju Island the repression of a revolt that began that year killed about 30,000 people.",
     whyHere: "The parallel follows no river and no range. It cut across villages, roads and rail lines, and left the mines, dams and factories mostly in the north and the rice fields mostly in the south, with Seoul just below it.",
     keyFigures: ["Kim Il Sung", "Syngman Rhee", "Kim Ku", "Dean Rusk"],
   },

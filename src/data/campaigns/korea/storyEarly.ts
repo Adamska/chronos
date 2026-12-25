@@ -86,7 +86,7 @@ export const earlySteps: readonly StoryStep[] = [
     year: 1446,
     act: "The Joseon Kingdom",
     title: "An Alphabet for Everyone",
-    narration: "A new dynasty, Joseon, rules from Seoul. Its fourth king, Sejong, is troubled: his subjects cannot write down a complaint, because they do not know Chinese characters. In 1446 he gives them twenty-eight letters, shaped like the mouth that says them. His scholars are scandalised. The letters will outlive the dynasty.",
+    narration: "A new dynasty, Joseon, rules from Seoul. Its fourth king, Sejong, is troubled: his subjects cannot write down a complaint, because they do not know Chinese characters. In 1446 he gives them twenty-eight letters, shaped like the mouth that says them. Some of his scholars are scandalised; the letters will outlive the dynasty.",
     target: [126.98, 37.58],
     altitude: 0.7,
     tilt: 30,

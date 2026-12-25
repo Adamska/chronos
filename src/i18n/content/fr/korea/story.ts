@@ -32,7 +32,7 @@ export const story: StoryTranslation = {
     "korea-step-hangul": {
       act: "Le royaume de Joseon",
       title: "Un alphabet pour tous",
-      narration: "Une nouvelle dynastie, Joseon, règne à Séoul. Son quatrième roi, Sejong, s’inquiète\u00a0: ses sujets ne peuvent coucher une plainte par écrit, faute de connaître les caractères chinois. En 1446, il leur donne vingt-huit lettres, dessinées comme la bouche qui les prononce. Ses lettrés sont scandalisés. Les lettres survivront à la dynastie.",
+      narration: "Une nouvelle dynastie, Joseon, règne à Séoul. Son quatrième roi, Sejong, s’inquiète\u00a0: ses sujets ne peuvent coucher une plainte par écrit, faute de connaître les caractères chinois. En 1446, il leur donne vingt-huit lettres, dessinées comme la bouche qui les prononce. Certains lettrés sont scandalisés\u00a0; les lettres survivront à la dynastie.",
     },
     "korea-step-hansan": {
       title: "La guerre vient de la mer",
@@ -40,7 +40,7 @@ export const story: StoryTranslation = {
     },
     "korea-step-myeongnyang": {
       title: "La marée s’inverse",
-      narration: "Hideyoshi recommence en 1597. Yi, jeté en prison par des rivaux jaloux, retrouve son commandement avec treize navires. Il choisit le détroit le plus resserré de la côte, où gronde le courant, et attend que la marée s’inverse. Il tient. Les envahisseurs partent l’année suivante avec des dizaines de milliers de captifs, dont les potiers qui feront la porcelaine du Japon.",
+      narration: "Hideyoshi recommence en 1597. Yi, jeté en prison par des rivaux jaloux, retrouve son commandement avec treize navires. Il choisit le détroit le plus resserré de la côte, où gronde le courant, attend que la marée s’inverse, et tient bon. Les envahisseurs partent l’année suivante avec des dizaines de milliers de captifs, dont les potiers qui feront la porcelaine du Japon.",
     },
     "korea-step-namhan": {
       title: "Trois génuflexions, neuf saluts",

@@ -76,6 +76,13 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     context: "The craft had come from the kilns of Yue in south China. In Goryeo it served tea, Buddhist ritual and the tables of the aristocracy. The potters themselves were of low rank and mostly nameless. In the fourteenth century pirate raids emptied the coast, and the great kilns went cold.",
     whyHere: "Gangjin had fine clay, pine forests for fuel and a sheltered bay. Its wares travelled to the capital by sea, on taxed barges; several wrecks found off the west coast still held thousands of bowls packed in straw.",
     keyFigures: ["Xu Jing", "King Injong of Goryeo"],
+    schematic: {
+      kind: "exchange",
+      westLabel: "Song China",
+      eastLabel: "Goryeo",
+      eastbound: ["tea", "books", "silk"],
+      westbound: ["celadon", "ginseng", "paper"],
+    },
   },
   {
     id: "korea-tripitaka",

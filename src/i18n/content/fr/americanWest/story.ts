@@ -13,7 +13,7 @@ export const story: StoryTranslation = {
       narration: "Les États-Unis sont nés et, en 1803, la France leur vend un demi-continent qui appartient à d’autres. Deux officiers partent voir. Au pied des Rocheuses, il leur faut des chevaux, et leur interprète, une adolescente shoshone portant un bébé, se met à danser de joie\u00a0: le chef devant elle est son frère. Ils franchissent les montagnes avec ses chevaux.",
     },
     "west-step-tecumseh": {
-      title: "Une seule terre pour tous",
+      title: "Une seule terre pour toutes",
       narration: "Traité après traité, la ligne recule vers l’ouest. Tecumseh, un Shawnee, répond par une idée simple\u00a0: la terre est à toutes les nations à la fois, donc nul ne peut en vendre un morceau. Il la porte à cheval des Grands Lacs au golfe du Mexique. En octobre 1813, lâché par ses alliés britanniques, il meurt au combat au bord d’une rivière canadienne, et l’alliance avec lui.",
     },
     "west-step-syllabary": {
@@ -36,7 +36,7 @@ export const story: StoryTranslation = {
     },
     "west-step-genocide": {
       title: "L’île au milieu du lac",
-      narration: "Pour les premiers peuples de Californie, la ruée vers l’or est une catastrophe. En mai 1850, des soldats abordent une île de Clear Lake où des familles pomos pêchent. Un homme s’avance vers eux les mains levées, et ils tirent. L’État paiera ensuite des milices pour traquer les gens\u00a0: en vingt ans, environ quatre autochtones de Californie sur cinq disparaissent. Des historiens parlent de génocide.",
+      narration: "Pour les premiers peuples de Californie, la ruée vers l’or est une catastrophe. En mai 1850, des soldats abordent une île de Clear Lake où des familles pomos pêchent\u00a0; un homme s’avance vers eux les mains levées, et ils tirent. L’État paiera ensuite des milices pour traquer les gens\u00a0: en vingt ans, environ quatre autochtones de Californie sur cinq disparaissent, et beaucoup d’historiens parlent de génocide.",
     },
     "west-step-sandcreek": {
       title: "Un drapeau à Sand Creek",
@@ -44,7 +44,7 @@ export const story: StoryTranslation = {
     },
     "west-step-longwalk": {
       title: "Aucun autre pays que le mien",
-      narration: "L’armée a brûlé les pêchers des Diné et les a fait marcher cinq cents kilomètres jusqu’à une plaine salée, Hwéeldi. Un sur quatre y est mort. En mai 1868, le général Sherman leur propose l’Oklahoma. Barboncito ne demande qu’une chose, son pays, et il l’obtient. Quand ils revoient le mont Taylor, racontera un ancien, les gens pleurent.",
+      narration: "L’armée a brûlé les pêchers des Diné et les a fait marcher cinq cents kilomètres jusqu’à une plaine salée, Hwéeldi, où un sur quatre environ est mort. En mai 1868, le général Sherman leur propose l’Oklahoma. Barboncito ne demande qu’une chose, son pays, et il l’obtient. Quand ils revoient leur montagne, racontera le chef Manuelito, les vieux pleurent de joie.",
     },
     "west-step-railway": {
       act: "Le fer à travers les plaines",
@@ -53,12 +53,12 @@ export const story: StoryTranslation = {
     },
     "west-step-bison": {
       title: "Le silence des plaines",
-      narration: "Le rail amène des chasseurs, et les usines de l’Est veulent du cuir pour leurs courroies. En deux ans, des millions de bisons sont abattus, écorchés et laissés sur place\u00a0; on marche des kilomètres sur des carcasses. Pour les Comanches, les Kiowas et les Lakotas, les troupeaux étaient le pain, la couverture et la prière. Une armée peut perdre contre des cavaliers. La faim, non.",
+      narration: "Le rail amène des chasseurs, et les usines de l’Est veulent du cuir pour leurs courroies. En deux ans, des millions de bisons sont abattus, écorchés et laissés sur place\u00a0; on marche des kilomètres sur des carcasses. Pour les Comanches, les Kiowas et les Lakotas, les troupeaux étaient le pain, la couverture et la prière. Une armée peut perdre contre des cavaliers\u00a0; la faim, non.",
     },
     "west-step-bighorn": {
       act: "Les derniers camps libres",
       title: "L’eau autour d’une pierre",
-      narration: "Un traité dit que les Black Hills sont aux Lakotas pour toujours. Puis on y trouve de l’or. Ceux qui refusent de vendre se rassemblent par milliers autour de Sitting Bull, dans la vallée de la Greasy Grass et, en juin 1876, Custer charge sans compter les tentes. Quelques heures plus tard, il est mort. La victoire est totale, et toute l’armée cherche maintenant les vainqueurs.",
+      narration: "Un traité dit que les Black Hills sont aux Lakotas pour toujours\u00a0; puis on y trouve de l’or. Ceux qui refusent de vendre se rassemblent par milliers autour de Sitting Bull, dans la vallée de la Greasy Grass et, en juin 1876, Custer charge sans compter les tentes et meurt en quelques heures. La victoire est totale, et toute l’armée cherche maintenant les vainqueurs.",
     },
     "west-step-nimiipuu": {
       title: "À soixante-cinq kilomètres près",
@@ -70,7 +70,7 @@ export const story: StoryTranslation = {
     },
     "west-step-woundedknee": {
       title: "Wounded Knee, et après",
-      narration: "Une danse promet le retour des morts et des bisons, et elle effraie Washington. Le 29 décembre 1890, à Wounded Knee, des soldats tuent de 250 à 300 Lakotas qui rendaient leurs fusils. Mais ces nations n’ont pas disparu ce jour-là. En 1980, la Cour suprême a jugé que les Black Hills avaient été prises illégalement\u00a0; les Lakotas ont refusé l’argent. Ils veulent les collines.",
+      narration: "Une danse promet le retour des morts et des bisons, et elle effraie Washington. Le 29 décembre 1890, à Wounded Knee, des soldats tuent de 250 à 300 Lakotas qui rendaient leurs fusils. Mais ces nations n’ont pas disparu ce jour-là. En 1980, la Cour suprême a jugé qu’on leur devait le prix des Black Hills\u00a0; les Lakotas ont refusé l’argent, car ce sont les collines qu’ils veulent.",
     },
   },
   figures,

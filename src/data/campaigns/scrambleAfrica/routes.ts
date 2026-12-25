@@ -94,7 +94,7 @@ export const arcs: readonly GeoArc[] = [
     layer: "borders",
     path: [[-13.6, 8.3], [-10.5, 3.6], [6, -15], [17, -35.5], [28, -36], [40.5, -23], [42, -12.5], [48, -7.5], [55.3, -4.8]],
     startYear: 1896,
-    endYear: 1924,
+    endYear: 1914,
     intensity: 0.4,
     eventId: "scramble-kumasi",
   },

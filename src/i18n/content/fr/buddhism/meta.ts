@@ -1,0 +1,92 @@
+import type { CampaignMetaTranslation } from "@/i18n/contentTypes";
+
+export const meta: CampaignMetaTranslation = {
+  title: "Le bouddhisme, un enseignement en chemin",
+  subtitle: "D’un arbre du Bihar jusqu’à Java, au Tibet et au Japon",
+  summary:
+    "Vers le Ve siècle av. J.-C., un maître errant parle à cinq compagnons dans un parc près de Bénarès. Marchands, nonnes, rois et traducteurs portent ses paroles par-delà l’Himalaya, le long du désert et à travers la mer. Chaque pays les reçoit dans sa langue et leur donne un nouveau visage. Suivez ce voyage pendant seize siècles, jusqu’au jour où brûlent les grands monastères de l’Inde.",
+  keywords: [
+    "bouddhisme",
+    "bouddha",
+    "siddhartha gautama",
+    "bodh-gaya",
+    "sarnath",
+    "ashoka",
+    "sanchi",
+    "sri lanka",
+    "canon pali",
+    "gandhara",
+    "dunhuang",
+    "kumarajiva",
+    "faxian",
+    "nalanda",
+    "samye",
+    "tibet",
+    "borobudur",
+    "java",
+    "zen",
+    "eisai",
+    "japon",
+    "monastère",
+  ],
+  chapters: {
+    "buddha-ch-awakening": {
+      title: "Sous le figuier",
+      caption: "Au bord d’une rivière du Magadha, dit la tradition, un errant s’assied et ne se relève qu’après avoir compris.",
+    },
+    "buddha-ch-ashoka": {
+      title: "Le remords de l’empereur",
+      caption: "Après une conquête sanglante, Ashoka fait graver son regret dans la pierre et envoie des messagers vers tous les horizons.",
+    },
+    "buddha-ch-gandhara": {
+      title: "Un visage de pierre grise",
+      caption: "Au pied de la passe de Khyber, des sculpteurs donnent au Bouddha des boucles et une robe romaine.",
+    },
+    "buddha-ch-dunhuang": {
+      title: "Mille bouddhas",
+      caption: "À la dernière oasis avant le désert, un moine creuse une cellule dans une falaise, et mille ans de peintres le suivent.",
+    },
+    "buddha-ch-nalanda": {
+      title: "L’école de l’Asie",
+      caption: "Dans la plaine rizicole du Magadha, un monastère ouvre ses portes à des étudiants de Chine, de Corée et de Sumatra.",
+    },
+    "buddha-ch-samye": {
+      title: "Les sept premiers",
+      caption: "Au bord du Tsangpo, sept jeunes Tibétains prononcent leurs vœux, et les traducteurs taillent leurs plumes.",
+    },
+    "buddha-ch-borobudur": {
+      title: "La montagne de pierre",
+      caption: "Entre les volcans de Java, des pèlerins montent de terrasse en terrasse le long d’un récit de cinq kilomètres.",
+    },
+    "buddha-ch-fall": {
+      title: "Des livres sur les sentiers",
+      caption: "Les grands monastères tombent, et les survivants emportent ce qu’ils peuvent par-delà l’Himalaya.",
+    },
+  },
+  arcs: {
+    "buddha-arc-sarnath": { label: "La marche vers le parc aux gazelles" },
+    "buddha-arc-last": { label: "Le dernier voyage du Bouddha" },
+    "buddha-arc-gandhara": { label: "Les moines d’Ashoka vers le nord-ouest", cargo: ["maîtres", "reliques", "édits"] },
+    "buddha-arc-sanghamitta": { label: "Sanghamitta fait voile avec l’arbre de la Bodhi", cargo: ["une bouture de l’arbre de la Bodhi", "onze nonnes"] },
+    "buddha-arc-donors": { label: "La route du Gange à la côte ouest", cargo: ["étoffes", "ivoire", "fer", "pèlerins"] },
+    "buddha-arc-silkroad": { label: "Par le Pamir jusqu’à Luoyang", cargo: ["livres en feuilles de palmier", "petits bronzes", "soie"] },
+    "buddha-arc-kumarajiva": { label: "Kumarajiva, emmené de Koutcha à Chang’an" },
+    "buddha-arc-faxian-out": { label: "Faxian traverse le désert vers l’Inde" },
+    "buddha-arc-faxian-home": { label: "Le retour de Faxian dans les tempêtes", cargo: ["règles monastiques", "manuscrits sanskrits", "200 passagers"] },
+    "buddha-arc-baekje": { label: "De Baekje à Asuka", cargo: ["un Bouddha doré", "des charpentiers", "des nonnes"] },
+    "buddha-arc-tibet": { label: "Shantarakshita monte au Tibet", cargo: ["textes sanskrits", "maîtres indiens"] },
+    "buddha-arc-java": { label: "Des moines naviguent du Bengale à Java", cargo: ["moines", "bronzes", "épices", "riz"] },
+    "buddha-arc-eisai": { label: "Les traversées d’Eisai vers Ningbo", cargo: ["enseignement zen", "graines de thé", "livres"] },
+    "buddha-arc-refuge": { label: "Les savants fuient au Népal et au Tibet", cargo: ["manuscrits", "maîtres"] },
+    "buddha-arc-bagan": { label: "Les moines theravada entre Lanka et Pagan", cargo: ["écritures pali", "ordinations"] },
+  },
+  territories: {
+    "buddha-terr-maurya": { name: "Empire maurya d’Ashoka" },
+    "buddha-terr-lanka": { name: "Royaume d’Anuradhapura" },
+    "buddha-terr-kushan": { name: "Empire kouchan" },
+    "buddha-terr-gupta": { name: "Empire gupta" },
+    "buddha-terr-tibet": { name: "Empire du Tibet" },
+    "buddha-terr-shailendra": { name: "Le centre de Java sous les Shailendra" },
+    "buddha-terr-pala": { name: "Royaume des Pala, protecteur des monastères" },
+  },
+};

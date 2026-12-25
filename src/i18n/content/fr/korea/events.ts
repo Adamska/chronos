@@ -38,6 +38,12 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary: "En 1123, un envoyé chinois, Xu Jing, nota que la céramique verte de Goryeo était admirée pour sa couleur de martin-pêcheur. Les potiers de Gangjin et de Buan allaient bientôt maîtriser une technique à eux\u00a0: des grues et des nuages incrustés d’argile blanche et noire sous la couverte.",
     context: "Le savoir-faire venait des fours de Yue, en Chine du Sud. À Goryeo, il servait le thé, le rituel bouddhique et la table des aristocrates. Les potiers étaient de rang modeste et presque tous anonymes. Au XIVe siècle, les raids de pirates vidèrent la côte, et les grands fours s’éteignirent.",
     whyHere: "Gangjin avait de l’argile fine, des pins pour le combustible et une baie abritée. Ses pièces gagnaient la capitale par la mer, avec les barges de l’impôt\u00a0; plusieurs épaves retrouvées au large de la côte ouest contenaient encore des milliers de bols emballés dans de la paille.",
+    schematic: {
+      westLabel: "Chine des Song",
+      eastLabel: "Goryeo",
+      eastbound: ["thé", "livres", "soie"],
+      westbound: ["céladon", "ginseng", "papier"],
+    },
   },
   "korea-tripitaka": {
     title: "Quatre-vingt mille planches contre les Mongols",

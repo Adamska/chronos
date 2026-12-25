@@ -23,7 +23,7 @@ export const story: StoryTranslation = {
     },
     "scramble-step-berlin": {
       title: "Autour d’une table à Berlin",
-      narration: "À l’hiver 1884, les diplomates de quatorze États prennent place devant une carte d’Afrique, dans le palais de Bismarck. Aucun Africain n’est dans la salle. On n’y découpe pas le continent, mais on y écrit les règles de la course. Quand tout s’achève, en février 1885, Léopold possède un pays quelque soixante-dix fois plus grand que la Belgique.",
+      narration: "À l’hiver 1884, les diplomates de quatorze États prennent place devant une carte d’Afrique, dans le palais de Bismarck. Aucun Africain n’est dans la salle. On n’y découpe pas le continent, mais on y écrit les règles de la course. Quand tout s’achève, en février 1885, Léopold possède un pays plus de soixante-dix fois plus grand que la Belgique.",
     },
     "scramble-step-abushiri": {
       title: "Un drapeau à Pangani",

@@ -38,7 +38,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
   "scramble-herero-genocide": {
     title: "Le génocide des Hereros et des Namas",
     place: "Waterberg, Sud-Ouest africain allemand",
-    summary: "En août 1904, les troupes allemandes encerclent les Hereros au Waterberg, puis repoussent les survivants dans l’Omaheke, sans eau, et gardent les puits. Le 2 octobre, le général von Trotha ordonne d’abattre tout Herero trouvé dans la colonie. Les Namas, qui se soulèvent à l’automne, connaissent le même sort.",
+    summary: "En août 1904, les troupes allemandes encerclent les Hereros au Waterberg, puis repoussent les survivants dans l’Omaheke, sans eau, et gardent les puits. Le 2 octobre, le général von Trotha ordonne d’abattre tout Herero trouvé dans la colonie. Les Namas, qui se soulèvent en octobre, connaissent le même sort.",
     context: "Des colons avaient pris terres et bétail, et en janvier les Hereros s’étaient soulevés avec Samuel Maharero. Les prisonniers sont ensuite soumis au travail forcé dans des camps comme celui de Shark Island, où une grande partie d’entre eux meurent. Au total, peut-être 40\u00a0000 à 80\u00a0000 Hereros et environ 10\u00a0000 Namas périssent\u00a0: la plus grande partie du premier peuple, la moitié du second. L’Allemagne a reconnu le génocide en 2021.",
     whyHere: "Le Waterberg est un long plateau pourvu de sources, où les familles se sont rassemblées avec leurs troupeaux. À l’est s’étend l’Omaheke, plaine de sable sans eau de surface, puis le Bechuanaland britannique, que quelques milliers de personnes seulement atteignent.",
   },

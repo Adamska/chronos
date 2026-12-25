@@ -28,7 +28,7 @@ export const figures: StoryTranslation["figures"] = {
     places: [
       { place: "Hanyang, aujourd’hui Séoul", note: "Naît dans une famille de fonctionnaires tombée en disgrâce." },
       { place: "Frontière du Tumen", note: "Sert contre les raids jürchen et se voit dégradé une première fois." },
-      { place: "Yeosu", note: "Prend le commandement d’une flotte du Sud et construit des bateaux-tortues un an avant l’invasion." },
+      { place: "Yeosu", note: "Prend le commandement d’une flotte du Sud et fait construire des bateaux-tortues avant l’invasion." },
       { place: "Île de Hansan", note: "Détruit l’essentiel d’une flotte japonaise avec sa formation en aile de grue." },
       { place: "Hanyang", note: "Arrêté, torturé et renvoyé servir comme simple soldat." },
       { place: "Détroit de Myeongnyang", note: "Arrête une flotte dix fois plus nombreuse que la sienne." },

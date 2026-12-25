@@ -10,7 +10,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     layer: "trade",
     significance: 4,
     wikipediaSlug: "Suez_Canal",
-    summary: "On 17 November 1869 ships steamed through a canal of about 160 kilometres between the Mediterranean and the Red Sea. The sailing distance from London to Bombay fell by some 7,000 kilometres.",
+    summary: "On 17 November 1869 ships steamed through a canal of about 160 kilometres between the Mediterranean and the Red Sea. The sailing distance from London to Bombay fell by about two fifths.",
     context: "For the first years tens of thousands of Egyptian peasants dug by forced labour, in shifts that changed every month; the system was ended in 1864. Thousands died, though no reliable count exists. Egypt went deep into debt, and in 1875 sold its shares in the company to the British government.",
     whyHere: "The isthmus is flat, and its lakes and depressions shortened the digging. It turned the edge of Africa into the main road between Europe and India, so every power with an empire in Asia now wanted a say in Egypt.",
     keyFigures: ["Isma'il Pasha", "Ferdinand de Lesseps"],

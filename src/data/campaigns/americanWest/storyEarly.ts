@@ -31,7 +31,7 @@ export const earlySteps: readonly StoryStep[] = [
   {
     id: "west-step-tecumseh",
     year: 1813,
-    title: "One Bowl, One Land",
+    title: "One Land for All Nations",
     narration: "Treaty after treaty, the line moves west. Tecumseh, a Shawnee, answers with a simple idea: the land belongs to all the nations at once, so nobody can sell a piece of it. He carries it on horseback from the Great Lakes to the Gulf. In October 1813, abandoned by his British allies, he dies fighting on a Canadian river, and the alliance dies with him.",
     target: [-85.5, 38],
     altitude: 1.2,
@@ -99,7 +99,7 @@ export const earlySteps: readonly StoryStep[] = [
     id: "west-step-genocide",
     year: 1850,
     title: "The Island in the Lake",
-    narration: "For the first peoples of California the gold rush is a catastrophe. In May 1850 soldiers row out to an island in Clear Lake where Pomo families are fishing. One man walks towards them with his hands up, and they shoot. The state goes on to pay militias to hunt people down: in twenty years about four out of five Native Californians disappear. Historians call it a genocide.",
+    narration: "For the first peoples of California the gold rush is a catastrophe. In May 1850 soldiers row out to an island in Clear Lake where Pomo families are fishing; one man walks towards them with his hands up, and they shoot. The state goes on to pay militias to hunt people down: in twenty years about four out of five Native Californians disappear, and many historians call it a genocide.",
     target: [-122.3, 39],
     altitude: 0.7,
     tilt: 26,

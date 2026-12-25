@@ -82,7 +82,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     layer: "conflict",
     significance: 5,
     wikipediaSlug: "Herero_and_Nama_genocide",
-    summary: "In August 1904 German troops surrounded the Herero at the Waterberg, then drove the survivors into the waterless Omaheke and guarded the wells. On 2 October General von Trotha ordered that every Herero found in the colony be shot. The Nama, who rose that autumn, met the same fate.",
+    summary: "In August 1904 German troops surrounded the Herero at the Waterberg, then drove the survivors into the waterless Omaheke and guarded the wells. On 2 October General von Trotha ordered that every Herero found in the colony be shot. The Nama, who rose in October, met the same fate.",
     context: "Settlers had taken land and cattle, and in January the Herero under Samuel Maharero had risen. Prisoners were then put to forced labour in camps such as Shark Island, where a large share of them died. In all, perhaps 40,000 to 80,000 Herero and about 10,000 Nama died: most of the first people, half of the second. Germany acknowledged the genocide in 2021.",
     whyHere: "The Waterberg is a long plateau with springs, where families had gathered with their herds. East of it lies the Omaheke, a sand plain with no surface water, and beyond it the British territory of Bechuanaland, which only a few thousand reached.",
     keyFigures: ["Samuel Maharero", "Hendrik Witbooi", "Lothar von Trotha"],

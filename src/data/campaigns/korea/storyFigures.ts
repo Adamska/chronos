@@ -42,7 +42,7 @@ export const figures: readonly KeyFigure[] = [
     places: [
       { year: 1545, place: "Hanyang, now Seoul", coordinates: [126.995, 37.562], note: "Born into a family of officials that had fallen from favour." },
       { year: 1587, place: "Tumen River frontier", coordinates: [130.45, 42.4], note: "Served against Jurchen raids and was reduced to the ranks for the first time." },
-      { year: 1591, place: "Yeosu", coordinates: [127.74, 34.74], note: "Took command of a southern fleet and built turtle ships a year before the invasion." },
+      { year: 1591, place: "Yeosu", coordinates: [127.74, 34.74], note: "Took command of a southern fleet and had turtle ships built before the invasion." },
       { year: 1592, place: "Hansan Island", coordinates: [128.502, 34.762], note: "Destroyed most of a Japanese fleet with his crane-wing formation." },
       { year: 1597, place: "Hanyang", coordinates: [126.98, 37.57], note: "Arrested, tortured and sent to serve as a common soldier." },
       { year: 1597, place: "Myeongnyang Strait", coordinates: [126.308, 34.568], note: "Stopped a fleet ten times larger than his own." },

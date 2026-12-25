@@ -7,7 +7,7 @@ const lateSteps: readonly StoryStep[] = [
     id: "korea-step-myeongnyang",
     year: 1597,
     title: "The Turning Tide",
-    narration: "Hideyoshi tries again in 1597. Yi, jailed by jealous rivals, gets his command back with thirteen ships left. He picks the narrowest strait on the coast, where the current roars, and waits for the tide to turn. He holds. The invaders leave the next year, with tens of thousands of captives, among them the potters who will make Japan's porcelain.",
+    narration: "Hideyoshi tries again in 1597. Yi, jailed by jealous rivals, gets his command back with thirteen ships left. He picks the narrowest strait on the coast, where the current roars, waits for the tide to turn, and holds. The invaders leave the next year, with tens of thousands of captives, among them the potters who will make Japan's porcelain.",
     target: [127.8, 34.4],
     altitude: 0.9,
     tilt: 24,

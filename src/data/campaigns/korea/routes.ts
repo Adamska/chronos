@@ -26,7 +26,7 @@ export const arcs: readonly GeoArc[] = [
     [[126.5, 36], [125.8, 34.6], [126.2, 34], [129.2, 33.95], [130.9, 33.97], [132.3, 33.85], [133.55, 34.34], [135.35, 34.6]],
     538, 663, 0.6, ["Buddhist images", "scribes", "architects"], "korea-silla"),
   arc("korea-arc-jangbogo", "Jang Bogo's trading fleet", "trade", "trade",
-    [[122.55, 36.8], [124.9, 34.6], [126.1, 34.05], [126.75, 34.2], [129.2, 33.95], [130.3, 33.67]],
+    [[122.55, 36.8], [124.9, 34.6], [126.1, 34], [126.75, 34.05], [129.1, 33.95], [130.25, 33.7]],
     828, 846, 0.6, ["silk", "ceramics", "monks", "mirrors"], "korea-goryeo"),
   arc("korea-arc-celadon", "Celadon barges to the capital", "trade", "trade",
     [[126.78, 34.38], [126.5, 34.12], [126, 34.2], [125.85, 35.3], [125.95, 36.7], [126.2, 37.4], [126.3, 37.68]],

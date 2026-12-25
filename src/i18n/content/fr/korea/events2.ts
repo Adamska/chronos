@@ -9,7 +9,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     whyHere: "Entre l’île de Jindo et la terre, la mer se resserre dans un chenal d’environ 300 mètres. La marée y gronde jusqu’à dix nœuds et s’inverse quatre fois par jour\u00a0: treize navires suffisaient pour barrer le passage.",
   },
   "korea-namhan": {
-    title: "Le roi Injo s’agenouille dans la neige",
+    title: "Le roi Injo s’agenouille à Samjeondo",
     place: "Samjeondo, sur le fleuve Han",
     summary: "En janvier 1637, la cavalerie mandchoue franchit le Yalu gelé et atteignit Séoul en quelques jours. Le roi Injo tint environ 47 jours dans la forteresse de montagne de Namhansanseong, puis s’agenouilla trois fois et s’inclina neuf fois devant Hong Taiji.",
     context: "Joseon était resté fidèle aux Ming, qui l’avaient aidé contre Hideyoshi. Deux princes partirent alors en otages à Moukden, avec un très grand nombre de captifs\u00a0; des auteurs coréens parlèrent de centaines de milliers. Des familles se ruinèrent pour racheter des épouses et des filles, souvent rejetées à leur retour.",
@@ -23,7 +23,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     whyHere: "Ganghwa est à l’embouchure du Han, le fleuve de Séoul. Tout navire en route vers la capitale devait passer sous ses batteries, dans un chenal où la marée monte et descend jusqu’à neuf mètres.",
   },
   "korea-donghak": {
-    title: "Les paysans se soulèvent à Gobu",
+    title: "L’armée paysanne tombe à Ugeumchi",
     place: "Col d’Ugeumchi, près de Gongju",
     summary: "En 1894, des paysans du Sud-Ouest, souvent adeptes de la foi donghak, se soulevèrent contre des fonctionnaires corrompus et prirent la ville de Jeonju. À l’automne, ils marchèrent contre les Japonais, qui avaient occupé le palais royal, et furent fauchés par des fusils modernes à Ugeumchi.",
     context: "Le roi avait appelé des troupes chinoises\u00a0; le Japon envoya les siennes sans y être invité, et les deux pays entrèrent en guerre. Les réformes de cet été-là abolirent l’esclavage et les rangs héréditaires. Des dizaines de milliers d’insurgés furent tués. En octobre 1895, des hommes menés par l’envoyé japonais assassinèrent la reine Min, qui cherchait l’appui de la Russie.",
@@ -50,7 +50,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "Une ligne sur une carte",
     place: "38e parallèle, près de Kaesong",
     summary: "Dans la nuit du 10 août 1945, deux officiers américains, avec une demi-heure et une petite carte, proposèrent le 38e parallèle comme limite entre l’occupation soviétique et l’américaine. En 1948, deux États rivaux furent proclamés de part et d’autre.",
-    context: "La défaite du Japon mettait fin à un régime colonial qui avait banni le coréen des écoles et envoyé des centaines de milliers de personnes au travail forcé, et de nombreuses femmes dans des bordels militaires. Les Coréens ne furent pas consultés sur la partition. Kim Ku alla plaider à Pyongyang pour un seul pays en 1948. Sur l’île de Jeju, la répression d’une révolte fit cette année-là et la suivante environ 30\u00a0000 morts.",
+    context: "La défaite du Japon mettait fin à un régime colonial qui avait banni le coréen des écoles et envoyé des centaines de milliers de personnes au travail forcé, et de nombreuses femmes dans des bordels militaires. Les Coréens ne furent pas consultés sur la partition. Kim Ku alla plaider à Pyongyang pour un seul pays en 1948. Sur l’île de Jeju, la répression d’une révolte commencée cette année-là fit environ 30\u00a0000 morts.",
     whyHere: "Le parallèle ne suit ni fleuve ni montagne. Il coupait des villages, des routes et des voies ferrées, et laissait surtout les mines, les barrages et les usines au nord, et surtout les rizières au sud, avec Séoul juste au-dessous.",
   },
   "korea-war": {

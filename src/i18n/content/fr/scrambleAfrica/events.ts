@@ -4,7 +4,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
   "scramble-suez": {
     title: "Le canal de Suez est ouvert",
     place: "Port-Saïd, Égypte",
-    summary: "Le 17 novembre 1869, des navires empruntent un canal d’environ 160 kilomètres entre la Méditerranée et la mer Rouge. La route maritime de Londres à Bombay raccourcit de quelque 7\u00a0000 kilomètres.",
+    summary: "Le 17 novembre 1869, des navires empruntent un canal d’environ 160 kilomètres entre la Méditerranée et la mer Rouge. La route maritime de Londres à Bombay raccourcit d’environ deux cinquièmes.",
     context: "Les premières années, des dizaines de milliers de paysans égyptiens creusent en travail forcé, par équipes renouvelées chaque mois\u00a0; le système prend fin en 1864. Il y a des milliers de morts, sans décompte fiable. L’Égypte s’endette lourdement et vend en 1875 ses actions de la compagnie au gouvernement britannique.",
     whyHere: "L’isthme est plat, et ses lacs et ses dépressions abrègent les travaux. Il fait de la bordure de l’Afrique la grande route entre l’Europe et l’Inde\u00a0: toute puissance qui a un empire en Asie veut désormais peser en Égypte.",
     schematic: { steps: ["Des paysans creusent le canal", "L’Égypte emprunte lourdement", "Londres rachète ses actions", "Les créanciers dirigent le budget", "L’armée britannique occupe l’Égypte"] },

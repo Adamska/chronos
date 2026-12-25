@@ -60,7 +60,7 @@ const lateSteps: readonly StoryStep[] = [
     id: "qing-step-taiping",
     year: 1853,
     title: "The Brother of Jesus",
-    narration: "Hong Xiuquan fails the state examinations again and again. In a fever he has visions, and concludes that he is the younger brother of Jesus. Poor Hakka and miners of the south follow him; in 1853 he makes Nanjing his capital. Land for all, no opium, no bound feet. Eleven years of war follow, and at least 20 million people die, most of them of hunger and disease.",
+    narration: "Hong Xiuquan fails the state examinations again and again; visions seen in a fever convince him that he is the younger brother of Jesus. Poor Hakka and miners of the south follow him; in 1853 he makes Nanjing his capital. Land for all, no opium, no bound feet. Eleven years of war follow, and at least 20 million people die, most of them of hunger and disease.",
     target: [114.5, 28.5],
     altitude: 1.3,
     tilt: 16,
