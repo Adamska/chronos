@@ -11,7 +11,7 @@ export function PaceButton() {
   const cycle = useAtlasStore((state) => state.cyclePace);
   const label = t("timeline.pace", { pace: LABELS[pace] });
   return (
-    <button type="button" onClick={cycle} aria-label={label} title={label} className="icon-button -ml-1 text-[15px] font-semibold tabular-nums max-md:hidden md:-mr-2">
+    <button type="button" onClick={cycle} aria-label={label} title={label} className="icon-button -ml-1 text-[15px] font-semibold tabular-nums narrow:hidden wide:-mr-2">
       {LABELS[pace]}
     </button>
   );

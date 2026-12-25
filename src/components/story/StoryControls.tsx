@@ -25,7 +25,7 @@ export function StoryControls({ steps, index }: { readonly steps: readonly Story
       <button type="button" className="icon-button" onClick={togglePlaying} aria-label={isPlaying ? t("story.pause") : t("story.play")} title={isPlaying ? t("story.pause") : t("story.play")}>
         <PlayIcon playing={isPlaying} />
       </button>
-      <button type="button" className="icon-button max-md:hidden" onClick={present} aria-label={t("story.present")} title={`${t("story.present")} (P)`}>
+      <button type="button" className="icon-button narrow:hidden" onClick={present} aria-label={t("story.present")} title={`${t("story.present")} (P)`}>
         <Icon name="present" />
       </button>
       {following ? (

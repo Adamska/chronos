@@ -3,7 +3,7 @@
 import { CameraControls, type CameraControlsImpl } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { type Flight, advanceFlight, planFlight } from "@/scene/flight";
-import { DESKTOP_MIN_WIDTH, altitudeToFit, farthestAltitude, freeArea } from "@/scene/framing";
+import { altitudeToFit, farthestAltitude, freeArea, isWide } from "@/scene/framing";
 import { type Sweep, advanceSweep, footOf, planSweep, poseSweep } from "@/scene/sweep";
 import { useQualityStore } from "@/scene/quality";
 import { registerCamera } from "@/scene/cameraRef";
@@ -36,7 +36,7 @@ export function CameraDirector() {
   const yieldCamera = useChronosStore((state) => state.yieldCamera);
   const size = useThree((state) => state.size);
   const sharp = useQualityStore((state) => state.tier === "high");
-  const narrow = size.width < DESKTOP_MIN_WIDTH;
+  const narrow = !isWide(size.width, size.height);
   const sizeRef = useRef(size);
   const flight = useRef<Flight | null>(null);
   const sweep = useRef<Sweep | null>(null);
@@ -71,7 +71,7 @@ export function CameraDirector() {
     releaseSurface();
     const { target, altitude, tilt, extent } = request.keyframe;
     const { width, height } = sizeRef.current;
-    const area = freeArea(width);
+    const area = freeArea(width, height);
     const free = Math.min(width - Math.max(0, area.left) - area.right, height - area.bottom);
     const framing = Math.min(2.2, Math.max(1, (height * 0.78) / Math.max(180, free)));
     const reach = extent === undefined ? Math.min(altitude * framing, farthestAltitude(width, height, area)) : altitudeToFit(extent, width, height, area);

@@ -52,7 +52,7 @@ export function KeyNumberFigure({ step }: { readonly step: StoryStep }) {
   return (
     <p className="key-number flex items-baseline gap-3.5 border-l-2 border-ochre/60 py-0.5 pl-4">
       <span className="sr-only">{`${formatKeyValue(entry.value, locale)} ${entry.label[locale]}`}</span>
-      <span aria-hidden className="grid shrink-0 font-display text-[38px] font-medium leading-none text-ochre-soft md:text-[46px]">
+      <span aria-hidden className="grid shrink-0 font-display text-[38px] font-medium leading-none text-ochre-soft wide:text-[46px]">
         <span className="invisible col-start-1 row-start-1">{formatKeyValue(entry.value, locale)}</span>
         <span ref={output} className="col-start-1 row-start-1">
           {formatKeyValue(entry.value, locale)}

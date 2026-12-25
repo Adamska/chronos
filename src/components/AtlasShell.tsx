@@ -26,7 +26,7 @@ import { useChronosStore } from "@/store/useChronosStore";
 function GlobeUnavailable() {
   const t = useT();
   return (
-    <div className="absolute inset-x-5 top-24 grid place-items-center md:bottom-28 md:left-[29rem]">
+    <div className="absolute inset-x-5 top-24 grid place-items-center wide:bottom-28 wide:left-[29rem]">
       <EmptyPlate title={t("webgl.title")} body={t("webgl.body")} />
     </div>
   );

@@ -44,6 +44,7 @@ interface AtlasState {
   hover: HoverPoint | null;
   followed: string | null;
   reducedMotion: boolean;
+  stillFigures: boolean;
   contextLost: boolean;
   landingOpen: boolean;
   introOpen: boolean;
@@ -104,6 +105,7 @@ export const useAtlasStore = create<AtlasState>()((set, get) => ({
   hover: null,
   followed: null,
   reducedMotion: prefersReducedMotion(),
+  stillFigures: false,
   contextLost: false,
   landingOpen: false,
   introOpen: false,

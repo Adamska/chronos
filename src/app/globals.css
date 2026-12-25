@@ -1,6 +1,24 @@
 @import "tailwindcss";
 @import "./ornament.css";
 
+@custom-variant wide {
+  @media (min-width: 1025px), (min-width: 768px) and (orientation: landscape), (min-width: 640px) and (max-height: 520px) {
+    @slot;
+  }
+}
+
+@custom-variant narrow {
+  @media not ((min-width: 1025px) or ((min-width: 768px) and (orientation: landscape)) or ((min-width: 640px) and (max-height: 520px))) {
+    @slot;
+  }
+}
+
+@custom-variant short {
+  @media (min-width: 640px) and (max-height: 520px) {
+    @slot;
+  }
+}
+
 @theme {
   --color-abyss: #0b0a08;
   --color-slate-deep: #110f0b;
@@ -197,7 +215,7 @@
     transition: none;
   }
 
-  @media (min-width: 768px) {
+  @variant wide {
     .sheet {
       height: auto;
       padding-bottom: 0;
@@ -208,7 +226,7 @@
     transition: opacity var(--motion-scene) var(--ease-settle);
   }
 
-  @media (min-width: 768px) {
+  @variant wide {
     html[data-steering="true"] [data-hud-fade] {
       opacity: 0.35;
     }
@@ -223,7 +241,7 @@
     max-width: none;
   }
 
-  @media (max-width: 767px) {
+  @variant narrow {
     .globe-sketch {
       left: 50%;
       top: calc((100dvh - 330px) / 2);
@@ -353,7 +371,7 @@ body:has(.reading-page) {
   overflow: auto;
 }
 
-@media (max-width: 767px) {
+@variant narrow {
   .sheet.panel {
     background: linear-gradient(180deg, #1c1812, #100e0a);
   }

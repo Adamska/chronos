@@ -91,30 +91,30 @@ function LandingPage() {
   const card = (entry: CatalogEntry, large = false) => <StoryCard key={entry.id} entry={entry} large={large} saved={unfinished(progress, entry.id)} onOpen={enter} onPreview={preview} />;
 
   return (
-    <div ref={root} role="dialog" aria-modal="true" aria-label={t("landing.aria")} className="pointer-events-auto absolute inset-0 z-40 overflow-y-auto overscroll-contain">
-      <div aria-hidden className="pointer-events-none fixed inset-0 bg-gradient-to-t from-abyss via-abyss/60 via-35% to-transparent md:bg-[linear-gradient(90deg,rgb(11_10_8/0.82),rgb(11_10_8/0.35)_36%,transparent_50%)]" />
-      <header className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-5 py-4 md:px-12 md:py-7">
+    <div ref={root} role="dialog" aria-modal="true" aria-label={t("landing.aria")} className="pointer-events-auto absolute inset-0 z-40 overflow-y-auto outline-none overscroll-contain">
+      <div aria-hidden className="pointer-events-none fixed inset-0 bg-gradient-to-t from-abyss via-abyss/60 via-35% to-transparent wide:bg-[linear-gradient(90deg,rgb(11_10_8/0.82),rgb(11_10_8/0.35)_36%,transparent_50%)]" />
+      <header className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-5 py-4 wide:px-12 wide:py-7 short:py-3">
         <Logo />
         <div className="flex items-center gap-2">
-          <button type="button" onClick={() => useChronosStore.getState().setPaletteOpen(true)} className="icon-button" aria-label={t("palette.dialog")} title={t("palette.dialog")}>
+          <button type="button" onClick={() => useChronosStore.getState().setPaletteOpen(true)} className="icon-button bg-abyss/55" aria-label={t("palette.dialog")} title={t("palette.dialog")}>
             <Icon name="search" />
           </button>
           <LanguageSwitch />
         </div>
       </header>
 
-      <section className="relative flex min-h-dvh flex-col justify-end px-5 pb-8 md:justify-center md:px-12 md:pb-0">
+      <section className="relative flex min-h-dvh flex-col justify-end px-5 pb-8 wide:justify-center wide:px-12 wide:pb-0 short:pt-14">
         <LandingPins entries={[...featured, ...others]} onOpen={enter} />
-        <div className="cascade pointer-events-none relative max-w-[42vw] max-md:max-w-none">
-          <h1 className="text-balance font-display text-[50px] font-medium leading-[0.94] tracking-[-0.025em] text-ink md:text-[clamp(64px,7.4vw,128px)]">{t("landing.headline")}</h1>
-          <p className="mt-5 max-w-[31rem] text-pretty font-serif text-[18px] leading-[1.45] text-ink/90 md:mt-7 md:text-[21px]">{t("landing.lede")}</p>
+        <div className="cascade pointer-events-none relative max-w-[42vw] narrow:max-w-none short:max-w-[38vw]">
+          <h1 className="text-balance font-display text-[50px] font-medium leading-[0.94] tracking-[-0.025em] text-ink wide:text-[clamp(64px,7.4vw,128px)] short:text-[38px]">{t("landing.headline")}</h1>
+          <p className="mt-5 max-w-[31rem] text-pretty font-serif text-[18px] leading-[1.45] text-ink/90 wide:mt-7 wide:text-[21px] short:mt-3 short:text-[15.5px]">{t("landing.lede")}</p>
           {opening ? (
-            <div className="pointer-events-auto mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 md:mt-9">
+            <div className="pointer-events-auto mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 wide:mt-9 short:mt-4">
               <button type="button" className="button-primary" onClick={() => (resumeAt > 0 ? void resumeStory(opening.id, resumeAt) : enter(opening))}>
                 {t(resumeAt > 0 ? "landing.cta.resume" : "landing.cta.begin")}
                 <Icon name="next" className="size-4" />
               </button>
-              <span className="text-[14px] leading-snug text-ink-muted">
+              <span className="text-[14px] leading-snug text-ink-muted short:hidden">
                 <span className="block font-display text-[17px] text-ink">{opening.title}</span>
                 {resumeAt > 0
                   ? t("landing.progress", { step: resumeAt + 1, total: COVERS[opening.id]?.steps ?? 0 })
@@ -122,7 +122,7 @@ function LandingPage() {
               </span>
             </div>
           ) : null}
-          <div className="pointer-events-auto mt-6 flex flex-wrap gap-x-7 text-[15px]">
+          <div className="pointer-events-auto mt-6 flex flex-wrap gap-x-7 short:mt-1 text-[15px]">
             <button type="button" className="min-h-11 text-ochre-soft underline-offset-4 hover:underline" onClick={() => stories.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
               {t("landing.cta.stories", { count: catalog.length })}
             </button>
@@ -133,7 +133,7 @@ function LandingPage() {
         </div>
       </section>
 
-      <main ref={stories} className="relative scroll-mt-0 bg-gradient-to-b from-transparent to-abyss/92 to-[320px] px-5 pb-[max(4rem,env(safe-area-inset-bottom))] pt-16 md:px-12">
+      <main ref={stories} className="relative scroll-mt-0 bg-gradient-to-b from-transparent to-abyss/92 to-[320px] px-5 pb-[max(4rem,env(safe-area-inset-bottom))] pt-16 wide:px-12">
         <div className="mx-auto max-w-[1400px] space-y-14 pt-2">
           {started.length > 0 ? (
             <section>

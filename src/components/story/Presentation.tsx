@@ -73,7 +73,7 @@ export function Presentation() {
   if (black) return <div className="absolute inset-0 z-30 bg-black" />;
   const act = actAt(steps, stepIndex);
   return (
-    <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-end bg-[linear-gradient(0deg,rgba(11,10,8,0.94),rgba(11,10,8,0.6)_22%,transparent_46%)] p-6 md:p-14">
+    <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-end bg-[linear-gradient(0deg,rgba(11,10,8,0.94),rgba(11,10,8,0.6)_22%,transparent_46%)] p-6 wide:p-14">
       <button type="button" onClick={stopPresenting} className="panel-light pointer-events-auto absolute right-5 top-5 min-h-11 rounded-[3px] px-4 text-[14px] text-ink-muted opacity-60 transition hover:text-ink hover:opacity-100 focus-visible:opacity-100">
         {t("story.present.stop")}
       </button>

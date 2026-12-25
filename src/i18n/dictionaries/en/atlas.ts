@@ -50,6 +50,8 @@ export const atlas = {
   "settings.adaptive": ", chosen for this device",
   "settings.motion.label": "Reduce motion",
   "settings.motion.hint": "Replaces camera flights with direct cuts.",
+  "settings.figures.label": "Hold the figures still",
+  "settings.figures.hint": "Armies, ships and caravans stay put on the map.",
   "settings.sound.label": "Ambient sound",
   "settings.sound.hint": "Wind, sea and birds of the place, caravan bells and a light sound for each action.",
   "settings.music.label": "Period music",

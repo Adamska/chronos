@@ -79,14 +79,15 @@ export function MiniatureStage() {
   useEffect(() => () => wakes.dispose(), [wakes]);
 
   useFrame(({ camera, size, gl }, delta) => {
-    const { reducedMotion: still, landingOpen, compareYear } = useAtlasStore.getState();
+    const { reducedMotion, stillFigures, landingOpen, compareYear } = useAtlasStore.getState();
+    const still = reducedMotion || stillFigures;
     if (!still) materials.clock.value += Math.min(delta, 0.1);
     const time = materials.clock.value;
     const { ratio, resolution } = materials;
     ratio.value = gl.getPixelRatio();
     gl.getDrawingBufferSize(resolution.value);
     const distance = camera.position.length();
-    const compact = (size.width < 768 ? 0.82 : 1) * zoomGrowth(distance - 1);
+    const compact = (size.width < 640 ? 0.82 : 1) * zoomGrowth(distance - 1);
     const hovered = hoveredMarker();
     let taken = 0;
     resetStaging();

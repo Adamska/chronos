@@ -61,10 +61,10 @@ export function AtlasPanel({ onDismiss }: { readonly onDismiss?: () => void }) {
       peek={210}
       onDismiss={onDismiss}
       header={
-        <header className="flex items-center justify-between px-5 pb-2 pt-1 md:pt-4">
+        <header className="flex items-center justify-between px-5 pb-2 pt-1 wide:pt-4">
           <h2 className="font-display text-[19px] font-medium text-ink">{t("atlas.layers")}</h2>
           {onDismiss ? (
-            <button type="button" onClick={onDismiss} aria-label={t("dossier.close")} className="icon-button -mr-3 md:hidden">
+            <button type="button" onClick={onDismiss} aria-label={t("dossier.close")} className="icon-button -mr-3 wide:hidden">
               <Icon name="close" />
             </button>
           ) : null}

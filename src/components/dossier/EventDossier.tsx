@@ -169,8 +169,8 @@ export function EventDossier() {
       aria-label={t("dossier.aria")}
       data-hud-zone
       style={{ "--sheet-height": SHEET_HEIGHTS[sheet] } as CSSProperties}
-      className={`pointer-events-auto absolute inset-x-0 bottom-0 z-20 h-[var(--sheet-height)] transition-[transform,opacity,height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:inset-x-auto md:right-5 md:top-[76px] md:bottom-28 md:h-auto md:w-[min(420px,calc(100vw-24px))] ${
-        open ? "translate-y-0 opacity-100 md:translate-x-0" : "pointer-events-none translate-y-full opacity-0 md:translate-x-[calc(100%+2rem)] md:translate-y-0"
+      className={`pointer-events-auto absolute inset-x-0 bottom-0 z-20 h-[var(--sheet-height)] transition-[transform,opacity,height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] wide:inset-x-auto wide:right-5 wide:top-[76px] wide:bottom-28 wide:h-auto wide:w-[min(420px,calc(100vw-24px))] ${
+        open ? "translate-y-0 opacity-100 wide:translate-x-0" : "pointer-events-none translate-y-full opacity-0 wide:translate-x-[calc(100%+2rem)] wide:translate-y-0"
       }`}
     >
       <button
@@ -182,11 +182,11 @@ export function EventDossier() {
           const delta = event.clientY - dragStart.current;
           if (Math.abs(delta) > 24) setSheet(delta < 0 ? (sheet === "peek" ? "half" : "full") : sheet === "full" ? "half" : "peek");
         }}
-        className="absolute -top-0 left-1/2 z-20 flex h-6 w-16 -translate-x-1/2 items-center justify-center md:hidden"
+        className="absolute -top-0 left-1/2 z-20 flex h-6 w-16 -translate-x-1/2 items-center justify-center wide:hidden"
       >
         <span className="h-1 w-10 rounded-full bg-white/30" />
       </button>
-      <div key={contentKey} className="glass-panel scrollbar-quiet relative h-full overflow-y-auto rounded-t-2xl md:rounded-2xl">
+      <div key={contentKey} className="glass-panel scrollbar-quiet relative h-full overflow-y-auto rounded-t-2xl wide:rounded-2xl">
         <div className="sticky top-0 z-10 h-0">
           <button
             type="button"

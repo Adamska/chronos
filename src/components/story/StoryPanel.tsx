@@ -25,7 +25,7 @@ import type { StoryStep } from "@/types/story";
 
 function Segments({ steps, index }: { readonly steps: readonly StoryStep[]; readonly index: number }) {
   return (
-    <div className="flex gap-1 px-4 md:hidden" aria-hidden>
+    <div className="flex gap-1 px-4 wide:hidden" aria-hidden>
       {steps.map((step, position) => (
         <span key={step.id} className={`h-[3px] flex-1 rounded-full transition-colors duration-500 ${position <= index ? "bg-ochre" : "bg-ink/20"}`} />
       ))}
@@ -62,9 +62,9 @@ export function StoryPanel() {
       header={
         <>
           <Segments steps={story.steps} index={stepIndex} />
-          <header className="flex items-center gap-3 px-5 pb-2 pt-2.5 md:border-b md:border-hairline md:py-3.5">
+          <header className="flex items-center gap-3 px-5 pb-2 pt-2.5 wide:border-b wide:border-hairline wide:py-3.5">
             <div className="min-w-0 flex-1">
-              <h1 className="font-display text-[15px] font-medium leading-tight text-ink md:text-[16.5px]">{campaign.title}</h1>
+              <h1 className="font-display text-[15px] font-medium leading-tight text-ink wide:text-[16.5px]">{campaign.title}</h1>
               <p className="mt-0.5 text-[13px] text-ink-muted">{t("story.stepOf", { index: stepIndex + 1, total: story.steps.length })}</p>
             </div>
             <button type="button" onClick={() => useAtlasStore.getState().setLandingOpen(true)} className="min-h-11 shrink-0 rounded-[3px] px-3 text-[13px] text-ink-muted transition hover:bg-ink/10 hover:text-ink">
@@ -76,17 +76,17 @@ export function StoryPanel() {
       footer={<StoryControls steps={story.steps} index={stepIndex} />}
     >
       <article key={step.id} data-leaving={held.leaving} className="step-hold" style={{ "--turn": held.turn } as CSSProperties}>
-        <div className="max-md:hidden">
+        <div className="narrow:hidden short:hidden">
           <StepImage campaign={campaign} step={step} />
         </div>
-        <div className="step-turn relative space-y-4 px-5 pb-6 pt-1 md:-mt-8 md:px-6">
+        <div className="step-turn relative space-y-4 px-5 pb-6 pt-1 wide:-mt-8 wide:px-6 short:mt-0 short:pt-3">
           <div>
             {act ? <p className="mb-1.5 text-[13px] text-ink-muted">{t("story.act", { number: act.number, title: act.title })}</p> : null}
             <p className="text-[14px] font-semibold tabular-nums text-ochre-soft">
               {formatYear(step.year)}
               {elapsed > 0 ? <span className="font-normal text-ink-muted"> · {t(`story.later.${pluralForm(elapsed)}`, { count: elapsed })}</span> : null}
             </p>
-            <h2 className="mt-1 text-balance font-display text-[27px] font-medium leading-[1.08] text-ink md:text-[32px]">{step.title}</h2>
+            <h2 className="mt-1 text-balance font-display text-[27px] font-medium leading-[1.08] text-ink wide:text-[32px]">{step.title}</h2>
           </div>
           <KeyNumberFigure step={step} />
           <JourneyScale campaign={campaign} stepId={step.id} />
@@ -109,7 +109,7 @@ export function StoryPanel() {
               ))}
             </div>
           ) : null}
-          <div className="md:hidden">
+          <div className="wide:hidden">
             <div className="overflow-hidden rounded-2xl">
               <StepImage campaign={campaign} step={step} />
             </div>

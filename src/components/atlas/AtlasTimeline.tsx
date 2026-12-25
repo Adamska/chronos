@@ -97,48 +97,50 @@ export function AtlasTimeline() {
   };
 
   return (
-    <div data-hud-zone data-hud-fade className="panel pointer-events-auto flex items-center gap-3 rounded-[4px] py-3 pl-3 pr-5 md:gap-5 md:pr-7">
+    <div data-hud-zone data-hud-fade className="panel pointer-events-auto flex items-center gap-3 rounded-[4px] py-3 pl-3 pr-5 wide:gap-5 wide:pr-7">
       <button type="button" onClick={togglePlaying} aria-label={isPlaying ? t("timeline.pause") : t("timeline.play")} className="grid size-12 shrink-0 place-items-center rounded-full bg-ochre-soft text-[#20160a] transition hover:bg-[#f0d9ac] active:scale-95">
         <PlayIcon playing={isPlaying} />
       </button>
       <PaceButton />
       <YearReadout />
-      <div
-        ref={slider}
-        role="slider"
-        tabIndex={0}
-        aria-label={t("timeline.slider")}
-        aria-valuemin={TIMELINE_MIN_YEAR}
-        aria-valuemax={TIMELINE_MAX_YEAR}
-        aria-valuenow={0}
-        className="group relative h-[60px] min-w-0 flex-1 cursor-pointer touch-none select-none"
-        onPointerDown={(event) => {
-          event.currentTarget.setPointerCapture(event.pointerId);
-          useChronosStore.getState().setPlaying(false);
-          scrub(event.clientX);
-        }}
-        onPointerMove={(event) => {
-          const year = yearAt(event.clientX);
-          preview.current?.show(year, positionIn(view, year), width);
-          if (event.currentTarget.hasPointerCapture(event.pointerId)) scrub(event.clientX);
-        }}
-        onKeyDown={handleKeys}
-      >
-        <svg viewBox={`${view.start * (density.length - 1)} 0 ${(view.end - view.start) * (density.length - 1)} ${HEIGHT}`} preserveAspectRatio="none" className="absolute inset-x-0 top-0 h-5 w-full fill-ochre-soft/45" aria-hidden>
-          <path d={path} />
-        </svg>
-        <TimelineEras view={view} width={width} />
-        {ticks.map((year) => (
-          <span key={year} className={`pointer-events-none absolute top-[42px] whitespace-nowrap text-[13px] tabular-nums text-ink-muted ${positionIn(view, year) < 0.02 ? "" : positionIn(view, year) > 0.97 ? "-translate-x-full" : "-translate-x-1/2"}`} style={{ left: `${positionIn(view, year) * 100}%` }}>
-            {formatYear(year)}
-          </span>
-        ))}
+      <div className="relative min-w-0 flex-1">
+        <div
+          ref={slider}
+          role="slider"
+          tabIndex={0}
+          aria-label={t("timeline.slider")}
+          aria-valuemin={TIMELINE_MIN_YEAR}
+          aria-valuemax={TIMELINE_MAX_YEAR}
+          aria-valuenow={0}
+          className="group relative h-[60px] cursor-pointer touch-none select-none"
+          onPointerDown={(event) => {
+            event.currentTarget.setPointerCapture(event.pointerId);
+            useChronosStore.getState().setPlaying(false);
+            scrub(event.clientX);
+          }}
+          onPointerMove={(event) => {
+            const year = yearAt(event.clientX);
+            preview.current?.show(year, positionIn(view, year), width);
+            if (event.currentTarget.hasPointerCapture(event.pointerId)) scrub(event.clientX);
+          }}
+          onKeyDown={handleKeys}
+        >
+          <svg viewBox={`${view.start * (density.length - 1)} 0 ${(view.end - view.start) * (density.length - 1)} ${HEIGHT}`} preserveAspectRatio="none" className="absolute inset-x-0 top-0 h-5 w-full fill-ochre-soft/45" aria-hidden>
+            <path d={path} />
+          </svg>
+          <TimelineEras view={view} width={width} />
+          {ticks.map((year) => (
+            <span key={year} className={`pointer-events-none absolute top-[42px] whitespace-nowrap text-[13px] tabular-nums text-ink-muted ${positionIn(view, year) < 0.02 ? "" : positionIn(view, year) > 0.97 ? "-translate-x-full" : "-translate-x-1/2"}`} style={{ left: `${positionIn(view, year) * 100}%` }}>
+              {formatYear(year)}
+            </span>
+          ))}
+          <TimelinePreview handle={preview} events={events} />
+          <div ref={marker} className="pointer-events-none absolute -top-0.5 h-[42px] w-[3px] -translate-x-1/2 rounded-full bg-ink ring-2 ring-panel" />
+        </div>
         <TimelineDoors view={view} width={width} />
-        <TimelinePreview handle={preview} events={events} />
-        <div ref={marker} className="pointer-events-none absolute -top-0.5 h-[42px] w-[3px] -translate-x-1/2 rounded-full bg-ink ring-2 ring-panel" />
       </div>
       {zoomed ? (
-        <button type="button" onClick={() => setView(WHOLE_VIEW)} title={t("timeline.whole")} aria-label={t("timeline.whole")} className="icon-button fade-rise max-md:hidden">
+        <button type="button" onClick={() => setView(WHOLE_VIEW)} title={t("timeline.whole")} aria-label={t("timeline.whole")} className="icon-button fade-rise narrow:hidden">
           <Icon name="shrink" />
         </button>
       ) : null}

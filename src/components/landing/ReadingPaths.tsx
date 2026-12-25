@@ -17,7 +17,7 @@ function Path({ path, catalog, onOpen, onPreview }: ReadingPathsProps & { readon
   const stories = path.stories.flatMap((id) => catalog.filter((entry) => entry.id === id));
   const minutes = stories.reduce((sum, entry) => sum + (COVERS[entry.id]?.minutes ?? 0), 0);
   return (
-    <article className="rounded-[4px] border border-hairline bg-panel/70 p-5 md:p-6">
+    <article className="rounded-[4px] border border-hairline bg-panel/70 p-5 wide:p-6">
       <h3 className="text-balance font-display text-[25px] font-medium leading-tight text-ink">{path.title[locale]}</h3>
       <p className="mt-1.5 text-[15px] leading-snug text-ink-muted">{path.pitch[locale]}</p>
       <ol className="mt-4">
@@ -41,7 +41,7 @@ export function ReadingPaths(props: ReadingPathsProps) {
   return (
     <section>
       <h2 className="mb-4 font-display text-[24px] text-ink">{t("landing.paths")}</h2>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 wide:grid-cols-2">
         {READING_PATHS.map((path) => (
           <Path key={path.id} path={path} {...props} />
         ))}

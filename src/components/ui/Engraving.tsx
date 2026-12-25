@@ -15,19 +15,19 @@ export function Flourish({ className = "" }: { readonly className?: string }) {
 
 function Corner({ className }: { readonly className: string }) {
   return (
-    <svg viewBox="0 0 58 58" aria-hidden className={`engraved size-9 shrink-0 md:size-[58px] ${className}`}>
+    <svg viewBox="0 0 58 58" aria-hidden className={`engraved size-9 shrink-0 wide:size-[58px] ${className}`}>
       <path pathLength={1} d={CORNER} />
     </svg>
   );
 }
 
 function Edge({ children, foot }: { readonly children: ReactNode; readonly foot?: boolean }) {
-  const line = `h-[4.7px] min-w-3 flex-1 border-y border-ochre-soft md:h-[7px] ${foot ? "mb-[0.4px] md:mb-px" : "mt-[0.4px] md:mt-px"}`;
+  const line = `h-[4.7px] min-w-3 flex-1 border-y border-ochre-soft wide:h-[7px] ${foot ? "mb-[0.4px] wide:mb-px" : "mt-[0.4px] wide:mt-px"}`;
   return (
     <div className={`flex ${foot ? "items-end" : "items-start"}`}>
       <Corner className={foot ? "-scale-y-100" : ""} />
       <span aria-hidden className={line} />
-      <div className={`shrink-0 px-3 md:px-4 ${foot ? "translate-y-1/2" : "-translate-y-1/2"}`}>{children}</div>
+      <div className={`shrink-0 px-3 wide:px-4 ${foot ? "translate-y-1/2" : "-translate-y-1/2"}`}>{children}</div>
       <span aria-hidden className={line} />
       <Corner className={foot ? "-scale-100" : "-scale-x-100"} />
     </div>
@@ -38,13 +38,13 @@ export function Cartouche({ plaque, children }: { readonly plaque: ReactNode; re
   return (
     <div className="cartouche relative">
       <Edge>{plaque}</Edge>
-      <div className="relative -my-4 px-6 md:-my-7 md:px-10">
-        <span aria-hidden className="absolute -bottom-3 -top-3 left-[0.4px] w-[4.7px] border-x border-ochre-soft md:left-px md:w-[7px] md:-bottom-1.5 md:-top-1.5" />
-        <span aria-hidden className="absolute -bottom-3 -top-3 right-[0.4px] w-[4.7px] border-x border-ochre-soft md:right-px md:w-[7px] md:-bottom-1.5 md:-top-1.5" />
+      <div className="relative -my-4 px-6 wide:-my-7 wide:px-10">
+        <span aria-hidden className="absolute -bottom-3 -top-3 left-[0.4px] w-[4.7px] border-x border-ochre-soft wide:left-px wide:w-[7px] wide:-bottom-1.5 wide:-top-1.5" />
+        <span aria-hidden className="absolute -bottom-3 -top-3 right-[0.4px] w-[4.7px] border-x border-ochre-soft wide:right-px wide:w-[7px] wide:-bottom-1.5 wide:-top-1.5" />
         {children}
       </div>
       <Edge foot>
-        <Flourish className="h-4 w-36 md:h-5 md:w-56" />
+        <Flourish className="h-4 w-36 wide:h-5 wide:w-56 short:w-24" />
       </Edge>
     </div>
   );

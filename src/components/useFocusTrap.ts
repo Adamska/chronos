@@ -10,7 +10,11 @@ export function useFocusTrap(ref: RefObject<HTMLElement | null>, active: boolean
     if (!active || !root) return;
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const items = () => Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((element) => element.offsetParent !== null);
-    if (!root.contains(document.activeElement)) items()[0]?.focus();
+    if (!root.contains(document.activeElement)) {
+      const first = items()[0];
+      root.tabIndex = -1;
+      (first instanceof HTMLInputElement ? first : root).focus({ preventScroll: true });
+    }
 
     const handle = (event: KeyboardEvent) => {
       if (event.key !== "Tab") return;
@@ -18,7 +22,7 @@ export function useFocusTrap(ref: RefObject<HTMLElement | null>, active: boolean
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
       if (!first || !last) return;
-      if (event.shiftKey && document.activeElement === first) {
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === root)) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && document.activeElement === last) {

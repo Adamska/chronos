@@ -37,14 +37,14 @@ export function YearReadout() {
 
   if (editing) {
     return (
-      <form onSubmit={submit} className="w-[8.5rem] shrink-0 md:w-[10rem]">
+      <form onSubmit={submit} className="w-[8.5rem] shrink-0 wide:w-[10rem]">
         <input name="year" autoFocus aria-label={t("atlas.goToYear")} placeholder={t("atlas.goToYear")} defaultValue={Math.round(useChronosStore.getState().year)} onFocus={(event) => event.target.select()} onBlur={() => setEditing(false)} className="w-full rounded-lg bg-ink/10 px-3 py-2 font-display text-[20px] tabular-nums text-ink outline-none ring-1 ring-ochre-soft" />
       </form>
     );
   }
   return (
-    <button type="button" title={t("atlas.goToYear")} onClick={() => setEditing(true)} className="w-[8.5rem] shrink-0 rounded-lg text-left md:w-[10rem]">
-      <span ref={yearNode} className="block whitespace-nowrap font-display text-[24px] font-medium leading-none text-ink md:text-[28px]" />
+    <button type="button" title={t("atlas.goToYear")} onClick={() => setEditing(true)} className="w-[8.5rem] shrink-0 rounded-lg text-left wide:w-[10rem]">
+      <span ref={yearNode} className="block whitespace-nowrap font-display text-[24px] font-medium leading-none text-ink wide:text-[28px]" />
       <span ref={eraNode} className="mt-1 block truncate text-[13px] text-ink-muted" />
     </button>
   );

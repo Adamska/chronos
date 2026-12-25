@@ -52,7 +52,7 @@ function SoundButton() {
   const active = useAtlasStore((state) => state.ambientSound);
   const setAmbientSound = useAtlasStore((state) => state.setAmbientSound);
   return (
-    <button type="button" aria-label={t("settings.sound.label")} title={t("settings.sound.label")} aria-pressed={active} onClick={() => setAmbientSound(!active)} className={`icon-button panel-light pointer-events-auto max-md:hidden ${active ? "!text-ochre-soft" : ""}`}>
+    <button type="button" aria-label={t("settings.sound.label")} title={t("settings.sound.label")} aria-pressed={active} onClick={() => setAmbientSound(!active)} className={`icon-button panel-light pointer-events-auto narrow:hidden ${active ? "!text-ochre-soft" : ""}`}>
       <Icon name="note" />
     </button>
   );
@@ -67,7 +67,7 @@ function RecenterButton() {
     store.goToStep(store.stepIndex);
   };
   return (
-    <button type="button" onClick={recenter} className="fade-rise panel-light pointer-events-auto flex min-h-11 items-center gap-2 rounded-[3px] px-4 text-[13.5px] text-ink transition hover:border-ochre/50 max-md:hidden">
+    <button type="button" onClick={recenter} className="fade-rise panel-light pointer-events-auto flex min-h-11 items-center gap-2 rounded-[3px] px-4 text-[13.5px] text-ink transition hover:border-ochre/50 narrow:hidden">
       <Icon name="target" className="size-4" />
       {t("camera.recenter")}
     </button>
@@ -77,8 +77,8 @@ function RecenterButton() {
 export function TopBar({ search }: { readonly search?: ReactNode }) {
   const t = useT();
   return (
-    <div data-hud-zone className="pointer-events-none absolute inset-x-3 top-3 z-20 flex items-center justify-between gap-2 md:inset-x-5 md:top-4">
-      <div className="flex items-center gap-3 md:gap-5">
+    <div data-hud-zone className="pointer-events-none absolute inset-x-3 top-3 z-20 flex items-center justify-between gap-2 wide:inset-x-5 wide:top-4">
+      <div className="flex items-center gap-3 wide:gap-5">
         <button type="button" onClick={() => useAtlasStore.getState().setLandingOpen(true)} className="pointer-events-auto rounded-full" aria-label={t("header.home")}>
           <Logo compact />
         </button>
@@ -89,7 +89,7 @@ export function TopBar({ search }: { readonly search?: ReactNode }) {
         {search}
         <SoundButton />
         <SettingsButton />
-        <div className="max-md:hidden">
+        <div className="narrow:hidden">
           <LanguageSwitch />
         </div>
       </div>

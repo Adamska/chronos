@@ -22,7 +22,7 @@ export function StoryCard({ entry, onOpen, onPreview, saved = 0, large = false }
       onClick={() => onOpen(entry)}
       onPointerEnter={() => onPreview?.(entry)}
       onFocus={() => onPreview?.(entry)}
-      className={`group relative flex aspect-[3/2] w-full flex-col justify-end overflow-hidden rounded-2xl bg-raised text-left ring-1 ring-hairline transition duration-300 hover:ring-ochre-soft/70 active:scale-[0.985] ${large ? "md:aspect-[16/10]" : ""}`}
+      className={`group relative flex aspect-[3/2] w-full flex-col justify-end overflow-hidden rounded-2xl bg-raised text-left ring-1 ring-hairline transition duration-300 hover:ring-ochre-soft/70 active:scale-[0.985] ${large ? "wide:aspect-[16/10]" : ""}`}
     >
       <img src={coverUrl(entry.id, !large)} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover transition-transform duration-[900ms] ease-settle group-hover:scale-[1.05]" />
       <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-abyss via-abyss/60 to-transparent" />

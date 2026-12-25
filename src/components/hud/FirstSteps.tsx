@@ -67,7 +67,7 @@ export function FirstSteps() {
     press: mode === "atlas" ? "hint.atlas" : "hint.press",
   };
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-[calc(var(--sheet-height,0px)+48dvh)] top-16 z-10 flex items-end justify-center md:bottom-28 md:left-[29rem]">
+    <div className="pointer-events-none absolute inset-x-0 bottom-[calc(var(--sheet-height,0px)+48dvh)] top-16 z-10 flex items-end justify-center wide:bottom-28 wide:left-[29rem]">
       <div key={kind} role="status" className="fade-rise relative flex flex-col items-center">
         <div aria-hidden className="absolute -inset-x-24 -inset-y-10 bg-[radial-gradient(closest-side,rgba(11,10,8,0.82),rgba(11,10,8,0.55)_55%,transparent)]" />
         <Gesture kind={kind} />

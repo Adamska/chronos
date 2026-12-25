@@ -24,7 +24,7 @@ export function FollowedState() {
   const nameOf = usePolityNames();
   if (!followed) return null;
   return (
-    <div className="mb-2.5 flex md:ml-[22.25rem]">
+    <div className="mb-2.5 flex wide:ml-[22.25rem]">
       <div className="fade-rise panel pointer-events-auto flex min-h-11 items-center gap-2.5 rounded-[3px] pl-4 text-[14px] text-ink">
         <span aria-hidden className="size-3 rounded-[3px] ring-1 ring-black/40" style={{ background: colorFor(followed) }} />
         {t("atlas.following", { name: nameOf(followed) })}

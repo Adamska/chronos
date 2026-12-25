@@ -6,7 +6,7 @@ import { type TimelineView, positionIn } from "@/components/atlas/timelineModel"
 import { erasOf } from "@/data/regionalEras";
 import { useLocale } from "@/i18n/I18nProvider";
 
-const TINTS = ["#8a5a45", "#66798a", "#7d7a4a", "#6f8f82", "#8d6f8a", "#a07d45"] as const;
+const TINTS = ["#82523e", "#546778", "#6b683c", "#506d61", "#795c76", "#80612f"] as const;
 const WIDTH_PER_LETTER = 6.6;
 
 export function TimelineEras({ view, width }: { readonly view: TimelineView; readonly width: number }) {

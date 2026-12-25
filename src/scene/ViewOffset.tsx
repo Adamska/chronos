@@ -12,7 +12,7 @@ export function ViewOffset() {
   const offset = useMemo(() => ({ x: 0, y: 0, width: 0, height: 0 }), []);
 
   useFrame(({ camera, size }, delta) => {
-    const area = freeArea(size.width);
+    const area = freeArea(size.width, size.height);
     const goalX = -(area.left - area.right) / 2;
     const goalY = (area.bottom - area.top) / 2;
     const settled = Math.abs(goalX - offset.x) < EPSILON && Math.abs(goalY - offset.y) < EPSILON;

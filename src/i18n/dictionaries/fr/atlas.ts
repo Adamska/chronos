@@ -52,6 +52,8 @@ export const atlas: Record<keyof typeof en, string> = {
   "settings.adaptive": ", choisi pour cet appareil",
   "settings.motion.label": "Réduire les animations",
   "settings.motion.hint": "Remplace les vols de caméra par des coupes directes.",
+  "settings.figures.label": "Figer les figurines",
+  "settings.figures.hint": "Armées, navires et caravanes restent posés sur la carte.",
   "settings.sound.label": "Ambiance sonore",
   "settings.sound.hint": "Vent, mer et oiseaux du lieu, clochettes de caravane et un son discret à chaque action.",
   "settings.music.label": "Musique d’époque",

@@ -31,7 +31,7 @@ export function TimelinePreview({ handle, events }: { readonly handle: React.Ref
   }), []);
   const event = useMemo(() => (year === null ? undefined : headline(events, year)), [events, year]);
   return (
-    <div ref={root} aria-hidden className="panel pointer-events-none absolute bottom-full mb-3 -translate-x-1/2 overflow-hidden rounded-[3px] opacity-0 transition-opacity duration-150 group-hover:opacity-100 max-md:hidden" style={{ width: WIDTH }}>
+    <div ref={root} aria-hidden className="panel pointer-events-none absolute bottom-full mb-3 -translate-x-1/2 overflow-hidden rounded-[3px] opacity-0 transition-opacity duration-150 group-hover:opacity-100 narrow:hidden" style={{ width: WIDTH }}>
       {year === null ? null : (
         <>
           <Locator year={year} at={event?.coordinates} />

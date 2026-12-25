@@ -93,7 +93,7 @@ export function LandingPins({ entries, onOpen }: { readonly entries: readonly Ca
   };
 
   return (
-    <div ref={layer} className="pointer-events-none absolute inset-0 overflow-hidden max-md:hidden">
+    <div ref={layer} className="pointer-events-none absolute inset-0 overflow-hidden narrow:hidden">
       {pins.map(({ entry }) => (
         <button
           key={entry.id}

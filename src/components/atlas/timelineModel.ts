@@ -86,7 +86,7 @@ export interface StoryDoor<T> {
   readonly entries: readonly T[];
 }
 
-export function clusterDoors<T extends { readonly id: string; readonly startYear: number }>(stories: readonly T[], view: TimelineView, width: number, spacing = 24): readonly StoryDoor<T>[] {
+export function clusterDoors<T extends { readonly id: string; readonly startYear: number }>(stories: readonly T[], view: TimelineView, width: number, spacing = 27): readonly StoryDoor<T>[] {
   const placed = stories.map((entry) => ({ entry, position: positionIn(view, entry.startYear) })).filter(({ position }) => position >= 0 && position <= 1);
   placed.sort((a, b) => a.position - b.position);
   const doors: { id: string; position: number; entries: T[] }[] = [];

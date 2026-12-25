@@ -1,15 +1,14 @@
-import { useCallback, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
+import { isWide } from "@/scene/framing";
 
-export function useMediaQuery(query: string): boolean {
-  const subscribe = useCallback(
-    (notify: () => void) => {
-      const media = window.matchMedia(query);
-      media.addEventListener("change", notify);
-      return () => media.removeEventListener("change", notify);
-    },
-    [query],
+const onResize = (notify: () => void) => {
+  window.addEventListener("resize", notify);
+  return () => window.removeEventListener("resize", notify);
+};
+
+export const useCompact = (): boolean =>
+  useSyncExternalStore(
+    onResize,
+    () => !isWide(window.innerWidth, window.innerHeight),
+    () => false,
   );
-  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
-}
-
-export const useCompact = (): boolean => useMediaQuery("(max-width: 767px)");

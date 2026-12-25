@@ -91,7 +91,7 @@ export function PlaceCard() {
         peek={170}
         onDismiss={close}
         header={
-          <header className="flex items-start justify-between gap-3 px-5 pb-2 pt-1 md:pt-4">
+          <header className="flex items-start justify-between gap-3 px-5 pb-2 pt-1 wide:pt-4">
             <div>
               <h2 className="font-display text-[19px] font-medium text-ink">{worldEventId ? t("place.event") : t("place.title")}</h2>
               {place ? (

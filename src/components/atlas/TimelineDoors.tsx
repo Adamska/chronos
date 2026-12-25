@@ -18,7 +18,7 @@ export function TimelineDoors({ view, width }: { readonly view: TimelineView; re
   const doors = useMemo(() => clusterDoors(CATALOG.map((entry) => localizedEntry(entry, locale)), view, width), [view, width, locale]);
   useOutsideClick(root, () => setOpen(null), open !== null);
   return (
-    <div ref={root} className="pointer-events-none absolute inset-x-0 -top-1 h-5 max-md:hidden">
+    <div ref={root} className="pointer-events-none absolute inset-x-0 -top-1 h-5 narrow:hidden">
       {doors.map(({ id, position, entries }) => (
         <div key={id} className="pointer-events-auto absolute top-0" style={{ left: `${position * 100}%` }} onPointerDown={(event) => event.stopPropagation()} onPointerMove={(event) => event.stopPropagation()}>
           <button
@@ -28,7 +28,7 @@ export function TimelineDoors({ view, width }: { readonly view: TimelineView; re
             title={entries.map((entry) => entry.title).join("\n")}
             onKeyDown={(event) => event.stopPropagation()}
             onClick={() => setOpen(open === id ? null : id)}
-            className="group/door grid h-6 w-5 -translate-x-1/2 place-items-center"
+            className="group/door grid size-6 -translate-x-1/2 place-items-center"
           >
             <span className={`block rotate-45 border border-[#20160a] transition-transform duration-200 group-hover/door:scale-150 ${entries.length > 1 ? "size-[10px]" : "size-2"} ${open === id ? "scale-150 bg-ink" : "bg-ochre-soft"}`} />
           </button>

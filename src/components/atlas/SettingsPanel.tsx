@@ -27,6 +27,7 @@ export function SettingsPanel() {
   const pin = useQualityStore((state) => state.pin);
   const reducedMotion = useAtlasStore((state) => state.reducedMotion);
   const setReducedMotion = useAtlasStore((state) => state.setReducedMotion);
+  const stillFigures = useAtlasStore((state) => state.stillFigures);
   const ambientSound = useAtlasStore((state) => state.ambientSound);
   const setAmbientSound = useAtlasStore((state) => state.setAmbientSound);
   const music = useAtlasStore((state) => state.music);
@@ -59,10 +60,11 @@ export function SettingsPanel() {
       </p>
       <div className="mt-2 divide-y divide-white/[0.06] border-t border-hairline">
         <Toggle label={t("settings.motion.label")} hint={t("settings.motion.hint")} checked={reducedMotion} onChange={setReducedMotion} />
+        <Toggle label={t("settings.figures.label")} hint={t("settings.figures.hint")} checked={stillFigures} onChange={(value) => useAtlasStore.setState({ stillFigures: value })} />
         <Toggle label={t("settings.sound.label")} hint={t("settings.sound.hint")} checked={ambientSound} onChange={setAmbientSound} />
         <Toggle label={t("settings.music.label")} hint={t("settings.music.hint")} checked={music} onChange={setMusic} />
       </div>
-      <div className="flex justify-center border-t border-hairline pt-3 md:hidden">
+      <div className="flex justify-center border-t border-hairline pt-3 wide:hidden">
         <LanguageSwitch />
       </div>
       <ShareActions />

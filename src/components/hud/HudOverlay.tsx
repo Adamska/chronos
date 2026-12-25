@@ -38,7 +38,7 @@ function Settings() {
   useOutsideClick(root, closePanel, open);
   if (!open) return null;
   return (
-    <div ref={root} data-hud-zone className="pointer-events-auto absolute right-3 top-[68px] z-30 w-[min(21rem,calc(100vw-1.5rem))] md:right-5 md:top-[76px]">
+    <div ref={root} data-hud-zone className="pointer-events-auto absolute right-3 top-[68px] z-30 w-[min(21rem,calc(100vw-1.5rem))] wide:right-5 wide:top-[76px]">
       <SettingsPanel />
     </div>
   );
@@ -47,14 +47,14 @@ function Settings() {
 function StoryLayout() {
   return (
     <>
-      <div className="absolute inset-x-0 bottom-0 flex flex-col md:inset-x-auto md:bottom-24 md:left-5 md:top-[76px] md:w-[27rem]">
+      <div className="absolute inset-x-0 bottom-0 flex flex-col wide:inset-x-auto wide:bottom-24 wide:left-5 wide:top-[76px] wide:w-[27rem] short:bottom-4 short:left-4 short:top-[68px] short:w-[44vw]">
         <StoryPanel />
       </div>
-      <div className="absolute inset-x-0 bottom-0 z-20 flex flex-col md:inset-x-auto md:right-5 md:top-[76px] md:max-h-[calc(100%-11rem)] md:w-[22rem]">
+      <div className="absolute inset-x-0 bottom-0 z-20 flex flex-col wide:inset-x-auto wide:right-5 wide:top-[76px] wide:max-h-[calc(100%-11rem)] wide:w-[22rem]">
         <FigureCard />
       </div>
       <ActCard />
-      <div className="absolute inset-x-5 bottom-5 max-md:hidden">
+      <div className="absolute inset-x-5 bottom-5 narrow:hidden short:hidden">
         <StoryTimeline />
       </div>
     </>
@@ -72,8 +72,8 @@ function AtlasLayout() {
           <AtlasPanel />
         </div>
       )}
-      <div className="absolute inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] md:inset-x-5 md:bottom-5">
-        <button type="button" onClick={() => setOpen(true)} className="panel-light pointer-events-auto mb-2.5 flex min-h-11 items-center gap-2 rounded-[3px] px-4 text-[14px] font-medium text-ink md:hidden">
+      <div className="absolute inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] wide:inset-x-5 wide:bottom-5">
+        <button type="button" onClick={() => setOpen(true)} className="panel-light pointer-events-auto mb-2.5 flex min-h-11 items-center gap-2 rounded-[3px] px-4 text-[14px] font-medium text-ink wide:hidden">
           <Icon name="layers" className="size-[18px]" />
           {t("atlas.open")}
         </button>
@@ -85,7 +85,7 @@ function AtlasLayout() {
           <AtlasPanel onDismiss={() => setOpen(false)} />
         </div>
       ) : null}
-      <div className="absolute inset-x-0 bottom-0 z-20 flex flex-col md:inset-x-auto md:bottom-auto md:right-5 md:top-[76px] md:max-h-[calc(100%-13rem)] md:w-[22rem]">
+      <div className="absolute inset-x-0 bottom-0 z-20 flex flex-col wide:inset-x-auto wide:bottom-auto wide:right-5 wide:top-[76px] wide:max-h-[calc(100%-13rem)] wide:w-[22rem]">
         <PlaceCard />
       </div>
       <TravelReadout />

@@ -99,7 +99,7 @@ export function CampaignPalette() {
             <span>{t("palette.footer.keys")}</span>
           </div>
         </div>
-        <aside className="hidden w-[300px] shrink-0 border-l border-hairline md:block" aria-label={t("palette.preview")}>
+        <aside className="hidden w-[300px] shrink-0 border-l border-hairline wide:block" aria-label={t("palette.preview")}>
           <PalettePreview item={items[cursor]} />
         </aside>
       </div>

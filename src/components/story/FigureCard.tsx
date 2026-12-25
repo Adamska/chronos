@@ -59,7 +59,7 @@ export function FigureCard() {
         peek={150}
         onDismiss={close}
         header={
-          <header className="flex items-center gap-4 px-5 pb-3 pt-1 md:pt-4">
+          <header className="flex items-center gap-4 px-5 pb-3 pt-1 wide:pt-4">
             <Portrait figure={figure} className="h-[92px] w-[76px] rounded-2xl text-[34px]" />
             <div className="min-w-0 flex-1">
               <h2 className="font-display text-[22px] font-medium leading-tight text-ink">{figure.name}</h2>

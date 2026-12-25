@@ -42,21 +42,21 @@ export function StoryIntro() {
   const question = STORY_META[campaign.id]?.question[locale];
 
   return (
-    <div ref={root} role="dialog" aria-label={campaign.title} className="pointer-events-auto absolute inset-0 z-30 overflow-hidden">
-      <div aria-hidden className="absolute inset-0 md:w-[58%] [mask-image:linear-gradient(180deg,#000_30%,transparent_68%)] md:[mask-image:linear-gradient(90deg,#000_46%,transparent)]">
+    <div ref={root} role="dialog" aria-label={campaign.title} className="pointer-events-auto absolute inset-0 z-30 overflow-hidden outline-none">
+      <div aria-hidden className="absolute inset-0 wide:w-[58%] [mask-image:linear-gradient(180deg,#000_30%,transparent_68%)] wide:[mask-image:linear-gradient(90deg,#000_46%,transparent)]">
         <img key={campaign.id} src={coverUrl(campaign.id)} alt="" className="image-settle size-full object-cover" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(11_10_8/0.35),rgb(11_10_8/0.55)_40%,rgb(11_10_8/0.92))]" />
       </div>
-      <div aria-hidden className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-abyss via-abyss/85 to-transparent md:hidden" />
-      <div className="cascade absolute inset-x-0 bottom-0 max-h-full overflow-y-auto px-6 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-24 md:inset-y-0 md:right-auto md:flex md:w-[46%] md:max-w-[680px] md:flex-col md:justify-end md:pb-16 md:pl-14">
-        <Cartouche plaque={<p className="font-display text-[17px] font-medium leading-none tabular-nums text-ochre-soft md:text-[21px]">{formatSpan(campaign.startYear, campaign.endYear)}</p>}>
-          <h1 className="text-balance font-display text-[36px] font-medium leading-[0.98] tracking-[-0.015em] text-ink md:text-[58px]">{campaign.title}</h1>
-          {question ? <p className="mt-4 text-pretty font-display text-[19px] italic leading-snug text-ink md:text-[24px]">{question}</p> : null}
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-abyss via-abyss/85 to-transparent wide:hidden" />
+      <div className="cascade absolute inset-x-0 bottom-0 max-h-full overflow-y-auto px-6 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-24 wide:inset-y-0 wide:right-auto wide:flex wide:w-[46%] wide:max-w-[680px] wide:flex-col wide:justify-end wide:pb-16 wide:pl-14 short:pb-5 short:pl-8">
+        <Cartouche plaque={<p className="font-display text-[17px] font-medium leading-none tabular-nums text-ochre-soft wide:text-[21px]">{formatSpan(campaign.startYear, campaign.endYear)}</p>}>
+          <h1 className="text-balance font-display text-[36px] font-medium leading-[0.98] tracking-[-0.015em] text-ink wide:text-[58px] short:text-[30px]">{campaign.title}</h1>
+          {question ? <p className="mt-4 text-pretty font-display text-[19px] italic leading-snug text-ink wide:text-[24px] short:mt-2 short:text-[15.5px]">{question}</p> : null}
         </Cartouche>
-        <p className="mt-6 text-[14.5px] text-ink-muted">
+        <p className="mt-6 text-[14.5px] text-ink-muted short:mt-3">
           {t("intro.meta", { steps: steps.length, minutes: cover?.minutes ?? Math.round(steps.length * 0.5) })}
         </p>
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-wrap gap-3 short:mt-3">
           {resumable ? (
             <>
               <button type="button" autoFocus className="button-primary" onClick={() => beginStory({ step: saved })}>
@@ -81,7 +81,7 @@ export function StoryIntro() {
           )}
         </div>
         {cover ? (
-          <p className="mt-6 text-[13px] leading-snug text-ink-faint">
+          <p className="mt-6 text-[13px] leading-snug text-ink-faint short:hidden">
             {cover.title[locale]}
             {cover.author ? ` · ${cover.author}` : ""}
           </p>
