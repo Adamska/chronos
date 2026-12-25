@@ -26,6 +26,7 @@ const LANDING_YEAR = 1400;
 const AMBIENT_REACH = 4;
 const LANDING_REACH = 9;
 const MAX_STAGED = 64;
+const SKETCH_SIZE = 0.86;
 const matrix = new Matrix4();
 const pose = createPose();
 
@@ -108,11 +109,12 @@ export function MiniatureStage() {
         taken += 1;
       }
       if (wanted > 0 && (shown.get(actor.id) ?? 0) < 0.03) entered.set(actor.id, time);
-      const presence = easeToward(shown.get(actor.id) ?? 0, wanted, delta, wanted > 0 ? 3.4 : 6);
+      const presence = easeToward(shown.get(actor.id) ?? 0, wanted, delta, wanted > 0 ? 2.4 : 4);
       shown.set(actor.id, presence);
       if (called && wanted === 0 && !actor.track && !actor.ambient) conceal(actor.id);
-      const grown = presence * pose.facing * pose.life;
-      if (grown < 0.02) continue;
+      const etched = Math.min(1, presence) * pose.life;
+      const grown = Math.max(1, presence) * (SKETCH_SIZE + (1 - SKETCH_SIZE) * etched) * pose.facing;
+      if (grown < 0.02 || etched < 0.03) continue;
       const puppet = actor.puppets.find(({ medium }) => medium === "any" || (medium === "water") === pose.water > 0.5);
       if (!actor.track && wanted > 0) stage(actor.id, pose.x, pose.y, reach * ((puppet && MODEL_SCALE[puppet.model]) ?? 1));
       const batch = puppet && batches.get(puppet.model);
@@ -121,9 +123,9 @@ export function MiniatureStage() {
       const lifted = easeToward(raised.get(actor.id) ?? 0, actor.id === hovered ? 1 : 0, delta, 9);
       raised.set(actor.id, lifted);
       const pixels = reach * grown * (MODEL_SCALE[puppet.model] ?? 1) * (1 + lifted * 0.14);
-      compose(actor, pose, camera as PerspectiveCamera, pixels, size.height, time, age, matrix);
+      compose(actor, pose, camera as PerspectiveCamera, pixels, size.height, time, age, still ? 1 : etched, matrix);
       addToBatch(batch, matrix, pixels);
-      if (actor.track && !still) wakes.add(matrix, pose.water, grown);
+      if (actor.track && !still) wakes.add(matrix, pose.water, grown * etched);
     }
     batches.forEach(flushBatch);
     wakes.flush();

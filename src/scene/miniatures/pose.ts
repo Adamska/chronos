@@ -49,7 +49,7 @@ export function locate(actor: Actor, camera: PerspectiveCamera, time: number, wi
 }
 
 
-export function compose(actor: Actor, pose: Pose, camera: PerspectiveCamera, pixels: number, height: number, time: number, age: number, target: Matrix4): void {
+export function compose(actor: Actor, pose: Pose, camera: PerspectiveCamera, pixels: number, height: number, time: number, age: number, etched: number, target: Matrix4): void {
   const { position } = pose;
   view.subVectors(camera.position, position);
   const distance = view.length();
@@ -78,5 +78,6 @@ export function compose(actor: Actor, pose: Pose, camera: PerspectiveCamera, pix
   const scale = (pixels * distance * 2 * HALF_FOV_TAN) / height;
   target.makeBasis(side.multiplyScalar(scale), up.multiplyScalar(scale), forward.multiplyScalar(scale)).setPosition(position);
   target.elements[3] = age;
+  target.elements[11] = etched;
   target.elements[7] = age < SETTLED_AGE ? (actor.rise ?? 0) : 0;
 }

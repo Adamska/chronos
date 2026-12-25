@@ -10,8 +10,10 @@ varying float vShade;
 varying float vLife;
 varying float vSize;
 varying float vHull;
+varying float vEtch;
 
 const vec3 KEY = vec3(-0.52, 0.62, 0.59);
+const vec3 VELLUM = vec3(0.79, 0.68, 0.45);
 const vec3 INK = vec3(0.021, 0.0125, 0.007);
 
 float rough(vec2 p) {
@@ -53,6 +55,8 @@ float texturing(float stuff, float across, float size) {
 void main() {
   vec3 n = normalize(vNormalView);
   float size = vSize / uRatio;
+  if (vEtch < 0.6 && rough(vScreen * 0.22 + vModel.xy * 5.0) * 0.8 + rough(vScreen * 0.9) * 0.2 > vEtch * 1.7) discard;
+  float washed = smoothstep(0.4, 0.88, vEtch);
   if (vTraits.x > 6.5 && vTraits.x < 7.5) {
     gl_FragColor = vec4(vPaint * (1.35 + 0.7 * n.z), 0.95);
     #include <colorspace_fragment>
@@ -60,7 +64,7 @@ void main() {
   }
   if (vTraits.x > 7.5) {
     float curl = stroke(length(vScreen) + n.x * 3.0, 4.0, 0.35);
-    gl_FragColor = vec4(mix(vPaint * (0.65 + 0.5 * max(dot(n, KEY), 0.0)), INK, curl * 0.5), vLife * vLife * 0.46 * smoothstep(0.0, 0.5, n.z));
+    gl_FragColor = vec4(mix(vPaint * (0.65 + 0.5 * max(dot(n, KEY), 0.0)), INK, curl * 0.5), washed * vLife * vLife * 0.46 * smoothstep(0.0, 0.5, n.z));
     if (gl_FragColor.a < 0.01) discard;
     #include <colorspace_fragment>
     return;
@@ -89,8 +93,9 @@ void main() {
   ink = max(ink, smoothstep(0.72, 0.95, rim) * mix(0.75, 0.35, detail));
   color = mix(color, INK, ink * 0.82);
 
+  color = mix(mix(VELLUM * (0.75 + 0.3 * tone), INK, ink * 0.9), color, washed);
   float gleam = pow(max(dot(n, normalize(KEY + vec3(0.0, 0.0, 1.0))), 0.0), 22.0) * vTraits.z;
-  color += vec3(1.0, 0.86, 0.55) * smoothstep(0.35, 0.75, gleam) * 0.55;
+  color += vec3(1.0, 0.86, 0.55) * smoothstep(0.35, 0.75, gleam) * 0.55 * washed;
   gl_FragColor = vec4(color, 1.0);
   #include <colorspace_fragment>
 }

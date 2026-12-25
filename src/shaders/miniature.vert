@@ -13,6 +13,7 @@ varying float vShade;
 varying float vLife;
 varying float vSize;
 varying float vHull;
+varying float vEtch;
 
 vec3 shellNormal(float encoded) {
   float code = floor(encoded + 32768.5);
@@ -37,6 +38,7 @@ void main() {
   float size = length(instanceMatrix[1].xyz);
   vPaint = pow(aPaint.rgb, vec3(2.2));
   vTraits = vec3(aMotion.x, aExtra.y, aPaint.a);
+  vEtch = instanceMatrix[2].w;
   vShade = aMotion.w / 255.0;
   vModel = position.xyz;
   vSide = abs(normal.xyz);

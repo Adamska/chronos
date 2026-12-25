@@ -1,7 +1,9 @@
 varying float vLife;
+varying float vEtch;
 
 void main() {
   vec3 n = normal.xyz;
+  vEtch = instanceMatrix[2].w;
   vec3 p = animate(position.xyz, n, vLife);
   if (aMotion.x > 6.5) vLife = 0.0;
   vec3 origin = instanceMatrix[3].xyz;

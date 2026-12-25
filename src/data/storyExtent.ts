@@ -8,7 +8,7 @@ export interface Extent {
 }
 
 const DEGREES = 180 / Math.PI;
-const MIN_RADIUS = 6;
+const MIN_RADIUS = 4.4;
 const MAX_RADIUS = 42;
 const BACKDROP_LIMIT = 15;
 const WIDE_RADIUS = 28;

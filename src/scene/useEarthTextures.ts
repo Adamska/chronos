@@ -12,11 +12,12 @@ import {
   NoColorSpace,
   RepeatWrapping,
   SRGBColorSpace,
-  Texture,
+  type Texture,
   type WebGLRenderer,
 } from "three";
 import { createReliefTexture, loadReliefGrid } from "@/geo/relief";
 import { useQualityStore } from "@/scene/quality";
+import { uploadInSlices } from "@/scene/uploadInSlices";
 
 export interface EarthTextures {
   readonly surface: Texture | null;
@@ -26,19 +27,18 @@ export interface EarthTextures {
 
 const EMPTY: EarthTextures = { surface: null, fields: null, relief: null };
 
-async function loadMap(url: string, colorSpace: ColorSpace, renderer: WebGLRenderer): Promise<Texture> {
+async function loadMap(url: string, colorSpace: ColorSpace, renderer: WebGLRenderer, live: () => boolean): Promise<Texture> {
   const loader = new ImageBitmapLoader();
   loader.setOptions({ imageOrientation: "flipY", premultiplyAlpha: "none", colorSpaceConversion: "none" });
-  const texture = new Texture(await loader.loadAsync(url));
-  texture.flipY = false;
-  texture.colorSpace = colorSpace;
-  texture.wrapS = RepeatWrapping;
-  texture.wrapT = ClampToEdgeWrapping;
-  texture.magFilter = LinearFilter;
-  texture.minFilter = LinearMipmapLinearFilter;
-  texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  texture.needsUpdate = true;
-  return texture;
+  const dress = (texture: Texture) => {
+    texture.flipY = false;
+    texture.wrapS = RepeatWrapping;
+    texture.wrapT = ClampToEdgeWrapping;
+    texture.magFilter = LinearFilter;
+    texture.minFilter = LinearMipmapLinearFilter;
+    texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  };
+  return uploadInSlices(await loader.loadAsync(url), colorSpace, renderer, dress, live);
 }
 
 const SETTLE_MS = 1200;
@@ -82,7 +82,7 @@ export function useEarthTextures(): EarthTextures {
       owned.add(texture);
       setTextures((current) => ({ ...current, [key]: texture }));
     };
-    const bring = async (key: "surface" | "fields", file: string) => adopt(key, await loadMap(`/textures/${file}.webp`, key === "surface" ? SRGBColorSpace : NoColorSpace, renderer));
+    const bring = async (key: "surface" | "fields", file: string) => adopt(key, await loadMap(`/textures/${file}.webp`, key === "surface" ? SRGBColorSpace : NoColorSpace, renderer, () => live));
     const unroll = async () => {
       const relief = loadReliefGrid().then((grid) => grid && adopt("relief", createReliefTexture(grid)));
       await Promise.all([relief, bring("surface", "earth-1k"), bring("fields", "earth-fields-2k")]);

@@ -12,6 +12,7 @@ import { advanceSun, sunDirectionUniform } from "@/scene/solar";
 import { useEarthTextures } from "@/scene/useEarthTextures";
 import atmosphereFragment from "@/shaders/atmosphere.frag";
 import atmosphereVertex from "@/shaders/atmosphere.vert";
+import cartography from "@/shaders/cartography.glsl";
 import earthFragment from "@/shaders/earth.frag";
 import globeVertex from "@/shaders/globe.vert";
 import { useAtlasStore } from "@/store/useAtlasStore";
@@ -22,7 +23,7 @@ const SHELL_RADIUS = 1.12;
 const createEarthMaterial = () =>
   new ShaderMaterial({
     vertexShader: globeVertex,
-    fragmentShader: earthFragment,
+    fragmentShader: `${cartography}\n${earthFragment}`,
     uniforms: {
       uSunDirection: sunDirectionUniform,
       uSurface: { value: null },

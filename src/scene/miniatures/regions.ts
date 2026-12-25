@@ -35,8 +35,8 @@ const WESTERN: ReadonlySet<Region> = new Set(["europe", "mediterranean", "northA
 const FAMILIES: ReadonlySet<string> = new Set(["sumer", "polis", "castrum", "medina", "changan", "edo", "stonetown", "altepetl", "llacta", "colonia", "millcity", "metropolis", "nagara", "ksour"]);
 
 function ancientTown(region: Region, year: number, [lon, lat]: LonLat): ModelId | null {
-  if (region === "egypt" && year < 350) return year < -300 ? "pyramids" : "temple";
-  if (region === "mesopotamia" && year < 640) return year < -500 ? "sumer" : "medina";
+  if (region === "egypt" && year < 350) return year < -2670 ? "village" : year < -300 ? "pyramids" : "temple";
+  if (region === "mesopotamia" && year < 640) return "sumer";
   if (region === "persia" && year < 660) return "apadana";
   if (region === "mediterranean" && year < 500) return year < -750 ? "village" : lon > 19 && (year < -30 || lon > 26) ? "polis" : year < -400 ? "village" : "castrum";
   if ((region === "americas" || region === "northAmerica") && year < 1530) return region === "northAmerica" ? "mound" : lon > -83 && lat < 5 ? "llacta" : "altepetl";
@@ -56,7 +56,7 @@ function family(point: LonLat, year: number, thousands: number): ModelId {
   if (region === "pacific") return "huts";
   if (region === "steppe") return year < 1750 && point[1] > 43 ? "yurts" : "medina";
   if (region === "india") return "nagara";
-  if (region === "southeast") return year > 1650 ? "colonia" : "angkor";
+  if (region === "southeast") return year > 1650 ? "colonia" : year < 800 ? "huts" : "angkor";
   if (region === "china") return year < -300 ? "village" : "changan";
   if (region === "japan") return year < 600 ? "village" : "edo";
   if (region === "mediterranean" && point[0] > 26 && year > 1453) return "medina";
