@@ -3,6 +3,7 @@ import type { Actor } from "@/scene/miniatures/actor";
 import { shipFor, travellerFor } from "@/scene/miniatures/casting";
 import { buildTrack } from "@/scene/miniatures/route";
 import { figuresAwake } from "@/scene/reveal";
+import type { ModelId } from "@/scene/miniatures/models";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 import type { LonLat } from "@/types/chronicle";
@@ -27,6 +28,11 @@ const LANDS: readonly Haunt[] = [
   [-92, 38, 2.8, 1.8, 900], [-48, -18, 2.2, 1.6, 1650], [50, 55.6, 4, 1.2, 900],
 ];
 
+const HERDS: readonly (readonly [haunt: Haunt, until: number, model: ModelId])[] = [
+  [[-101, 42, 2.6, 2, -4000], 1874, "bison"], [[-99.5, 35, 2, 1.8, -4000], 1874, "bison"], [[-107, 49, 2.6, 1.4, -4000], 1878, "bison"],
+  [[-70.4, -14.6, 1.1, 1.3, -1500], 1950, "llamas"], [[-67, -20, 1, 1.8, -1500], 1950, "llamas"],
+];
+
 const CORNERS = 9;
 
 function loopAround([lon, lat, width, height]: Haunt, seed: number): readonly LonLat[] {
@@ -43,18 +49,18 @@ function presence(): number {
   return useChronosStore.getState().mode === "story" || overlays.trade || baseMap === "none" ? 1 : 0;
 }
 
-function wander(haunt: Haunt, index: number, year: number, mask: Uint8Array, afloat: boolean): Actor {
+function wander(haunt: Haunt, index: number, year: number, mask: Uint8Array, afloat: boolean, herd?: ModelId): Actor {
   const at: LonLat = [haunt[0], haunt[1]];
   const kind = index % 3 === 0 && year < 1845 ? "migration" : "trade";
   return {
-    id: `${afloat ? "sail" : "road"}-${index}`,
-    puppets: [afloat ? { model: shipFor(at, year, false), medium: "water" } : { model: travellerFor(kind, at, year), medium: "land" }],
+    id: `${herd ?? (afloat ? "sail" : "road")}-${index}`,
+    puppets: [herd ? { model: herd, medium: "land" } : afloat ? { model: shipFor(at, year, false), medium: "water" } : { model: travellerFor(kind, at, year), medium: "land" }],
     reach: 23,
     priority: 8 - index / 100,
     anchor: lonLatToVector3(at[0], at[1]),
     track: buildTrack(loopAround(haunt, index), mask),
     offset: (index * 0.37) % 1,
-    pace: 0.4,
+    pace: herd ? 0.16 : 0.4,
     ambient: true,
     presence,
   };
@@ -63,5 +69,6 @@ function wander(haunt: Haunt, index: number, year: number, mask: Uint8Array, afl
 export function wandererActors(year: number, mask: Uint8Array, life: number): readonly Actor[] {
   const pick = (haunts: readonly Haunt[], afloat: boolean) =>
     haunts.flatMap((haunt, index) => (year >= haunt[4] && (life > 0.6 || index % 2 === 0) ? [wander(haunt, index, year, mask, afloat)] : []));
-  return [...pick(SEAS, true), ...pick(LANDS, false)];
+  const herds = HERDS.flatMap(([haunt, until, model], index) => (year >= haunt[4] && year < until ? [wander(haunt, index, year, mask, false, model)] : []));
+  return [...herds, ...pick(SEAS, true), ...pick(LANDS, false)];
 }

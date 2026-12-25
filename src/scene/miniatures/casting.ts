@@ -38,6 +38,7 @@ const AIR = /blitz|air[_ -]raid|bomber|battle[_ -]of[_ -]britain|airlift|flight|
 export function shipFor(point: LonLat, year: number, military: boolean, text = ""): ModelId {
   const region = regionOf(point);
   if (year >= 1890 && military) return "warship";
+  if (!military && year >= 1835 && year < 1872) return "clipper";
   if (year >= 1840) return "steamer";
   if (region === "pacific" && year < 1750) return "canoe";
   if (/viking|norse|varang|longship|vinland|greenland/.test(text) || (region === "europe" && year > 500 && year < 1100)) return "longship";
