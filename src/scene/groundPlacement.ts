@@ -20,7 +20,6 @@ const PROBES = 5;
 const REFRESH = 6;
 const CAPACITY = 900;
 const STRETCH = 1.9;
-const SHRINK = 0.42;
 const EDGE = 12;
 
 const center = new Vector3();
@@ -82,7 +81,8 @@ function fits(sheet: GroundSheet, index: number, camera: PerspectiveCamera, widt
   const size = Math.min(sheet.style[index * 4 + 1] ?? 60, Math.max(sheet.style[index * 4] ?? 20, pixels));
   const factor = size / pixels;
   const known = sheet.wanted[index] === 1;
-  if (factor > (known ? STRETCH * 1.12 : STRETCH) || factor < (known ? SHRINK * 0.9 : SHRINK)) return false;
+  const smallest = sheet.style[index * 4 + 3] ?? 0.42;
+  if (factor > (known ? STRETCH * 1.12 : STRETCH) || factor < (known ? smallest * 0.9 : smallest)) return false;
   up.set(0, 1, 0).applyQuaternion(camera.quaternion);
   up.lerpVectors(world, up, smooth(0.86, 0.95, Math.abs(center.y))).normalize();
   east.crossVectors(up, center).normalize();

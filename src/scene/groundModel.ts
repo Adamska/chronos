@@ -15,9 +15,11 @@ export interface GroundLabel {
   readonly rank: number;
 }
 
+const BASE_RANK = { sea: 20, land: 26, river: 12 } as const;
+
 export const placeLabels = (): GroundLabel[] => {
   const locale = getActiveLocale();
-  return PLACE_NAMES.map((place) => ({ text: locale === "fr" ? place.fr : place.en, style: place.kind, at: place.at, span: place.span, angle: 0, bend: 0, rank: (place.kind === "sea" ? 20 : 26) + place.span / 4 }));
+  return PLACE_NAMES.map((place) => ({ text: locale === "fr" ? place.fr : place.en, style: place.kind, at: place.at, span: place.span, angle: place.angle ?? 0, bend: place.bend ?? 0, rank: BASE_RANK[place.kind] + place.span / 4 }));
 };
 
 export function realmLabels(polities: readonly PolityLabel[]): GroundLabel[] {

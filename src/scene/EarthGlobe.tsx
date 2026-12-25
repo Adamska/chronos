@@ -2,9 +2,11 @@
 
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
-import { AdditiveBlending, BackSide, Color, ShaderMaterial, SphereGeometry } from "three";
+import { AdditiveBlending, BackSide, Color, ShaderMaterial, SphereGeometry, Vector3 } from "three";
+import { type EraUniforms, applyEraTone } from "@/scene/eraTone";
 import { handleGlobeClick, handleGlobeHover, handleGlobeLeave } from "@/scene/globeInteraction";
 import { advanceReveal } from "@/scene/reveal";
+import { advanceRipple, rippleUniform } from "@/scene/ripple";
 import { coastUniform } from "@/scene/sharedTextures";
 import { advanceSun, sunDirectionUniform } from "@/scene/solar";
 import { useEarthTextures } from "@/scene/useEarthTextures";
@@ -36,6 +38,9 @@ const createEarthMaterial = () =>
       uRiver: { value: new Color("#3c4f50") },
       uVellum: { value: new Color("#c4b08a") },
       uVerdure: { value: new Color("#93926c") },
+      uEra: { value: new Vector3(1, 1, 1) },
+      uDots: { value: 0 },
+      uRipple: rippleUniform,
       uHaze: { value: new Color("#a59b84") },
     },
   });
@@ -85,7 +90,10 @@ export function EarthGlobe() {
   );
 
   useFrame(({ camera, gl }, delta) => {
-    advanceSun(camera.position, useChronosStore.getState().year, delta);
+    const { year } = useChronosStore.getState();
+    advanceSun(camera.position, year, delta);
+    applyEraTone(earthMaterial.uniforms as unknown as EraUniforms, year, delta);
+    advanceRipple(delta);
     const { uReveal: reveal, uTime: time, uRatio } = earthMaterial.uniforms;
     if (uRatio) uRatio.value = gl.getPixelRatio();
     if (time && !useAtlasStore.getState().reducedMotion) time.value = (time.value as number) + Math.min(delta, 0.05);

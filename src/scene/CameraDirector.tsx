@@ -7,6 +7,7 @@ import { DESKTOP_MIN_WIDTH, altitudeToFit, farthestAltitude, freeArea } from "@/
 import { type Sweep, advanceSweep, footOf, planSweep, poseSweep } from "@/scene/sweep";
 import { useQualityStore } from "@/scene/quality";
 import { registerCamera } from "@/scene/cameraRef";
+import { markArrival } from "@/scene/ripple";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useEffect, useRef } from "react";
 import { Vector3 } from "three";
@@ -80,7 +81,10 @@ export function CameraDirector() {
     const rig = controls.current;
     if (!rig) return;
     if (flight.current) {
-      if (advanceFlight(flight.current, Math.min(delta, 1 / 30), position, focus)) flight.current = null;
+      if (advanceFlight(flight.current, Math.min(delta, 1 / 30), position, focus)) {
+        flight.current = null;
+        markArrival(aim);
+      }
       void rig.setLookAt(position.x, position.y, position.z, focus.x, focus.y, focus.z, false);
       return;
     }

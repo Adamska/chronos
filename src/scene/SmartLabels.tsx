@@ -68,7 +68,7 @@ export function SmartLabels() {
       projected.copy(label.anchor).project(camera);
       const x = ((projected.x + 1) / 2) * size.width;
       const y = ((1 - projected.y) / 2) * size.height;
-      const gap = Math.max(label.event || label.world || label.figure ? 21 : 18, stagedReach(label.id) * 0.8 + 4);
+      const gap = Math.max(label.event || label.world || label.figure ? 21 : 18, stagedReach(label.id) * (label.city ? 0.98 : 0.8) + 4);
       if (!layout.place(index, node, x, y, gap, size) && label.figure) REACHES.some((extra) => layout.place(index, node, x, y, gap + extra, size));
     }
     layout.commit((index) => {

@@ -34,7 +34,7 @@ export function cityActors(year: number, life: number): readonly Actor[] {
     .slice(0, Math.round(CITY_LIMIT * life))
     .map(({ city, population }, index): Actor => {
       return {
-        id: `town-${city.id}`,
+        id: `city-${city.id}`,
         puppets: [{ model: cityIcon(city.id, year) ?? settlementModel(city.coordinates, year, population), medium: "any" }],
         reach: 20 + Math.min(9, Math.log10(Math.max(1, population)) * 3),
         priority: 30 - index / 10,

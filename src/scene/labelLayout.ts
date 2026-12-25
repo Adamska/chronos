@@ -7,6 +7,7 @@ const MAX_MARKERS = 32;
 const MARKER_RADIUS = 13;
 const ZONE_REFRESH_FRAMES = 15;
 const EDGE = 10;
+const UNKNOWN = 2;
 
 const occupied = new Float32Array((MAX_VISIBLE + MAX_ZONES + MAX_MARKERS) * 4);
 let occupiedCount = 0;
@@ -28,7 +29,7 @@ export function createLabelLayout(count: number): LabelLayout {
   const widths = new Float32Array(count);
   const heights = new Float32Array(count);
   const side = new Int8Array(count).fill(-1);
-  const shown = new Uint8Array(count);
+  const shown = new Uint8Array(count).fill(UNKNOWN);
   const next = new Uint8Array(count);
   const rects = new Float32Array((MAX_VISIBLE + MAX_ZONES + MAX_MARKERS) * 4);
   const queue: number[] = [];
@@ -77,7 +78,7 @@ export function createLabelLayout(count: number): LabelLayout {
       next.fill(0);
     },
     rank: (index, value) => {
-      priority[index] = value > 0 ? value + (shown[index] ? 6 : 0) : 0;
+      priority[index] = value > 0 ? value + (shown[index] === 1 ? 6 : 0) : 0;
       if (value > 0) queue.push(index);
     },
     ranked: () => queue.sort((a, b) => (priority[b] ?? 0) - (priority[a] ?? 0)).slice(0, MAX_VISIBLE * 2),

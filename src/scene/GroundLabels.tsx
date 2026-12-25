@@ -16,7 +16,12 @@ import { useChronosStore } from "@/store/useChronosStore";
 import { usePolityNames } from "@/i18n/polityNames";
 import { usePolityStore } from "@/store/usePolityStore";
 
-const RANGE: Record<GroundLabel["style"], readonly [number, number, number, number]> = { sea: [21, 40, 0.78, 0], land: [21, 34, 0.9, 0], realm: [25, 58, 1, 0] };
+const RANGE: Record<GroundLabel["style"], readonly [number, number, number, number]> = {
+  sea: [21, 40, 0.78, 0.42],
+  land: [21, 34, 0.9, 0.16],
+  river: [23, 28, 1, 0.1],
+  realm: [25, 58, 1, 0.42],
+};
 
 type Side = -1 | 0 | 1;
 

@@ -106,8 +106,8 @@ export function MiniatureStage() {
       if (called && wanted === 0 && !actor.track && !actor.ambient) conceal(actor.id);
       const grown = presence * pose.facing * pose.life;
       if (grown < 0.02) continue;
-      if (!actor.track && !actor.ambient && wanted > 0) stage(actor.id, pose.x, pose.y, reach);
       const puppet = actor.puppets.find(({ medium }) => medium === "any" || (medium === "water") === pose.water > 0.5);
+      if (!actor.track && wanted > 0) stage(actor.id, pose.x, pose.y, reach * ((puppet && MODEL_SCALE[puppet.model]) ?? 1));
       const batch = puppet && batches.get(puppet.model);
       if (!batch) continue;
       const age = still || actor.ambient || actor.track ? SETTLED_AGE : time - (entered.get(actor.id) ?? 0);

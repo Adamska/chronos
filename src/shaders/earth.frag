@@ -13,6 +13,9 @@ uniform vec3 uRiver;
 uniform vec3 uHaze;
 uniform vec3 uVellum;
 uniform vec3 uVerdure;
+uniform vec3 uEra;
+uniform float uDots;
+uniform vec4 uRipple;
 
 varying vec3 vObjectNormal;
 varying vec3 vWorldNormal;
@@ -51,6 +54,45 @@ const float degreesPerRadian = 57.29578;
 float meridian(float degrees, float every, float perPixel) {
   float d = abs(fract(degrees / every - 0.5) - 0.5) * every;
   return 1.0 - smoothstep(0.35 * perPixel, 1.25 * perPixel, d);
+}
+
+float screen(vec2 p, float perPixel, float tone) {
+  float octave = floor(log2(max(perPixel, 1e-6) * uRatio * 4.6));
+  vec2 cell = fract(mat2(0.707, 0.707, -0.707, 0.707) * p * exp2(-octave)) - 0.5;
+  float soft = perPixel * exp2(-octave);
+  return 1.0 - smoothstep(tone * 0.62 - soft, tone * 0.62 + soft, length(cell));
+}
+
+float star(float angle, float radius, float points, float tip, float notch) {
+  float half_ = PI / points;
+  float a = abs(mod(angle + half_, 2.0 * half_) - half_);
+  vec2 p = radius * vec2(cos(a), sin(a));
+  vec2 from = vec2(tip, 0.0);
+  vec2 edge = notch * vec2(cos(half_), sin(half_)) - from;
+  return ((p.y - from.y) * edge.x - (p.x - from.x) * edge.y) / length(edge);
+}
+
+vec4 windRose(vec3 n, vec3 center, float pixel) {
+  float c = dot(n, center);
+  if (c < 0.74) return vec4(0.0);
+  vec3 east = normalize(vec3(center.z, 0.0, -center.x));
+  vec2 p = vec2(dot(n, east), dot(n, cross(center, east)));
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  float spoke = abs(fract(a / PI * 16.0 - 0.5) - 0.5) * PI / 16.0 * r;
+  float rhumb = (1.0 - smoothstep(0.3 * pixel, 1.2 * pixel, spoke)) * smoothstep(0.115, 0.15, r) * (1.0 - smoothstep(0.3, 0.66, r)) * 0.3;
+  if (r > 0.13) return vec4(vec3(1.0), rhumb);
+  float minor = star(a + PI / 8.0, r, 8.0, 0.062, 0.022);
+  float diagonal = star(a + PI / 4.0, r, 4.0, 0.082, 0.026);
+  float major = star(a, r, 4.0, 0.108, 0.024);
+  float field = max(major, max(diagonal, minor));
+  float turned = major > 0.0 ? a : diagonal > 0.0 ? a + PI / 4.0 : a + PI / 8.0;
+  float every = major > 0.0 || diagonal > 0.0 ? PI / 2.0 : PI / 4.0;
+  float side = step(0.5, fract(turned / every));
+  float body = smoothstep(0.0, pixel, field);
+  float ringed = 1.0 - smoothstep(0.4 * pixel, 1.3 * pixel, min(abs(r - 0.07), abs(r - 0.076)));
+  float north = 1.0 - smoothstep(0.0, pixel, abs(p.x) * 1.6 + abs(p.y - 0.118) - 0.008);
+  return vec4(vec3(mix(1.0, 0.16, side * body)), max(max(body * 0.95, ringed * 0.6), north));
 }
 
 void main() {
@@ -97,12 +139,24 @@ void main() {
   float lattice = max(meridian(degrees.x, 15.0, max(lonPixel, 1e-5)) * smoothstep(0.02, 0.16, ring), meridian(degrees.y, 15.0, latPixel));
   ocean += uFoam * lattice * 0.06;
 
+  float chart = smoothstep(0.055, 0.1, degreePixel * uRatio) * (1.0 - land) * smoothstep(1.0, 9.0, -coast);
+  if (chart > 0.0) {
+    float radian = degreePixel / degreesPerRadian;
+    vec4 rose = windRose(n, vec3(-0.5284, 0.2419, 0.8138), radian);
+    rose = max(rose, windRose(n, vec3(-0.5225, 0.0349, -0.8519), radian));
+    rose = max(rose, windRose(n, vec3(0.7702, -0.5736, 0.2787), radian));
+    ocean = mix(ocean, uFoam * 0.62 * rose.r, rose.a * chart * 0.62);
+  }
+
   float luminance = dot(surface, vec3(0.2126, 0.7152, 0.0722));
   float broad = dot(textureLod(uSurface, uv, 4.5 + log2(max(texel, 1.0)) * 0.6).rgb, vec3(0.2126, 0.7152, 0.0722));
   float shade = clamp((broad - luminance) * 4.6, -0.8, 1.0);
   vec3 pigment = surface / max(luminance, 0.05);
   float verdure = smoothstep(0.0, 0.32, surface.g - surface.r + 0.05);
   vec3 vellum = mix(uVellum, uVerdure, verdure * 0.75) * mix(vec3(1.0), pigment, 0.16);
+  float sheen = max(surface.r, max(surface.g, surface.b)) - min(surface.r, min(surface.g, surface.b));
+  float snow = smoothstep(0.42, 0.72, broad) * smoothstep(0.2, 0.07, sheen) * smoothstep(0.42, 0.95, abs(latitude));
+  vellum = mix(vellum, vec3(0.8, 0.79, 0.74), snow * 0.75) * uEra;
   vellum *= mix(0.74, 1.08, smoothstep(0.12, 0.85, broad)) * (0.9 + paper * 0.2);
   float near = smoothstep(0.12, 0.035, degreePixel * uRatio);
   float dark = clamp(shade * (1.0 + near * 1.3) + near * (paper - 0.5) * 0.12, 0.0, 1.0);
@@ -113,6 +167,7 @@ void main() {
   vec3 ground = vellum * (1.0 - shade * mix(0.42, 0.16, near));
   ground *= 1.0 + clamp(-shade, 0.0, 1.0) * 0.16;
   float bitten = max(hatch * smoothstep(0.06, 0.24, dark), weave * smoothstep(0.42, 0.75, dark) * 0.8);
+  if (uDots > 0.001) bitten = mix(bitten, screen(degrees * vec2(cos(latitude), 1.0) * 6.0, degreePixel * 6.0, sqrt(dark)) * step(0.02, dark), uDots);
   ground = mix(ground, uInk * 1.5, bitten * 0.7 * smoothstep(0.17, 0.07, degreePixel * uRatio));
   float riverWidth = smoothstep(-0.9, 0.5, river / texel) * smoothstep(5.0, 2.0, texel);
   ground = mix(ground, uRiver, riverWidth * 0.72);
@@ -121,6 +176,15 @@ void main() {
   vec3 color = mix(ocean, ground, land);
   float shoreline = 1.0 - smoothstep(0.7, 1.7, abs(coast) / pen);
   color = mix(color, uInk, shoreline * mix(0.85, 0.35, smoothstep(1.0, 4.0, texel)));
+
+  if (uRipple.w < 0.999) {
+    float away = acos(clamp(dot(n, uRipple.xyz), -1.0, 1.0));
+    float viewed = degreePixel / degreesPerRadian;
+    float front = uRipple.w * (2.0 - uRipple.w) * 130.0 * viewed * uRatio;
+    float ripples = 0.0;
+    for (int i = 0; i < 3; i++) ripples += (1.0 - smoothstep(0.5 * viewed * uRatio, 1.7 * viewed * uRatio, abs(away - front * (1.0 - float(i) * 0.24)))) * (1.0 - float(i) * 0.3);
+    color = mix(color, mix(uFoam, uInk, land), clamp(ripples, 0.0, 1.0) * (1.0 - uRipple.w) * (1.0 - uRipple.w) * 0.8);
+  }
 
   vec3 worldNormal = normalize(vWorldNormal);
   vec3 viewDirection = normalize(cameraPosition - vWorldPosition);
