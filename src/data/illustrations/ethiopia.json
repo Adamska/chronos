@@ -1,0 +1,89 @@
+{
+ "ethio-step-red-sea": {
+  "image": "3eb82356f6",
+  "en": "The excavated basilica of Adulis",
+  "fr": "La basilique d'Adulis mise au jour",
+  "page": "https://commons.wikimedia.org/wiki/File:Byzantine_Basilica_(8527948107).jpg",
+  "licence": "CC BY 2.0",
+  "author": "David Stanley from Nanaimo, Canada"
+ },
+ "ethio-step-stelae": {
+  "image": "5d9b51b6b2",
+  "en": "The obelisk at Aksum, Henry Salt, 1809",
+  "fr": "L'obélisque d'Aksoum, Henry Salt, 1809",
+  "page": "https://commons.wikimedia.org/wiki/File:Salt_and_Havell_(1809)_The_Obelisk_at_Axum.png",
+  "licence": "Public domain"
+ },
+ "ethio-step-kaleb": {
+  "image": "69e2702b1d",
+  "en": "The tomb of King Kaleb near Aksum",
+  "fr": "La tombe du roi Kaleb près d'Aksoum",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Tomb_of_St._Elesbaan_of_Axum_(2836160935).jpg",
+  "licence": "CC BY 2.0",
+  "author": "A. Davey from Where I Live Now: Pacific Northwest"
+ },
+ "ethio-step-refuge": {
+  "image": "a592f0f85e",
+  "en": "The king of Aksum receives the refugees, Rashid al-Din, 1314",
+  "fr": "Le roi d'Aksoum reçoit les réfugiés, Rashid al-Din, 1314",
+  "page": "https://commons.wikimedia.org/wiki/File:Hijra_Abyssinia_(Rashid_ad-Din).jpg",
+  "licence": "Public domain"
+ },
+ "ethio-step-lalibela": {
+  "image": "85c35044bc",
+  "en": "The church of Saint George, Lalibela",
+  "fr": "L'église Saint-Georges, Lalibela",
+  "page": "https://commons.wikimedia.org/wiki/File:Lalibela%2C_san_giorgio%2C_esterno_24.jpg",
+  "licence": "CC BY 3.0",
+  "author": "Sailko"
+ },
+ "ethio-step-ahmad": {
+  "image": "0950ef7dd9",
+  "en": "Ahmad Gragn at war, illustration",
+  "fr": "Ahmad Gragn au combat, illustration",
+  "page": "https://commons.wikimedia.org/wiki/File:Illustration_of_Ahmad_Gragn_at_war.jpg",
+  "licence": "CC0"
+ },
+ "ethio-step-wayna-daga": {
+  "image": "29a0caa54c",
+  "en": "The death of Ahmad Gragn, Ethiopian painting",
+  "fr": "La mort d'Ahmad Gragn, peinture éthiopienne",
+  "page": "https://commons.wikimedia.org/wiki/File:The_fall_and_death_of_Ahmad_Gragn.png",
+  "licence": "CC0"
+ },
+ "ethio-step-maqdala": {
+  "image": "b512c30ca2",
+  "en": "The burning of Magdala, engraving, 1874",
+  "fr": "L'incendie de Magdala, gravure, 1874",
+  "page": "https://commons.wikimedia.org/wiki/File:Burning_of_Magdala._(cropped).png",
+  "licence": "Public domain"
+ },
+ "ethio-step-adwa": {
+  "image": "fdc106ec11",
+  "en": "The Battle of Adwa, engraving, 1896",
+  "fr": "La bataille d'Adoua, gravure, 1896",
+  "page": "https://commons.wikimedia.org/wiki/File:Adoua_1.jpg",
+  "licence": "Public domain"
+ },
+ "ethio-step-geneva": {
+  "image": "ea253181dc",
+  "en": "Haile Selassie before the League of Nations, June 1936",
+  "fr": "Haïlé Sélassié devant la Société des Nations, juin 1936",
+  "page": "https://commons.wikimedia.org/wiki/File:Emperor_Haile_Selassie_League_of_Nations_speech.png",
+  "licence": "Public domain"
+ },
+ "ethio-step-yekatit": {
+  "image": "6920399a38",
+  "en": "Graziani at the palace of Addis Ababa on 19 February 1937",
+  "fr": "Graziani au palais d'Addis-Abeba, le 19 février 1937",
+  "page": "https://commons.wikimedia.org/wiki/File:19_febbraio_1937Graziani_con_l'abuna_Kirillos_nel_Gheb%C3%AC_poco_prima_dell'attentato.jpg",
+  "licence": "Public domain"
+ },
+ "ethio-step-return": {
+  "image": "7ab7ca05ce",
+  "en": "Haile Selassie with Brigadier Daniel Sandford, 15 April 1941",
+  "fr": "Haïlé Sélassié avec le général Daniel Sandford, 15 avril 1941",
+  "page": "https://commons.wikimedia.org/wiki/File:Haile_Selassie%2C_Emperor_of_Abyssinia%2C_with_Brigadier_Daniel_Arthur_Sandford_(left)_and_Colonel_Wingate_(right)_in_Dambacha_Fort%2C_after_it_had_been_captured%2C_15_April_1941._E2462.jpg",
+  "licence": "Public domain"
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "korea-step-kingdoms": {
+  "image": "57c9506bca",
+  "en": "Hunters on horseback, mural of a Goguryeo tomb",
+  "fr": "Chasseurs à cheval, peinture d'une tombe de Koguryŏ",
+  "page": "https://commons.wikimedia.org/wiki/File:Goguryeo_tomb_mural.jpg",
+  "licence": "Public domain"
+ },
+ "korea-step-celadon": {
+  "image": "3ef50ec88a",
+  "en": "Celadon bowl, Goryeo, 12th century",
+  "fr": "Bol en céladon, Koryŏ, XIIe siècle",
+  "page": "https://commons.wikimedia.org/wiki/File:Bowl%2C_Korea%2C_Goryeo%2C_12th_century%2C_stoneware%2C_celadon_glaze_-_National_Museum_of_Natural_History%2C_United_States_-_DSC00542.jpg",
+  "licence": "Public domain"
+ },
+ "korea-step-tripitaka": {
+  "image": "da150e91bc",
+  "en": "The printing blocks of the Tripitaka Koreana, Haeinsa",
+  "fr": "Les planches gravées du Tripitaka Koreana, Haeinsa",
+  "page": "https://commons.wikimedia.org/wiki/File:Tripitaka_Koreana_02.jpg",
+  "licence": "CC0"
+ },
+ "korea-step-jikji": {
+  "image": "d4d3be0d73",
+  "en": "Pages of the Jikji, printed with movable metal type, 1377",
+  "fr": "Pages du Jikji, imprimées en caractères mobiles de métal, 1377",
+  "page": "https://commons.wikimedia.org/wiki/File:Jikji_pages.jpg",
+  "licence": "Public domain"
+ },
+ "korea-step-hangul": {
+  "image": "afc0217d08",
+  "en": "The explanation of the Korean alphabet, 1568 edition",
+  "fr": "L'explication de l'alphabet coréen, édition de 1568",
+  "page": "https://commons.wikimedia.org/wiki/File:Hunminjeongeum_Eonhae_01_(cropped).jpg",
+  "licence": "Public domain"
+ },
+ "korea-step-myeongnyang": {
+  "image": "0f65b28e37",
+  "en": "The naval battle of Myeongnyang, Japanese woodcut",
+  "fr": "La bataille navale de Myŏngnyang, gravure japonaise",
+  "page": "https://commons.wikimedia.org/wiki/File:%ED%9A%8C%EB%B3%B8%ED%83%9C%ED%95%A9%EA%B8%B0%EB%AA%85%EB%9F%89%ED%95%B4%EC%A0%84%EB%8F%84.jpg",
+  "licence": "Public domain"
+ },
+ "korea-step-closed": {
+  "image": "f782b8d813",
+  "en": "American marines at Ganghwa, June 1871",
+  "fr": "Marines américains à Ganghwa, juin 1871",
+  "page": "https://commons.wikimedia.org/wiki/File:Ganghwa_3-edit.jpg",
+  "licence": "Public domain"
+ },
+ "korea-step-donghak": {
+  "image": "20c9b08f58",
+  "en": "Jeon Bong-jun under arrest, 27 February 1895",
+  "fr": "Jeon Bong-jun prisonnier, 27 février 1895",
+  "page": "https://commons.wikimedia.org/wiki/File:Jeon_Bong-jun_under_arrest_(27_February_1895).jpg",
+  "licence": "Public domain"
+ },
+ "korea-step-annexation": {
+  "image": "4483cddf2d",
+  "en": "The power of attorney given to Lee Wan-yong, 22 August 1910",
+  "fr": "Les pleins pouvoirs donnés à Lee Wan-yong, 22 août 1910",
+  "page": "https://commons.wikimedia.org/wiki/File:General_power_of_attorney_to_Lee_Wan-Yong_signed_and_sealed_by_Sunjong.jpg",
+  "licence": "Public domain"
+ },
+ "korea-step-march": {
+  "image": "f9e6b2c972",
+  "en": "Crowd during the independence movement of 1919",
+  "fr": "La foule pendant le mouvement d'indépendance de 1919",
+  "page": "https://commons.wikimedia.org/wiki/File:L%E2%80%99Ind%C3%A9pendance_de_la_Cor%C3%A9e_et_la_Paix-02.jpg",
+  "licence": "Public domain"
+ },
+ "korea-step-war": {
+  "image": "2ae1202cb2",
+  "en": "Marines at Chosin, winter 1950",
+  "fr": "Marines au réservoir de Chosin, hiver 1950",
+  "page": "https://commons.wikimedia.org/wiki/File:Chosin.jpg",
+  "licence": "Public domain"
+ },
+ "korea-step-armistice": {
+  "image": "2256104eda",
+  "en": "The signing of the armistice, 27 July 1953",
+  "fr": "La signature de l'armistice, 27 juillet 1953",
+  "page": "https://commons.wikimedia.org/wiki/File:Korean_War_armistice_agreement_1953.jpg",
+  "licence": "Public domain"
+ }
+}
