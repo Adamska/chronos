@@ -1,6 +1,7 @@
 "use client";
 
 import { type CSSProperties, type PointerEvent, type ReactNode, type TouchEvent, useEffect, useRef, useState } from "react";
+import { useOverscrollSteps } from "@/components/story/useWheelSteps";
 import { useCompact } from "@/components/ui/useMediaQuery";
 import { useT } from "@/i18n/I18nProvider";
 import { useSheetStore } from "@/scene/framing";
@@ -34,6 +35,7 @@ export function Sheet({ label, peek = 190, initial = "half", header, footer, chi
   const compact = useCompact();
   const [detent, setDetent] = useState<Detent>(initial);
   const root = useRef<HTMLElement>(null);
+  const body = useOverscrollSteps(onSwipe);
   const drag = useRef({ y: 0, height: 0, time: 0, moved: false });
   const touch = useRef({ x: 0, y: 0 });
   const setHeight = useSheetStore((state) => state.setHeight);
@@ -118,7 +120,7 @@ export function Sheet({ label, peek = 190, initial = "half", header, footer, chi
         <span className="h-1 w-10 rounded-full bg-ink/30" />
       </button>
       {header}
-      <div className="scrollbar-quiet min-h-0 flex-1 overflow-y-auto overscroll-contain" onTouchStart={touchStart} onTouchEnd={touchEnd}>
+      <div ref={body} className="scrollbar-quiet min-h-0 flex-1 overflow-y-auto overscroll-contain" onTouchStart={touchStart} onTouchEnd={touchEnd}>
         {children}
       </div>
       {footer}

@@ -33,6 +33,7 @@
     "data:oldmaps": "tsx scripts/build-oldmaps.mts",
     "data:globe-lines": "tsx scripts/build-globe-lines.mts",
     "data:illustrations": "tsx scripts/build-illustrations.mts",
+    "data:plates": "tsx scripts/build-plates.mts",
     "data:models": "blender -b --factory-startup -P scripts/models/build.py -- \"$PWD/public/models\" && tsx scripts/models/lods.mts"
   },
   "dependencies": {

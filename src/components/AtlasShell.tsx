@@ -8,9 +8,11 @@ import { GraphicsNotice } from "@/components/atlas/GraphicsNotice";
 import { restoreSharedView, syncUrl } from "@/components/atlas/shareState";
 import { CampaignPalette, SearchPill } from "@/components/hud/CampaignPalette";
 import { HudOverlay } from "@/components/hud/HudOverlay";
+import { OfflineNote } from "@/components/hud/OfflineNote";
 import { LabelOverlay } from "@/components/hud/LabelOverlay";
 import { GlobeSketch } from "@/components/landing/GlobeSketch";
 import { Landing } from "@/components/landing/Landing";
+import { EmptyPlate } from "@/components/ui/EmptyPlate";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 import { StoryIntro } from "@/components/story/StoryIntro";
 import { saveProgress } from "@/components/story/progress";
@@ -18,27 +20,14 @@ import { pushRecent } from "@/components/hud/recent";
 import { DEFAULT_CHRONICLE_ID, findCatalogEntry, loadChronicle } from "@/data/catalog";
 import { watchErrors } from "@/lib/report";
 import { useT } from "@/i18n/I18nProvider";
-import { useGlobeReveal } from "@/scene/reveal";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
-
-function LoadingGlobe() {
-  const t = useT();
-  const ready = useGlobeReveal((state) => state.ready);
-  if (ready) return null;
-  return (
-    <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-      <p className="eyebrow animate-pulse">{t("shell.loading")}</p>
-    </div>
-  );
-}
 
 function GlobeUnavailable() {
   const t = useT();
   return (
-    <div role="status" className="absolute inset-x-5 top-52 mx-auto max-w-sm text-center md:left-[29rem]">
-      <p className="font-display text-[20px] text-ink">{t("webgl.title")}</p>
-      <p className="mt-2 text-[15px] text-ink-muted">{t("webgl.body")}</p>
+    <div className="absolute inset-x-5 top-24 grid place-items-center md:bottom-28 md:left-[29rem]">
+      <EmptyPlate title={t("webgl.title")} body={t("webgl.body")} />
     </div>
   );
 }
@@ -91,13 +80,14 @@ export function AtlasShell({ arriving }: { readonly arriving: boolean }) {
       <ErrorBoundary name="AtlasCanvas" fallback={<GlobeUnavailable />}>
         <AtlasCanvas />
       </ErrorBoundary>
-      {arriving ? <GlobeSketch /> : <LoadingGlobe />}
+      <GlobeSketch drawn={!arriving} />
       <LabelOverlay />
       {greeting ? null : <HudOverlay search={<SearchPill />} />}
       <StoryIntro />
       <Landing greeting={greeting} />
       <CampaignPalette />
       <GraphicsNotice />
+      <OfflineNote />
       <AmbientSound />
       <PeriodMusic />
     </main>

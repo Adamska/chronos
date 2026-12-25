@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Logo } from "@/components/hud/Logo";
+import { Cartouche } from "@/components/ui/Engraving";
 import { CATALOG, localizedEntry } from "@/data/catalog";
 import { COVERS, coverUrl } from "@/data/covers";
+import { OLD_MAPS } from "@/data/oldMaps";
 import { DEFAULT_LOCALE, type Locale, isLocale } from "@/i18n/config";
 import { aboutEn } from "@/i18n/content/about/en";
 import { aboutFr } from "@/i18n/content/about/fr";
@@ -39,8 +41,12 @@ export default async function AboutPage({ params }: { params: Params }) {
         </Link>
       </header>
       <main>
-        <h1 className="mt-14 text-balance font-display text-[44px] font-medium leading-none tracking-[-0.02em] md:text-[68px]">{content.title}</h1>
-        <p className="mt-6 max-w-[42rem] text-pretty font-serif text-[21px] leading-[1.5] text-ink/90">{content.lede}</p>
+        <div className="mx-auto mt-10 max-w-[46rem] text-center">
+          <Cartouche plaque={<p className="font-display text-[19px] italic leading-none text-ochre-soft md:text-[23px]">Chronos</p>}>
+            <h1 className="text-balance py-3 font-display text-[40px] font-medium leading-none tracking-[-0.02em] md:py-5 md:text-[64px]">{content.title}</h1>
+          </Cartouche>
+          <p className="mt-9 text-pretty font-serif text-[21px] leading-[1.5] text-ink/90">{content.lede}</p>
+        </div>
         <div className="mt-16 space-y-12">
           {content.sections.map((section) => (
             <section key={section.title} className="grid gap-3 border-t border-hairline pt-6 md:grid-cols-[17rem_1fr] md:gap-10">
@@ -53,6 +59,20 @@ export default async function AboutPage({ params }: { params: Params }) {
             </section>
           ))}
         </div>
+        <section className="mt-20">
+          <h2 className="font-display text-[30px]">{content.platesTitle}</h2>
+          <div className="mt-6 space-y-9">
+            {content.plates.map((plate) => (
+              <figure key={plate.id}>
+                <img src={`/plates/${plate.id}.webp`} alt={plate.names} loading="lazy" width={1500} height={plate.id === "ships" ? 520 : 779} className="h-auto w-full" />
+                <figcaption className="mt-3 grid gap-1 md:grid-cols-[17rem_1fr] md:gap-10">
+                  <span className="font-display text-[20px] italic text-ochre-soft">{plate.title}</span>
+                  <span className="max-w-[40rem] font-serif text-[16px] leading-snug text-ink/80">{plate.names}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
         <section className="mt-16">
           <h2 className="font-display text-[30px]">{content.sourcesTitle}</h2>
           <ul className="mt-5 divide-y divide-hairline border-y border-hairline">
@@ -63,6 +83,19 @@ export default async function AboutPage({ params }: { params: Params }) {
                 </a>
                 <span className="text-ink/85">{source.use}</span>
                 <span className="text-ink-muted">{source.license}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section className="mt-16">
+          <h2 className="font-display text-[30px]">{content.oldMapsTitle}</h2>
+          <ul className="mt-5 grid gap-x-8 gap-y-3 font-serif text-[17px] md:grid-cols-2">
+            {OLD_MAPS.map((map) => (
+              <li key={map.id}>
+                <a href={map.page} target="_blank" rel="noreferrer" className={link}>
+                  {map.title[locale]}
+                </a>
+                <span className="text-ink-muted"> · {map.year}</span>
               </li>
             ))}
           </ul>

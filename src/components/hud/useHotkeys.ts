@@ -28,6 +28,11 @@ export function useHotkeys(): void {
         return;
       }
       if (isTypingTarget(event.target) || store.paletteOpen || event.shiftKey) return;
+      if (event.key === "/") {
+        event.preventDefault();
+        store.setPaletteOpen(true);
+        return;
+      }
       const { landingOpen, introOpen } = useAtlasStore.getState();
       if (landingOpen || introOpen) return;
       if (event.key === " " && !(event.target instanceof HTMLButtonElement)) {

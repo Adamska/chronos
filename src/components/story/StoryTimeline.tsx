@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { actNumeral } from "@/components/story/acts";
+import { useWheelSteps } from "@/components/story/useWheelSteps";
 import { stepPositions } from "@/components/story/stepScale";
 import { plateOf, plateUrl } from "@/data/illustrations";
 import { formatYear } from "@/data/campaigns/registry";
@@ -10,10 +12,13 @@ import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 import type { StoryStep } from "@/types/story";
 
+const SHORT_ACT = 0.075;
+
 const tooltipSide = (position: number): string => (position < 0.15 ? "left-0" : position > 0.85 ? "right-0" : "left-1/2 -translate-x-1/2");
 
 interface ActSpan {
   readonly id: string;
+  readonly number: string;
   readonly title: string;
   readonly from: number;
   readonly to: number;
@@ -24,7 +29,7 @@ function actSpans(steps: readonly StoryStep[], positions: readonly number[], ste
   const openings = steps.flatMap((step, index) => (step.act ? [{ id: step.id, title: step.act, index }] : []));
   return openings.map(({ id, title, index }, order) => {
     const next = openings[order + 1]?.index ?? steps.length;
-    return { id, title, from: positions[index] ?? 0, to: positions[next] ?? 1, current: stepIndex >= index && stepIndex < next };
+    return { id, number: actNumeral(order), title, from: positions[index] ?? 0, to: positions[next] ?? 1, current: stepIndex >= index && stepIndex < next };
   });
 }
 
@@ -34,11 +39,12 @@ function ActBands({ spans, onOpen }: { readonly spans: readonly ActSpan[]; reado
       key={span.id}
       type="button"
       tabIndex={-1}
+      title={span.title}
       onClick={() => onOpen(span.id)}
       style={{ left: `${span.from * 100}%`, width: `${(span.to - span.from) * 100}%` }}
       className={`absolute top-0 h-5 truncate pr-3 text-left font-display text-[13.5px] italic leading-5 transition-colors duration-300 hover:text-ink ${span.current ? "text-ochre-soft" : "text-ink-muted/80"}`}
     >
-      {span.title}
+      {span.to - span.from < SHORT_ACT ? span.number : span.title}
     </button>
   ));
 }
@@ -54,6 +60,7 @@ export function StoryTimeline() {
   const positions = useMemo(() => stepPositions((steps ?? []).map((step) => step.year)), [steps]);
   const spans = useMemo(() => actSpans(steps ?? [], positions, stepIndex), [steps, positions, stepIndex]);
   const [hovered, setHovered] = useState<number | null>(null);
+  const strip = useWheelSteps<HTMLDivElement>();
   const first = steps?.[0];
   const last = steps?.[steps.length - 1];
   if (!campaign || !steps || !first || !last) return null;
@@ -61,7 +68,7 @@ export function StoryTimeline() {
   return (
     <div data-hud-zone data-hud-fade className="panel-light pointer-events-auto flex items-center gap-5 rounded-[3px] py-1.5 pl-6 pr-2">
       <span className="shrink-0 text-[13px] tabular-nums text-ink-muted">{formatYear(first.year)}</span>
-      <div className="relative h-[58px] min-w-0 flex-1">
+      <div ref={strip} className="relative h-[58px] min-w-0 flex-1">
         <ActBands spans={spans} onOpen={(id) => goToStep(steps.findIndex((step) => step.id === id))} />
         <div className="absolute inset-x-0 top-[37px] h-[3px] -translate-y-1/2 rounded-full bg-ink/15" />
         <div className="absolute left-0 top-[37px] h-[3px] -translate-y-1/2 rounded-full bg-ochre transition-[width] duration-[600ms]" style={{ width: `${(positions[stepIndex] ?? 0) * 100}%` }} />

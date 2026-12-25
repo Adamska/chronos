@@ -8,9 +8,11 @@ export interface Act {
 
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"] as const;
 
+export const actNumeral = (order: number): string => NUMERALS[order] ?? String(order + 1);
+
 export function actAt(steps: readonly StoryStep[], index: number): Act | null {
   const openings = steps.slice(0, index + 1).filter((step) => step.act);
   const current = openings[openings.length - 1];
   if (!current?.act) return null;
-  return { number: NUMERALS[openings.length - 1] ?? String(openings.length), title: current.act, opens: steps[index] === current };
+  return { number: actNumeral(openings.length - 1), title: current.act, opens: steps[index] === current };
 }

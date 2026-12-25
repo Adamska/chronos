@@ -5,7 +5,7 @@ import { useGlobeReveal } from "@/scene/reveal";
 
 const FADE_MS = 1100;
 
-export function GlobeSketch() {
+export function GlobeSketch({ drawn }: { readonly drawn: boolean }) {
   const ready = useGlobeReveal((state) => state.ready);
   const [gone, setGone] = useState(false);
   useEffect(() => {
@@ -14,5 +14,6 @@ export function GlobeSketch() {
     return () => window.clearTimeout(timer);
   }, [ready]);
   if (gone) return null;
-  return <img src="/generated/globe-lines.svg" alt="" fetchPriority="high" className={`globe-sketch pointer-events-none absolute transition-opacity duration-1000 ${ready ? "opacity-0" : "opacity-100"}`} />;
+  const pose = drawn ? "globe-sketch-drawn left-1/2 md:left-[calc(50%+14rem)]" : "globe-sketch";
+  return <img src="/generated/globe-lines.svg" alt="" fetchPriority="high" className={`${pose} pointer-events-none absolute transition-opacity duration-1000 ${ready ? "opacity-0" : "opacity-100"}`} />;
 }
