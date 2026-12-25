@@ -4,6 +4,7 @@ import { lonLatToVector3 } from "@/geo/sphericalMath";
 import type { Actor, Puppet } from "@/scene/miniatures/actor";
 import { siegeHeld } from "@/scene/miniatures/landmarks";
 import { leaderFor, sceneFor, shipFor, travellerFor } from "@/scene/miniatures/casting";
+import { entourage } from "@/scene/miniatures/entourage";
 import { type ModelId, isBuilt } from "@/scene/miniatures/models";
 import { buildTrack } from "@/scene/miniatures/route";
 import { storyFocus } from "@/scene/storyFocus";
@@ -90,5 +91,6 @@ export function storyActors(campaign: ChronicleCampaign, stepIndex: number, mask
         presence: () => (storyFocus().arcs.has(arc.id) ? revealFactor() : 0),
       }));
     });
-  return [...units, ...places, ...ruinsBefore(campaign, stepIndex)];
+  const around = campaign.events.filter((event) => steps.some((step) => step.events.includes(event.id))).flatMap((event) => entourage(event, mask));
+  return [...units, ...places, ...around, ...ruinsBefore(campaign, stepIndex)];
 }

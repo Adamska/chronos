@@ -7,6 +7,7 @@ import { DESKTOP_MIN_WIDTH, altitudeToFit, farthestAltitude, freeArea } from "@/
 import { type Sweep, advanceSweep, footOf, planSweep, poseSweep } from "@/scene/sweep";
 import { useQualityStore } from "@/scene/quality";
 import { registerCamera } from "@/scene/cameraRef";
+import { gripSurface, holdSurface, releaseSurface } from "@/scene/zoomGrip";
 import { markArrival } from "@/scene/ripple";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useEffect, useRef } from "react";
@@ -42,6 +43,7 @@ export function CameraDirector() {
   const rest = useRef(0);
   const flown = useRef(false);
   const camera = useThree((state) => state.camera);
+  const gl = useThree((state) => state.gl);
 
   useEffect(() => {
     sizeRef.current = size;
@@ -53,8 +55,20 @@ export function CameraDirector() {
   }, [camera]);
 
   useEffect(() => {
+    const element = gl.domElement;
+    const grip = (event: WheelEvent) => gripSurface(event, element, camera);
+    element.addEventListener("wheel", grip, { passive: true });
+    element.addEventListener("pointerdown", releaseSurface);
+    return () => {
+      element.removeEventListener("wheel", grip);
+      element.removeEventListener("pointerdown", releaseSurface);
+    };
+  }, [gl, camera]);
+
+  useEffect(() => {
     const rig = controls.current;
     if (!rig || !request) return;
+    releaseSurface();
     const { target, altitude, tilt, extent } = request.keyframe;
     const { width, height } = sizeRef.current;
     const area = freeArea(width);
@@ -98,6 +112,7 @@ export function CameraDirector() {
       void rig.setLookAt(position.x, position.y, position.z, focus.x, focus.y, focus.z, false);
       return;
     }
+    holdSurface(rig, camera, delta);
     const { landingOpen, reducedMotion } = useAtlasStore.getState();
     if (reducedMotion) return;
     if (landingOpen) void rig.rotate(delta * 0.05, 0, false);
