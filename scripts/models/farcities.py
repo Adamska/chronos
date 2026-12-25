@@ -3,7 +3,7 @@ import math
 from beings import DARK, LINEN, RED, WOOD
 from kit import SMOKE, Kit
 from layout import lattice, noise, walled
-from masonry import palm, ring, tree
+from masonry import arch, palm, ring, tree
 from places import (
     MUD,
     PLASTER,
@@ -87,6 +87,35 @@ def millcity(seed):
             with k.move(SMOKE, (x + 0.26, -0.86, 0.98), i / 3 + index * 0.2, 0.9):
                 k.ball(0.1, (x + 0.26, -0.86, 0.98), "#7d7467", 1)
     spire(k, 0.35, 0.55, 0.14, 0.6, SLATE)
+    return k
+
+
+def boulevard(seed):
+    k = Kit(building=True)
+    walls = ("#d8c6a0", "#cbb68c", "#dccfae")
+    for i, x, y in lattice(7, 6, 0.27):
+        if abs(x - y * 0.7) < 0.13 or math.hypot(x, y) < 0.34 or (x > 0.45 and y < -0.45):
+            continue
+        height = 0.2 + 0.06 * noise(i, seed)
+        k.box((0.24, 0.22, height), (x, y, height / 2), walls[i % 3])
+        k.box((0.26, 0.24, 0.02), (x, y, height), "#a8946c")
+        k.box((0.22, 0.2, 0.08), (x, y, height + 0.05), SLATE, 0.78)
+        for side in range(3):
+            k.box((0.03, 0.01, 0.07), (x - 0.07 + side * 0.07, y - 0.113, height * 0.55), "#5f5038")
+    k.box((0.42, 0.3, 0.26), (0, 0.02, 0.13), "#dccfae")
+    for i in range(5):
+        k.lathe([(0.02, 0), (0.017, 0.2)], (-0.16 + i * 0.08, -0.17, 0.02), "#efe4c6", 6)
+    gable(k, 0.42, 0.12, 0.09, (0, -0.15, 0.24), "#c9b78e")
+    k.lathe([(0.15, 0.26), (0.15, 0.32), (0.13, 0.4), (0.07, 0.46), (0.02, 0.48), (0.015, 0.55)], (0, 0.03, 0), "#6f8f7a", 12)
+    k.box((0.5, 0.34, 0.16), (0.68, -0.66, 0.08), "#b98d62")
+    arch(k, 0.36, 0.18, (0.68, -0.66, 0.16), "#8fa39a", math.pi / 2, 0.48)
+    k.box((0.09, 0.09, 0.44), (0.4, -0.66, 0.22), "#cbb68c")
+    k.cone(0.07, 0.0, 0.14, (0.4, -0.66, 0.51), SLATE, 4)
+    spire(k, -0.62, 0.42 if seed < 2 else -0.4, 0.13, 0.62, SLATE)
+    for i in range(9):
+        along = -0.9 + i * 0.225
+        if abs(along) > 0.36:
+            tree(k, along * 0.72, along, 0.32)
     return k
 
 

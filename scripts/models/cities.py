@@ -1,7 +1,7 @@
 import math
 
 from beings import LINEN, OCHRE, RED, WOOD
-from farcities import altepetl, colonia, ksour, llacta, metropolis, millcity, nagara
+from farcities import altepetl, boulevard, colonia, ksour, llacta, metropolis, millcity, nagara
 from kit import Kit
 from layout import lattice, noise, walled
 from masonry import arch, cypress, hall, palm, sweep, tree
@@ -154,5 +154,5 @@ def stonetown(seed):
     return k
 
 
-FAMILIES = {"sumer": sumer, "polis": polis, "castrum": castrum, "medina": medina, "changan": changan, "edo": edo, "stonetown": stonetown, "altepetl": altepetl, "llacta": llacta, "colonia": colonia, "millcity": millcity, "metropolis": metropolis, "nagara": nagara, "ksour": ksour}
+FAMILIES = {"sumer": sumer, "polis": polis, "castrum": castrum, "medina": medina, "changan": changan, "edo": edo, "stonetown": stonetown, "altepetl": altepetl, "llacta": llacta, "colonia": colonia, "boulevard": boulevard, "millcity": millcity, "metropolis": metropolis, "nagara": nagara, "ksour": ksour}
 MODELS = {name + suffix: (lambda make=make, seed=seed: make(seed)) for name, make in FAMILIES.items() for suffix, seed in (("", 1.0), ("b", 4.0))}
