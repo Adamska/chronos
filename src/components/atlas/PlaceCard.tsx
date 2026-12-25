@@ -50,7 +50,7 @@ function PlaceFacts({ point }: { readonly point: LonLat }) {
         ) : polity.polity ? (
           <>
             {nameOf(polity.polity.name)}
-            <span className="ml-1.5 tabular-nums text-[12.5px] text-ink-muted">
+            <span className="ml-1.5 tabular-nums text-[13px] text-ink-muted">
               {formatYear(polity.polity.from)} – {formatYear(polity.polity.to)}
             </span>
             <FollowButton name={polity.polity.name} />
@@ -63,7 +63,7 @@ function PlaceFacts({ point }: { readonly point: LonLat }) {
       {city ? (
         <Fact label={t("place.city")}>
           {localCityName(city.city.id, city.city.name)}
-          <span className="ml-1.5 tabular-nums text-[12.5px] text-ink-muted">
+          <span className="ml-1.5 tabular-nums text-[13px] text-ink-muted">
             ~{formatPopulation(city.population)} · {formatKm(city.distanceKm)}
           </span>
         </Fact>

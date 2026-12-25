@@ -87,7 +87,7 @@ export function StoryTimeline() {
                   />
                   <span className={`panel pointer-events-none absolute bottom-full mb-1.5 w-56 overflow-hidden rounded-[3px] text-left opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 ${tooltipSide(position)}`}>
                     {plate ? <img src={plateUrl(plate)} alt="" className="aspect-[16/9] w-full object-cover" /> : null}
-                    <span className="block px-3.5 pt-2 text-[12px] tabular-nums text-ochre-soft">{formatYear(step.year)}</span>
+                    <span className="block px-3.5 pt-2 text-[13px] tabular-nums text-ochre-soft">{formatYear(step.year)}</span>
                     <span className="block px-3.5 pb-2.5 font-display text-[15px] leading-snug text-ink">{step.title}</span>
                   </span>
                 </button>

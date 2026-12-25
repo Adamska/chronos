@@ -61,7 +61,7 @@ export function OldMapChoices() {
             <button key={map.id} type="button" aria-pressed={active} onClick={() => (active ? useAtlasStore.getState().showOldMap(null) : openOldMap(map, true))} className="group w-32 shrink-0 snap-start text-left">
               <span className={`relative block aspect-[16/10] overflow-hidden rounded-[3px] ring-2 transition ${active ? "ring-ochre-soft" : "ring-transparent group-hover:ring-ink/35"}`}>
                 <img src={oldMapUrl(`${map.id}-s`)} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
-                <span className="absolute bottom-1 left-1 rounded-[3px] bg-abyss/75 px-1.5 py-0.5 text-[12px] tabular-nums text-ink">{formatYear(map.year)}</span>
+                <span className="absolute bottom-1 left-1 rounded-[3px] bg-abyss/75 px-1.5 py-0.5 text-[13px] tabular-nums text-ink">{formatYear(map.year)}</span>
               </span>
               <span className={`mt-1.5 block text-[13px] leading-tight ${active ? "font-semibold text-ochre-soft" : "text-ink"}`}>{map.title[locale]}</span>
             </button>

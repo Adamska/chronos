@@ -2,6 +2,7 @@
 
 import { ActionButton, Badge, Section } from "@/components/dossier/DossierParts";
 import { formatKm, routeLegs } from "@/components/dossier/geoInsights";
+import { useScale } from "@/components/story/JourneyScale";
 import { RouteSchematic } from "@/components/dossier/TimelineSchematic";
 import { formatSpan } from "@/data/campaigns/registry";
 import { sampleGreatCircle } from "@/geo/sphericalMath";
@@ -16,6 +17,7 @@ export function RouteDossier({ arc, campaign }: { readonly arc: GeoArc; readonly
   const t = useT();
   const related = arc.eventId ? campaign.events.find((event) => event.id === arc.eventId) : undefined;
   const totalKm = routeLegs(arc.path).reduce((sum, leg) => sum + leg, 0);
+  const scale = useScale(totalKm);
   const first = arc.path[0];
   const last = arc.path[arc.path.length - 1];
 
@@ -42,9 +44,10 @@ export function RouteDossier({ arc, campaign }: { readonly arc: GeoArc; readonly
           <Badge>{t(`layer.${arc.layer}`)}</Badge>
         </div>
         <h2 className="mt-3 font-serif text-[26px] leading-[1.1] text-ink">{arc.label}</h2>
-        <p className="mt-2 tabular-nums text-[12.5px] text-ink-muted">
+        <p className="mt-2 tabular-nums text-[13px] text-ink-muted">
           {t("route.waypoints", { count: arc.path.length, distance: formatKm(totalKm) })}
         </p>
+        {scale ? <p className="mt-1 text-[14px] text-ink-muted">{scale}</p> : null}
       </header>
       <Section label={t("route.profile")}>
         <RouteSchematic arc={arc} />

@@ -14,7 +14,7 @@ import { overlayVisible, useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 import { useWorldStore } from "@/store/useWorldStore";
 
-const REACHES = [26, 52, 84] as const;
+const REACHES = [22, 44] as const;
 const projected = new Vector3();
 
 export function useVisibleLabels(): readonly LabelSpec[] {

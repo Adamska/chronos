@@ -79,7 +79,7 @@ export function StoryIntro() {
           )}
         </div>
         {cover ? (
-          <p className="mt-6 text-[12px] leading-snug text-ink-faint">
+          <p className="mt-6 text-[13px] leading-snug text-ink-faint">
             {cover.title[locale]}
             {cover.author ? ` · ${cover.author}` : ""}
           </p>

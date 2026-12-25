@@ -5,6 +5,7 @@ import { BaseMapLegend } from "@/components/atlas/BaseMapLegend";
 import { CitiesCard, CompareCard, EnvironmentCard, KnownCard, TravelCard } from "@/components/atlas/LensCards";
 import { MapChoices, OverlayToggles } from "@/components/atlas/MapChoices";
 import { OldMapChoices } from "@/components/atlas/OldMapChoices";
+import { WorldNow } from "@/components/atlas/WorldNow";
 import { LargestStates, StoriesNow } from "@/components/atlas/YearContext";
 import { Icon } from "@/components/ui/Icon";
 import { Sheet } from "@/components/ui/Sheet";
@@ -83,6 +84,7 @@ export function AtlasPanel({ onDismiss }: { readonly onDismiss?: () => void }) {
         </section>
         <OldMapChoices />
         {baseMap === "countries" ? <LargestStates /> : null}
+        <WorldNow />
         <StoriesNow />
         <Tools />
         <p className="text-[13px] leading-snug text-ink-muted">{t("atlas.clickHint")}</p>

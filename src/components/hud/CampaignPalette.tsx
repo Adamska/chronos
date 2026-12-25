@@ -31,19 +31,19 @@ function ItemRow({ item, active }: { readonly item: PaletteItem; readonly active
       <>
         <span className="size-2.5 shrink-0 rounded-full border border-ochre" />
         <span className="min-w-0 flex-1 truncate text-[15px] text-ink/90">{t("palette.year", { year: formatYear(item.year) })}</span>
-        <span className="shrink-0 tabular-nums text-[12px] text-ochre/80">{t("mode.atlas")}</span>
+        <span className="shrink-0 tabular-nums text-[13px] text-ochre/80">{t("mode.atlas")}</span>
       </>
     );
   }
   if (item.kind === "figure") {
     return (
       <>
-        <span className="grid size-5 shrink-0 place-items-center rounded-full bg-white/[0.06] font-serif text-[12.5px] text-ink">{item.figure.name.charAt(0)}</span>
+        <span className="grid size-5 shrink-0 place-items-center rounded-full bg-white/[0.06] font-serif text-[13px] text-ink">{item.figure.name.charAt(0)}</span>
         <span className="min-w-0 flex-1">
           <span className={`block truncate text-[15px] ${active ? "text-ink" : "text-ink/90"}`}>{item.figure.name}</span>
           <span className="block truncate text-[13px] text-ink-muted">{item.figure.role}</span>
         </span>
-        <span className="shrink-0 tabular-nums text-[12px] text-ink-faint">{formatSpan(item.figure.born, item.figure.died)}</span>
+        <span className="shrink-0 tabular-nums text-[13px] text-ink-faint">{formatSpan(item.figure.born, item.figure.died)}</span>
       </>
     );
   }
@@ -57,7 +57,7 @@ function ItemRow({ item, active }: { readonly item: PaletteItem; readonly active
         <span className={`block truncate text-[15px] ${active ? "text-ink" : "text-ink/90"}`}>{title}</span>
         <span className="block truncate text-[13px] text-ink-muted">{subtitle}</span>
       </span>
-      <span className="shrink-0 tabular-nums text-[12px] text-ink-faint">{date}</span>
+      <span className="shrink-0 tabular-nums text-[13px] text-ink-faint">{date}</span>
     </>
   );
 }
@@ -166,7 +166,7 @@ export function CampaignPalette() {
               </section>
             ))}
           </div>
-          <div className="flex items-center justify-between border-t border-hairline px-5 py-2.5 tabular-nums text-[12px] text-ink-faint">
+          <div className="flex items-center justify-between border-t border-hairline px-5 py-2.5 tabular-nums text-[13px] text-ink-faint">
             <span>{t("palette.footer.keys")}</span>
           </div>
         </div>

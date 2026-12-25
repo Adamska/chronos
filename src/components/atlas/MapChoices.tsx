@@ -34,7 +34,7 @@ export function MapChoices() {
           <button key={base} type="button" role="radio" aria-checked={active} onClick={() => setBaseMap(base)} className="group text-left last:col-span-2">
             <span className={`relative block overflow-hidden rounded-xl ring-2 transition ${base === "none" ? "aspect-[4/1]" : "aspect-[16/10]"} ${active ? "ring-ochre-soft" : "ring-transparent group-hover:ring-ink/35"}`}>
               <img src={`/maps/${base}.webp`} alt="" className="absolute inset-0 size-full object-cover" />
-              {APPROXIMATE.has(base) ? <span className="absolute left-1.5 top-1.5 rounded-[3px] bg-abyss/75 px-2 py-0.5 text-[11px] text-ink">{t("atlas.approximate")}</span> : null}
+              {APPROXIMATE.has(base) ? <span className="absolute left-1.5 top-1.5 rounded-[3px] bg-abyss/75 px-2 py-0.5 text-[13px] text-ink">{t("atlas.approximate")}</span> : null}
             </span>
             <span className={`mt-1.5 block text-[13.5px] leading-tight ${active ? "font-semibold text-ochre-soft" : "text-ink"}`}>{t(BASE_LABELS[base])}</span>
           </button>

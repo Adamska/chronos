@@ -13,7 +13,7 @@ export function Section({ label, children }: { readonly label: string; readonly 
 export function Badge({ children, color }: { readonly children: ReactNode; readonly color?: string }) {
   return (
     <span
-      className="inline-flex items-center gap-1.5 rounded-[3px] border border-hairline bg-panel/90 px-2.5 py-1 tabular-nums text-[12.5px] text-ink"
+      className="inline-flex items-center gap-1.5 rounded-[3px] border border-hairline bg-panel/90 px-2.5 py-1 tabular-nums text-[13px] text-ink"
     >
       {color ? <span className="size-1.5 rounded-full" style={{ background: onDark(color) }} /> : null}
       {children}

@@ -30,7 +30,7 @@ function EventBody({ event }: { readonly event: WorldEvent }) {
       {thumbnail ? (
         <img src={thumbnail.source} alt="" className="mb-3 h-32 w-full rounded-xl object-cover ring-1 ring-hairline" />
       ) : null}
-      <p className="tabular-nums text-[12.5px]" style={{ color: onDark(CATEGORY_COLORS[event.category]) }}>
+      <p className="tabular-nums text-[13px]" style={{ color: onDark(CATEGORY_COLORS[event.category]) }}>
         {t(CATEGORY_KEYS[event.category])} · {event.endYear ? formatSpan(event.year, event.endYear) : formatYear(event.year)}
       </p>
       <h3 className="mt-1 font-display text-[20px] leading-tight text-ink">{event.title}</h3>
@@ -55,14 +55,14 @@ export function WorldEventCard({ id }: { readonly id: string }) {
   if (!route) return <p className="py-2 text-[13.5px] text-ink-muted">…</p>;
   return (
     <div className="pt-1">
-      <p className="tabular-nums text-[12.5px] text-ochre-soft">
+      <p className="tabular-nums text-[13px] text-ochre-soft">
         {t("world.route")} · {formatSpan(route.startYear, route.endYear)}
       </p>
       <h3 className="mt-1 font-display text-[20px] leading-tight text-ink">{route.name}</h3>
       <p className="mt-2.5 text-[14.5px] leading-relaxed text-ink/90">{route.summary}</p>
       <div className="mt-3 flex flex-wrap gap-1">
         {route.goods.map((good) => (
-          <span key={good} className="rounded-[3px] border border-hairline px-2 py-0.5 text-[12.5px] text-ink-muted">
+          <span key={good} className="rounded-[3px] border border-hairline px-2 py-0.5 text-[13px] text-ink-muted">
             {good}
           </span>
         ))}

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { LanguageSwitch } from "@/components/hud/LanguageSwitch";
 import { Logo } from "@/components/hud/Logo";
 import { LandingPins } from "@/components/landing/LandingPins";
+import { ReadingPaths } from "@/components/landing/ReadingPaths";
 import { StoryCard } from "@/components/landing/StoryCard";
 import { openStory } from "@/components/landing/openStory";
 import { readProgress } from "@/components/story/progress";
@@ -148,6 +149,7 @@ function LandingPage() {
             <h2 className="mb-4 font-display text-[24px] text-ink">{t("landing.daily")}</h2>
             <div className="grid gap-4 lg:grid-cols-3">{daily.map((entry) => card(entry, true))}</div>
           </section>
+          <ReadingPaths catalog={catalog} onOpen={enter} onPreview={preview} />
           {ERAS.map((era) => (
             <section key={era} aria-label={t(ERA_KEYS[era])}>
               <h2 className="mb-4 font-display text-[24px] text-ink">{t(ERA_KEYS[era])}</h2>

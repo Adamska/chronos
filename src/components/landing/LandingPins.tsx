@@ -116,7 +116,7 @@ export function LandingPins({ entries, onOpen }: { readonly entries: readonly Ca
             <img src={coverUrl(shown.id, true)} alt="" className="h-14 w-[72px] shrink-0 rounded-[2px] object-cover" />
             <span className="min-w-0">
               <span className="block text-balance font-display text-[16.5px] leading-[1.1] text-ink">{shown.title}</span>
-              <span className="mt-1 block whitespace-nowrap text-[12px] tabular-nums text-ochre-soft">{formatSpan(shown.startYear, shown.endYear)}</span>
+              <span className="mt-1 block whitespace-nowrap text-[13px] tabular-nums text-ochre-soft">{formatSpan(shown.startYear, shown.endYear)}</span>
               <span className="sr-only">{t("landing.meta", { steps: COVERS[shown.id]?.steps ?? 0, minutes: COVERS[shown.id]?.minutes ?? 0 })}</span>
             </span>
           </div>

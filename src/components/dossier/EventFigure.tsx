@@ -11,5 +11,5 @@ export function EventFigure({ campaign, event }: { readonly campaign: ChronicleC
   const locale = useLocale();
   const step = storyOf(campaign).steps.find((candidate) => candidate.events[0] === event.id);
   const plate = step ? plateOf(campaign.id, step.id) : undefined;
-  return plate ? <PlateFigure plate={plate} locale={locale} /> : <WikipediaFigure slug={event.wikipediaSlug} title={event.title} coordinates={event.coordinates} variant="hero" />;
+  return plate ? <PlateFigure plate={plate} locale={locale} side="left" /> : <WikipediaFigure slug={event.wikipediaSlug} title={event.title} coordinates={event.coordinates} variant="hero" />;
 }

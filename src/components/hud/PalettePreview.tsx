@@ -24,7 +24,7 @@ export function PalettePreview({ item }: { readonly item: PaletteItem | undefine
         <p className="eyebrow mt-3">{formatSpan(item.figure.born, item.figure.died)}</p>
         <p className="mt-1.5 font-display text-[20px] leading-snug text-ink">{item.figure.name}</p>
         <p className="mt-2 text-[14px] leading-relaxed text-ink/85">{item.figure.role}</p>
-        <p className="mt-3 text-[12.5px] text-ink-faint">{t("preview.in", { title: item.entry.title })}</p>
+        <p className="mt-3 text-[13px] text-ink-faint">{t("preview.in", { title: item.entry.title })}</p>
       </div>
     );
   }
@@ -38,9 +38,9 @@ export function PalettePreview({ item }: { readonly item: PaletteItem | undefine
             {formatYear(item.event.year)} · {eraLabel(item.event.year)}
           </p>
           <p className="mt-1.5 font-display text-[19px] leading-snug text-ink">{item.event.title}</p>
-          <p className="mt-1 tabular-nums text-[12.5px] text-ink-muted">{item.event.place}</p>
+          <p className="mt-1 tabular-nums text-[13px] text-ink-muted">{item.event.place}</p>
           <p className="mt-3 text-[14px] leading-relaxed text-ink/85">{item.event.summary}</p>
-          <p className="mt-3 text-[12.5px] text-ink-faint">{t("preview.in", { title: entry.title })}</p>
+          <p className="mt-3 text-[13px] text-ink-faint">{t("preview.in", { title: entry.title })}</p>
         </>
       ) : (
         <>
@@ -53,13 +53,13 @@ export function PalettePreview({ item }: { readonly item: PaletteItem | undefine
               style={{ left: `${fraction(entry.startYear) * 100}%`, width: `${Math.max(0.8, (fraction(entry.endYear) - fraction(entry.startYear)) * 100)}%`, background: entry.accent }}
             />
           </div>
-          <div className="mt-1 flex justify-between tabular-nums text-[12px] text-ink-faint">
+          <div className="mt-1 flex justify-between tabular-nums text-[13px] text-ink-faint">
             <span>{formatYear(TIMELINE_MIN_YEAR)}</span>
             <span>{formatYear(TIMELINE_MAX_YEAR)}</span>
           </div>
           <div className="mt-4 flex flex-wrap gap-1">
             {entry.keywords.slice(0, 8).map((keyword) => (
-              <span key={keyword} className="rounded-[3px] border border-hairline px-2 py-0.5 text-[12.5px] text-ink-muted">
+              <span key={keyword} className="rounded-[3px] border border-hairline px-2 py-0.5 text-[13px] text-ink-muted">
                 {keyword}
               </span>
             ))}

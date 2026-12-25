@@ -7,6 +7,8 @@ export const landing = {
   "landing.cta.begin": "Begin the journey",
   "landing.cta.resume": "Pick up the story",
   "landing.featured": "Start here",
+  "landing.paths": "Journeys in four stories",
+  "landing.paths.time": "About {minutes} min in all",
   "landing.daily": "Today’s stories",
   "landing.resume": "Continue",
   "landing.meta": "{steps} steps · {minutes} min",

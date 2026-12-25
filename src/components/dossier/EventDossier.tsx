@@ -39,7 +39,7 @@ function EventBody({ event, campaign }: { readonly event: HistoricalEvent; reado
           {uncertainty ? <Badge color={uncertainty.level === "debated" ? "#a8442f" : "#9a9789"}>{t(`uncertainty.${uncertainty.level}`)}</Badge> : null}
         </div>
         <h2 tabIndex={-1} className="mt-3 font-display text-[29px] leading-[1.05] text-ink outline-none [text-shadow:0_2px_18px_rgb(0_0_0/0.85)]">{event.title}</h2>
-        <p className="mt-2 tabular-nums text-[12.5px] text-ink-muted">
+        <p className="mt-2 tabular-nums text-[13px] text-ink-muted">
           {event.place}
         </p>
         <p className="mt-4 font-serif text-[17.5px] leading-[1.6] text-ink/90 first-letter:float-left first-letter:mr-2 first-letter:mt-1 first-letter:font-serif first-letter:text-[46px] first-letter:leading-[0.78] first-letter:text-ochre-soft">
@@ -66,14 +66,14 @@ function EventBody({ event, campaign }: { readonly event: HistoricalEvent; reado
             <div className="rounded-lg border border-hairline px-3 py-2">
               <dt className="eyebrow">{t("dossier.chokepoint")}</dt>
               <dd className="mt-1 text-[13.5px] text-ink">{chokepoint.name}</dd>
-              <dd className="tabular-nums text-[12.5px] text-ink-muted">{formatKm(chokepoint.distanceKm)}</dd>
+              <dd className="tabular-nums text-[13px] text-ink-muted">{formatKm(chokepoint.distanceKm)}</dd>
             </div>
           ) : null}
           {barrier ? (
             <div className="rounded-lg border border-hairline px-3 py-2">
               <dt className="eyebrow">{t("dossier.barrier")}</dt>
               <dd className="mt-1 text-[13.5px] text-ink">{barrier.name}</dd>
-              <dd className="tabular-nums text-[12.5px] text-ink-muted">{formatKm(barrier.distanceKm)}</dd>
+              <dd className="tabular-nums text-[13px] text-ink-muted">{formatKm(barrier.distanceKm)}</dd>
             </div>
           ) : null}
         </dl>
@@ -93,7 +93,7 @@ function EventBody({ event, campaign }: { readonly event: HistoricalEvent; reado
         <figure className="border-t border-hairline px-5 py-6">
           <span aria-hidden className="block font-serif text-[64px] leading-[0.5] text-ochre/60">“</span>
           <blockquote className="mt-2 font-display text-[19px] italic leading-snug text-ink">{event.primarySource.excerpt}</blockquote>
-          <figcaption className="mt-3 tabular-nums text-[12.5px] text-ink-muted">{event.primarySource.attribution}</figcaption>
+          <figcaption className="mt-3 tabular-nums text-[13px] text-ink-muted">{event.primarySource.attribution}</figcaption>
         </figure>
       ) : null}
 

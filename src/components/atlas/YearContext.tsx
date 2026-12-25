@@ -40,7 +40,7 @@ export function LargestStates() {
             >
               <span className="size-3 shrink-0 rounded-[3px] ring-1 ring-black/40" style={{ background: colorFor(polity.name) }} />
               <span className="min-w-0 flex-1 truncate">{nameOf(polity.name)}</span>
-              <span className="shrink-0 text-[12.5px] tabular-nums text-ink-muted">{format.format(polity.area)} km²</span>
+              <span className="shrink-0 text-[13px] tabular-nums text-ink-muted">{format.format(polity.area)} km²</span>
             </button>
           </li>
         ))}

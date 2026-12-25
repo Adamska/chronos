@@ -123,7 +123,7 @@ export function AtlasTimeline() {
           ))}
         </div>
         {ticks.map((year) => (
-          <span key={year} className={`pointer-events-none absolute top-[33px] whitespace-nowrap text-[12px] tabular-nums text-ink-muted ${positionIn(view, year) < 0.02 ? "" : positionIn(view, year) > 0.97 ? "-translate-x-full" : "-translate-x-1/2"}`} style={{ left: `${positionIn(view, year) * 100}%` }}>
+          <span key={year} className={`pointer-events-none absolute top-[33px] whitespace-nowrap text-[13px] tabular-nums text-ink-muted ${positionIn(view, year) < 0.02 ? "" : positionIn(view, year) > 0.97 ? "-translate-x-full" : "-translate-x-1/2"}`} style={{ left: `${positionIn(view, year) * 100}%` }}>
             {formatYear(year)}
           </span>
         ))}

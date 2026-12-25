@@ -2,11 +2,13 @@
 
 import { actAt } from "@/components/story/acts";
 import { BeforeAfter } from "@/components/story/BeforeAfter";
+import { JourneyScale } from "@/components/story/JourneyScale";
 import { KeyNumberFigure } from "@/components/story/KeyNumberFigure";
 import { LinkedNarration } from "@/components/story/LinkedNarration";
 import { Meanwhile } from "@/components/story/Meanwhile";
 import { OldMapOffer } from "@/components/story/OldMapOffer";
 import { Portrait } from "@/components/story/Portrait";
+import { ReportLink } from "@/components/story/ReportLink";
 import { StepImage } from "@/components/story/StepImage";
 import { StoryControls } from "@/components/story/StoryControls";
 import { StoryEnding } from "@/components/story/StoryEnding";
@@ -60,7 +62,7 @@ export function StoryPanel() {
           <header className="flex items-center gap-3 px-5 pb-2 pt-2.5 md:border-b md:border-hairline md:py-3.5">
             <div className="min-w-0 flex-1">
               <h1 className="font-display text-[15px] font-medium leading-tight text-ink md:text-[16.5px]">{campaign.title}</h1>
-              <p className="mt-0.5 text-[12.5px] text-ink-muted">{t("story.stepOf", { index: stepIndex + 1, total: story.steps.length })}</p>
+              <p className="mt-0.5 text-[13px] text-ink-muted">{t("story.stepOf", { index: stepIndex + 1, total: story.steps.length })}</p>
             </div>
             <button type="button" onClick={() => useAtlasStore.getState().setLandingOpen(true)} className="min-h-11 shrink-0 rounded-[3px] px-3 text-[13px] text-ink-muted transition hover:bg-ink/10 hover:text-ink">
               {t("story.change")}
@@ -76,7 +78,7 @@ export function StoryPanel() {
         </div>
         <div className="cascade relative space-y-3.5 px-5 pb-6 pt-1 md:-mt-7">
           <div>
-            {act ? <p className="mb-1.5 text-[12.5px] text-ink-muted">{t("story.act", { number: act.number, title: act.title })}</p> : null}
+            {act ? <p className="mb-1.5 text-[13px] text-ink-muted">{t("story.act", { number: act.number, title: act.title })}</p> : null}
             <p className="text-[14px] font-semibold tabular-nums text-ochre-soft">
               {formatYear(step.year)}
               {elapsed > 0 ? <span className="font-normal text-ink-muted"> · {t(`story.later.${pluralForm(elapsed)}`, { count: elapsed })}</span> : null}
@@ -84,6 +86,7 @@ export function StoryPanel() {
             <h2 className="mt-1 text-balance font-display text-[27px] font-medium leading-[1.08] text-ink md:text-[32px]">{step.title}</h2>
           </div>
           <KeyNumberFigure step={step} />
+          <JourneyScale campaign={campaign} stepId={step.id} />
           <LinkedNarration campaign={campaign} story={story} step={step} />
           <BeforeAfter step={step} />
           <OldMapOffer stepId={step.id} />
@@ -113,6 +116,7 @@ export function StoryPanel() {
               {t("story.more")}
             </button>
           ) : null}
+          <ReportLink stepId={step.id} title={step.title} />
           {closesAct ? <Meanwhile step={step} /> : null}
           {last ? <StoryEnding id={campaign.id} /> : null}
         </div>

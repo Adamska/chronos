@@ -70,8 +70,8 @@ export function WikipediaFigure({ slug, title, coordinates, variant = "card" }: 
         {hero ? <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#17130e]" /> : null}
       </div>
       <figcaption className={hero ? "absolute left-3 top-3" : "flex items-center justify-between gap-3 px-3 py-2"}>
-        {hero ? null : <span className="truncate text-[12.5px] text-ink-muted">{state.status === "ready" ? (state.summary.description ?? t("figure.summary")) : state.status === "loading" ? t("figure.loading") : t("figure.offline")}</span>}
-        <a href={href} target="_blank" rel="noreferrer" className={hero ? "rounded-[3px] bg-abyss/75 px-3 py-1.5 text-[12.5px] text-ink hover:text-ochre-soft" : "shrink-0 text-[12.5px] text-ochre-soft hover:underline"}>
+        {hero ? null : <span className="truncate text-[13px] text-ink-muted">{state.status === "ready" ? (state.summary.description ?? t("figure.summary")) : state.status === "loading" ? t("figure.loading") : t("figure.offline")}</span>}
+        <a href={href} target="_blank" rel="noreferrer" className={hero ? "rounded-[3px] bg-abyss/75 px-3 py-1.5 text-[13px] text-ink hover:text-ochre-soft" : "shrink-0 text-[13px] text-ochre-soft hover:underline"}>
           {t("figure.wikipedia")}
         </a>
       </figcaption>

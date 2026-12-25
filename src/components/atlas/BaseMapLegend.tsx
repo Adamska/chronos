@@ -56,7 +56,7 @@ function CategoryLegend({ kind }: { readonly kind: RegionKind }) {
           ))}
         </ul>
       ) : null}
-      <p className="mt-2 text-[12.5px] leading-snug text-ink-faint">{t(kind === "religion" ? "legend.religion.note" : "legend.language.note")}</p>
+      <p className="mt-2 text-[13px] leading-snug text-ink-faint">{t(kind === "religion" ? "legend.religion.note" : "legend.language.note")}</p>
     </div>
   );
 }
@@ -66,20 +66,20 @@ function PopulationLegend() {
   return (
     <div className="pb-1">
       <div className="h-2 rounded-full bg-[linear-gradient(90deg,#cfa269,#b35938_50%,#611d1d)]" />
-      <div className="mt-1 flex justify-between tabular-nums text-[12px] text-ink-faint">
+      <div className="mt-1 flex justify-between tabular-nums text-[13px] text-ink-faint">
         <span>1</span>
         <span>10</span>
         <span>100</span>
         <span>1 000+</span>
       </div>
-      <p className="mt-1.5 text-[12.5px] leading-snug text-ink-faint">{t("legend.population.note")}</p>
+      <p className="mt-1.5 text-[13px] leading-snug text-ink-faint">{t("legend.population.note")}</p>
     </div>
   );
 }
 
 export function BaseMapLegend({ baseMap }: { readonly baseMap: BaseMap }) {
   const t = useT();
-  if (baseMap === "countries") return <p className="pb-1 text-[12.5px] leading-snug text-ink-faint">{t("lens.compare.credit")}</p>;
+  if (baseMap === "countries") return <p className="pb-1 text-[13px] leading-snug text-ink-faint">{t("lens.compare.credit")}</p>;
   if (baseMap === "religions") return <CategoryLegend kind="religion" />;
   if (baseMap === "languages") return <CategoryLegend kind="language" />;
   if (baseMap === "population") return <PopulationLegend />;

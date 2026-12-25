@@ -62,7 +62,7 @@ export function GlobeHover() {
         <span className="size-2.5 shrink-0 rounded-[3px]" style={{ background: answer.color }} />
         <span className="font-display text-[15.5px] leading-tight text-ink">{map === "countries" ? nameOf(answer.title) : answer.title}</span>
       </span>
-      {answer.detail ? <span className="mt-0.5 block pl-[18px] text-[12.5px] tabular-nums text-ink-muted">{answer.detail}</span> : null}
+      {answer.detail ? <span className="mt-0.5 block pl-[18px] text-[13px] tabular-nums text-ink-muted">{answer.detail}</span> : null}
     </div>
   );
 }

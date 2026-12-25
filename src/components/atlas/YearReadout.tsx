@@ -41,7 +41,7 @@ export function YearReadout() {
   return (
     <button type="button" title={t("atlas.goToYear")} onClick={() => setEditing(true)} className="w-[8.5rem] shrink-0 rounded-lg text-left md:w-[10rem]">
       <span ref={yearNode} className="block whitespace-nowrap font-display text-[24px] font-medium leading-none text-ink md:text-[28px]" />
-      <span ref={eraNode} className="mt-1 block whitespace-nowrap text-[12.5px] text-ink-muted" />
+      <span ref={eraNode} className="mt-1 block whitespace-nowrap text-[13px] text-ink-muted" />
     </button>
   );
 }

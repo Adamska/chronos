@@ -35,7 +35,7 @@ export function TravelCard() {
       <p className="text-[14.5px] text-ink">{t("lens.travel.from", { origin: origin?.label ?? t("lens.travel.chosenPoint") })}</p>
       <p className="mt-0.5 text-[13px] text-ink-muted">{localTravelModel(model.id, model.label)}</p>
       <div className="mt-3 h-2 rounded-full bg-[linear-gradient(90deg,#fac761,#db7a42_30%,#5eb3a8_60%,#3d5c8f)]" />
-      <div className="mt-1 flex justify-between tabular-nums text-[12px] text-ink-faint">
+      <div className="mt-1 flex justify-between tabular-nums text-[13px] text-ink-faint">
         <span>{t("lens.travel.week")}</span>
         <span>{t("lens.travel.month")}</span>
         <span>{t("lens.travel.months")}</span>
@@ -63,7 +63,7 @@ export function KnownCard() {
             type="button"
             aria-pressed={entry.id === perspectiveId}
             onClick={() => setPerspective(entry.id)}
-            className={`rounded-[3px] border px-2 py-0.5 text-[12.5px] transition ${
+            className={`rounded-[3px] border px-2 py-0.5 text-[13px] transition ${
               entry.id === perspectiveId ? "border-ochre/50 bg-ochre/10 text-ochre-soft" : "border-hairline text-ink-muted hover:text-ink"
             }`}
           >
@@ -73,14 +73,14 @@ export function KnownCard() {
       </div>
       {snapshot ? (
         <p className="mt-2.5 text-[13.5px] leading-snug text-ink/85">
-          <span className="tabular-nums text-[12.5px] text-ochre-soft">
+          <span className="tabular-nums text-[13px] text-ochre-soft">
             {t("lens.known.circa", { year: formatYear(snapshot.year), vantage: localPerspective(perspective.id, perspective).vantage })}
           </span>
           <br />
           {localSnapshotNote(perspective.id, snapshot.year, snapshot.note)}
         </p>
       ) : null}
-      <p className="mt-2 text-[12.5px] text-ink-faint">{t("lens.known.note")}</p>
+      <p className="mt-2 text-[13px] text-ink-faint">{t("lens.known.note")}</p>
     </Card>
   );
 }
@@ -102,7 +102,7 @@ export function EnvironmentCard() {
           </li>
         ))}
       </ul>
-      <div className="mt-3 flex gap-1 rounded-[3px] bg-white/[0.04] p-0.5 text-[12.5px]">
+      <div className="mt-3 flex gap-1 rounded-[3px] bg-white/[0.04] p-0.5 text-[13px]">
         {(["summer", "winter"] as const).map((value) => (
           <button
             key={value}
@@ -140,11 +140,11 @@ export function CitiesCard() {
             <span className={index === 0 ? "text-ochre-soft" : "text-ink/85"}>
               {index + 1}. {localCityName(entry.city.id, entry.city.name)}
             </span>
-            <span className="tabular-nums text-[12.5px] text-ink-muted">~{formatPopulation(entry.population)}</span>
+            <span className="tabular-nums text-[13px] text-ink-muted">~{formatPopulation(entry.population)}</span>
           </li>
         ))}
       </ol>
-      <p className="mt-2 text-[12.5px] text-ink-faint">{t("lens.cities.note")}</p>
+      <p className="mt-2 text-[13px] text-ink-faint">{t("lens.cities.note")}</p>
     </Card>
   );
 }
@@ -171,12 +171,12 @@ export function CompareCard() {
       />
       <div className="mt-1 flex gap-1">
         {[-100, -50, 50, 100].map((step) => (
-          <button key={step} type="button" onClick={() => setCompareYear(Math.max(-3500, Math.min(2024, compareYear + step)))} className="flex-1 rounded-full border border-hairline py-0.5 tabular-nums text-[12px] text-ink-muted hover:text-ink">
+          <button key={step} type="button" onClick={() => setCompareYear(Math.max(-3500, Math.min(2024, compareYear + step)))} className="flex-1 rounded-full border border-hairline py-0.5 tabular-nums text-[13px] text-ink-muted hover:text-ink">
             {step > 0 ? `+${step}` : step}
           </button>
         ))}
       </div>
-      <p className="mt-2 text-[12.5px] text-ink-faint">{t("lens.compare.credit")}</p>
+      <p className="mt-2 text-[13px] text-ink-faint">{t("lens.compare.credit")}</p>
     </Card>
   );
 }

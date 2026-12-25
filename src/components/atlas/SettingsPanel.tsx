@@ -14,7 +14,7 @@ function Toggle({ label, hint, checked, onChange }: { label: string; hint: strin
     <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)} className="flex w-full items-center justify-between gap-4 py-2.5 text-left">
       <span>
         <span className="block text-[14px] text-ink">{label}</span>
-        <span className="block text-[12.5px] leading-snug text-ink-muted">{hint}</span>
+        <span className="block text-[13px] leading-snug text-ink-muted">{hint}</span>
       </span>
       <SwitchTrack on={checked} />
     </button>
@@ -37,7 +37,7 @@ export function SettingsPanel() {
     <section aria-label={t("rail.settings.label")} className="glass-panel pointer-events-auto rounded-2xl p-5">
       <h2 className="mb-3 font-display text-[19px] font-medium text-ink">{t("rail.settings.label")}</h2>
       <p className="text-[14px] text-ink">{t("settings.quality")}</p>
-      <div className="mt-1.5 grid grid-cols-4 gap-1 rounded-[3px] bg-white/[0.04] p-0.5 text-[12.5px]">
+      <div className="mt-1.5 grid grid-cols-4 gap-1 rounded-[3px] bg-white/[0.04] p-0.5 text-[13px]">
         {TIERS.map((option) => {
           const active = option === "auto" ? !pinned : pinned && tier === option;
           return (
@@ -53,7 +53,7 @@ export function SettingsPanel() {
           );
         })}
       </div>
-      <p className="mt-1.5 text-[12.5px] text-ink-muted">
+      <p className="mt-1.5 text-[13px] text-ink-muted">
         {t(`settings.current.${tier}`)}
         {pinned ? "" : t("settings.adaptive")}.
       </p>
