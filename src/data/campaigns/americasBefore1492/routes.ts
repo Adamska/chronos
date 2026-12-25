@@ -63,6 +63,6 @@ export const arcs: readonly GeoArc[] = [
   arc("amer-arc-topa-inca", "The Inca army descends on Chimor", "military", "conflict",
     [[-71.97, -13.52], [-74.2, -13.1], [-75.9, -10.9], [-78.5, -7.16], [-79.07, -8.11]], 1462, 1470, 0.9, undefined, "amer-chan-chan"),
   arc("amer-arc-columbus", "Three ships from Palos", "exploration", "conflict",
-    [[-7.1, 36.9], [-12.0, 32.0], [-17.6, 28.0], [-40.0, 27.5], [-60.0, 26.0], [-74.3, 24.05]],
+    [[-7.1, 36.9], [-14.5, 31.0], [-17.45, 28.7], [-40.0, 27.5], [-60.0, 26.0], [-74.3, 24.05]],
     1492, 1492, 1, undefined, "amer-guanahani"),
 ];

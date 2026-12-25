@@ -3,14 +3,15 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 export const story: StoryTranslation = {
   steps: {
     "zhenghe-step-ocean": {
+      act: "La flotte de l’empereur",
       title: "Un océan gouverné par les vents",
       narration:
-        "Bien avant que les Européens ne contournent l’Afrique, l’océan Indien est la mer la plus fréquentée du monde. Son commerce vit au rythme de la mousson\u00a0: vents de nord-est l’hiver, de sud-ouest l’été, réguliers comme un calendrier. En 1405, l’empereur Ming décide de lancer sur ces vents la plus grande flotte que le monde ait jamais vue.",
+        "Bien avant que les Européens ne contournent l’Afrique, l’océan Indien est l’une des mers les plus fréquentées du monde. Son commerce vit au rythme de la mousson\u00a0: vents de nord-est l’hiver, de sud-ouest l’été, réguliers comme un calendrier. En 1405, l’empereur Ming décide de lancer sur ces vents l’une des plus grandes flottes de son temps.",
     },
     "zhenghe-step-nanjing": {
       title: "La flotte du trésor",
       narration:
-        "L’empereur Yongle a ravi le trône à son neveu trois ans plus tôt et veut que le monde le reconnaisse. Aux chantiers de Longjiang, sur le Yangzi, près de Nankin, les charpentiers construisent d’immenses navires du trésor à neuf mâts. Le commandement revient à Zheng He, eunuque né musulman qui a combattu aux côtés de Yongle, et en 1405 quelque 27 000 hommes descendent le fleuve.",
+        "L’empereur Yongle a ravi le trône à son neveu trois ans plus tôt et veut que le monde le reconnaisse. Aux chantiers de Longjiang, sur le Yangzi, près de Nankin, les charpentiers construisent d’immenses navires du trésor, dont la taille exacte reste débattue. Le commandement revient à Zheng He, eunuque né musulman qui a combattu aux côtés de Yongle, et en 1405 quelque 27 000 hommes descendent le fleuve.",
     },
     "zhenghe-step-champa": {
       title: "Première escale",
@@ -18,6 +19,7 @@ export const story: StoryTranslation = {
         "La flotte se rassemble à l’embouchure du Yangzi et sur la côte du Fujian pour attendre la mousson d’hiver. Quand les vents de nord-est se lèvent, ils portent les navires le long de la côte du Vietnam en une dizaine de jours, jusqu’au royaume du Champa. Son port de Quy Nhon devient l’escale inaugurale de tous les voyages suivants.",
     },
     "zhenghe-step-java": {
+      act: "Premier voyage vers l’ouest",
       title: "Du sang sur une plage javanaise",
       narration:
         "Les ports du nord de Java rassemblent le riz de l’intérieur volcanique et les épices des îles de l’est, et la flotte ne peut les ignorer. Mais elle arrive en pleine guerre civile entre deux rois de Majapahit. Quelque 170 de ses hommes sont tués à terre. Le vainqueur enverra plus tard des émissaires à Nankin pour présenter ses excuses et payer réparation.",
@@ -30,12 +32,13 @@ export const story: StoryTranslation = {
     "zhenghe-step-palembang": {
       title: "Le pirate de Palembang",
       narration:
-        "Sur le chemin du retour, la flotte arrive à Palembang, sur la rivière Musi, près de l’entrée sud du détroit de Malacca. Un chef pirate chinois, Chen Zuyi, y rançonne la navigation. Zheng He détruit sa flotte, tue des milliers de ses hommes et l’emmène à Nankin, où il est exécuté. La route maritime de la Chine est ouverte.",
+        "Sur le chemin du retour, la flotte arrive à Palembang, sur la rivière Musi, près de l’entrée sud du détroit de Malacca. Chen Zuyi, un homme fort chinois que les Ming qualifient de pirate, y contrôle la navigation. Zheng He détruit sa flotte, tue des milliers de ses hommes et l’emmène à Nankin, où il est exécuté. La route maritime de la Chine est ouverte.",
     },
     "zhenghe-step-malacca": {
+      act: "Détroits, stèles et trônes",
       title: "La charnière des moussons",
       narration:
-        "Malacca occupe le goulet du détroit, là où se rencontrent les moussons de la mer de Chine méridionale et du golfe du Bengale\u00a0: les navires des deux bords doivent y attendre que les vents tournent. Zheng He place son jeune souverain, Parameswara, sous la protection des Ming face au Siam, et y bâtit un dépôt palissadé où ses flottes entreposent leurs marchandises et se regroupent.",
+        "Malacca occupe le goulet du détroit, là où se rencontrent les moussons de la mer de Chine méridionale et du golfe du Bengale\u00a0: les navires des deux bords doivent y attendre que les vents tournent. Zheng He place son souverain Parameswara, fondateur récent du port, sous la protection des Ming face au Siam, et y bâtit un dépôt palissadé où ses flottes entreposent leurs marchandises et se regroupent.",
     },
     "zhenghe-step-galle": {
       title: "Une pierre en trois langues",
@@ -53,6 +56,7 @@ export const story: StoryTranslation = {
         "Au retour, la flotte fait escale à Semudera, près de la pointe nord de Sumatra, dernière terre avant la traversée vers Ceylan. Un rival nommé Sekandar y combat le souverain reconnu par les Ming. Les soldats de Zheng He le battent et l’emmènent en Chine. Les voyages transportent soie et porcelaine, mais aussi la menace de la force.",
     },
     "zhenghe-step-aden": {
+      act: "Vers l’Arabie et l’Afrique",
       title: "Aux portes de la mer Rouge",
       narration:
         "Le cinquième voyage envoie des escadres loin vers l’ouest. À Aden, port abrité dans le cratère d’un volcan éteint à l’entrée de la mer Rouge, le sultan rasoulide reçoit avec honneur les envoyés des Ming. Son tribut ne ressemble à rien de connu en Chine\u00a0: lions, zèbres, autruches et autres animaux d’Afrique, embarqués pour traverser l’océan.",
@@ -63,6 +67,7 @@ export const story: StoryTranslation = {
         "Malindi, sur la côte swahilie, a déjà envoyé une girafe à Nankin en 1415. Les courtisans saluent l’animal au long cou comme un qilin, bête mythique qui n’apparaît que sous un souverain parfait. Le cinquième voyage ramène chez eux les envoyés de Malindi et conduit les navires chinois jusqu’en Afrique, portés par les moussons qui relient l’Arabie, l’Inde et les ports swahilis.",
     },
     "zhenghe-step-changle": {
+      act: "L’ultime expédition",
       title: "Un dernier voyage",
       narration:
         "À la mort de Yongle, en 1424, son fils arrête les voyages, jugés ruineux. Mais en 1430, l’empereur Xuande en ordonne un dernier. À Changle, à l’embouchure de la Min, Zheng He attend la mousson d’hiver et dresse une stèle de remerciement à Tianfei, la déesse de la mer, qui grave dans la pierre le récit de ses sept voyages.",
@@ -73,9 +78,9 @@ export const story: StoryTranslation = {
         "Le septième voyage atteint de nouveau Ormuz, et un petit groupe pousse jusqu’à La Mecque. Zheng He, alors sexagénaire, serait mort en 1433 à Calicut, port d’attache de la flotte en Inde, bien qu’il ait peut-être été immergé en mer. Les navires regagnent Nankin cet été-là.",
     },
     "zhenghe-step-legacy": {
-      title: "La flotte qui ne repartit jamais",
+      title: "Des voyages sans lendemain",
       narration:
-        "Les voyages ne reprendront jamais. Les Ming se tournent vers les menaces de la steppe, interdisent le commerce maritime privé et laissent pourrir les grands navires. Soixante-cinq ans plus tard, les trois petits navires de Vasco de Gama mouillent devant Calicut. Zheng He est aujourd’hui honoré dans des temples de Java à la Malaisie, et la Chine en fait le symbole d’une puissance maritime pacifique.",
+        "Les voyages ne reprendront jamais. Les Ming se tournent vers les menaces de la steppe, interdisent le commerce maritime privé et laissent pourrir les grands navires. Soixante-cinq ans plus tard, les trois petits navires de Vasco de Gama mouillent devant Calicut. Zheng He est aujourd’hui honoré dans des temples de Java à la Malaisie, et la Chine en fait le symbole d’une puissance pacifique, bien que ses flottes aient aussi usé de la force à Sumatra et à Ceylan.",
     },
   },
   figures: {

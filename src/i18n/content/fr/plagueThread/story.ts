@@ -3,9 +3,10 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 export const story: StoryTranslation = {
   steps: {
     "plague-step-one-world": {
+      act: "Les routes de la steppe",
       title: "Un continent d’un seul tenant",
       narration:
-        "Dans les années 1330, l’empire mongol et ses héritiers tiennent la steppe de la Mandchourie à la mer Noire. Leur paix fait des prairies un immense espace de circulation, où caravanes, troupeaux et armées voyagent en sûreté entre la Chine, la Perse et les comptoirs italiens. Sur ces mêmes routes, un passager invisible s’apprête à partir vers l’ouest.",
+        "Dans les années 1330, les héritiers de l’empire mongol tiennent la steppe de la Mandchourie à la mer Noire. Les prairies forment un immense espace de circulation, où caravanes, troupeaux et armées voyagent entre la Chine, la Perse et les comptoirs italiens. Sur ces mêmes routes, la peste va sans doute gagner l’ouest.",
     },
     "plague-step-gravestones": {
       title: "Des tombes dans le Tian Shan",
@@ -18,6 +19,7 @@ export const story: StoryTranslation = {
         "Huit ans plus tard, la maladie a traversé la steppe jusqu’à la Horde d’or, le khanat mongol gouverné depuis Saraï, sur la basse Volga. Là, les caravanes d’Asie centrale rejoignent la grande route fluviale des prairies. Les marchands italiens apprennent une terrible nouvelle\u00a0: des provinces entières des Tatars se sont vidées de leurs habitants.",
     },
     "plague-step-caffa": {
+      act: "Hors de la mer Noire",
       title: "Sous les murs de Caffa",
       narration:
         "L’armée du khan Djanibeg assiège Caffa, le port génois fortifié de la côte de Crimée, quand la peste éclate dans son camp. Un notaire de Plaisance écrira que les assiégeants mourants catapultaient des cadavres par-dessus les murailles. Vrai ou non, la ville vit de la mer, et les galères qui la ravitaillent emportent la maladie avec elles.",
@@ -38,21 +40,23 @@ export const story: StoryTranslation = {
         "Un mois plus tard, des navires contaminés atteignent Marseille, porte de la vallée du Rhône. En quelques semaines, le couloir du fleuve porte la peste au nord jusqu’à Avignon, où résident alors les papes. Le médecin pontifical Guy de Chauliac reste à son poste, tombe malade, survit, et la voit emporter une grande partie de la ville.",
     },
     "plague-step-sea-lanes": {
+      act: "Des villes sans défense",
       title: "Portée par la mer",
       narration:
-        "Observez le dessin. En un an à peine, la peste a bondi de Crimée à Constantinople, en Sicile et en Provence, toujours par bateau et toujours d’abord dans les ports. Les routes commerciales qui enrichissaient la Méditerranée, avec leurs galères de port en port, transportent désormais rats, puces et marins malades plus vite qu’aucune armée ne saurait marcher.",
+        "Observez le dessin. En un an à peine, la peste a bondi de Crimée à Constantinople, en Sicile et en Provence. Des navires l’ont aussi portée à Alexandrie à l’automne 1347, et en 1348 elle vide Le Caire. Les routes commerciales qui enrichissaient la Méditerranée, avec leurs galères de port en port, transportent désormais rats, puces et marins malades plus vite qu’aucune armée ne saurait marcher.",
     },
     "plague-step-florence": {
       title: "La Florence de Boccace",
       narration:
-        "Des navires contaminés abordent Pise au début de 1348 et, au printemps, la peste remonte l’Arno jusqu’à Florence, l’une des villes les plus grandes et les plus denses d’Occident. La moitié peut-être de ses habitants périt. Boccace ouvre son Décaméron sur ce qu’il a vu\u00a0: des voisins qui abandonnent leurs voisins, et des morts entassés par couches dans des fosses, comme des marchandises dans une cale.",
+        "Des navires contaminés abordent Pise au début de 1348 et, au printemps, la peste remonte l’Arno jusqu’à Florence, l’une des villes les plus grandes et les plus denses d’Occident. La moitié peut-être de ses habitants périt. Boccace ouvre son Décaméron sur ce qu’il dit avoir vu\u00a0: des voisins qui abandonnent leurs voisins, et des morts entassés par couches dans des fosses, comme des marchandises dans une cale.",
     },
     "plague-step-paris": {
       title: "La faute aux astres",
       narration:
-        "Cet été-là, la peste atteint Paris, la plus grande ville au nord des Alpes, où convergent les routes et les rivières venues du Rhône et de la Manche. Le roi Philippe VI demande une explication aux médecins de l’université. En octobre, ils la livrent\u00a0: une conjonction de Saturne, Jupiter et Mars en 1345 a corrompu l’air.",
+        "Cet été-là, la peste atteint Paris, la plus grande ville au nord des Alpes, où convergent les routes et les rivières venues du Rhône et de la Manche. Le roi Philippe VI demande une explication aux médecins de l’université. En octobre, ils la livrent\u00a0: une conjonction de planètes en 1345 a corrompu l’air. Le long du Rhin, d’autres accusent les Juifs, et des communautés entières sont massacrées.",
     },
     "plague-step-melcombe": {
+      act: "Au nord, puis à l’est",
       title: "Un navire sur la côte du Dorset",
       narration:
         "Vers la Saint-Jean 1348, un navire venu d’outre-Manche apporte la peste à Melcombe, petit port actif de la côte du Dorset. De là, elle traverse le sud-ouest jusqu’à Bristol et, à l’automne, elle est à Londres. L’Angleterre, une île, n’était protégée que par quelques lieues d’eau.",
@@ -70,7 +74,7 @@ export const story: StoryTranslation = {
     "plague-step-aftermath": {
       title: "Un monde refaçonné",
       narration:
-        "En cinq ans, la peste noire tue peut-être un tiers ou davantage des Européens, et elle reviendra environ tous les dix ans pendant des siècles. Les survivants héritent de terres, les travailleurs exigent de meilleurs salaires, et les seigneurs peinent à les retenir. Les villes italiennes créent des offices de santé et, en 1377, Raguse invente la quarantaine\u00a0: les ports qui avaient laissé entrer la peste apprennent à se fermer.",
+        "En cinq ans, la peste noire tue peut-être un tiers ou davantage des Européens, avec des pertes comparables en Égypte et en Syrie, et elle reviendra environ tous les dix ans pendant des siècles. Les survivants héritent de terres, les travailleurs exigent de meilleurs salaires, et les seigneurs peinent à les retenir. Les villes italiennes créent des offices de santé et, en 1377, Raguse instaure une période d’isolement\u00a0: les ports qui avaient laissé entrer la peste apprennent à se fermer.",
     },
   },
   figures: {

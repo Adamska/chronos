@@ -9,6 +9,7 @@ export const CREDIT_OVERRIDES: Readonly<Record<string, string>> = {
   "world-war-two": "Robert F. Sargent",
   "journey-zheng-he": "Shen Du",
   "thread-silver": "Mhwater",
+  "southeast-asia": "Florian Widmer",
 };
 
 export interface CoverSource {
@@ -56,4 +57,12 @@ export const COVER_SOURCES: Readonly<Record<string, CoverSource>> = {
   "journey-ibn-battuta": cover("Arrival of a caravan outside a Moroccan city, c. 1882", "Arrivée d’une caravane devant une ville du Maroc, vers 1882", "Weeks Edwin Lord Arrival of a Caravan Outside The City of Morocco.jpg"),
   "journey-zheng-he": cover("The tribute giraffe, painting, 1414", "La girafe offerte en tribut, peinture, 1414", "ShenDuGiraffePainting.jpg", 0.5, 0.52),
   "journey-equiano": cover("Olaudah Equiano, frontispiece of his memoir, 1789", "Olaudah Equiano, frontispice de ses mémoires, 1789", "Olaudah Equiano - Project Gutenberg eText 15399 (cropped).png", 0.5, 0.25),
+  "india-empires": cover("The Taj Mahal at Agra, painted by Edwin Lord Weeks, 1883", "Le Taj Mahal à Agra, peint par Edwin Lord Weeks, 1883", "Edwin Lord Weeks - The Taj Mahal - Walters 37316.jpg"),
+  "southeast-asia": cover("Angkor Wat reflected in its pond, Cambodia", "Angkor Vat se reflétant dans son bassin, Cambodge", "Reflection (46771718).jpeg"),
+  byzantium: cover("Hagia Sophia at dusk, Istanbul", "Sainte-Sophie au crépuscule, Istanbul", "Hagia Sophia (Aya Sofya) - Istanbul (2130066684).jpg"),
+  "americas-before-1492": cover("The Pyramid of the Sun and the Avenue of the Dead, Teotihuacan", "La pyramide du Soleil et l’allée des Morts, Teotihuacan", "Teotihuacan, Pyramid of the Sun and Avenue of the Dead (20686678965).jpg"),
+  japan: cover("The Battle of Sekigahara, folding screen", "La bataille de Sekigahara, paravent", "Sekigahara Kassen Byōbu-zu (Gifu History Museum).jpg"),
+  "renaissance-reformations": cover("The School of Athens, Raphael, 1509–1511", "L’École d’Athènes, Raphaël, 1509-1511", "\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg"),
+  "slave-trades": cover("The Slave Ship, J. M. W. Turner, 1840", "Le Négrier, J. M. W. Turner, 1840", "Slave-ship.jpg"),
+  "cold-war": cover("Guards on top of the Berlin Wall, 28 December 1989", "Gardes au sommet du mur de Berlin, 28 décembre 1989", "0595 1989 Berlin Mauer (28 dec) (14121968048).jpg"),
 };

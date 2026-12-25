@@ -77,7 +77,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Le moulin d’Ulman Stromer sur la Pegnitz",
     place: "Nuremberg, Saint-Empire romain germanique",
     summary:
-      "En 1390, Ulman Stromer, marchand et conseiller de Nuremberg, convertit un moulin situé hors de la ville en moulin à papier et fit venir des artisans italiens. C’est le plus ancien moulin à papier attesté en Allemagne, prêt à approvisionner les imprimeurs qui allaient suivre en moins de deux générations.",
+      "En 1390, Ulman Stromer, marchand et conseiller de Nuremberg, convertit un moulin situé hors de la ville en moulin à papier et fit venir des artisans italiens. C’est le plus ancien moulin à papier attesté en Allemagne, deux générations avant les premiers imprimeurs.",
     whyHere:
       "Nuremberg était une ville impériale dont les marchands commerçaient par les cols alpins avec Venise et la Lombardie, où Stromer avait vu le papier italien. La Pegnitz fournissait la force hydraulique, et une production locale évitait le long transport depuis l’Italie.",
   },

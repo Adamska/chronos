@@ -45,7 +45,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Manille, où deux mondes se rencontraient",
     place: "Manille, Philippines",
     summary:
-      "Miguel López de Legazpi fit de Manille la capitale espagnole des Philippines en 1571. Chaque printemps arrivaient les jonques chinoises chargées de soie et de porcelaine, que les marchands espagnols payaient avec l’argent américain venu d’Acapulco à bord des galions.",
+      "Miguel López de Legazpi s’empara en 1571 du port musulman de Maynila et en fit la capitale espagnole des Philippines. Chaque printemps arrivaient les jonques chinoises chargées de soie et de porcelaine, que les marchands espagnols payaient avec l’argent américain venu d’Acapulco à bord des galions.",
     whyHere:
       "La baie de Manille est l’un des plus beaux ports abrités d’Asie, à une courte traversée de mousson du Fujian et à l’extrémité occidentale de la route des alizés partie d’Acapulco. C’était le seul point où l’artère vitale de l’Espagne dans le Pacifique touchait les marges du marché chinois.",
   },

@@ -23,7 +23,7 @@ export const arcs: readonly GeoArc[] = [
     [[39.6, -5.9], [48.4, 1.7], [52.4, 12.3], [60.8, 21.8], [58.7, 23.75]],
     700, 1873, 0.7, ["enslaved people", "ivory", "mangrove poles"], "slave-zanj"),
   arc("slave-arc-gulf", "Up the Gulf to Basra", "trade", "trade",
-    [[58.7, 23.75], [56.7, 26.4], [54.3, 25.9], [51.9, 26.9], [48.9, 29.6], [47.9, 30.4]],
+    [[58.7, 23.75], [57.0, 25.2], [56.55, 26.55], [54.3, 25.9], [51.9, 26.9], [48.7, 29.8]],
     700, 1873, 0.6, ["enslaved people"], "slave-zanj"),
   arc("slave-arc-red-sea", "Across the Red Sea", "trade", "trade",
     [[39.6, 15.65], [39.2, 18.4], [38.8, 20.6], [39.1, 21.48]], 650, 1888, 0.5, ["enslaved people"]),
@@ -64,6 +64,6 @@ export const arcs: readonly GeoArc[] = [
   arc("slave-arc-squadron", "Seized ships taken to Freetown", "military", "conflict",
     [[3.3, 6.1], [-3.5, 4.2], [-8.4, 3.6], [-12.4, 6.7], [-13.35, 8.5]], 1808, 1867, 0.6, ["freed captives"], "slave-freetown"),
   arc("slave-arc-kilwa", "Lake Nyasa to Kilwa and Zanzibar", "trade", "trade",
-    [[35.2, -13.3], [37.4, -10.7], [39.45, -8.95], [39.55, -7.9], [39.15, -6.2]],
+    [[35.2, -13.3], [37.4, -10.7], [39.45, -8.95], [39.58, -7.9], [39.65, -7.05], [39.17, -6.17]],
     1770, 1873, 0.8, ["enslaved people", "ivory"], "slave-zanzibar"),
 ];

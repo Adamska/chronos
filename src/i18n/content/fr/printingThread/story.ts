@@ -3,6 +3,7 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 export const story: StoryTranslation = {
   steps: {
     "printing-step-by-hand": {
+      act: "Des pages gravées dans le bois",
       title: "Les Écritures par milliers",
       narration:
         "Au IXe siècle, partout dans le monde, chaque livre est copié à la main, sauf en Asie orientale. Là, les bouddhistes croient que chaque copie d’un texte sacré vaut des mérites à celui qui la finance, et plus il y a de copies, mieux c’est. Graver une page entière dans un bloc de bois et l’imprimer encore et encore fournit la réponse.",
@@ -10,7 +11,7 @@ export const story: StoryTranslation = {
     "printing-step-diamond-sutra": {
       title: "Un don pour deux parents",
       narration:
-        "Le 11 mai 868, un certain Wang Jie finance un rouleau imprimé du Sûtra du diamant, long de cinq mètres, et le dédie à ses deux parents pour qu’il soit distribué gratuitement. Il finit muré dans une grotte-bibliothèque de Dunhuang, l’oasis où les pèlerins se préparaient à traverser le désert. Retrouvé en 1900, c’est le plus ancien livre imprimé daté.",
+        "Le 11 mai 868, un certain Wang Jie finance un rouleau imprimé du Sûtra du diamant, long de cinq mètres, et le dédie à ses deux parents pour qu’il soit distribué gratuitement. Il finit muré dans une grotte-bibliothèque de Dunhuang, l’oasis où les pèlerins se préparaient à traverser le désert. Retrouvé en 1900, c’est le plus ancien livre imprimé daté, même si l’on conserve de Corée et du Japon des charmes imprimés un siècle plus tôt.",
     },
     "printing-step-bi-sheng": {
       title: "Des caractères cuits dans l’argile",
@@ -23,14 +24,15 @@ export const story: StoryTranslation = {
         "Nous ne connaissons Bi Sheng que parce que le lettré Shen Kuo a décrit son procédé dans ses Propos sur le torrent des rêves. Les caractères mobiles valent pour les longs tirages, mais le chinois compte des milliers de caractères qu’il faut trouver, composer puis ranger. Pour la plupart des livres, graver des pages entières dans le bois reste moins cher, et l’argile de Bi Sheng demeure une expérience.",
     },
     "printing-step-jikji": {
+      act: "Des lettres de métal",
       title: "Le métal en Corée",
       narration:
-        "Les artisans coréens coulent depuis longtemps le bronze des monnaies, des cloches et des ornements de temple. En 1377, les moines du temple de Heungdeok, à Cheongju, impriment en caractères métalliques mobiles une anthologie bouddhique, le Jikji, pour une petite élite lettrée qui réclame beaucoup de titres en petits tirages. Son unique volume conservé se trouve aujourd’hui à la Bibliothèque nationale de France.",
+        "Les artisans coréens coulent depuis longtemps le bronze des monnaies et des cloches, et des textes de Goryeo mentionnent des caractères métalliques dès le XIIIe siècle. En 1377, les moines du temple de Heungdeok, à Cheongju, impriment en caractères métalliques mobiles une anthologie bouddhique, le Jikji, pour une petite élite lettrée qui réclame beaucoup de titres en petits tirages. Son unique volume conservé se trouve aujourd’hui à la Bibliothèque nationale de France.",
     },
     "printing-step-two-ends": {
       title: "Aux deux bouts de l’Eurasie",
       narration:
-        "Le papier a voyagé de la Chine jusqu’à l’Europe, mais l’imprimerie, semble-t-il, non. Aucun lien n’a été établi entre les presses d’Asie orientale et l’atelier qui prend forme en Rhénanie. À l’autre bout de l’Eurasie, un orfèvre de Mayence s’apprête à résoudre le même problème une seconde fois, avec un alphabet de quelques dizaines de lettres seulement.",
+        "Le papier a voyagé de la Chine jusqu’à l’Europe, mais l’imprimerie, semble-t-il, non. Aucun lien n’a été établi entre les presses d’Asie orientale et l’atelier qui prend forme en Rhénanie. À l’autre bout de l’Eurasie, un orfèvre de Mayence travaille au même problème, avec un alphabet de quelques dizaines de lettres seulement.",
     },
     "printing-step-gutenberg": {
       title: "La Bible de Gutenberg",
@@ -38,6 +40,7 @@ export const story: StoryTranslation = {
         "Johannes Gutenberg marie plusieurs savoir-faire. Il coule des lettres dans un alliage grâce à un moule à main, mélange une encre grasse qui adhère au métal et adapte la presse à vis des vignobles rhénans. Vers 1455, son atelier de Mayence achève une grande Bible latine tirée à quelque 180 exemplaires, chaque page aussi belle qu’un manuscrit.",
     },
     "printing-step-subiaco": {
+      act: "Les imprimeurs se dispersent",
       title: "Dispersés par la guerre",
       narration:
         "En 1462, la guerre de l’archevêque met Mayence à sac, et ses imprimeurs se dispersent avec leur savoir. Deux d’entre eux, Konrad Sweynheym et Arnold Pannartz, franchissent les Alpes jusqu’à l’abbaye bénédictine de Subiaco, riche en moines allemands, dans les collines à l’est de Rome. Ils y impriment en 1465 le premier livre daté d’Italie, puis gagnent Rome.",
@@ -53,6 +56,7 @@ export const story: StoryTranslation = {
         "L’imprimerie réclame des capitaux, du papier et des acheteurs, et Venise possède les trois. En 1469, Jean de Spire obtient un privilège vénitien pour imprimer, et le graveur français Nicolas Jenson le suit bientôt avec un élégant caractère romain qu’on copie encore aujourd’hui. Navires et agents vénitiens expédient les livres à travers la Méditerranée et par-delà les Alpes.",
     },
     "printing-step-sorbonne": {
+      act: "Un continent de presses",
       title: "Une presse à la Sorbonne",
       narration:
         "Paris possède la plus grande université d’Europe et une foule d’étudiants avides de textes exacts. En 1470, deux de ses maîtres, Guillaume Fichet et Jean Heynlin, installent trois imprimeurs allemands au cœur même de la Sorbonne. La première presse de France imprime, comme il se doit, un manuel de belles lettres latines.",
@@ -70,7 +74,7 @@ export const story: StoryTranslation = {
     "printing-step-flood": {
       title: "Un déluge de livres",
       narration:
-        "Cinquante ans après la Bible de Gutenberg, des presses tournent dans quelque 250 villes d’Europe et ont produit des millions de livres. Venise les devance toutes, et Alde Manuce y imprime les classiques grecs et de petites éditions portatives dans un nouveau caractère penché, l’italique. Le savoir qui vivait dans quelques monastères voyage désormais dans la poche d’un lecteur.",
+        "Cinquante ans après la Bible de Gutenberg, des presses tournent dans quelque 250 villes d’Europe et ont produit des millions de livres. Venise les devance toutes, et Alde Manuce y imprime les classiques grecs et de petites éditions portatives dans un nouveau caractère penché, l’italique. Des livres jadis coûteux et rares voyagent désormais dans la poche d’un lecteur.",
     },
   },
   figures: {

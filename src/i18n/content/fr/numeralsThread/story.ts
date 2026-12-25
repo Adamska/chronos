@@ -3,9 +3,10 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 export const story: StoryTranslation = {
   steps: {
     "numerals-step-before-zero": {
+      act: "Nés dans les vers",
       title: "Avant le zéro",
       narration:
-        "Vers l’an 500, l’Europe écrit encore ses nombres avec des lettres romaines et calcule avec des cailloux sur des abaques. Loin à l’est, dans la plaine du Gange, des astronomes indiens mettent au point une meilleure méthode. En sept siècles, leurs neuf signes et un petit cercle vont traverser tout le monde islamique jusqu’aux marchands d’Italie.",
+        "Vers l’an 500, l’Europe écrit encore ses nombres avec des lettres romaines et calcule avec des cailloux sur des abaques. Les Babyloniens et les Mayas avaient déjà leurs propres signes du zéro. Dans la plaine du Gange, des astronomes indiens mettent au point une autre méthode. En sept siècles, leurs neuf signes et un petit cercle vont traverser tout le monde islamique jusqu’aux marchands d’Italie.",
     },
     "numerals-step-aryabhata": {
       title: "Des nombres en vers",
@@ -18,6 +19,7 @@ export const story: StoryTranslation = {
         "Un siècle plus tard, à Bhillamala, sur la route des ports du Gujarat, Brahmagupta franchit un pas audacieux. Dans son grand traité de 628, il traite le zéro comme un nombre à part entière\u00a0: un nombre moins lui-même donne zéro, et zéro multiplié par n’importe quoi donne zéro. Il fixe aussi des règles pour les fortunes et les dettes, nos nombres positifs et négatifs.",
     },
     "numerals-step-sebokht": {
+      act: "De la Syrie à Bagdad",
       title: "Neuf signes hors de l’Inde",
       narration:
         "La renommée de la méthode voyage vers l’ouest avant la méthode elle-même. En 662, dans un monastère dominant un passage de l’Euphrate, l’évêque syriaque Sévère Sebokht, las des Grecs qui se croient maîtres de tout savoir, vante la façon dont les Indiens calculent avec neuf signes seulement. C’est la plus ancienne mention connue des chiffres indiens hors de l’Inde.",
@@ -33,6 +35,7 @@ export const story: StoryTranslation = {
         "Pendant ce temps, en Inde, le zéro devient banal. En 876, un petit temple perché sur l’abrupte crête de grès de Gwalior consigne le don d’un terrain long de 270 hastas et une offrande quotidienne de 50 guirlandes, chaque zéro tracé comme un petit cercle. Les registres sur feuilles de palmier ont pourri, mais cette pierre montre encore le zéro à l’œuvre.",
     },
     "numerals-step-dust": {
+      act: "Des chiffres dans la poussière",
       title: "Des nombres écrits dans le sable",
       narration:
         "Les chiffres gagnent l’ouest avec les livres et les savants, par les routes maritimes de la Méditerranée, de Kairouan à Cordoue, l’éblouissante capitale d’al-Andalus. Ils y prennent des formes nouvelles, les chiffres ghubar ou de poussière, du nom des tablettes couvertes de sable où l’on traçait puis effaçait les calculs. Ces formes occidentales, et non celles de Bagdad, sont les ancêtres de nos chiffres.",
@@ -53,6 +56,7 @@ export const story: StoryTranslation = {
         "De retour dans le Nord, Gerbert enseigne à l’école cathédrale de Reims avec un abaque d’un genre nouveau\u00a0: des jetons marqués des neuf chiffres, déplacés sur des colonnes d’unités, de dizaines et de centaines. Ses élèves le répandent dans les écoles de France et, en 999, il devient le pape Sylvestre II. Mais sans zéro écrit, les chiffres restent une curiosité de lettrés.",
     },
     "numerals-step-bugia": {
+      act: "Au service des marchands",
       title: "Un garçon à la douane",
       narration:
         "Deux siècles plus tard, le grand tournant vient du commerce. Vers 1192, un officier de la douane pisane de Bougie, port si réputé pour sa cire que le français appelle encore une chandelle une bougie, fait venir son fils Léonard pour qu’il apprenne le calcul local. Le garçon se passionne pour les figures indiennes et les étudiera ensuite tout autour de la Méditerranée.",

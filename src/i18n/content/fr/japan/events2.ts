@@ -1,0 +1,100 @@
+import type { EventTranslation } from "@/i18n/contentTypes";
+
+export const events2: Readonly<Record<string, EventTranslation>> = {
+  "japan-onin": {
+    title: "La guerre d’Ōnin incendie Kyoto",
+    place: "Kamigyō, Kyoto",
+    summary: "Une querelle sur le choix du prochain shogun dressa deux grands seigneurs, Hosokawa Katsumoto et Yamana Sōzen, l’un contre l’autre dans les rues de Kyoto. Les combats durèrent onze ans, ruinèrent une grande partie de la ville et ne firent pas de vrai vainqueur.",
+    context: "Les shoguns Ashikaga gouvernaient en équilibrant le pouvoir de leurs gouverneurs militaires. Pendant que ceux-ci se battaient dans la capitale, leurs adjoints et les guerriers locaux s’emparèrent de leurs provinces. Le siècle qui suivit porte le nom de Sengoku, l’époque des provinces en guerre.",
+    whyHere: "Kyoto réunissait tout ce pour quoi l’on se battait\u00a0: l’empereur, le shogun et les titres qu’ils accordaient. Les deux quartiers généraux se trouvaient à quelques centaines de mètres l’un de l’autre, dans le nord de la ville, et des tranchées coupaient les avenues.",
+  },
+  "japan-tanegashima": {
+    title: "Deux fusils sur une île du Sud",
+    place: "Tanegashima",
+    summary: "En 1543, une jonque chinoise déroutée amena des marchands portugais à Tanegashima. Le jeune seigneur de l’île leur acheta deux arquebuses et chargea son forgeron de sabres de les copier. En une génération, les ateliers japonais en fabriquaient des milliers.",
+    context: "La Chine des Ming avait interdit le commerce direct avec le Japon\u00a0: les navires portugais portaient donc la soie chinoise à Kyushu et repartaient avec l’argent de mines comme celle d’Iwami. Les missionnaires suivirent\u00a0: François Xavier débarqua en 1549 et, vers 1600, on comptait peut-être 300\u00a0000 chrétiens.",
+    whyHere: "Tanegashima se trouve juste au sud de Kyushu, là où le courant du Kuroshio et les tempêtes d’été poussent les navires venus de la côte chinoise. L’île avait du sable ferrugineux sur ses plages et des forgerons qui savaient déjà le travailler.",
+    schematic: {
+      westLabel: "Macao et Goa",
+      eastLabel: "Kyushu",
+      eastbound: ["soie chinoise", "armes à feu", "christianisme", "maïs"],
+      westbound: ["argent", "laques", "sabres", "esclaves"],
+    },
+  },
+  "japan-nagashino": {
+    title: "Les arquebusiers de Nobunaga à Nagashino",
+    place: "Shitaragahara, Mikawa",
+    summary: "Le 28 juin 1575, Oda Nobunaga et Tokugawa Ieyasu vinrent secourir le château de Nagashino. Derrière des palissades et un ruisseau, leurs arquebuses groupées brisèrent les charges de Takeda Katsuyori. Les célèbres salves tournantes de 3\u00a0000 fusils sont aujourd’hui largement mises en doute.",
+    context: "Nobunaga, petit seigneur d’Owari, était entré à Kyoto en 1568 et avait chassé le dernier shogun Ashikaga en 1573. Il brûla les temples du mont Hiei et ouvrit des marchés. En 1582, l’un de ses propres généraux se retourna contre lui, et il mourut à Kyoto.",
+    whyHere: "Le château de Nagashino gardait les routes qui descendent des montagnes des Takeda vers la côte du Mikawa. La plaine, à l’ouest, est courte et coupée par le ruisseau Rengo, dont les rives boueuses ralentissaient hommes et chevaux sous le feu.",
+  },
+  "japan-imjin": {
+    title: "Hideyoshi envahit la Corée",
+    place: "Busan, Corée",
+    summary: "En mai 1592, les premiers des quelque 158\u00a0000 soldats japonais débarquèrent à Busan, en route, espérait Toyotomi Hideyoshi, pour la Chine. Ils prirent Séoul en trois semaines environ. Les navires de l’amiral Yi Sun-sin, les milices coréennes et une armée Ming les refoulèrent, et une seconde invasion échoua elle aussi, en 1597.",
+    context: "Fils d’un simple fantassin, Hideyoshi avait achevé en 1590 la conquête du Japon entamée par Nobunaga et voulait de nouvelles terres. La Corée subit la famine et d’immenses pertes, et des dizaines de milliers de ses habitants, parmi lesquels des potiers et des lettrés, furent emmenés au Japon. En guise de têtes, les soldats envoyaient des nez et des oreilles.",
+    whyHere: "Busan est le port coréen le plus proche du Japon, à une cinquantaine de kilomètres de Tsushima, et le départ de la route de Séoul. Mais chaque sac de riz devait franchir le détroit et, parmi les îles de la côte sud, les navires de Yi, armés de canons, pouvaient couper cette ligne.",
+    schematic: {
+      steps: ["Hideyoshi unifie le Japon", "Débarquement à Busan, chute de Séoul", "Yi Sun-sin coupe la route maritime", "L’armée Ming franchit le Yalu", "Retrait après la mort de Hideyoshi"],
+    },
+  },
+  "japan-sekigahara": {
+    title: "Sekigahara",
+    place: "Sekigahara, Mino",
+    summary: "Le 21 octobre 1600, Tokugawa Ieyasu affronta la coalition de l’Ouest, menée par Ishida Mitsunari, dans une vallée noyée de brouillard. Vers midi, Kobayakawa Hideaki, posté sur une colline pour l’Ouest, attaqua son propre camp\u00a0; dans l’après-midi, tout était fini.",
+    context: "Hideyoshi était mort en laissant un héritier de cinq ans, et les grands seigneurs se divisèrent sur la régence. Ieyasu devint shogun en 1603, redistribua les fiefs des vaincus et anéantit les Toyotomi à Osaka en 1615. Sa famille gouverna jusqu’en 1867.",
+    whyHere: "Sekigahara est un passage entre les monts Ibuki et Suzuka, par lequel la route intérieure de l’est débouche vers Kyoto. Une armée en marche vers la capitale ou vers Osaka devait franchir cette trouée large de deux kilomètres à peine.",
+  },
+  "japan-sakoku": {
+    title: "La fermeture des routes de la mer",
+    place: "Dejima, Nagasaki",
+    summary: "Sous Tokugawa Iemitsu, une série d’édits interdit aux Japonais de partir à l’étranger ou d’en revenir, proscrivit le christianisme et, en 1639, expulsa les Portugais. À partir de 1641, les seuls Européens furent les marchands hollandais de Dejima, une île artificielle de Nagasaki.",
+    context: "La révolte de Shimabara, en 1637 et 1638, soulèvement de paysans accablés d’impôts, souvent chrétiens, s’acheva par le massacre de peut-être 30\u00a0000 personnes. Le pays ne fut jamais tout à fait fermé\u00a0: des navires chinois venaient à Nagasaki, et l’on commerçait avec la Corée par Tsushima, avec les Ryukyu par Satsuma, avec les Aïnous par Matsumae.",
+    whyHere: "Nagasaki possède un port long et profond, facile à surveiller depuis les collines, à l’extrémité occidentale du pays et loin d’Edo. Un seul pont, gardé, reliait Dejima à la ville.",
+  },
+  "japan-shakushain": {
+    title: "La guerre de Shakushain",
+    place: "Shizunai, Hokkaido",
+    summary: "En 1669, Shakushain, un chef aïnou du sud-est de Hokkaido, unit de nombreuses communautés contre le fief de Matsumae et ses marchands. Des navires de commerce furent attaqués et plus de deux cents Japonais tués. Invité à un banquet de paix à l’automne, il y fut assassiné.",
+    context: "Matsumae tenait du shogun le monopole du commerce avec les Aïnous, et donnait toujours moins de riz pour leur saumon, leurs fourrures et leurs plumes d’aigle. Après la guerre, il resserra son emprise. Les Aïnous perdirent leurs terres après 1869, quand l’État de Meiji annexa l’île et la nomma Hokkaido.",
+    whyHere: "Le fort de Shakushain se dressait sur un escarpement au-dessus de la rivière Shizunai, au milieu des pêcheries de saumon qui nourrissaient les villages. Les Japonais ne tenaient que la pointe sud-ouest de l’île, et tout leur commerce dépendait de petits navires faisant escale à l’embouchure des rivières.",
+  },
+  "japan-basho": {
+    title: "Bashō prend la route étroite",
+    place: "Senju, Edo",
+    summary: "Au printemps 1689, le poète Matsuo Bashō quitta Edo à pied pour le grand Nord. En cinq mois environ, il parcourut quelque 2\u00a0400 kilomètres, et fit de ce voyage La Sente étroite du Bout-du-Monde, un petit livre de prose et de haïkus.",
+    context: "La paix, de bonnes routes et des livres xylographiés bon marché avaient rendu le voyage et la lecture populaires bien au-delà des samouraïs. Edo, village de pêcheurs en 1590, devenait l’une des plus grandes villes du monde, avec environ un million d’habitants au XVIIIe siècle.",
+    whyHere: "Cinq grandes routes se rejoignaient à Edo, au pont de Nihonbashi. Le shogun obligeait chaque seigneur à y résider une année sur deux, si bien que cortèges, auberges et relais jalonnaient les chemins. Bashō partit par celui du nord, depuis l’embarcadère de Senju.",
+  },
+  "japan-perry": {
+    title: "Les navires noirs de Perry",
+    place: "Uraga, baie d’Edo",
+    summary: "Le 8 juillet 1853, quatre navires de guerre américains, dont deux à vapeur, mouillèrent devant Uraga. Le commodore Matthew Perry remit une lettre de son président et promit de revenir chercher la réponse. En mars 1854, face à une escadre renforcée, le shogunat signa le traité de Kanagawa.",
+    context: "Les baleiniers américains écumaient le Pacifique nord et les vapeurs en route pour la Chine avaient besoin de charbon. Le shogunat savait que la Grande-Bretagne avait vaincu la Chine dans la guerre de l’Opium. Les traités de commerce de 1858 fixèrent des droits de douane très bas et placèrent les étrangers hors de portée de la loi japonaise, et la colère se tourna contre le gouvernement qui les avait signés.",
+    whyHere: "Uraga garde l’entrée étroite de la baie d’Edo, par où arrivaient en bateau les vivres d’une ville d’un million d’habitants. Quelques canons pouvaient y affamer la capitale, et les vapeurs y entraient contre le vent et la marée.",
+  },
+  "japan-meiji": {
+    title: "La restauration de Meiji",
+    place: "Palais impérial, Kyoto",
+    summary: "Le 3 janvier 1868, des guerriers de Satsuma et de Chōshū s’emparèrent du palais de Kyoto et proclamèrent le retour du pouvoir à l’empereur, âgé de quinze ans. L’armée du shogun fut battue à Toba et à Fushimi, Edo se rendit en mai, et la ville fut rebaptisée Tokyo.",
+    context: "Les nouveaux dirigeants étaient pour la plupart de jeunes samouraïs de rang moyen. En 1871, ils avaient aboli les fiefs\u00a0; vinrent bientôt le service militaire, l’école obligatoire et l’impôt foncier. Les samouraïs perdirent leurs rentes et leurs sabres\u00a0; leur dernière grande révolte, menée par Saigō Takamori, fut écrasée en 1877.",
+    whyHere: "Satsuma et Chōshū, à l’extrémité occidentale du pays, avaient commercé avec les étrangers, les avaient combattus et avaient acheté des fusils modernes. Kyoto, à leur portée par la mer, leur donna le nom de l’empereur\u00a0; Tokyo leur offrit le château du shogun et la grande plaine de l’Est.",
+  },
+  "japan-tomioka": {
+    title: "La vapeur, la soie et le rail",
+    place: "Tomioka, Gunma",
+    summary: "En octobre 1872, le premier chemin de fer relia Tokyo à Yokohama. Quelques semaines plus tard, l’État ouvrit à Tomioka une filature de soie à vapeur, conçue par le Français Paul Brunat, où plusieurs centaines de jeunes femmes apprirent à dévider le fil à la machine.",
+    context: "La soie paya les machines, les navires de guerre et les conseillers étrangers\u00a0: elle fut la première exportation du pays jusqu’aux années 1930. Les premières ouvrières de Tomioka étaient souvent filles de samouraïs\u00a0; dans les filatures privées qui suivirent, des filles de villages pauvres firent de longues journées pour de maigres salaires.",
+    whyHere: "Tomioka se trouve au pied des montagnes, au nord-ouest de Tokyo, au milieu des mûriers et de fermes qui élevaient déjà des vers à soie. On y avait une eau de rivière limpide, du charbon à proximité et une route vers le port de Yokohama.",
+  },
+  "japan-tsushima": {
+    title: "La bataille de Tsushima",
+    place: "Détroit de Tsushima",
+    summary: "Les 27 et 28 mai 1905, l’amiral Tōgō Heihachirō détruisit la flotte russe venue de la Baltique. Plus de 4\u00a0000 marins russes périrent, contre un peu plus d’une centaine de Japonais. La paix signée en septembre laissa la Corée sous le contrôle du Japon.",
+    context: "Le Japon avait déjà vaincu la Chine en 1895 et annexé Taïwan. La guerre contre la Russie se fit pour la Corée et la Mandchourie, sur la terre d’autres peuples. De l’Égypte à l’Inde, les nations colonisées reprirent espoir devant la défaite d’un empire européen, tandis que la Corée devenait un protectorat en novembre 1905, puis une colonie en 1910.",
+    whyHere: "Les Russes devaient gagner Vladivostok, et le chemin le plus court passait par le détroit entre la Corée et le Japon. Tōgō attendait près de Busan, non loin de ses arsenaux, pendant que des éclaireurs équipés de la télégraphie sans fil surveillaient les approches.",
+    schematic: {
+      steps: ["Rivalité pour la Corée et la Mandchourie", "Port-Arthur assiégé et pris", "La flotte de la Baltique parcourt 33\u00a0000 km", "Elle est détruite dans le détroit", "La Corée tombe aux mains du Japon"],
+    },
+  },
+};

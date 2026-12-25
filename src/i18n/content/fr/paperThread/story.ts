@@ -3,6 +3,7 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 export const story: StoryTranslation = {
   steps: {
     "paper-step-bamboo": {
+      act: "Né à la cour des Han",
       title: "Bambou, soie et casse-tête",
       narration:
         "Vers l’an 100, la Chine des Han gouverne un immense empire sous une montagne de documents. Les fonctionnaires écrivent sur des lamelles de bambou liées en fagots, lourdes à porter et à ranger, ou sur de la soie, légère mais coûteuse. Un meilleur support va changer la façon dont l’empire, puis le monde, garde ses archives. Il mettra treize siècles à traverser l’Eurasie.",
@@ -18,6 +19,7 @@ export const story: StoryTranslation = {
         "Deux siècles plus tard, le papier voyage vers l’ouest avec les marchands. Dans une tour de guet en ruine au-delà de Dunhuang, là où les routes se séparent pour contourner le Taklamakan, Aurel Stein découvre un sac postal de lettres écrites par des négociants sogdiens au début du IVe siècle. Rédigées sur papier, certaines encore dans leur enveloppe, elles n’ont jamais atteint leurs familles à Samarcande.",
     },
     "paper-step-talas": {
+      act: "Le support des califes",
       title: "Les prisonniers de Talas",
       narration:
         "En 751, une armée abbasside bat une troupe des Tang près de la rivière Talas, le seul grand affrontement entre les deux empires. La tradition arabe veut que des prisonniers chinois aient alors enseigné la fabrication du papier à Samarcande. Les historiens en doutent, car on en faisait sans doute déjà sur place, mais les canaux de la vallée du Zeravchan rendent bientôt le papier de Samarcande célèbre dans tout l’Islam.",
@@ -25,7 +27,7 @@ export const story: StoryTranslation = {
     "paper-step-baghdad": {
       title: "Du papier pour les scribes du calife",
       narration:
-        "Quarante ans plus tard, le papier gagne la nouvelle capitale abbasside. Vers 794, sous Haroun al-Rachid, un moulin à papier est installé à Bagdad, attribué par la tradition à ses vizirs barmécides. Le Tigre fournit l’eau pour battre et laver la pâte, et les administrations du califat trouvent le papier moins cher que le parchemin et plus difficile à falsifier que le papyrus.",
+        "Quarante ans plus tard, le métier lui-même s’établit dans la nouvelle capitale abbasside. Vers 794, sous Haroun al-Rachid, un moulin à papier est installé à Bagdad, attribué par la tradition à ses vizirs barmécides. Le Tigre fournit l’eau pour battre et laver la pâte, et les administrations du califat trouvent le papier moins cher que le parchemin et plus difficile à falsifier que le papyrus.",
     },
     "paper-step-city-of-books": {
       title: "Une cité de livres",
@@ -38,6 +40,7 @@ export const story: StoryTranslation = {
         "Au Xe siècle, la Syrie fabrique du papier pour l’exportation. Damas, oasis arrosée par le Barada descendu de l’Anti-Liban, possède les moulins, les champs de lin de la Ghouta et les routes caravanières vers la côte. Les Byzantins en achètent tant qu’ils appellent le papier importé charta damascena, le papier de Damas.",
     },
     "paper-step-geniza": {
+      act: "Sur la rive sud",
       title: "La fin du papyrus",
       narration:
         "En Égypte, le papyrus est le support de l’écrit depuis plus de trois mille ans. Vers l’an 1000, le papier l’a remplacé, fabriqué avec les chiffons d’une grande industrie du lin nourrie par le Nil. À Fustat, une réserve de synagogue, la Geniza, conserve le moindre bout d’écrit\u00a0: quelque 400 000 fragments, surtout sur papier, qui racontent encore la vie méditerranéenne.",
@@ -53,6 +56,7 @@ export const story: StoryTranslation = {
         "De l’autre côté du détroit, en al-Andalus, des papetiers sont à l’œuvre à Xàtiva, près de Valence, dès le milieu du XIIe siècle, la plus ancienne production bien attestée d’Europe. Les torrents des collines et les champs irrigués de lin et de chanvre alimentent les moulins. Le géographe al-Idrissi écrit que nulle part au monde on ne fait un tel papier.",
     },
     "paper-step-aragon": {
+      act: "Les moulins d’Europe",
       title: "Sous un roi chrétien",
       narration:
         "En 1244, Jacques Ier d’Aragon conquiert Xàtiva. Ses papetiers musulmans restent et continuent de travailler sous leur nouveau seigneur chrétien, et leurs feuilles partent vers la chancellerie royale. Mais l’Europe latine hésite\u00a0: le parchemin paraît plus solide et plus digne, et certains souverains n’admettent le papier que pour les brouillons et les registres, jamais pour les chartes solennelles.",
@@ -70,7 +74,7 @@ export const story: StoryTranslation = {
     "paper-step-ready": {
       title: "Prêt pour la presse",
       narration:
-        "De l’atelier de Cai Lun au moulin de Stromer, le papier a mis près de treize siècles à traverser l’Eurasie, porté par des marchands, des prisonniers, des savants et des artisans. Il arrive juste à temps. Une soixantaine d’années plus tard, à deux cents kilomètres de là, à Mayence, Gutenberg imprimera sa Bible, et la feuille bon marché née en Chine portera l’imprimé à travers l’Europe.",
+        "De l’atelier de Cai Lun au moulin de Stromer, le papier a mis près de treize siècles à traverser l’Eurasie, porté par des marchands, des prisonniers, des savants et des artisans. Nul, en 1390, ne devine quel usage l’attend. Une soixantaine d’années plus tard, à deux cents kilomètres de là, à Mayence, Gutenberg imprimera sa Bible, et la feuille bon marché née en Chine portera l’imprimé à travers l’Europe.",
     },
   },
   figures: {

@@ -37,7 +37,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Un zéro gravé dans la pierre à Gwalior",
     place: "Gwalior, Inde centrale",
     summary:
-      "Une inscription de 876, dans un petit temple de la colline fortifiée de Gwalior, note des nombres comme 270 et 50 avec un petit cercle pour le zéro. Elle a longtemps été citée comme le plus ancien zéro indubitable de l’Inde, et on peut encore la lire sur place.",
+      "Une inscription de 876, dans un petit temple de la colline fortifiée de Gwalior, note des nombres comme 270 et 50 avec un petit cercle pour le zéro. Elle a longtemps été citée comme le plus ancien zéro indubitable de l’Inde, mais des cercles ou des points notant le zéro apparaissent au Cambodge et à Sumatra dès 683, et la date du manuscrit de Bakhshali est débattue.",
     whyHere:
       "La crête de grès tabulaire de Gwalior se dresse à pic au-dessus de la plaine, forteresse naturelle gardant la route entre la vallée du Gange et le plateau du Malwa. Les donations de terres et les fondations pieuses qu’on y gravait dans la pierre ont conservé des chiffres d’usage courant qui, ailleurs, ont péri avec les feuilles de palmier.",
   },
@@ -77,7 +77,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Le Liber Abaci apporte le zéro aux marchands italiens",
     place: "Pise, Italie",
     summary:
-      "De retour à Pise, Léonard publia le Liber Abaci, qui présentait les neuf figures indiennes et le signe 0, avec des problèmes résolus sur les prix, le change des monnaies, les associations et l’intérêt. Sa méthode pratique nourrit les écoles d’abaque des villes italiennes, même si les chiffres romains persistèrent dans les comptes pendant des siècles.",
+      "De retour à Pise, Léonard publia le Liber Abaci, qui présentait les neuf figures indiennes et le signe 0, avec des problèmes résolus sur les prix, le change des monnaies, les associations et l’intérêt. Des traductions latines faites à Tolède décrivaient déjà les nouvelles figures au XIIe siècle\u00a0; sa méthode pratique nourrit les écoles d’abaque des villes italiennes, même si les chiffres romains persistèrent dans les comptes pendant des siècles.",
     whyHere:
       "Pise était une république maritime à l’embouchure de l’Arno, dotée de comptoirs de l’Afrique du Nord au Levant. Ses marchands jonglaient avec des dizaines de monnaies et d’unités de poids, précisément les problèmes qu’un système de position doté du zéro rendait simples.",
   },

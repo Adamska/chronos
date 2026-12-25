@@ -1,0 +1,103 @@
+import type { EventTranslation } from "@/i18n/contentTypes";
+
+export const events2: Readonly<Record<string, EventTranslation>> = {
+  "byz-cyril": {
+    title: "Un alphabet pour les Slaves",
+    place: "Grande-Moravie",
+    summary: "En 863, les frères Constantin, plus tard appelé Cyrille, et Méthode arrivèrent en Grande-Moravie avec un nouvel alphabet, le glagolitique, et les premières traductions des Évangiles en slavon.",
+    context: "Le prince Rastislav voulait des prédicateurs qui ne dépendent pas des évêques francs. Après la mort de Méthode en 885, ses disciples furent chassés et trouvèrent refuge en Bulgarie. Là se forma l’écriture cyrillique, plus simple, qu’utilisent aujourd’hui quelque 250 millions de personnes.",
+    whyHere: "Les deux frères venaient de Thessalonique, un port grec entouré de villages slaves, et entendaient cette langue depuis l’enfance. La Moravie, sur un affluent du Danube, était le point de rencontre des missions de Rome, des Francs et de Constantinople.",
+  },
+  "byz-rus": {
+    title: "Le baptême de la Rus’",
+    place: "Chersonèse, Crimée",
+    summary: "Vers 988, Vladimir, prince de Kyiv, fut baptisé, à Chersonèse de Crimée selon la chronique, et épousa Anne, sœur de l’empereur Basile II. Il fit ensuite baptiser les habitants de Kyiv dans le Dniepr.",
+    context: "Basile avait besoin de soldats contre des généraux rebelles, et Vladimir lui envoya quelque 6\u00a0000 guerriers, à l’origine de la garde varangienne. Le récit de la chronique, où des envoyés comparent les religions du monde, est en partie légendaire, mais il montre ce que la liturgie de Sainte-Sophie représentait pour les visiteurs.",
+    whyHere: "Chersonèse était l’avant-poste de l’empire sur la rive nord de la mer Noire. Les bateaux descendus de Kyiv par le Dniepr y retrouvaient les navires de Constantinople, et l’on échangeait fourrures, cire et esclaves contre de la soie et du vin.",
+    schematic: {
+      westLabel: "Kyiv et le Dniepr",
+      eastLabel: "Constantinople",
+      eastbound: ["fourrures", "cire", "esclaves", "guerriers varangiens"],
+      westbound: ["soie", "vin", "prêtres", "icônes"],
+    },
+  },
+  "byz-kleidion": {
+    title: "Basile II brise la Bulgarie",
+    place: "Défilé de Kleidion, vallée de la Strumica",
+    summary: "Le 29 juillet 1014, Basile II surprit par l’arrière l’armée du tsar Samuel au défilé de Kleidion. Les chroniqueurs disent qu’il fit aveugler quelque 15\u00a0000 prisonniers, en laissant à un homme sur cent un œil pour ramener les autres. En 1018, la Bulgarie s’était soumise.",
+    context: "Samuel avait régné depuis Ohrid et Prespa et longtemps tenu les Balkans face à Constantinople. Les historiens doutent du nombre des aveuglés, non de la cruauté. L’empire atteignait de nouveau le Danube, et Basile laissa les Bulgares continuer à payer l’impôt en nature.",
+    whyHere: "Kleidion, la clé, est une gorge entre les monts Belasica et Ograzhden, sur la route de Thessalonique à la Bulgarie. Samuel l’avait barrée d’une palissade, jusqu’à ce qu’un détachement la contourne par la montagne.",
+  },
+  "byz-schism": {
+    title: "Une querelle à Sainte-Sophie",
+    place: "Sainte-Sophie, Constantinople",
+    summary: "Le 16 juillet 1054, le cardinal Humbert déposa sur l’autel de Sainte-Sophie une bulle excommuniant le patriarche Michel Cérulaire. Le patriarche excommunia les légats en retour.",
+    context: "Rome et Constantinople s’opposaient sur l’autorité du pape, le pain de l’eucharistie et un mot du Credo. Peu de contemporains y virent une rupture définitive\u00a0; ce sont les croisades, et surtout celle de 1204, qui rendirent la division amère et durable.",
+    whyHere: "La dispute était née en Italie du Sud, où Églises grecque et latine vivaient côte à côte et où progressaient les Normands. Les envoyés la portèrent par mer jusque dans la cathédrale du patriarche.",
+  },
+  "byz-manzikert": {
+    title: "La défaite de Mantzikert",
+    place: "Mantzikert, près du lac de Van",
+    summary: "Le 26 août 1071, le sultan seldjoukide Alp Arslan battit et captura l’empereur Romain IV. Il le relâcha bientôt contre rançon, mais des rivaux, à Constantinople, déposèrent Romain et le firent aveugler.",
+    context: "Les pertes de la bataille elle-même furent sans doute limitées. Les dix ans de guerre civile qui suivirent firent plus de mal\u00a0: des généraux rivaux engagèrent des bandes turques et leur livrèrent des villes. En 1081, l’essentiel de l’Anatolie intérieure, réservoir de soldats et de blé, échappait à l’empire.",
+    whyHere: "Mantzikert garde la haute vallée du Murat, l’un des couloirs naturels qui mènent d’Iran et d’Arménie en Anatolie. Dans ses prairies ouvertes, des archers à cheval pouvaient reculer, tournoyer et user une armée plus lourde.",
+    schematic: {
+      steps: ["Raids turkmènes en Arménie", "Romain marche vers l’est", "Défaite et capture", "Dix ans de guerre civile", "Les Turcs s’installent en Anatolie"],
+    },
+  },
+  "byz-venice": {
+    title: "Venise commerce sans impôt",
+    place: "Quai de Perama, Corne d’Or",
+    summary: "Par une bulle d’or traditionnellement datée de 1082, Alexis Ier Comnène permit aux marchands vénitiens de commercer dans la plupart des ports de l’empire sans payer de douane. Ils reçurent aussi des boutiques et trois embarcadères sur la Corne d’Or.",
+    context: "Les Normands d’Italie du Sud avaient franchi l’Adriatique, et l’empire n’avait presque plus de flotte. Les galères vénitiennes aidèrent à les arrêter. Le commerce prospéra, mais les marchands grecs payaient toujours l’impôt, et le ressentiment monta\u00a0: en 1171 et en 1182, des résidents italiens furent arrêtés ou massacrés.",
+    whyHere: "La Corne d’Or est un bras de mer profond et sans marée, où les navires pouvaient s’amarrer presque contre les entrepôts. Soie, épices et blé de la mer Noire changeaient de mains le long de sa rive.",
+    schematic: {
+      westLabel: "Venise",
+      eastLabel: "Constantinople",
+      eastbound: ["navires de guerre", "bois", "draps de laine", "argent"],
+      westbound: ["soie", "épices", "huile d’olive", "exemption d’impôt"],
+    },
+  },
+  "byz-crusade": {
+    title: "Les croisés aux portes",
+    place: "Palais des Blachernes, Constantinople",
+    summary: "À partir de l’été 1096, des dizaines de milliers de croisés se massèrent devant Constantinople. Alexis Ier les nourrit, fit jurer à leurs chefs de lui rendre ses anciennes terres et les fit passer au plus vite en Asie. En juin 1097, Nicée se rendit à ses hommes.",
+    context: "Alexis avait demandé au pape des chevaliers à solde, non des armées poursuivant leurs propres buts. Sa fille Anne Comnène, qui avait alors treize ans, raconta plus tard l’affaire dans son Alexiade. Quand les croisés gardèrent Antioche en 1098, chaque camp cria à la trahison.",
+    whyHere: "Toutes les routes terrestres d’Europe occidentale vers Jérusalem se rejoignaient au Bosphore. Seul l’empereur avait les navires, les marchés et les guides nécessaires pour faire passer de telles foules en Anatolie.",
+  },
+  "byz-1204": {
+    title: "La quatrième croisade pille la ville",
+    place: "Murailles maritimes, Corne d’Or",
+    summary: "Les 12 et 13 avril 1204, croisés et Vénitiens enlevèrent d’assaut les murs de la Corne d’Or et pillèrent Constantinople pendant trois jours. Un comte de Flandre fut couronné empereur à Sainte-Sophie, et les vainqueurs se partagèrent les provinces.",
+    context: "Les croisés devaient à Venise le prix de leurs navires et étaient venus rétablir un prince exilé qui promettait de payer. Il ne le put pas et fut assassiné par un rival. Des statues de bronze furent fondues en monnaie\u00a0; les quatre chevaux de l’hippodrome partirent pour Venise.",
+    whyHere: "Les murailles terrestres étaient trop fortes, mais celles du port étaient simples et basses. Une fois rompue la chaîne de la Corne d’Or, les Vénitiens purent approcher leurs navires tout contre et jeter des passerelles sur les tours.",
+  },
+  "byz-reconquest": {
+    title: "Le retour de Nicée",
+    place: "Porte de la Source, Constantinople",
+    summary: "Dans la nuit du 25 juillet 1261, une petite troupe menée par Alexis Stratégopoulos se glissa dans Constantinople, en l’absence de la garnison latine et de la flotte vénitienne. En août, Michel VIII Paléologue entra dans la ville derrière une icône de la Vierge.",
+    context: "Pendant 57 ans, des cours grecques avaient survécu en exil à Nicée, à Trébizonde et en Épire. Michel VIII restaura la capitale et contint les envahisseurs d’Occident par une diplomatie coûteuse, mais il négligea la frontière anatolienne, où grandissaient des principautés turques.",
+    whyHere: "Nicée, à une centaine de kilomètres seulement, avait conservé les riches vallées de l’Anatolie occidentale. De là, les exilés pouvaient observer la ville, commercer avec ses paysans et apprendre quand ses portes étaient mal gardées.",
+  },
+  "byz-civil-war": {
+    title: "Guerre civile, peste et Ottomans",
+    place: "Didymotique, Thrace",
+    summary: "De 1341 à 1347, le régent Jean Cantacuzène et la cour de l’empereur enfant Jean V se disputèrent le pouvoir. Les deux camps louèrent des troupes étrangères. La Peste noire frappa en 1347 et, en 1354, les Ottomans s’installèrent à Gallipoli.",
+    context: "La guerre dressa les grands propriétaires contre les citadins et, à Thessalonique, un parti appelé les Zélotes gouverna de son côté. La Serbie prit la Macédoine. Les joyaux de la couronne furent mis en gage à Venise et, au couronnement de Cantacuzène, note un chroniqueur, les gemmes étaient en verre.",
+    whyHere: "La Thrace était la dernière grande région agricole de l’empire, entre la capitale et Didymotique, place forte de Cantacuzène. Disputée année après année, elle vit ses villages se vider, et les détroits s’ouvrirent à des alliés qui ne repartirent pas.",
+  },
+  "byz-florence": {
+    title: "Un empereur à Florence",
+    place: "Florence",
+    summary: "En juillet 1439, Jean VIII Paléologue et la plupart de ses évêques signèrent à Florence l’union avec l’Église romaine, dans l’espoir d’une aide militaire. Chez eux, l’essentiel du clergé et du peuple la rejeta.",
+    context: "Dans la suite de l’empereur se trouvait le philosophe Pléthon, venu de Mistra, dans le Péloponnèse, dont les leçons sur Platon fascinèrent les Florentins. Depuis des décennies, savants et manuscrits grecs gagnaient l’Italie. La croisade qui suivit fut anéantie à Varna en 1444.",
+    whyHere: "Le concile, ouvert à Ferrare, s’était déplacé à Florence, où la banque des Médicis payait les frais. Les Grecs, au nombre de sept cents, étaient venus sur des navires du pape et de Venise, par la vieille route marchande de l’Égée et de l’Adriatique.",
+  },
+  "byz-1453": {
+    title: "La chute de Constantinople",
+    place: "Porte Saint-Romain, Constantinople",
+    summary: "Le 29 mai 1453, après 53 jours de siège, l’armée de Mehmed II perça les murailles terrestres. Constantin XI mourut au combat. La ville fut pillée, des milliers d’habitants réduits en esclavage, et Sainte-Sophie devint une mosquée.",
+    context: "Il restait peut-être 50\u00a0000 personnes dans la ville, défendues par 7\u00a0000 à 8\u00a0000 hommes, dont environ 2\u00a0000 étrangers. Mistra tint jusqu’en 1460 et Trébizonde jusqu’en 1461. L’orthodoxie, le droit romain et le savoir grec continuèrent sans empereur.",
+    whyHere: "La forteresse de Mehmed sur le Bosphore avait fermé la route de la mer Noire. Ses plus gros canons furent placés face à la vallée du Lycus, où le sol s’abaisse et où les murs sont dominés par les batteries.",
+  },
+};

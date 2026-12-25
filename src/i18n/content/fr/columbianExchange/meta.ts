@@ -80,7 +80,7 @@ export const meta: CampaignMetaTranslation = {
       cargo: ["chevaux", "porcs", "bovins", "canne à sucre", "blé"],
     },
     "cx-arc-smallpox": { label: "La variole : d’Hispaniola à Tenochtitlan" },
-    "cx-arc-potato": { label: "La pomme de terre : du Pérou à Séville, en Irlande et aux Pays-Bas" },
+    "cx-arc-potato": { label: "La pomme de terre : du Pérou à Panama, La Havane et Séville" },
     "cx-arc-maize-africa": { label: "Le maïs : du Cap-Vert à la Côte-de-l’Or et au Kongo" },
     "cx-arc-cassava": { label: "Le manioc : de Bahia à l’Angola et au Kongo" },
     "cx-arc-middle-passage": { label: "La traversée forcée : de Luanda au Pernambouc" },

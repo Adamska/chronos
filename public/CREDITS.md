@@ -46,6 +46,14 @@ Files in `public/covers` are cropped and resized from these originals.
 | polynesian-voyaging | [The voyaging canoe Hōkūleʻa, 2009](https://commons.wikimedia.org/wiki/File:Hokule%27aSailing2009.jpg) | HongKongHuey | CC BY 2.0 |
 | columbian-exchange | [Still life with Brazilian fruit, seventeenth century](https://commons.wikimedia.org/wiki/File:Albert_Eckhout_1610-1666_Brazilian_fruits.jpg) | Albert Eckhout | Public domain |
 | indian-ocean-world | [A sheet of al-Idrisi’s world map, 1154](https://commons.wikimedia.org/wiki/File:89v_90r_%D9%86%D8%B2%D9%87%D8%A9_%D8%A7%D9%84%D9%85%D8%B4%D8%AA%D8%A7%D9%82_Arabe_2221_BNF.jpg) | Unknown | Public domain |
+| india-empires | [The Taj Mahal at Agra, painted by Edwin Lord Weeks, 1883](https://commons.wikimedia.org/wiki/File:Edwin_Lord_Weeks_-_The_Taj_Mahal_-_Walters_37316.jpg) | Edwin Lord Weeks | Public domain |
+| southeast-asia | [Angkor Wat reflected in its pond, Cambodia](https://commons.wikimedia.org/wiki/File:Reflection_(46771718).jpeg) | Florian Widmer | CC BY 3.0 |
+| byzantium | [Hagia Sophia at dusk, Istanbul](https://commons.wikimedia.org/wiki/File:Hagia_Sophia_(Aya_Sofya)_-_Istanbul_(2130066684).jpg) | Martin Fisch | CC BY 2.0 |
+| americas-before-1492 | [The Pyramid of the Sun and the Avenue of the Dead, Teotihuacan](https://commons.wikimedia.org/wiki/File:Teotihuacan,_Pyramid_of_the_Sun_and_Avenue_of_the_Dead_(20686678965).jpg) | Arian Zwegers | CC BY 2.0 |
+| japan | [The Battle of Sekigahara, folding screen](https://commons.wikimedia.org/wiki/File:Sekigahara_Kassen_By%C5%8Dbu-zu_(Gifu_History_Museum).jpg) | Collection of The City of Gifu Museum of History | Public domain |
+| renaissance-reformations | [The School of Athens, Raphael, 1509–1511](https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg) | Raphael | Public domain |
+| slave-trades | [The Slave Ship, J. M. W. Turner, 1840](https://commons.wikimedia.org/wiki/File:Slave-ship.jpg) | J. M. W. Turner | Public domain |
+| cold-war | [Guards on top of the Berlin Wall, 28 December 1989](https://commons.wikimedia.org/wiki/File:0595_1989_Berlin_Mauer_(28_dec)_(14121968048).jpg) | Aad van der Drift | CC BY 2.0 |
 | thread-silver | [Cerro Rico above Potosí, Bolivia](https://commons.wikimedia.org/wiki/File:Cerro_ricco.jpg) | Mhwater | Public domain |
 | thread-numerals | [Arithmetic, from Gregor Reisch’s Margarita Philosophica, 1508](https://commons.wikimedia.org/wiki/File:Gregor_Reisch,_Margarita_Philosophica,_1508_(1230x1615).png) | Unknown | Public domain |
 | thread-plague | [The Triumph of Death, c. 1562](https://commons.wikimedia.org/wiki/File:The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg) | Pieter Bruegel the Elder | Public domain |

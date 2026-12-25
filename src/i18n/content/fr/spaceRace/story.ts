@@ -40,7 +40,7 @@ export const story: StoryTranslation = {
         "Le plus court chemin entre les deux superpuissances ne passe pas par l’Atlantique, mais par le pôle Nord. En 1957 entre donc en service une chaîne de stations radar à travers l’Arctique de l’Alaska et du Canada, à peu près le long du 69e parallèle, pour repérer les bombardiers soviétiques survolant la banquise. Mais les bombardiers sont sur le point de devenir la menace d’hier.",
     },
     "cold-step-sputnik": {
-      act: "La course à l’orbite",
+      act: "De l’orbite au gouffre",
       title: "Des bips venus de l’orbite",
       narration:
         "Le 4 octobre 1957, depuis la steppe kazakhe, à Tiouratam, une fusée R-7 place en orbite le premier satellite artificiel, une sphère polie dont les bips radio s’entendent dans le monde entier. Conçue par Sergueï Korolev, dont le nom reste secret, sa fusée est un missile intercontinental\u00a0: qui peut atteindre l’orbite peut frapper n’importe quelle ville du globe.",
@@ -56,7 +56,6 @@ export const story: StoryTranslation = {
         "Moscou frappe encore. Le 12 avril 1961, Iouri Gagarine, un pilote de 27 ans, s’élève de Baïkonour sur la fusée de Korolev et devient le premier homme dans l’espace. Il fait le tour de la Terre en 108 minutes environ, s’éjecte de sa capsule pendant la descente et se pose en parachute dans un champ de la région de Saratov, près de la Volga. Du jour au lendemain, il est l’homme le plus célèbre du monde.",
     },
     "cold-step-wall": {
-      act: "Au bord du gouffre",
       title: "Un mur à travers Berlin",
       narration:
         "Sur le terrain, l’Allemagne de l’Est se vide de ses habitants par Berlin, sa dernière porte ouverte sur l’Ouest. Dans la nuit du 13 août 1961, avec l’accord de Khrouchtchev, les forces est-allemandes ferment la limite des secteurs avec des barbelés. Le béton les remplace bientôt, et le mur finit par encercler entièrement Berlin-Ouest, tranchant des rues, des familles et toute une ville.",

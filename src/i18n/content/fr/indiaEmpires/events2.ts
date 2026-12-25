@@ -27,7 +27,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Le 17 décembre 1398, Tamerlan, venu de Samarcande, bat l’armée du sultan devant Delhi. Ses troupes pillent ensuite la ville pendant des jours, tuant ou réduisant en esclavage une grande partie des habitants.",
     context:
-      "Les chroniques affirment qu’il fit tuer 100 000 captifs avant la bataille, un chiffre invérifiable. Il repartit en quelques semaines, emmenant des artisans à Samarcande. Le sultanat se réduisit à un royaume régional, tandis qu’ailleurs les gouverneurs proclamaient leur indépendance.",
+      "Les chroniques affirment qu’il fit tuer 100\u00a0000 captifs avant la bataille, un chiffre invérifiable. Il repartit en quelques semaines, emmenant des artisans à Samarcande. Le sultanat se réduisit à un royaume régional, tandis qu’ailleurs les gouverneurs proclamaient leur indépendance.",
     whyHere:
       "Delhi renfermait les trésors de deux siècles et se trouvait au bout de la route d’invasion du Pendjab. Tamerlan choisit l’hiver sec, quand les cinq rivières sont basses et que les chevaux supportent la plaine.",
   },
@@ -37,7 +37,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Le 21 avril 1526, Babur, souverain timouride de Kaboul, bat le sultan de Delhi Ibrahim Lodi, qui meurt sur le champ de bataille. Des chariots attachés, des mousquets et des canons tiennent le centre tandis que la cavalerie frappe sur les côtés.",
     context:
-      "Babur n’avait peut-être que 12 000 hommes face à une armée plusieurs fois supérieure, dont la taille reste incertaine. Descendant de Tamerlan et de Gengis Khan, il avait perdu Samarcande et cherchait un trône. La dynastie qu’il fonda est celle des Moghols.",
+      "Babur n’avait peut-être que 12\u00a0000 hommes face à une armée plusieurs fois supérieure, dont la taille reste incertaine. Descendant de Tamerlan et de Gengis Khan, il avait perdu Samarcande et cherchait un trône. La dynastie qu’il fonda est celle des Moghols.",
     whyHere:
       "Panipat s’étend dans la plaine à quelque 90 kilomètres au nord de Delhi, sur la route du Pendjab. Babur appuya une aile sur la ville et barra l’autre avec des fossés et des branchages, forçant une armée plus nombreuse et ses éléphants à se serrer sur un front étroit.",
     schematic: {
@@ -87,7 +87,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "Le Taj Mahal",
     place: "Agra, sur la Yamuna",
     summary:
-      "Après la mort en couches de son épouse Mumtaz Mahal, en 1631, Shah Jahan commande à Agra un tombeau de marbre blanc. Le mausolée est achevé en 1648 et l’ensemble vers 1653, par une main-d’œuvre estimée à 20 000 personnes.",
+      "Après la mort en couches de son épouse Mumtaz Mahal, en 1631, Shah Jahan commande à Agra un tombeau de marbre blanc. Le mausolée est achevé en 1648 et l’ensemble vers 1653, par une main-d’œuvre estimée à 20\u00a0000 personnes.",
     context:
       "Le tombeau unit les traditions de la Perse, de l’Asie centrale et de l’Inde, et l’on attribue son plan à Ustad Ahmad Lahori. Il reposait sur les impôts de dizaines de millions de paysans\u00a0; pendant sa construction, en 1630-1632, une terrible famine frappa le Gujarat et le Deccan.",
     whyHere:
@@ -117,7 +117,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "Nader Shah à Delhi",
     place: "Delhi",
     summary:
-      "En février 1739, Nader Shah d’Iran bat l’armée moghole à Karnal et entre dans Delhi. Après une émeute, il ordonne le 22 mars un massacre qui fait, selon les estimations, de 20 000 à 30 000 morts, puis repart avec le trône du Paon.",
+      "En février 1739, Nader Shah d’Iran bat l’armée moghole à Karnal et entre dans Delhi. Après une émeute, il ordonne le 22 mars un massacre qui fait, selon les estimations, de 20\u00a0000 à 30\u00a0000 morts, puis repart avec le trône du Paon.",
     context:
       "Le Bengale, l’Awadh et Hyderabad n’obéissaient déjà plus que de nom à l’empereur, et les armées marathes avaient atteint les abords de Delhi en 1737. La dynastie dura jusqu’en 1857, mais comme une puissance parmi d’autres.",
     whyHere:

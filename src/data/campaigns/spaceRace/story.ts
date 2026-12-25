@@ -99,7 +99,7 @@ const steps: readonly StoryStep[] = [
   {
     id: "cold-step-sputnik",
     year: 1957,
-    act: "The Race to Orbit",
+    act: "Into Orbit, to the Brink",
     title: "Beeps from Orbit",
     narration: "On 4 October 1957, from the Kazakh steppe at Tyuratam, an R-7 rocket put the first artificial satellite into orbit, a polished sphere whose radio beeps could be heard around the world. Its rocket, designed by Sergei Korolev, whose name was kept secret, was an intercontinental missile: whoever could reach orbit could reach any city on earth.",
     target: [63.342, 45.92],

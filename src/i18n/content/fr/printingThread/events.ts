@@ -5,7 +5,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Le Sûtra du diamant, plus ancien livre imprimé daté",
     place: "Grottes de Mogao, Dunhuang",
     summary:
-      "Un rouleau du Sûtra du diamant, imprimé à partir de planches de bois gravées, porte une dédicace datée de 868 : c’est le plus ancien livre imprimé complet qui porte une date. Scellé dans une bibliothèque rupestre de Dunhuang, il fut découvert en 1900 et acquis par Aurel Stein en 1907.",
+      "Un rouleau du Sûtra du diamant, imprimé à partir de planches de bois gravées, porte une dédicace datée de 868 : c’est le plus ancien livre imprimé complet qui porte une date. Scellé dans une bibliothèque rupestre de Dunhuang, il fut découvert en 1900. Aurel Stein l’emporta à Londres en 1907 contre une somme modique versée à son gardien, ce que la Chine tient pour un pillage.",
     whyHere:
       "Dunhuang était une oasis bouddhique à l’extrémité occidentale du corridor du Hexi, où pèlerins et marchands se ravitaillaient avant la traversée du désert. Copier les Écritures procurait des mérites religieux, si bien qu’il valait la peine d’en tirer à peu de frais de nombreux exemplaires ; l’air sec du désert a préservé la bibliothèque de la grotte.",
   },

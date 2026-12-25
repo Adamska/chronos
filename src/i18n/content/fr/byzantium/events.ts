@@ -1,0 +1,91 @@
+import type { EventTranslation } from "@/i18n/contentTypes";
+
+export const events: Readonly<Record<string, EventTranslation>> = {
+  "byz-foundation": {
+    title: "Constantin inaugure sa ville",
+    place: "Constantinople",
+    summary: "Le 11 mai 330, l’empereur Constantin consacra une nouvelle capitale sur le site de la vieille cité grecque de Byzance. Elle avait un forum, un palais au bord de l’hippodrome, des églises et des statues enlevées à des villes de tout l’empire.",
+    context: "Constantin avait réunifié le monde romain en 324 en battant non loin de là son rival Licinius. Rome était loin des frontières menacées du Danube et de l’Euphrate. Les habitants de la nouvelle ville se disaient Romains\u00a0; le mot byzantin, pour désigner leur empire, fut popularisé par des savants après sa disparition.",
+    whyHere: "La ville occupe une presqu’île bordée au sud par la mer de Marmara et au nord par la Corne d’Or, un port profond et abrité. Elle tient le seul passage de la mer Noire à la Méditerranée et la traversée la plus courte entre l’Europe et l’Asie.",
+  },
+  "byz-walls": {
+    title: "Les murailles de Théodose",
+    place: "Murailles terrestres, Constantinople",
+    summary: "En 413, une nouvelle muraille courait de la mer de Marmara vers la Corne d’Or, deux kilomètres à l’ouest de celle de Constantin. Après un séisme en 447, elle fut réparée en deux mois et dotée d’un avant-mur et d’un fossé.",
+    context: "Le gouvernement de l’empereur enfant Théodose II avait vu Rome pillée par les Goths en 410, et Attila ravagea bientôt les Balkans. Les défenses s’étendaient sur près de six kilomètres, avec deux lignes de tours, et aucun ennemi ne les emporta d’assaut avant 1453.",
+    whyHere: "L’eau couvrait deux côtés de la ville triangulaire\u00a0: seul l’ouest réclamait de grands ouvrages. Entre l’ancienne et la nouvelle enceinte, des champs, des monastères et d’immenses citernes à ciel ouvert aidèrent la ville à tenir de longs sièges.",
+  },
+  "byz-nika": {
+    title: "La sédition Nika",
+    place: "Hippodrome, Constantinople",
+    summary: "En janvier 532, les Bleus et les Verts, supporters rivaux des équipes de chars, s’unirent contre Justinien et incendièrent le centre de la ville pendant une semaine. Les troupes de Bélisaire et de Mundus enfermèrent la foule dans l’hippodrome et tuèrent, selon Procope, quelque 30\u00a0000 personnes.",
+    context: "De nouveaux impôts et des ministres détestés avaient rapproché des groupes qui se battaient d’ordinaire entre eux. Un empereur rival fut acclamé, et Justinien songea à fuir. D’après Procope, c’est l’impératrice Théodora, ancienne actrice, qui le persuada de rester.",
+    whyHere: "L’hippodrome accueillait des dizaines de milliers de spectateurs et touchait au mur du palais, avec un passage privé vers la loge impériale. C’était le seul lieu où le peuple faisait face à son souverain, et le petit nombre de ses portes en fit un piège.",
+  },
+  "byz-code": {
+    title: "Le droit romain en quatre livres",
+    place: "Grand Palais, Constantinople",
+    summary: "Entre 529 et 534, une commission dirigée par le juriste Tribonien mit en ordre mille ans de droit romain\u00a0: un Code, un Digeste d’avis de juristes et un manuel. Les lois postérieures de Justinien formèrent une quatrième partie.",
+    context: "Le Digeste condensait à lui seul quelque deux mille livres. Il fut rédigé en latin au moment même où le grec remplaçait cette langue dans l’administration. Redécouvert en Italie au XIe siècle, l’ensemble devint l’un des fondements du droit civil dans une grande partie de l’Europe et de l’Amérique latine.",
+    whyHere: "La capitale réunissait les archives impériales, la haute cour et l’une des grandes écoles de droit. Une autre école, à Béryte, l’actuelle Beyrouth, envoya ses professeurs par les routes maritimes côtières.",
+  },
+  "byz-reconquest-west": {
+    title: "La flotte de Justinien prend Carthage",
+    place: "Carthage, Afrique du Nord",
+    summary: "En septembre 533, Bélisaire entra dans Carthage avec environ 15\u00a0000 hommes et mit fin à un siècle de domination vandale. De là, la guerre gagna la Sicile et l’Italie\u00a0: Rome tomba en 536, Ravenne en 540, mais les combats contre les Goths durèrent jusqu’en 554.",
+    context: "Justinien entendait reprendre les provinces d’Occident perdues au Ve siècle. L’Afrique fut prise en quelques mois, mais ses peuples berbères résistèrent pendant des années. Deux décennies de sièges ruinèrent une grande partie de l’Italie, et les Lombards l’envahirent en 568.",
+    whyHere: "Carthage commande le passage resserré entre la Sicile et l’Afrique, l’écluse entre les deux moitiés de la Méditerranée. Elle expédiait le blé de son arrière-pays et offrait à une flotte venue d’Orient sa base vers l’Italie.",
+  },
+  "byz-hagia-sophia": {
+    title: "La coupole de Sainte-Sophie",
+    place: "Sainte-Sophie, Constantinople",
+    summary: "Le 27 décembre 537, Justinien inaugura la nouvelle cathédrale de la Sagesse divine, bâtie en moins de six ans. Ses deux concepteurs, Anthémius de Tralles et Isidore de Milet, posèrent sur quatre arcs une coupole de quelque 31 mètres, au-dessus d’une couronne de quarante fenêtres.",
+    context: "L’église précédente avait brûlé pendant la sédition Nika. La première coupole s’effondra en 558 après des séismes et fut reconstruite plus haute. Pendant près de mille ans, ce fut la cathédrale du patriarche et le décor des cérémonies impériales\u00a0; elle devint une mosquée en 1453.",
+    whyHere: "L’église se dresse à la pointe de la presqu’île, à côté du palais et de l’hippodrome, là où les navires entrant dans le Bosphore la voient en premier. Le marbre vint par mer de Proconnèse, de Thessalie et d’Égypte.",
+  },
+  "byz-plague": {
+    title: "La peste de Justinien",
+    place: "Péluse, delta du Nil",
+    summary: "En 541, la peste éclata à Péluse, en Égypte. Au printemps suivant, elle était à Constantinople, où Procope parle de milliers de morts par jour. Justinien lui-même tomba malade et guérit.",
+    context: "L’ADN ancien a confirmé que la bactérie était Yersinia pestis, l’agent de la future Peste noire. Le nombre de morts est discuté\u00a0: les anciennes estimations, jusqu’à la moitié des habitants de l’empire, sont aujourd’hui contestées. Des flambées revinrent pendant deux siècles.",
+    whyHere: "Péluse était le port oriental du delta du Nil, là où les routes de la mer Rouge rejoignaient la Méditerranée. Les navires de blé qui nourrissaient la capitale chaque été transportaient aussi des rats et des puces.",
+  },
+  "byz-silk": {
+    title: "Des vers à soie dans le bâton d’un moine",
+    place: "Constantinople",
+    summary: "Vers 552, des moines qui avaient vécu dans les pays au-delà de la Perse apportèrent à Justinien des œufs de vers à soie. Un récit dit qu’ils les avaient cachés dans une canne creuse. En quelques décennies, l’empire produisait sa propre soie grège.",
+    context: "La soie habillait la cour et le clergé et payait les alliés, mais elle arrivait par des intermédiaires perses, qui en relevaient le prix en temps de guerre. Les ateliers impériaux se réservaient les plus belles étoffes pourpres et en faisaient des cadeaux diplomatiques.",
+    whyHere: "La nouvelle industrie réclamait des mûriers, des hivers doux et de riches clients. La Syrie, puis la Grèce, fournirent les deux premiers\u00a0; la capitale, où les ateliers bordaient le palais, fournit les troisièmes.",
+  },
+  "byz-nineveh": {
+    title: "Héraclius vainc la Perse",
+    place: "Ninive, Mésopotamie",
+    summary: "Le 12 décembre 627, l’empereur Héraclius battit une armée sassanide près des ruines de Ninive. Le chah Khosro II fut renversé deux mois plus tard, et la Perse rendit la Syrie, la Palestine et l’Égypte.",
+    context: "Les Perses avaient pris Jérusalem en 614 et campé en face de Constantinople en 626, pendant que les Avars attaquaient les murailles terrestres. Héraclius frappa par le Caucase au lieu de défendre la capitale. Un quart de siècle de guerre laissa les deux empires épuisés.",
+    whyHere: "Héraclius descendit des montagnes d’Azerbaïdjan vers la plaine à l’est du Tigre, sur la route directe des palais du chah. La campagne d’hiver surprit les Perses, et le brouillard cacha ses mouvements.",
+  },
+  "byz-yarmouk": {
+    title: "La bataille du Yarmouk",
+    place: "Gorges du Yarmouk, Syrie",
+    summary: "En août 636, après six jours de combats, une armée arabe conduite par Khalid ibn al-Walid détruisit la principale force impériale de Syrie. Jérusalem se rendit peu après, et l’Égypte fut perdue en 642.",
+    context: "Unis par l’islam, les Arabes attaquaient deux empires usés par la guerre. Beaucoup de chrétiens de Syrie et d’Égypte avaient été persécutés par Constantinople pour leurs doctrines, mais on débat de l’accueil qu’ils firent à leurs nouveaux maîtres. Byzance perdit ses provinces les plus riches et la plus grande part de ses revenus.",
+    whyHere: "Le plateau à l’est du lac de Tibériade est entaillé par les ravins profonds du Yarmouk et de ses affluents. Il offrait eau et pâture à la cavalerie mais, une fois la ligne rompue, les falaises ne laissèrent aucune issue aux troupes impériales.",
+    schematic: {
+      steps: ["La guerre perse épuise les deux empires", "Les armées arabes entrent en Syrie", "Défaite sur le Yarmouk", "L’Égypte et son blé sont perdus", "L’Anatolie devient le cœur du pays"],
+    },
+  },
+  "byz-arab-siege": {
+    title: "Le grand siège arabe",
+    place: "Constantinople et le Bosphore",
+    summary: "À l’été 717, le prince omeyyade Maslama bloqua Constantinople par terre et par mer. Le feu grégeois brûla une partie de sa flotte, un hiver exceptionnellement rude affama son camp, et des alliés bulgares l’attaquèrent. Le siège fut levé en août 718.",
+    context: "Le califat s’étendait désormais de l’Espagne à l’Asie centrale, et Léon III n’occupait le trône que depuis quelques mois. Le feu grégeois, un liquide inflammable projeté par des siphons, avait servi pour la première fois dans les années 670\u00a0; sa recette reste incertaine.",
+    whyHere: "Maslama ferma le côté terrestre par un mur, mais la ville pouvait tenir tant que des bateaux descendaient de la mer Noire. Le courant rapide du Bosphore dispersa les navires arabes qui tentaient de fermer le détroit.",
+  },
+  "byz-iconoclasm": {
+    title: "La guerre des images",
+    place: "Nicée, Bithynie",
+    summary: "À partir de 726 environ, des empereurs condamnèrent la vénération des icônes, et des images saintes furent ôtées ou recouvertes. Un concile réuni à Nicée les rétablit en 787\u00a0; elles furent de nouveau interdites de 815 à 843.",
+    context: "Les défaites face aux Arabes ont pu passer pour le châtiment de l’idolâtrie. Des moines et deux impératrices, Irène puis Théodora, défendirent les images. Presque tous nos récits viennent des vainqueurs\u00a0: l’ampleur des destructions et des persécutions reste discutée.",
+    whyHere: "Nicée se trouvait à quelques jours de la capitale, au bord d’un lac et derrière de solides remparts. Irène la choisit après que des soldats eurent dispersé une première réunion à Constantinople, et parce que le célèbre concile de 325 s’y était tenu.",
+  },
+};

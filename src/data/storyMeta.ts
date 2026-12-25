@@ -49,6 +49,14 @@ export const STORY_META: Readonly<Record<string, StoryMeta>> = {
   "world-war-two": meta("modern", [20, 50], "How did the world break twice in thirty years, and what stopped it?", "Comment le monde s’est-il brisé deux fois en trente ans, et qu’est-ce qui l’a arrêté ?"),
   decolonization: meta("modern", [35, 12], "How did empires that seemed permanent vanish in thirty years?", "Comment des empires qui semblaient éternels ont-ils disparu en trente ans ?"),
   "space-race": meta("modern", [-20, 40], "How did two rivals reach the Moon in twelve years?", "Comment deux rivaux ont-ils mis la Lune à portée en douze ans ?"),
+  "india-empires": meta("middle-ages", [79, 22.5], "Why was it so hard to hold the whole of India, and why did so many try?", "Pourquoi était-il si difficile de tenir toute l’Inde, et pourquoi tant de souverains ont-ils essayé ?"),
+  "southeast-asia": meta("middle-ages", [105, 8], "How did winds, rice and narrow straits raise kingdoms between India and China?", "Comment les vents, le riz et les détroits ont-ils fait naître des royaumes entre l’Inde et la Chine ?"),
+  byzantium: meta("middle-ages", [28.98, 41.01], "How did one walled city keep the Roman Empire alive for eleven centuries?", "Comment une ville derrière ses murs a-t-elle fait vivre l’Empire romain onze siècles de plus ?"),
+  "americas-before-1492": meta("antiquity", [-88, 12], "What did two continents invent when no one else was watching?", "Qu’ont inventé deux continents à l’abri du regard des autres ?"),
+  japan: meta("early-modern", [137, 36], "How did islands that borrowed so much, then shut their ports, become an empire?", "Comment des îles qui avaient tant emprunté, puis fermé leurs ports, sont-elles devenues un empire ?"),
+  "renaissance-reformations": meta("early-modern", [9, 48], "What happens when Europe can no longer agree on who speaks for God?", "Que se passe-t-il quand l’Europe ne s’accorde plus sur qui parle au nom de Dieu ?"),
+  "slave-trades": meta("early-modern", [-20, 8], "How did millions of captives resist a trade that spanned two oceans and a desert?", "Comment des millions de captifs ont-ils résisté à une traite qui traversait deux océans et un désert ?"),
+  "cold-war": meta("modern", [15, 50], "How cold was the Cold War for the countries where it was fought?", "La guerre froide fut-elle vraiment froide pour les pays où elle s’est livrée ?"),
 };
 
 export function eraOfStory(id: string, startYear: number, endYear: number): Era {

@@ -21,7 +21,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "La conquête du Kalinga",
     place: "Dhauli, Kalinga",
     summary:
-      "Vers 261 av. J.-C., Ashoka, petit-fils de Chandragupta, conquiert le Kalinga, sur la côte de l’actuel Odisha. Selon sa propre inscription, 150 000 personnes furent déportées, 100 000 tuées, et bien d’autres moururent encore.",
+      "Vers 261 av. J.-C., Ashoka, petit-fils de Chandragupta, conquiert le Kalinga, sur la côte de l’actuel Odisha. Selon sa propre inscription, 150\u00a0000 personnes furent déportées, 100\u00a0000 tuées, et bien d’autres moururent encore.",
     context:
       "Ces chiffres ronds sont ceux du vainqueur, et aucun récit venu du Kalinga ne nous est parvenu. Dans le même texte, Ashoka exprime son remords, chose rare chez un souverain antique\u00a0; il garda pourtant la province et avertit les peuples des forêts qu’il avait toujours le pouvoir de punir.",
     whyHere:
@@ -112,7 +112,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "En 1192, Muhammad de Ghor revient sur le champ où il avait été battu un an plus tôt et défait Prithviraj Chauhan, le roi rajpoute d’Ajmer. Ses archers à cheval épuisent l’armée adverse, plus nombreuse, avant la charge finale.",
     context:
-      "Les chroniqueurs persans prêtent 300 000 hommes à Prithviraj, un chiffre que rejettent les historiens. Après la bataille, les chefs ghorides prirent Delhi puis, en une dizaine d’années, les principales villes de la plaine du Gange, qu’ils gouvernèrent en petite élite militaire.",
+      "Les chroniqueurs persans prêtent 300\u00a0000 hommes à Prithviraj, un chiffre que rejettent les historiens. Après la bataille, les chefs ghorides prirent Delhi puis, en une dizaine d’années, les principales villes de la plaine du Gange, qu’ils gouvernèrent en petite élite militaire.",
     whyHere:
       "Tarain se trouve dans l’étroit couloir entre les contreforts de l’Himalaya et le désert du Thar, sur le chemin du Khyber à Delhi. Toute armée visant le Gange devait y passer, ce qui explique que tant de batailles décisives se soient livrées à quelques dizaines de kilomètres les unes des autres.",
   },

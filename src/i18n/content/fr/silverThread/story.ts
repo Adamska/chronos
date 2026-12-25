@@ -3,6 +3,7 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 export const story: StoryTranslation = {
   steps: {
     "silver-step-two-worlds": {
+      act: "Une montagne des Andes",
       title: "Deux mondes qui s’ignorent",
       narration:
         "En 1545, les Andes et la Chine ignorent tout l’une de l’autre. Entre elles s’étend le plus vaste océan du globe, qu’aucun navire n’a encore traversé dans les deux sens. En moins de quarante ans, un fleuve d’argent va les relier, d’une montagne des hautes Andes jusqu’aux bureaux du fisc des empereurs Ming.",
@@ -23,6 +24,7 @@ export const story: StoryTranslation = {
         "Le nouveau procédé dévore du mercure, un métal rare\u00a0: la grande mine espagnole d’Almadén est à un océan de là. Mais au début des années 1560, guidé par un informateur indigène, Amador de Cabrera fait enregistrer le cinabre rouge de Huancavelica, au cœur des Andes. Le Pérou détient désormais les deux moitiés de la formule\u00a0: l’argent, et le métal qui le libère.",
     },
     "silver-step-tornaviaje": {
+      act: "À travers le Pacifique",
       title: "La route du retour",
       narration:
         "Les navires espagnols savent traverser le Pacifique vers l’ouest, portés par les alizés, mais aucun n’a trouvé le chemin du retour. En 1565, le moine Andrés de Urdaneta mène le San Pedro vers le nord depuis les Philippines, jusqu’à la ceinture des vents d’ouest, gagne la Californie et longe la côte. En octobre, après quatre mois de mer, il jette l’ancre dans la baie profonde d’Acapulco.",
@@ -35,7 +37,7 @@ export const story: StoryTranslation = {
     "silver-step-manila": {
       title: "Là où deux courants se croisent",
       narration:
-        "En 1571, Miguel López de Legazpi fait de Manille la capitale des Philippines espagnoles. Sa vaste baie n’est qu’à quelques semaines de voile du Fujian, au bout de la route des alizés qui part d’Acapulco. Chaque printemps, les jonques chinoises y débarquent soie et porcelaine, et les Espagnols paient avec la seule chose que veulent les Chinois\u00a0: l’argent.",
+        "En 1571, Miguel López de Legazpi s’empare du port musulman de Maynila et en fait la capitale des Philippines espagnoles. Sa vaste baie n’est qu’à quelques semaines de voile du Fujian, au bout de la route des alizés qui part d’Acapulco. Chaque printemps, les jonques chinoises y débarquent soie et porcelaine, et les Espagnols paient avec la seule chose que veulent les Chinois\u00a0: l’argent.",
     },
     "silver-step-galleon-road": {
       title: "La route du galion",
@@ -43,6 +45,7 @@ export const story: StoryTranslation = {
         "Chaque année, un ou deux galions quittent Acapulco chargés d’argent et filent vers l’ouest devant les alizés, pour atteindre Manille en trois mois environ. Le retour, chargé de soie, remonte loin vers le nord chercher les vents d’ouest et peut durer deux fois plus. Pendant deux siècles et demi, cette navette solitaire sera le seul lien régulier à travers le Pacifique.",
     },
     "silver-step-toledo": {
+      act: "Le prix de l’argent",
       title: "La machine du vice-roi",
       narration:
         "Dans les Andes, les riches minerais de surface de Potosí s’épuisent. Au début des années 1570, le vice-roi Francisco de Toledo répond par deux réformes\u00a0: l’amalgamation au mercure de Huancavelica, et la mita, une corvée qui envoie chaque année des milliers d’hommes indigènes dans les mines. La production s’envole, au prix d’une souffrance terrible.",
@@ -53,6 +56,7 @@ export const story: StoryTranslation = {
         "De Potosí, lingots et pièces descendent à dos de lama et de mule, perdant des milliers de mètres à travers la cordillère occidentale et la lisière de l’Atacama, jusqu’au mouillage d’Arica. Les navires remontent ensuite le courant de Humboldt jusqu’au Callao, le port de Lima. L’essentiel de l’argent gagne l’Espagne par Panama, mais une part file vers Acapulco et le Pacifique.",
     },
     "silver-step-single-whip": {
+      act: "La soif d’argent de la Chine",
       title: "L’impôt payé en argent",
       narration:
         "Pourquoi la Chine a-t-elle tant soif d’argent\u00a0? À Pékin, en 1581, le grand secrétaire Zhang Juzheng étend à tout l’empire la réforme du fouet unique, qui fond l’impôt foncier et les corvées en un seul paiement en argent. La Chine en extrait peu, si bien que le métal y vaut bien plus cher\u00a0: une once s’échange contre deux fois plus d’or qu’en Europe.",
@@ -60,7 +64,7 @@ export const story: StoryTranslation = {
     "silver-step-one-world": {
       title: "Un métal autour du monde",
       narration:
-        "L’argent coule désormais de Potosí et du Mexique vers Séville, Manille et les ports du Fujian, et l’argent japonais rejoint le flot. Deux siècles plus tard, Adam Smith verra que le métal américain porte le commerce entre les deux extrémités de l’Ancien Monde. C’est la première économie mondiale, et la montagne évidée de Potosí domine toujours la ville.",
+        "L’argent coule désormais de Potosí et du Mexique vers Séville, Manille et les ports du Fujian, où il rejoint l’argent du Japon, d’abord premier fournisseur de la Chine. Deux siècles plus tard, Adam Smith verra que le métal américain porte le commerce entre les deux extrémités de l’Ancien Monde. Beaucoup d’historiens y voient la première économie mondiale, et la montagne évidée de Potosí domine toujours la ville.",
     },
   },
   figures: {
@@ -71,7 +75,7 @@ export const story: StoryTranslation = {
         { place: "Moluques, îles aux épices", note: "Atteint les îles aux épices avec l’expédition de Loaísa et y passe des années à apprendre les vents du Pacifique occidental." },
         { place: "Mexico, Nouvelle-Espagne", note: "Renonce à la mer pour devenir moine augustin, jusqu’à ce que le roi fasse de nouveau appel à son expérience." },
         { place: "Cebu, Philippines", note: "Arrive avec l’expédition de Legazpi, puis met le cap au nord en juin pour chercher le chemin de l’Amérique." },
-        { place: "Acapulco, Nouvelle-Espagne", note: "Jette l’ancre en octobre après la première traversée du Pacifique vers l’est, ouvrant la route des galions de Manille." },
+        { place: "Acapulco, Nouvelle-Espagne", note: "Jette l’ancre en octobre, deux mois après le San Lucas d’Arellano\u00a0; sa route, relevée, devient celle des galions de Manille." },
         { place: "Mexico, Nouvelle-Espagne", note: "Meurt dans son couvent trois ans après le voyage qui a lié l’Asie aux Amériques." },
       ],
     },

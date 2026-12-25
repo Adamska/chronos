@@ -21,7 +21,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "La peste au siège de Caffa",
     place: "Caffa (Féodossia), Crimée",
     summary:
-      "L’armée du khan Djanibek assiégea le port génois de Caffa et fut frappée par la peste. Gabriele de’ Mussis, qui n’était pas sur place, écrivit plus tard que les assiégeants avaient catapulté des cadavres dans la ville ; que cela ait eu lieu ou non, les navires quittant Caffa et les ports voisins emportèrent la maladie vers l’ouest.",
+      "L’armée du khan Djanibek assiégea le port génois de Caffa et fut frappée par la peste. Gabriele de’ Mussis, qui n’était pas sur place, écrivit plus tard que les assiégeants avaient catapulté des cadavres dans la ville ; que cela ait eu lieu ou non, les navires emportèrent la maladie vers l’ouest en 1347, sans doute avec le grain, une fois le commerce rétabli.",
     whyHere:
       "Caffa était la porte génoise entre la steppe et la mer, où les grains, les fourrures et les esclaves de la Horde d’or étaient chargés pour Constantinople et l’Italie. Fortifiée côté terre, elle dépendait de la mer pour son ravitaillement : les galères qui la faisaient vivre offrirent aussi une issue à la peste.",
   },
@@ -61,7 +61,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Paris cherche la cause dans les astres",
     place: "Paris, France",
     summary:
-      "La peste atteignit Paris à l’été 1348. En octobre, la faculté de médecine de l’université, sollicitée par le roi Philippe VI pour l’expliquer, incrimina une conjonction de Saturne, Jupiter et Mars survenue en 1345 et la corruption de l’air qui s’ensuivit.",
+      "La peste atteignit Paris à l’été 1348. En octobre, la faculté de médecine de l’université, sollicitée par le roi Philippe VI pour l’expliquer, incrimina une conjonction de Saturne, Jupiter et Mars survenue en 1345 et la corruption de l’air qui s’ensuivit. Ailleurs, on accusa les Juifs d’empoisonner les puits\u00a0: à Strasbourg, des centaines au moins furent brûlés en février 1349.",
     whyHere:
       "Paris, la plus grande ville au nord des Alpes, se trouvait au centre d’un réseau de routes et de rivières convergeant vers le bassin de la Seine depuis le couloir rhodanien et les ports de la Manche : la maladie pouvait l’atteindre de plusieurs côtés à la fois.",
   },

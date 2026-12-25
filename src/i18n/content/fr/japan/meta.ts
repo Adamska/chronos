@@ -1,0 +1,97 @@
+import type { CampaignMetaTranslation } from "@/i18n/contentTypes";
+
+export const meta: CampaignMetaTranslation = {
+  title: "Le Japon, empereurs et shoguns",
+  subtitle: "De la cour du Yamato à la flotte de Tsushima",
+  summary:
+    "Une cour insulaire emprunte au continent le bouddhisme, l’écriture et le plan de ses villes, puis se les approprie. Suivez le Japon du VIe siècle à 1905\u00a0: les poètes de Heian, les guerriers de Kamakura, les flottes mongoles, un siècle de guerres civiles, la longue paix des Tokugawa, et la révolution qui fit d’un archipel sur ses gardes une puissance industrielle et coloniale.",
+  keywords: [
+    "japon",
+    "yamato",
+    "nara",
+    "heian",
+    "kyoto",
+    "kamakura",
+    "shogun",
+    "samouraï",
+    "invasions mongoles",
+    "kamikaze",
+    "sengoku",
+    "nobunaga",
+    "hideyoshi",
+    "tokugawa ieyasu",
+    "sekigahara",
+    "sakoku",
+    "edo",
+    "aïnous",
+    "commodore perry",
+    "restauration de meiji",
+    "tsushima",
+  ],
+  chapters: {
+    "japan-ch-buddhism": {
+      title: "Le cadeau de Baekje",
+      caption: "Un roi coréen envoie un bouddha doré par-delà le détroit, et la cour du Yamato se dispute sur l’accueil à lui faire.",
+    },
+    "japan-ch-heian": {
+      title: "La capitale de la paix",
+      caption: "Entre deux rivières, l’empereur Kanmu trace une ville en damier où la cour restera mille ans.",
+    },
+    "japan-ch-kamakura": {
+      title: "La capitale des guerriers",
+      caption: "Loin de Kyoto, dans une petite baie cernée de collines, Yoritomo bâtit le premier gouvernement de samouraïs.",
+    },
+    "japan-ch-mongols": {
+      title: "Le mur de Hakata",
+      caption: "Les flottes de Kubilai Khan se heurtent à un mur de pierre, à des raids nocturnes et à un typhon dans les baies de Kyushu.",
+    },
+    "japan-ch-sekigahara": {
+      title: "Un matin de brouillard",
+      caption: "Dans une vallée étroite entre l’est et l’ouest, Tokugawa Ieyasu gagne la maîtrise du pays.",
+    },
+    "japan-ch-sakoku": {
+      title: "Une île en éventail",
+      caption: "Les Japonais ne peuvent plus partir, et les Européens sont bientôt confinés sur une minuscule île artificielle de Nagasaki.",
+    },
+    "japan-ch-perry": {
+      title: "Les navires noirs",
+      caption: "Des vapeurs américains mouillent à l’entrée de la baie d’Edo et demandent, canons sortis, l’ouverture des ports.",
+    },
+    "japan-ch-meiji": {
+      title: "L’empereur part vers l’est",
+      caption: "Un coup de force au palais de Kyoto met fin au shogunat\u00a0; Edo devient Tokyo, siège d’un État nouveau.",
+    },
+    "japan-ch-tsushima": {
+      title: "Le détroit de Tsushima",
+      caption: "L’amiral Tōgō détruit une flotte russe qui a fait la moitié du tour du monde pour l’atteindre.",
+    },
+  },
+  arcs: {
+    "japan-arc-baekje": { label: "De Baekje à la cour du Yamato", cargo: ["statues bouddhiques", "textes sacrés", "scribes", "artisans"] },
+    "japan-arc-tang": { label: "Les ambassades auprès des Tang", cargo: ["étudiants", "moines", "codes de lois", "livres"] },
+    "japan-arc-baekgang": { label: "La flotte de secours pour Baekje" },
+    "japan-arc-north": { label: "Les armées de la cour montent vers le nord", cargo: ["conscrits", "colons", "riz"] },
+    "japan-arc-genpei": { label: "La fuite des Taira par la mer Intérieure" },
+    "japan-arc-mongol-east": { label: "La flotte d’invasion partie de Corée", cargo: ["soldats mongols et chinois", "marins coréens", "bombes explosives"] },
+    "japan-arc-mongol-south": { label: "La flotte du Sud partie de Chine", cargo: ["soldats de l’ancien empire Song", "chevaux"] },
+    "japan-arc-ming": { label: "Les navires à licence vers Ningbo", cargo: ["sabres", "soufre", "pièces de cuivre", "soie"] },
+    "japan-arc-nanban": { label: "Le navire portugais de Macao", cargo: ["soie chinoise", "argent", "armes à feu", "missionnaires"] },
+    "japan-arc-imjin": { label: "La route d’invasion vers Séoul et Pyongyang", cargo: ["arquebusiers", "riz", "échelles de siège"] },
+    "japan-arc-tokugawa": { label: "La route d’Ieyasu vers Sekigahara" },
+    "japan-arc-tokaido": { label: "La grande route du Tōkaidō", cargo: ["cortèges seigneuriaux", "courriers", "pèlerins", "estampes"] },
+    "japan-arc-dutch": { label: "La ligne hollandaise de Batavia", cargo: ["soies de Chine et du Bengale", "sucre", "livres", "cuivre japonais"] },
+    "japan-arc-basho": { label: "Le voyage de Bashō vers le grand Nord" },
+    "japan-arc-perry": { label: "L’escadre de Perry partie d’Okinawa", cargo: ["canons de marine", "la lettre d’un président", "un train miniature"] },
+    "japan-arc-baltic": { label: "La dernière étape de la flotte de la Baltique", cargo: ["cuirassés", "charbon"] },
+  },
+  territories: {
+    "japan-terr-yamato": { name: "Royaume du Yamato" },
+    "japan-terr-baekje": { name: "Baekje" },
+    "japan-terr-emishi": { name: "Pays des Emishi" },
+    "japan-terr-court": { name: "Le Japon de la cour et des shoguns" },
+    "japan-terr-korea": { name: "La Corée de Goryeo et de Joseon" },
+    "japan-terr-ainu": { name: "Terres aïnoues de Hokkaido" },
+    "japan-terr-tokugawa": { name: "Japon des Tokugawa" },
+    "japan-terr-empire": { name: "Empire du Japon, îles principales" },
+  },
+};

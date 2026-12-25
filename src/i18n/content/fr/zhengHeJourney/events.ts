@@ -26,10 +26,10 @@ export const events: Readonly<Record<string, EventTranslation>> = {
       "Les ports de la côte nord de Java concentraient le riz de l’intérieur volcanique et les épices des îles orientales. Qui les contrôlait tenait la grande route des Moluques, ce qui faisait de Java une puissance avec laquelle la flotte devait compter.",
   },
   "zhenghe-palembang": {
-    title: "La défaite du pirate Chen Zuyi",
+    title: "La défaite de Chen Zuyi",
     place: "Palembang, Sumatra",
     summary:
-      "Au retour de la première expédition, la flotte anéantit les forces de Chen Zuyi, chef pirate chinois établi à Palembang. Capturé, il fut exécuté à Nankin.",
+      "Au retour de la première expédition, la flotte anéantit les forces de Chen Zuyi, homme fort chinois de Palembang, que les Ming qualifiaient de pirate. Capturé, il fut exécuté à Nankin.",
     whyHere:
       "Palembang se trouve en amont sur la Musi, près de l’accès méridional au détroit de Malacca et au détroit de la Sonde. Cette position permettait à qui la tenait de piller, ou de taxer, toute la navigation entre la Chine et l’océan Indien.",
   },

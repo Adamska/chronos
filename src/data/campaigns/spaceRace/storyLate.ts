@@ -30,7 +30,6 @@ export const lateSteps: readonly StoryStep[] = [
   {
     id: "cold-step-wall",
     year: 1961,
-    act: "At the Brink",
     title: "A Wall Through Berlin",
     narration: "On the ground, East Germany was losing its people through Berlin, its last open door to the West. Overnight on 13 August 1961, with Khrushchev's approval, East German forces sealed the sector border with barbed wire. Concrete soon replaced it, and the wall came to encircle West Berlin completely, cutting through streets, families and a whole city.",
     target: [13.377, 52.516],

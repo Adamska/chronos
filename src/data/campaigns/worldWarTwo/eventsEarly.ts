@@ -167,7 +167,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     whyHere: "Occupied Poland had been home to Europe's largest Jewish community, some 3.3 million people, and the main killing centres, Auschwitz, Treblinka, Sobibor and Belzec, were built there, away from the German public. Auschwitz stood at a railway junction where trains could arrive from across the continent, from France and the Netherlands to Greece and Hungary.",
     keyFigures: ["Reinhard Heydrich", "Heinrich Himmler", "Rudolf Höss", "Primo Levi"],
     primarySource: {
-      excerpt: "What we were unable to cry and shriek out to the world we buried in the ground. I would love to see the moment in which the great treasure will be dug up and scream the truth at the world.",
+      excerpt: "What we were unable to cry and shriek out to the world we buried in the ground. [...] I would love to see the moment in which the great treasure will be dug up and scream the truth at the world.",
       attribution: "Dawid Graber, aged 19, testament buried with the Oyneg Shabes archive, Warsaw Ghetto, August 1942",
     },
   },

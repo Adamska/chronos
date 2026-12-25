@@ -26,7 +26,7 @@ export const arcs: readonly GeoArc[] = [
   },
   {
     id: "cx-arc-potato",
-    label: "Potato: Peru to Seville, Ireland and the Low Countries",
+    label: "Potato: Peru to Panama, Havana and Seville",
     kind: "trade",
     layer: "trade",
     path: [[-77.2, -12.1], [-81.38, -5.07], [-79.49, 8.96], [-81.91, 23.26], [-6.6, 36.72], [-5.99, 37.39]],

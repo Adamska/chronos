@@ -11,7 +11,7 @@ export const story: StoryTranslation = {
     "india-step-kalinga": {
       title: "Le prix du Kalinga",
       narration:
-        "Une riche côte échappe encore aux Maurya\u00a0: le Kalinga, avec ses deltas et ses ports. Vers 261 av. J.-C., Ashoka, petit-fils de Chandragupta, la conquiert. D’après son propre décompte, 100 000 personnes sont tuées et 150 000 déportées. Puis, en mots gravés à la vue de tous, le vainqueur dit ses regrets.",
+        "Une riche côte échappe encore aux Maurya\u00a0: le Kalinga, avec ses deltas et ses ports. Vers 261 av. J.-C., Ashoka, petit-fils de Chandragupta, la conquiert. D’après son propre décompte, 100\u00a0000 personnes sont tuées et 150\u00a0000 déportées. Puis, en mots gravés à la vue de tous, le vainqueur dit ses regrets.",
     },
     "india-step-edicts": {
       title: "Un empire qui parle",
@@ -74,7 +74,7 @@ export const story: StoryTranslation = {
     "india-step-taj": {
       title: "Marbre, coton et argent",
       narration:
-        "À Agra, sur la Yamuna, quelque 20 000 personnes travaillent pendant des années au tombeau de Mumtaz Mahal, l’épouse que Shah Jahan a perdue. Cette richesse vient des impôts des paysans et du commerce. À Surat, le coton indien part vers la moitié du monde, et l’argent afflue pour le payer.",
+        "À Agra, sur la Yamuna, quelque 20\u00a0000 personnes travaillent pendant des années au tombeau de Mumtaz Mahal, l’épouse que Shah Jahan a perdue. Cette richesse vient des impôts des paysans et du commerce. À Surat, le coton indien part vers la moitié du monde, et l’argent afflue pour le payer.",
     },
     "india-step-golconda": {
       act: "L’empire trop grand",
