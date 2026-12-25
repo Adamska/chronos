@@ -50,7 +50,10 @@ interface AtlasState {
   introOpen: boolean;
   compareYear: number | null;
   posterNonce: number;
+  recording: boolean;
+  embedded: boolean;
   ambientSound: boolean;
+  music: boolean;
   setBaseMap: (baseMap: BaseMap) => void;
   toggleOverlay: (overlay: Overlay) => void;
   toggleStoryBorders: () => void;
@@ -72,6 +75,8 @@ interface AtlasState {
   setCompareYear: (year: number | null) => void;
   requestPoster: () => void;
   setAmbientSound: (value: boolean) => void;
+  setMusic: (value: boolean) => void;
+  setRecording: (value: boolean) => void;
 }
 
 let placeNonce = 0;
@@ -96,7 +101,10 @@ export const useAtlasStore = create<AtlasState>()((set, get) => ({
   introOpen: false,
   compareYear: null,
   posterNonce: 0,
+  recording: false,
+  embedded: false,
   ambientSound: false,
+  music: false,
   setBaseMap: (baseMap) => set({ baseMap }),
   toggleOverlay: (overlay) => set({ overlays: { ...get().overlays, [overlay]: !get().overlays[overlay] } }),
   toggleStoryBorders: () => set({ storyBorders: !get().storyBorders }),
@@ -127,6 +135,8 @@ export const useAtlasStore = create<AtlasState>()((set, get) => ({
   setCompareYear: (compareYear) => set({ compareYear }),
   requestPoster: () => set({ posterNonce: get().posterNonce + 1 }),
   setAmbientSound: (ambientSound) => set({ ambientSound }),
+  setMusic: (music) => set({ music }),
+  setRecording: (recording) => set({ recording, panel: "none" }),
 }));
 
 export function politicalVisible(mode: AppMode, state: Pick<AtlasState, "baseMap" | "storyBorders"> = useAtlasStore.getState()): boolean {

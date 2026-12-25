@@ -7,7 +7,7 @@ export const silverThreadTrail: Trail = {
   title: "Silver: From Potosí to Ming China",
   subtitle: "How an Andean mountain paid China's taxes, c. 1545–1650",
   summary:
-    "Silver dug from the Cerro Rico of Potosí and refined with Andean mercury crossed the Pacific on the Manila galleons to buy Chinese silk and porcelain. China, which had made silver the medium of its taxes, absorbed much of the New World's output and tied the Americas, Asia and Europe into one monetary system.",
+    "Silver dug from the Cerro Rico of Potosí and refined with Andean mercury crossed the Pacific on the Manila galleons to buy Chinese silk and porcelain. China, which had made silver the medium of its taxes, absorbed a large share of the New World's output, how large is still debated, and tied the Americas, Asia and Europe into one monetary system.",
   accent: "#b8b8a8",
   keywords: [
     "silver",
@@ -53,6 +53,7 @@ export const silverThreadTrail: Trail = {
       year: 1554,
       place: "Pachuca, New Spain (Mexico)",
       coordinates: [-98.7591, 20.1011],
+      via: [[-70.4, -18.6], [-77.6, -12.2], [-81.6, -4.4], [-85.0, 3.0], [-92.0, 12.6], [-99.6, 16.6]],
       title: "The Patio Process Is Born",
       summary:
         "At Pachuca, the merchant Bartolomé de Medina perfected a way to extract silver by mixing crushed ore with mercury, salt and copper sulfate in open courtyards. The amalgamation method spread across Mexico and later made Andean ores profitable at an unprecedented scale.",
@@ -68,6 +69,7 @@ export const silverThreadTrail: Trail = {
       year: 1563,
       place: "Huancavelica, Peru",
       coordinates: [-74.9764, -12.7861],
+      via: [[-99.6, 16.6], [-92.0, 12.6], [-85.0, 3.0], [-81.6, -4.4], [-77.4, -12.0]],
       title: "Mercury From Huancavelica",
       summary:
         "Amador de Cabrera, guided by an Indigenous informant, registered the cinnabar deposits of Huancavelica in the early 1560s. Once Viceroy Francisco de Toledo brought amalgamation to Potosí in the early 1570s, Huancavelica mercury became the reagent that kept Andean silver flowing.",
@@ -89,6 +91,7 @@ export const silverThreadTrail: Trail = {
       year: 1565,
       place: "Acapulco, New Spain (Mexico)",
       coordinates: [-99.8901, 16.8531],
+      via: [[-77.4, -12.0], [-81.6, -4.4], [-85.0, 3.0], [-92.0, 12.6]],
       title: "Urdaneta Finds the Way Back",
       summary:
         "In October 1565 the friar-navigator Andrés de Urdaneta brought the San Pedro into Acapulco after sailing from the Philippines, proving a reliable eastbound route across the Pacific. Acapulco became the American terminus of the Manila galleons, which carried silver west and Asian goods east for 250 years.",
@@ -104,6 +107,7 @@ export const silverThreadTrail: Trail = {
       year: 1567,
       place: "Yuegang (Haicheng), Fujian, China",
       coordinates: [117.82, 24.45],
+      via: [[-130.0, 12.6], [-170.0, 12.8], [144.6, 13.2], [126.0, 12.6], [121.6, 12.8], [119.4, 15.0], [118.6, 22.6]],
       title: "The Ming Open Yuegang",
       summary:
         "In 1567 the Ming court relaxed its ban on private maritime trade and licensed Fujian merchants to sail abroad from Yuegang, the Moon Harbour near Zhangzhou, newly made the seat of Haicheng county. Its junks soon dominated the run to Manila, where they sold silk and porcelain for silver.",
@@ -118,9 +122,10 @@ export const silverThreadTrail: Trail = {
       year: 1571,
       place: "Manila, Philippines",
       coordinates: [120.9747, 14.5906],
+      via: [[118.8, 22.8], [119.2, 17.0]],
       title: "Manila, Where Two Worlds Met",
       summary:
-        "Miguel López de Legazpi made Manila the Spanish capital of the Philippines in 1571. Chinese junks arrived each spring with silk and porcelain, and Spanish merchants paid with American silver shipped out from Acapulco on the galleons.",
+        "Miguel López de Legazpi seized the Muslim port of Maynila in 1571 and made it the Spanish capital of the Philippines. Chinese junks arrived each spring with silk and porcelain, and Spanish merchants paid with American silver shipped out from Acapulco on the galleons.",
       whyHere:
         "Manila Bay is one of the finest sheltered harbours in Asia, a short monsoon voyage from Fujian and at the western end of the trade-wind route from Acapulco. It was the one place where Spain's Pacific lifeline touched the edge of the Chinese market.",
       wikipediaSlug: "Manila_galleon",
@@ -138,6 +143,7 @@ export const silverThreadTrail: Trail = {
       year: 1572,
       place: "Arica, Peru (Chile)",
       coordinates: [-70.3126, -18.4783],
+      via: [[119.8, 14.0], [124.6, 12.8], [142.0, 30.0], [178.0, 37.6], [-140.0, 38.0], [-122.0, 33.6], [-108.0, 20.0], [-92.0, 11.6], [-83.6, -2.0], [-78.0, -12.4]],
       title: "Down From the Altiplano to Arica",
       summary:
         "Toledo's reforms of the early 1570s, amalgamation with Huancavelica mercury and the forced-labour draft known as the mita, multiplied Potosí's output. Silver bars and coins descended by llama and mule to Arica, then went by sea to Callao, Lima's port, for shipment north.",
@@ -147,12 +153,17 @@ export const silverThreadTrail: Trail = {
       layer: "trade",
       arrivedBy: "trade",
       keyFigures: ["Francisco de Toledo"],
+      primarySource: {
+        excerpt: "The quicksilver mines of Huancavelica are where the poor Indians are so harshly punished, where they are tortured and so many Indians die.",
+        attribution: "Felipe Guaman Poma de Ayala, The First New Chronicle and Good Government (c. 1615)",
+      },
     },
     {
       id: "silver-beijing",
       year: 1581,
       place: "Beijing, Ming China",
       coordinates: [116.3975, 39.9087],
+      via: [[-81.6, -6.0], [-92.0, 8.0], [-130.0, 12.6], [-170.0, 12.8], [144.6, 13.2], [124.6, 12.8], [119.4, 15.0], [119.0, 23.0], [123.0, 29.0], [122.8, 36.8], [119.4, 38.6]],
       title: "The Single Whip Makes Silver Law",
       summary:
         "Under the grand secretary Zhang Juzheng, the Single Whip reform was extended across the empire in 1581, consolidating land taxes and labour service into payments in silver. Ming fiscal life now depended on a metal China produced in only small quantities.",

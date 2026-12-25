@@ -1,7 +1,7 @@
 import { formatKm, routeLegs } from "@/components/dossier/geoInsights";
 import { formatYear } from "@/data/campaigns/registry";
 import { useT } from "@/i18n/I18nProvider";
-import { LAYER_COLORS } from "@/scene/temporal";
+import { LAYER_COLORS, onDark } from "@/scene/temporal";
 import type { ChronicleCampaign, GeoArc, HistoricalEvent, LonLat } from "@/types/chronicle";
 
 const MUTED = "rgb(233 228 216 / 0.45)";
@@ -23,7 +23,7 @@ export function TimelineSchematic({ campaign, event }: { readonly campaign: Chro
     <svg viewBox="0 0 360 96" className="w-full" role="img" aria-label={t("schematic.timelineAria", { event: event.title, campaign: campaign.title })}>
       <line x1="16" x2="344" y1="44" y2="44" stroke="rgb(233 228 216 / 0.16)" />
       {ordered.map((entry) => (
-        <circle key={entry.id} cx={x(entry.year)} cy="44" r={entry.id === event.id ? 0 : 1.6 + entry.significance * 0.35} fill={LAYER_COLORS[entry.layer]} opacity="0.55" />
+        <circle key={entry.id} cx={x(entry.year)} cy="44" r={entry.id === event.id ? 0 : 1.6 + entry.significance * 0.35} fill={onDark(LAYER_COLORS[entry.layer])} opacity="0.7" />
       ))}
       {event.endYear && event.endYear > event.year ? (
         <rect x={markerX} y="40" width={Math.max(2, x(event.endYear) - markerX)} height="8" rx="4" fill="rgb(217 164 65 / 0.35)" />

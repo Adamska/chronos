@@ -11,7 +11,7 @@ const quote = (value: string) => JSON.stringify(value);
 const entry = (fields: Record<string, string>) => `  {\n${Object.entries(fields).map(([key, value]) => `    ${key}: ${value},`).join("\n")}\n  },`;
 
 const campaignEntries = CAMPAIGNS.map((campaign) => {
-  const folder = campaignFolders.find((name) => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`) === campaign.id) ?? "";
+  const folder = campaignFolders.find((name) => name.replace(/[A-Z]|\d+/g, (letter) => `-${letter.toLowerCase()}`) === campaign.id) ?? "";
   const exportName = `${folder}Campaign`;
   return entry({
     id: quote(campaign.id),

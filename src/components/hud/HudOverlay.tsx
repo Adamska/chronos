@@ -11,9 +11,13 @@ import { TravelReadout } from "@/components/atlas/TravelReadout";
 import { useOutsideClick } from "@/components/atlas/useOutsideClick";
 import { EventDossier } from "@/components/dossier/EventDossier";
 import { FirstSteps } from "@/components/hud/FirstSteps";
+import { EmbedBar } from "@/components/hud/EmbedBar";
+import { MapOutline } from "@/components/hud/MapOutline";
+import { RecordingNotice } from "@/components/hud/RecordingNotice";
 import { TopBar } from "@/components/hud/TopBar";
 import { useHotkeys } from "@/components/hud/useHotkeys";
 import { usePlayback } from "@/components/hud/usePlayback";
+import { ActCard } from "@/components/story/ActCard";
 import { FigureCard } from "@/components/story/FigureCard";
 import { StoryPanel } from "@/components/story/StoryPanel";
 import { StoryTimeline } from "@/components/story/StoryTimeline";
@@ -47,6 +51,7 @@ function StoryLayout() {
       <div className="absolute inset-x-0 bottom-0 z-20 flex flex-col md:inset-x-auto md:right-5 md:top-[76px] md:max-h-[calc(100%-11rem)] md:w-[22rem]">
         <FigureCard />
       </div>
+      <ActCard />
       <div className="absolute inset-x-5 bottom-5 max-md:hidden">
         <StoryTimeline />
       </div>
@@ -94,15 +99,19 @@ export function HudOverlay({ search }: { readonly search?: ReactNode }) {
   const staged = useAtlasStore((state) => state.landingOpen || state.introOpen);
   const landingOpen = useAtlasStore((state) => state.landingOpen);
   const mode = useChronosStore((state) => state.mode);
+  const recording = useAtlasStore((state) => state.recording);
+  const embedded = useAtlasStore((state) => state.embedded);
   if (landingOpen) return null;
+  if (recording) return <RecordingNotice />;
 
   return (
     <div className={`pointer-events-none absolute inset-0 ${staged ? "z-[35]" : "z-10"}`}>
-      <TopBar search={search} />
+      {embedded ? <EmbedBar /> : <TopBar search={search} />}
       <Settings />
       {staged ? null : mode === "story" ? <StoryLayout /> : <AtlasLayout />}
-      {staged ? null : <FirstSteps />}
+      {staged || embedded ? null : <FirstSteps />}
       {staged ? null : <EventDossier />}
+      {staged ? null : <MapOutline />}
     </div>
   );
 }

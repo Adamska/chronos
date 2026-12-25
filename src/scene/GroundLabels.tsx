@@ -12,6 +12,7 @@ import groundFragment from "@/shaders/ground.frag";
 import groundVertex from "@/shaders/ground.vert";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
+import { usePolityNames } from "@/i18n/polityNames";
 import { usePolityStore } from "@/store/usePolityStore";
 
 const RANGE: Record<GroundLabel["style"], readonly [number, number, number]> = { sea: [17, 76, 0.72], land: [16, 40, 0.86], realm: [17, 120, 0.96] };
@@ -96,6 +97,7 @@ export function GroundLabels() {
   const stepIndex = useChronosStore((state) => state.stepIndex);
   const story = useChronosStore((state) => state.mode === "story");
   const polities = usePolityStore((state) => state.labels);
+  const nameOf = usePolityNames();
   const landing = useAtlasStore((state) => state.landingOpen);
   const plain = useAtlasStore((state) => state.baseMap === "none" || state.baseMap === "population");
   const bordersOff = useAtlasStore((state) => !state.storyBorders);
@@ -106,7 +108,7 @@ export function GroundLabels() {
     const active = new Set(storyOf(campaign).steps[stepIndex]?.territories ?? []);
     return active.size > 0 ? zoneLabels(campaign.territories.filter((zone) => active.has(zone.id))) : NONE;
   }, [campaign, story, stepIndex]);
-  const realms = useMemo(() => (polities.length > 0 ? realmLabels(polities) : NONE), [polities]);
+  const realms = useMemo(() => (polities.length > 0 ? realmLabels(polities.map((polity) => ({ ...polity, name: nameOf(polity.name) }))) : NONE), [polities, nameOf]);
   if (landing) return null;
   return (
     <>

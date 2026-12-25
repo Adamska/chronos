@@ -7,24 +7,11 @@ export const plagueThreadTrail: Trail = {
   title: "Plague: The Black Death's Road West",
   subtitle: "From a Tian Shan valley to the ports and rivers of Europe, 1338–1353",
   summary:
-    "Plague bacteria that killed a Christian community in Central Asia in 1338 travelled the caravan roads of the Mongol world to the Black Sea, where Genoese galleys carried them into the Mediterranean. Following shipping lanes, rivers and roads, the Black Death killed perhaps a third or more of Europe's people before circling back east to Moscow.",
+    "Plague that killed members of a Christian community in Central Asia in 1338 probably travelled the caravan roads of the Mongol world to the Black Sea, where Genoese galleys carried it into the Mediterranean. Following shipping lanes, rivers and roads, the Black Death killed perhaps a third or more of Europe's people, and ravaged Egypt and Syria too, before circling back east to Moscow.",
   accent: "#c76a5a",
   keywords: [
-    "black death",
-    "plague",
-    "yersinia pestis",
-    "pandemic",
-    "pestilence",
-    "issyk-kul",
-    "golden horde",
-    "caffa",
-    "genoa",
-    "messina",
-    "boccaccio",
-    "florence",
-    "melcombe",
-    "bergen",
-    "moscow",
+    "black death", "plague", "yersinia pestis", "pandemic", "pestilence", "issyk-kul", "golden horde", "caffa",
+    "genoa", "messina", "boccaccio", "florence", "melcombe", "bergen", "moscow",
   ],
   stops: [
     {
@@ -46,6 +33,7 @@ export const plagueThreadTrail: Trail = {
       year: 1346,
       place: "Lower Volga, Golden Horde",
       coordinates: [47.1, 47.0],
+      via: [[69.0, 43.4], [61.0, 45.4], [53.0, 47.4]],
       title: "Death Among the Golden Horde",
       summary:
         "By 1346 the plague was devastating the Mongol khanate of the Golden Horde, whose capital Sarai lay on the lower Volga. Italian merchants heard of whole provinces emptied among the Tatars and the peoples of the east.",
@@ -61,9 +49,10 @@ export const plagueThreadTrail: Trail = {
       year: 1346,
       place: "Caffa (Feodosia), Crimea",
       coordinates: [35.3833, 45.0333],
+      via: [[42.0, 47.6], [38.6, 47.0], [36.4, 45.3]],
       title: "Plague at the Siege of Caffa",
       summary:
-        "Khan Jani Beg's army besieged the Genoese port of Caffa and was struck by plague. Gabriele de' Mussis, who was not present, later wrote that the besiegers hurled corpses into the town; whether or not that happened, ships leaving Caffa and nearby ports carried the disease west.",
+        "Khan Jani Beg's army besieged the Genoese port of Caffa and was struck by plague. Gabriele de' Mussis, who was not present, later wrote that the besiegers hurled corpses into the town; whether or not that happened, ships carried the disease west in 1347, probably with the grain once trade resumed.",
       whyHere:
         "Caffa was the Genoese gateway between the steppe and the sea, where grain, furs and slaves from the Golden Horde were loaded for Constantinople and Italy. Walled on land, it depended on supply by sea, so the galleys that kept it alive also offered the plague an exit.",
       wikipediaSlug: "Siege_of_Caffa",
@@ -82,6 +71,7 @@ export const plagueThreadTrail: Trail = {
       year: 1347,
       place: "Constantinople, Byzantine Empire",
       coordinates: [28.9784, 41.0082],
+      via: [[34.6, 44.4], [31.4, 42.6], [29.2, 41.4]],
       title: "The Bosporus Lets the Plague Through",
       summary:
         "Plague reached Constantinople in 1347 and killed, among many others, the young son of Emperor John VI Kantakouzenos. The emperor's own account traced the epidemic from northern Scythia along almost every coast of the known world.",
@@ -97,6 +87,7 @@ export const plagueThreadTrail: Trail = {
       year: 1347,
       place: "Messina, Sicily",
       coordinates: [15.5542, 38.1938],
+      via: [[27.6, 40.7], [26.0, 39.9], [25.0, 38.4], [23.6, 36.2], [21.6, 36.4], [17.4, 37.6]],
       title: "Twelve Galleys Reach Messina",
       summary:
         "In early October 1347 a squadron of Genoese galleys put into Messina carrying the sickness. The townspeople drove the ships out, but the plague had already landed and fled with refugees to Catania and across Sicily.",
@@ -118,6 +109,7 @@ export const plagueThreadTrail: Trail = {
       year: 1347,
       place: "Marseille, Provence",
       coordinates: [5.3698, 43.2965],
+      via: [[15.0, 38.6], [12.4, 39.8], [9.3, 41.2], [7.0, 42.4]],
       title: "Marseille Opens the Rhône Road",
       summary:
         "Infected ships reached Marseille in November 1347. Within weeks the plague had moved inland to Avignon, seat of the papacy, where the physician Guy de Chauliac watched it kill a large part of the city.",
@@ -133,6 +125,7 @@ export const plagueThreadTrail: Trail = {
       year: 1348,
       place: "Florence, Italy",
       coordinates: [11.2558, 43.7696],
+      via: [[7.2, 43.3], [9.0, 44.2], [10.3, 43.6]],
       title: "Florence and Boccaccio's Witness",
       summary:
         "Arriving in spring 1348, the plague may have killed half or more of Florence's people, including the chronicler Giovanni Villani. Giovanni Boccaccio opened the Decameron with an unflinching account of the city's collapse.",
@@ -154,9 +147,10 @@ export const plagueThreadTrail: Trail = {
       year: 1348,
       place: "Paris, France",
       coordinates: [2.3522, 48.8566],
+      via: [[10.3, 43.6], [7.4, 43.2], [4.8, 43.9], [4.8, 45.8], [4.6, 47.4]],
       title: "Paris Seeks a Cause in the Stars",
       summary:
-        "The plague reached Paris in the summer of 1348. That October the university's medical faculty, asked by King Philip VI to explain it, blamed a conjunction of Saturn, Jupiter and Mars in 1345 and the corrupted air that followed.",
+        "The plague reached Paris in the summer of 1348. That October the university's medical faculty, asked by King Philip VI to explain it, blamed a conjunction of Saturn, Jupiter and Mars in 1345 and the corrupted air that followed. Elsewhere crowds accused Jews of poisoning wells: in Strasbourg hundreds or more were burned in February 1349.",
       whyHere:
         "Paris, the largest city north of the Alps, sat at the hub of roads and rivers converging on the Seine basin from the Rhône corridor and the Channel ports, so the disease could reach it from several directions at once.",
       wikipediaSlug: "Black_Death_in_France",
@@ -169,6 +163,7 @@ export const plagueThreadTrail: Trail = {
       year: 1348,
       place: "Melcombe Regis (Weymouth), Dorset",
       coordinates: [-2.457, 50.6144],
+      via: [[1.1, 49.4], [0.0, 49.6], [-1.6, 50.2]],
       title: "A Ship Brings Plague to Melcombe",
       summary:
         "In the summer of 1348 plague arrived by ship at Melcombe on the Dorset coast. It spread through the West Country to Bristol and reached London by the autumn.",
@@ -189,6 +184,7 @@ export const plagueThreadTrail: Trail = {
       year: 1349,
       place: "Bergen, Norway",
       coordinates: [5.3221, 60.3913],
+      via: [[-0.6, 50.4], [1.4, 51.0], [2.6, 53.0], [4.2, 58.0]],
       title: "An English Ship at Bergen",
       summary:
         "In 1349 a ship from England brought plague to Bergen, Norway's chief port. From there it spread along the fjords and coast, devastating a thinly settled kingdom where many farms lay abandoned for generations.",
@@ -203,6 +199,7 @@ export const plagueThreadTrail: Trail = {
       year: 1353,
       place: "Moscow, Grand Principality of Moscow",
       coordinates: [37.6173, 55.7558],
+      via: [[4.6, 58.6], [7.6, 57.7], [10.8, 57.4], [11.4, 55.6], [14.6, 55.0], [19.4, 57.0], [24.0, 57.2], [31.3, 58.5]],
       title: "The Circle Closes at Moscow",
       summary:
         "Having crossed the Baltic to Pskov and Novgorod in 1352, the plague reached Moscow, where in 1353 it killed Grand Prince Simeon the Proud, his young sons and Metropolitan Theognostus. The pandemic had looped around the steppe it first crossed.",

@@ -7,7 +7,7 @@ export const numeralsThreadTrail: Trail = {
   title: "Zero: Numerals From India to Pisa",
   subtitle: "Nine signs and a circle cross the Islamic world, c. 500–1202",
   summary:
-    "Decimal place-value numerals and the zero took shape in India, were adopted and taught in Baghdad, and travelled west through Syria, North Africa and al-Andalus. By the time Leonardo of Pisa published the Liber Abaci in 1202, Mediterranean merchants had a tool that would outcompete the Roman numerals and the counting board.",
+    "Decimal place-value numerals and the zero took shape in India, were adopted and taught in Baghdad, and travelled west through Syria, North Africa and al-Andalus. By the time Leonardo of Pisa published the Liber Abaci in 1202, Mediterranean merchants had a tool that would slowly replace the Roman numerals and the counting board.",
   accent: "#7cc7b8",
   keywords: [
     "zero",
@@ -46,6 +46,7 @@ export const numeralsThreadTrail: Trail = {
       year: 628,
       place: "Bhillamala (Bhinmal), Rajasthan, India",
       coordinates: [72.27, 25.0],
+      via: [[77.8, 27.2]],
       title: "Brahmagupta Gives Zero Its Rules",
       summary:
         "In the Brahmasphutasiddhanta of 628, Brahmagupta treated zero as a number in its own right, with explicit rules for adding, subtracting and multiplying it alongside positive and negative quantities.",
@@ -66,6 +67,7 @@ export const numeralsThreadTrail: Trail = {
       year: 662,
       place: "Qenneshre, on the Euphrates, Syria",
       coordinates: [38.03, 36.82],
+      via: [[68.0, 25.4], [60.0, 29.6], [51.6, 32.6], [44.4, 33.3], [41.0, 35.4]],
       title: "A Syriac Bishop Praises Nine Signs",
       summary:
         "Severus Sebokht, a scholar-bishop at the monastery of Qenneshre, wrote in 662 that Indian methods of calculation surpassed description and used just nine signs. It is the earliest known mention of Indian numerals outside India.",
@@ -81,6 +83,7 @@ export const numeralsThreadTrail: Trail = {
       year: 825,
       place: "Baghdad, Abbasid Caliphate",
       coordinates: [44.3661, 33.3152],
+      via: [[40.9, 34.8]],
       title: "Al-Khwarizmi Teaches Indian Reckoning",
       summary:
         "Under the caliph al-Ma'mun, Muhammad ibn Musa al-Khwarizmi wrote a treatise on calculating with Indian numerals that later survived in Latin as Algoritmi de numero Indorum. His name became the word algorithm, and his methods spread through the caliphate's offices and markets.",
@@ -102,9 +105,10 @@ export const numeralsThreadTrail: Trail = {
       year: 876,
       place: "Gwalior, Central India",
       coordinates: [78.1691, 26.2307],
+      via: [[51.4, 32.8], [60.0, 30.4], [68.4, 27.6], [74.6, 26.8]],
       title: "A Zero Carved in Stone at Gwalior",
       summary:
-        "An inscription of 876 in a small temple on Gwalior's fortress hill records numbers such as 270 and 50 with a small circle for zero. It has long been cited as the earliest undoubted zero in India, and it can still be read in place.",
+        "An inscription of 876 in a small temple on Gwalior's fortress hill records numbers such as 270 and 50 with a small circle for zero. It has long been cited as the earliest undoubted zero in India, though circles or dots for zero appear in Cambodia and Sumatra from 683 and the date of the Bakhshali manuscript is debated.",
       whyHere:
         "Gwalior's flat-topped sandstone ridge rises sheer above the plain, a natural fortress guarding the route between the Ganges valley and the plateau of Malwa. Land grants and temple endowments recorded on stone there preserved everyday numerals that perished elsewhere on palm leaf.",
       wikipediaSlug: "Chaturbhuj_Temple,_Gwalior",
@@ -116,6 +120,7 @@ export const numeralsThreadTrail: Trail = {
       year: 950,
       place: "Córdoba, al-Andalus",
       coordinates: [-4.7794, 37.8882],
+      via: [[68.4, 27.6], [51.4, 32.8], [44.4, 33.3], [36.3, 33.5], [31.2, 30.0], [20.1, 31.6], [10.1, 35.6], [-1.0, 34.9], [-5.3, 35.9]],
       title: "Dust Numerals in al-Andalus",
       summary:
         "In the western Islamic world, Indian digits took distinctive ghubar or dust forms, named for the sand-covered boards on which calculations were traced. By the tenth century they were in use from Kairouan to Córdoba, and they are the ancestors of the digits Europe adopted.",
@@ -130,6 +135,7 @@ export const numeralsThreadTrail: Trail = {
       year: 967,
       place: "Vic, Catalonia",
       coordinates: [2.2546, 41.9301],
+      via: [[-0.9, 41.65]],
       title: "Gerbert Studies on the Spanish March",
       summary:
         "The young monk Gerbert of Aurillac spent about three years in Catalonia under Bishop Atto of Vic, studying mathematics and astronomy. He later taught with an abacus whose counters bore the nine digit forms, and became Pope Sylvester II in 999.",
@@ -145,6 +151,7 @@ export const numeralsThreadTrail: Trail = {
       year: 976,
       place: "Albelda de Iregua, La Rioja, Spain",
       coordinates: [-2.48, 42.358],
+      via: [[-0.9, 41.7]],
       title: "The Codex Vigilanus Records Nine Digits",
       summary:
         "A monk named Vigila, copying a vast manuscript at the monastery of San Martín de Albelda, added the nine Indian digits to a passage on Roman numerals. Dated 976, it is the oldest known European manuscript to show them, still without a zero.",
@@ -160,6 +167,7 @@ export const numeralsThreadTrail: Trail = {
       year: 1192,
       place: "Bugia (Béjaïa), North Africa",
       coordinates: [5.0567, 36.7509],
+      via: [[-0.9, 41.65], [0.6, 40.6], [3.0, 38.2]],
       title: "A Pisan Boy Learns to Count in Bugia",
       summary:
         "Leonardo of Pisa, later called Fibonacci, was brought as a boy to Bugia, where his father served the Pisan merchants at the customs house. There he was taught the Indian numerals, and he went on to study them on journeys to Egypt, Syria, Byzantium, Sicily and Provence.",
@@ -175,9 +183,10 @@ export const numeralsThreadTrail: Trail = {
       year: 1202,
       place: "Pisa, Italy",
       coordinates: [10.4017, 43.7228],
+      via: [[6.6, 38.0], [8.6, 40.6], [9.6, 42.9]],
       title: "Liber Abaci Brings Zero to Italian Merchants",
       summary:
-        "Back in Pisa, Leonardo published the Liber Abaci, presenting the nine Indian figures and the sign 0 with worked problems on prices, currency exchange, partnerships and interest. Its practical method fed the abacus schools of Italian cities, though Roman numerals lingered in accounts for centuries.",
+        "Back in Pisa, Leonardo published the Liber Abaci, presenting the nine Indian figures and the sign 0 with worked problems on prices, currency exchange, partnerships and interest. Latin translations made in Toledo had already described the new figures in the twelfth century; his practical method fed the abacus schools of Italian cities, though Roman numerals lingered in accounts for centuries.",
       whyHere:
         "Pisa was a maritime republic at the mouth of the Arno with trading posts from North Africa to the Levant. Its merchants juggled dozens of currencies and units of weight, exactly the problems a positional system with zero made easy.",
       wikipediaSlug: "Liber_Abaci",

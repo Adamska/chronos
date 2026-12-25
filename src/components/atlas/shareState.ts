@@ -27,6 +27,7 @@ function encodeState(withCamera: boolean): string {
     if (atlas.lens === "travel" && atlas.travelOrigin) params.set("from", atlas.travelOrigin.coordinates.map((value) => round(value)).join(","));
     if (atlas.lens === "known") params.set("p", atlas.knownPerspective);
   }
+  if (atlas.embedded) params.set("embed", "1");
   const camera = currentCamera();
   if (withCamera && camera) {
     const [lon, lat] = vector3ToLonLat(camera.position);
@@ -37,6 +38,11 @@ function encodeState(withCamera: boolean): string {
 
 export function buildShareUrl(): string {
   return `${window.location.origin}${window.location.pathname}?${encodeState(true)}`;
+}
+
+export function buildEmbedCode(): string {
+  const source = `${window.location.origin}${window.location.pathname}?${encodeState(false)}&embed=1`;
+  return `<iframe src="${source.replaceAll("&", "&amp;")}" width="100%" height="640" style="border:0" allow="fullscreen" loading="lazy" title="Chronos"></iframe>`;
 }
 
 export function syncUrl(): void {
@@ -70,6 +76,7 @@ function restoreAtlas(params: URLSearchParams): void {
 
 export async function restoreSharedView(): Promise<boolean> {
   const params = new URLSearchParams(window.location.search);
+  useAtlasStore.setState({ embedded: params.get("embed") === "1" });
   if (!params.has("c") && params.get("m") !== "atlas") return false;
   const campaign = await loadChronicle(params.get("c") ?? DEFAULT_CHRONICLE_ID);
   const store = useChronosStore.getState();

@@ -17,7 +17,7 @@ const LANDMARKS: readonly Rule[] = [
   [/rapa|easter[_ -]island|moai/, "moai"],
   [/gutenberg|printing|woodblock|movable[_ -]type/, "press"],
   [/telegraph|cable|marconi|telephone/, "telegraph"],
-  [/sputnik|vostok|apollo|gagarin|baikonur|rocket|v-2|voskhod|laika|soyuz|saturn/, "rocket"],
+  [/missile|sputnik|vostok|apollo|gagarin|baikonur|rocket|v-2|voskhod|laika|soyuz|saturn/, "rocket"],
   [/railway|locomotive|steam[_ -]engine|stephenson/, "locomotive"],
   [/factory|spinning|cotton[_ -]mill|manchester|iron[_ -]?bridge|coal/, "factory", 1700],
   [/tenochtitlan|teotihuac|tikal|chich|palenque|cahokia|templo|chav|moche|caral|olmec|cusco|cuzco|machu/, "steppyramid", undefined, 1540],

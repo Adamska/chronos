@@ -1,10 +1,9 @@
 "use client";
 
-import Link from "next/link";
-import { useShareLink } from "@/components/atlas/useShareLink";
+import { ShareActions } from "@/components/atlas/ShareActions";
 import { LanguageSwitch } from "@/components/hud/LanguageSwitch";
 import { SwitchTrack } from "@/components/ui/Switch";
-import { useLocale, useT } from "@/i18n/I18nProvider";
+import { useT } from "@/i18n/I18nProvider";
 import { type QualityTier, useQualityStore } from "@/scene/quality";
 import { useAtlasStore } from "@/store/useAtlasStore";
 
@@ -33,10 +32,9 @@ export function SettingsPanel() {
   const speechAvailable = typeof window !== "undefined" && "speechSynthesis" in window;
   const ambientSound = useAtlasStore((state) => state.ambientSound);
   const setAmbientSound = useAtlasStore((state) => state.setAmbientSound);
-  const requestPoster = useAtlasStore((state) => state.requestPoster);
-  const share = useShareLink();
+  const music = useAtlasStore((state) => state.music);
+  const setMusic = useAtlasStore((state) => state.setMusic);
   const t = useT();
-  const locale = useLocale();
 
   return (
     <section aria-label={t("rail.settings.label")} className="glass-panel pointer-events-auto rounded-2xl p-5">
@@ -65,6 +63,7 @@ export function SettingsPanel() {
       <div className="mt-2 divide-y divide-white/[0.06] border-t border-hairline">
         <Toggle label={t("settings.motion.label")} hint={t("settings.motion.hint")} checked={reducedMotion} onChange={setReducedMotion} />
         <Toggle label={t("settings.sound.label")} hint={t("settings.sound.hint")} checked={ambientSound} onChange={setAmbientSound} />
+        <Toggle label={t("settings.music.label")} hint={t("settings.music.hint")} checked={music} onChange={setMusic} />
         {speechAvailable ? (
           <Toggle label={t("settings.narration.label")} hint={t("settings.narration.hint")} checked={narration} onChange={setNarration} />
         ) : null}
@@ -72,17 +71,7 @@ export function SettingsPanel() {
       <div className="flex justify-center border-t border-hairline pt-3 md:hidden">
         <LanguageSwitch />
       </div>
-      <div className="mt-2 flex flex-wrap gap-2 border-t border-hairline pt-3 text-[13px]">
-        <button type="button" onClick={share.copy} className="min-h-10 rounded-[3px] border border-hairline px-4 text-ink-muted hover:text-ink">
-          {share.copied ? t("rail.share.copied") : t("rail.share.label")}
-        </button>
-        <button type="button" onClick={requestPoster} className="min-h-10 rounded-[3px] border border-hairline px-4 text-ink-muted hover:text-ink">
-          {t("rail.poster.label")}
-        </button>
-        <Link href={`/${locale}/about`} className="grid min-h-10 place-items-center rounded-[3px] border border-hairline px-4 text-ink-muted hover:text-ink">
-          {t("about.open")}
-        </Link>
-      </div>
+      <ShareActions />
     </section>
   );
 }

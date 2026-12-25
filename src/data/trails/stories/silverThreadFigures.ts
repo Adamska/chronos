@@ -13,7 +13,7 @@ export const figures: readonly KeyFigure[] = [
       { year: 1526, place: "Moluccas, Spice Islands", coordinates: [127.4, 0.8], note: "Reached the Spice Islands with the Loaísa expedition and spent years there, learning the winds of the western Pacific." },
       { year: 1553, place: "Mexico City, New Spain", coordinates: [-99.13, 19.43], note: "Gave up the sea to become an Augustinian friar, until the king called on his experience once more." },
       { year: 1565, place: "Cebu, Philippines", coordinates: [123.89, 10.31], note: "Arrived with Legazpi's expedition, then sailed north in June to look for a way back to America." },
-      { year: 1565, place: "Acapulco, New Spain", coordinates: [-99.89, 16.85], note: "Anchored in October after the first eastward crossing of the Pacific, opening the route of the Manila galleons." },
+      { year: 1565, place: "Acapulco, New Spain", coordinates: [-99.89, 16.85], note: "Anchored in October, two months after Arellano's San Lucas; his charted route became that of the Manila galleons." },
       { year: 1568, place: "Mexico City, New Spain", coordinates: [-99.13, 19.43], note: "Died in his convent three years after the voyage that tied Asia to the Americas." },
     ],
   },

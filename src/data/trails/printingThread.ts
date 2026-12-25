@@ -34,7 +34,7 @@ export const printingThreadTrail: Trail = {
       coordinates: [94.8092, 40.042],
       title: "The Diamond Sutra, the Oldest Dated Printed Book",
       summary:
-        "A scroll of the Diamond Sutra printed from carved wooden blocks carries a dedication dated 868, making it the earliest complete printed book with a date. Sealed in a cave library at Dunhuang, it was found in 1900 and acquired by Aurel Stein in 1907.",
+        "A scroll of the Diamond Sutra printed from carved wooden blocks carries a dedication dated 868, making it the earliest complete printed book with a date. Sealed in a cave library at Dunhuang, it was found in 1900. Aurel Stein took it to London in 1907 for a small payment to its guardian, a removal China regards as looting.",
       whyHere:
         "Dunhuang was a Buddhist oasis at the western end of the Hexi Corridor, where pilgrims and merchants stocked up for the desert crossing. Copying scripture earned religious merit, which made printing many copies cheaply worthwhile, and the dry desert air preserved the cave library.",
       wikipediaSlug: "Diamond_Sutra",
@@ -53,6 +53,7 @@ export const printingThreadTrail: Trail = {
       year: 1041,
       place: "Northern Song China (Kaifeng)",
       coordinates: [114.3074, 34.7972],
+      via: [[98.5, 39.7], [102.6, 37.9], [108.9, 34.3]],
       title: "Bi Sheng Bakes Movable Type",
       summary:
         "In the 1040s a commoner named Bi Sheng made movable type from baked clay, setting characters in an iron frame on a bed of resin and wax. The scholar Shen Kuo recorded the method, though woodblocks remained the norm for Chinese printing.",
@@ -74,6 +75,7 @@ export const printingThreadTrail: Trail = {
       year: 1377,
       place: "Heungdeok Temple, Cheongju, Goryeo Korea",
       coordinates: [127.489, 36.6424],
+      via: [[119.0, 37.6], [122.6, 38.4], [125.6, 37.4]],
       title: "Jikji and Korea's Metal Type",
       summary:
         "Monks at Heungdeok Temple printed the Buddhist anthology known as Jikji with movable metal type in 1377, the oldest surviving book printed this way. Its single extant volume is held in the National Library of France.",
@@ -104,6 +106,7 @@ export const printingThreadTrail: Trail = {
       year: 1465,
       place: "Subiaco, Papal States",
       coordinates: [13.095, 41.9255],
+      via: [[8.4, 47.4], [9.2, 45.5], [11.3, 44.0]],
       title: "German Printers Cross the Alps",
       summary:
         "After the sack of Mainz in 1462 scattered its printers, Konrad Sweynheym and Arnold Pannartz set up the first press in Italy at the Benedictine monastery of Santa Scolastica, printing a dated Lactantius in 1465. Two years later they moved to Rome.",
@@ -119,6 +122,7 @@ export const printingThreadTrail: Trail = {
       year: 1466,
       place: "Cologne, Holy Roman Empire",
       coordinates: [6.9603, 50.9375],
+      via: [[11.3, 44.0], [9.2, 45.5], [8.4, 47.4], [8.2, 50.0]],
       title: "Cologne Carries Print Down the Rhine",
       summary:
         "Ulrich Zell, trained in Mainz, was printing in Cologne by 1466, making it one of the great centres of early German printing. William Caxton later learned the craft there before bringing it to England.",
@@ -134,6 +138,7 @@ export const printingThreadTrail: Trail = {
       year: 1469,
       place: "Venice, Republic of Venice",
       coordinates: [12.3155, 45.4408],
+      via: [[8.2, 50.0], [10.9, 48.4], [11.4, 46.9]],
       title: "Venice Becomes Europe's Print Capital",
       summary:
         "Johann of Speyer received a Venetian printing privilege in 1469, and the French typecutter Nicolas Jenson soon followed. By 1500 Venice was the largest printing centre in Europe, where Aldus Manutius issued Greek classics and portable editions in italic type.",
@@ -149,6 +154,7 @@ export const printingThreadTrail: Trail = {
       year: 1470,
       place: "Sorbonne, Paris",
       coordinates: [2.3431, 48.8488],
+      via: [[9.2, 45.4], [6.6, 46.2], [4.9, 47.3]],
       title: "A Press Inside the Sorbonne",
       summary:
         "The scholars Guillaume Fichet and Johann Heynlin invited three German printers, Ulrich Gering, Martin Crantz and Michael Friburger, to set up the first press in France inside the Sorbonne in 1470.",
@@ -164,6 +170,7 @@ export const printingThreadTrail: Trail = {
       year: 1473,
       place: "Kraków, Kingdom of Poland",
       coordinates: [19.945, 50.0647],
+      via: [[8.2, 50.0], [11.1, 49.45], [17.0, 51.1]],
       title: "Kraków Prints for East and West",
       summary:
         "The itinerant printer Kasper Straube issued an almanac in Kraków in 1473, the first printing in Poland. In 1491 Schweipolt Fiol printed some of the first books in Cyrillic type there for Orthodox readers further east.",
@@ -179,6 +186,7 @@ export const printingThreadTrail: Trail = {
       year: 1476,
       place: "Westminster, England",
       coordinates: [-0.1273, 51.4993],
+      via: [[11.1, 49.45], [7.0, 50.9], [3.2, 51.2], [1.6, 51.4]],
       title: "Caxton Sets Up Shop at Westminster",
       summary:
         "After learning to print in Cologne and producing the first book in English at Bruges, William Caxton opened a press in the precincts of Westminster Abbey in 1476. He printed Chaucer's Canterbury Tales and helped standardise written English.",

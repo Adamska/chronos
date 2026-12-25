@@ -1,3 +1,4 @@
+import { onDark } from "@/scene/temporal";
 import type { ReactNode } from "react";
 
 export function Section({ label, children }: { readonly label: string; readonly children: ReactNode }) {
@@ -14,7 +15,7 @@ export function Badge({ children, color }: { readonly children: ReactNode; reado
     <span
       className="inline-flex items-center gap-1.5 rounded-[3px] border border-hairline bg-panel/90 px-2.5 py-1 tabular-nums text-[12.5px] text-ink"
     >
-      {color ? <span className="size-1.5 rounded-full" style={{ background: color }} /> : null}
+      {color ? <span className="size-1.5 rounded-full" style={{ background: onDark(color) }} /> : null}
       {children}
     </span>
   );

@@ -5,6 +5,7 @@ const steps: readonly StoryStep[] = [
   {
     id: "equiano-step-atlantic",
     year: 1756,
+    act: "Stolen from Home",
     title: "An Ocean of Captives",
     narration: "By the 1750s the Atlantic was crossed by a vast trade in human beings. Ships from Liverpool, Nantes and Bristol carried goods to West Africa, captives to the Caribbean and the Americas, and sugar and tobacco back to Europe. One boy swept into this system would live to describe it from the inside, and turn his story into a weapon against it.",
     target: [-30, 20],
@@ -44,6 +45,7 @@ const steps: readonly StoryStep[] = [
   {
     id: "equiano-step-virginia",
     year: 1756,
+    act: "In the King's Navy",
     title: "A New Name in Virginia",
     narration: "Left unsold in Barbados, he was shipped on to Virginia and put to work on a tobacco plantation, with no one who spoke his language. Then a Royal Navy officer, Michael Henry Pascal, bought him and renamed him Gustavus Vassa, after a Swedish king. He resisted the name, but would sign it all his life.",
     target: [-76.7, 37.3],
@@ -83,6 +85,7 @@ const steps: readonly StoryStep[] = [
   {
     id: "equiano-step-deptford",
     year: 1762,
+    act: "The Price of Freedom",
     title: "Betrayed on the Thames",
     narration: "In December 1762, when his ship was paid off at Deptford, Pascal suddenly accused him of planning to escape. He was forced into a boat, robbed of the prize money he had earned, and sold to a captain bound for the West Indies. As the ship sailed down the Thames, Equiano wept at being carried back into slavery.",
     target: [-0.03, 51.48],
@@ -122,6 +125,7 @@ const steps: readonly StoryStep[] = [
   {
     id: "equiano-step-zong",
     year: 1783,
+    act: "A Voice Against the Trade",
     title: "The Zong Scandal",
     narration: "Back in London, Equiano joined a growing Black community and the first abolitionists. In March 1783 he brought Granville Sharp the news of the Zong: its crew had thrown more than 130 sick Africans overboard, and the owners were now suing their insurers for the lost cargo. Sharp turned the case into a national scandal.",
     target: [-0.09, 51.52],
@@ -162,7 +166,7 @@ const steps: readonly StoryStep[] = [
     id: "equiano-step-legacy",
     year: 1789,
     title: "A Voice That Carried",
-    narration: "Equiano died in London in 1797, ten years before Britain abolished its slave trade in 1807. His book gave readers what statistics could not: a face, a name and a voice from inside the ships. Whether or not he was born in Africa, it remains one of the founding testimonies against the Atlantic slave trade.",
+    narration: "Equiano died in London in 1797, ten years before Britain abolished its slave trade in 1807. Slavery itself lasted in its colonies until the 1830s. His book gave readers what statistics could not: a face, a name and a voice from inside the ships. Whether or not he was born in Africa, it remains one of the founding testimonies against the Atlantic slave trade.",
     target: [-30, 30],
     altitude: 2.6,
     tilt: 0,

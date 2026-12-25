@@ -4,7 +4,7 @@ import { translate } from "@/i18n/dictionaries";
 const WIDTH = 2400;
 const HEIGHT = 1500;
 
-function fontFamily(variable: string, fallback: string): string {
+export function fontFamily(variable: string, fallback: string): string {
   const family = getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
   return family ? `${family}, ${fallback}` : fallback;
 }
@@ -18,7 +18,7 @@ function loadImage(source: string): Promise<HTMLImageElement> {
   });
 }
 
-function wrap(context: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
+export function wrap(context: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
   const lines: string[] = [];
   let line = "";
   for (const word of text.split(" ")) {

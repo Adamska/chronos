@@ -8,6 +8,7 @@ export interface AmbienceMix {
   readonly wind: number;
   readonly sea: number;
   readonly bells: number;
+  readonly birds: number;
 }
 
 function noiseBuffer(context: AudioContext): AudioBuffer {
@@ -38,6 +39,7 @@ export class Ambience {
   private readonly sea = this.context.createGain();
   private readonly nodes: AudioScheduledSourceNode[] = [];
   private bells = 0;
+  private birds = 0;
   private bellTimer = 0;
 
   constructor() {
@@ -69,6 +71,7 @@ export class Ambience {
     const delay = 3500 + Math.random() * 6000;
     this.bellTimer = window.setTimeout(() => {
       if (Math.random() < this.bells) this.ring();
+      if (Math.random() < this.birds) this.chirp();
       this.scheduleBell();
     }, delay);
   }
@@ -89,11 +92,34 @@ export class Ambience {
     oscillator.stop(now + 3);
   }
 
+  private chirp(): void {
+    const start = this.context.currentTime + Math.random();
+    const pitch = 2100 + Math.random() * 1500;
+    const pan = this.context.createStereoPanner();
+    pan.pan.value = Math.random() * 1.6 - 0.8;
+    pan.connect(this.master);
+    const notes = 2 + Math.floor(Math.random() * 4);
+    for (let note = 0; note < notes; note += 1) {
+      const at = start + note * (0.11 + Math.random() * 0.04);
+      const oscillator = this.context.createOscillator();
+      const envelope = this.context.createGain();
+      oscillator.frequency.setValueAtTime(pitch * (1 + Math.random() * 0.2), at);
+      oscillator.frequency.exponentialRampToValueAtTime(pitch * (0.8 + Math.random() * 0.5), at + 0.08);
+      envelope.gain.setValueAtTime(0, at);
+      envelope.gain.linearRampToValueAtTime(0.035, at + 0.02);
+      envelope.gain.exponentialRampToValueAtTime(0.0001, at + 0.1);
+      oscillator.connect(envelope).connect(pan);
+      oscillator.start(at);
+      oscillator.stop(at + 0.12);
+    }
+  }
+
   setMix(mix: AmbienceMix): void {
     const now = this.context.currentTime;
     this.wind.gain.setTargetAtTime(mix.wind, now, 1.2);
     this.sea.gain.setTargetAtTime(mix.sea, now, 1.2);
     this.bells = mix.bells;
+    this.birds = mix.birds;
   }
 
   cue(kind: Cue): void {

@@ -52,7 +52,7 @@ function PopulationLegend() {
   const t = useT();
   return (
     <div className="pb-1">
-      <div className="h-2 rounded-full bg-[linear-gradient(90deg,#29606b,#db8f3d_55%,#fff0c8)]" />
+      <div className="h-2 rounded-full bg-[linear-gradient(90deg,#cfa269,#b35938_50%,#611d1d)]" />
       <div className="mt-1 flex justify-between tabular-nums text-[12px] text-ink-faint">
         <span>1</span>
         <span>10</span>

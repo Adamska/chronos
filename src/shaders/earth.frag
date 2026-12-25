@@ -44,6 +44,8 @@ float engraving(float coordinate, float perPixel, float width) {
   return mix(fine, coarse, blend);
 }
 
+const float degreesPerRadian = 57.29578;
+
 float meridian(float degrees, float every, float perPixel) {
   float d = abs(fract(degrees / every - 0.5) - 0.5) * every;
   return 1.0 - smoothstep(0.35 * perPixel, 1.25 * perPixel, d);
@@ -81,8 +83,11 @@ void main() {
   float rippleFade = smoothstep(1.5, 0.7, texel) * step(coast, -1.6) * pow(1.0 - clamp(-coast / 17.0, 0.0, 1.0), 1.2);
   ocean += uFoam * ripples * rippleFade * 0.17;
   ocean += uFoam * exp(-offshore * 9.0) * 0.1;
-  float lattice = max(meridian(degrees.x, 15.0, degreePixel * 2.0 / max(cos(latitude), 0.2)), meridian(degrees.y, 15.0, degreePixel));
-  ocean += uFoam * lattice * 0.045;
+  float ring = max(dot(n.xz, n.xz), 0.002);
+  float lonPixel = degreesPerRadian * length(n.z * vec2(dFdx(n.x), dFdy(n.x)) - n.x * vec2(dFdx(n.z), dFdy(n.z))) / ring;
+  float latPixel = max(fwidth(degrees.y), 1e-5);
+  float lattice = max(meridian(degrees.x, 15.0, max(lonPixel, 1e-5)) * smoothstep(0.02, 0.16, ring), meridian(degrees.y, 15.0, latPixel));
+  ocean += uFoam * lattice * 0.06;
 
   float luminance = dot(surface, vec3(0.2126, 0.7152, 0.0722));
   float broad = dot(textureLod(uSurface, uv, 4.5 + log2(max(texel, 1.0)) * 0.6).rgb, vec3(0.2126, 0.7152, 0.0722));

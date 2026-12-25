@@ -5,6 +5,7 @@ import { useWikipediaSummary, wikipediaArticleUrl } from "@/components/dossier/u
 import { formatSpan, formatYear } from "@/data/campaigns/registry";
 import { useLocale, useT } from "@/i18n/I18nProvider";
 import type { MessageKey } from "@/i18n/dictionaries";
+import { onDark } from "@/scene/temporal";
 import { CATEGORY_COLORS } from "@/scene/WorldLayers";
 import { useChronosStore } from "@/store/useChronosStore";
 import { useWorldStore } from "@/store/useWorldStore";
@@ -29,7 +30,7 @@ function EventBody({ event }: { readonly event: WorldEvent }) {
       {thumbnail ? (
         <img src={thumbnail.source} alt="" className="mb-3 h-32 w-full rounded-xl object-cover ring-1 ring-hairline" />
       ) : null}
-      <p className="tabular-nums text-[12.5px]" style={{ color: CATEGORY_COLORS[event.category] }}>
+      <p className="tabular-nums text-[12.5px]" style={{ color: onDark(CATEGORY_COLORS[event.category]) }}>
         {t(CATEGORY_KEYS[event.category])} · {event.endYear ? formatSpan(event.year, event.endYear) : formatYear(event.year)}
       </p>
       <h3 className="mt-1 font-display text-[20px] leading-tight text-ink">{event.title}</h3>

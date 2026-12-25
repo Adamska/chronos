@@ -16,6 +16,7 @@ import { localCityName } from "@/i18n/reference";
 import { useT } from "@/i18n/I18nProvider";
 import { formatCoordinates } from "@/scene/globeInteraction";
 import { formatPopulation } from "@/scene/cityMetrics";
+import { usePolityNames } from "@/i18n/polityNames";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 import type { LonLat } from "@/types/chronicle";
@@ -40,6 +41,7 @@ function PlaceFacts({ point }: { readonly point: LonLat }) {
   const year = useChronosStore((state) => Math.round(state.year / 5) * 5);
   const polity = usePolity(point, year);
   const city = nearestCity(year, point);
+  const nameOf = usePolityNames();
   return (
     <>
       <Fact label={t("place.state")}>
@@ -47,7 +49,7 @@ function PlaceFacts({ point }: { readonly point: LonLat }) {
           <span className="text-ink-muted">…</span>
         ) : polity.polity ? (
           <>
-            {polity.polity.name}
+            {nameOf(polity.polity.name)}
             <span className="ml-1.5 tabular-nums text-[12.5px] text-ink-muted">
               {formatYear(polity.polity.from)} – {formatYear(polity.polity.to)}
             </span>

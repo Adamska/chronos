@@ -5,6 +5,7 @@ const steps: readonly StoryStep[] = [
   {
     id: "paper-step-bamboo",
     year: 105,
+    act: "Born at the Han Court",
     title: "Bamboo, Silk and a Problem",
     narration: "Around the year 100, Han China ran a vast empire on a mountain of documents. Officials wrote on strips of bamboo tied into bundles, heavy to carry and to store, or on silk, light but costly. A better surface would change how the empire, and one day the world, kept its records. It would take thirteen centuries to cross Eurasia.",
     target: [100, 35],
@@ -44,6 +45,7 @@ const steps: readonly StoryStep[] = [
   {
     id: "paper-step-talas",
     year: 751,
+    act: "A Medium for the Caliphs",
     title: "The Prisoners of Talas",
     narration: "In 751 an Abbasid army defeated a Tang force near the Talas River, the one great clash between the two empires. Arabic tradition says Chinese prisoners then taught papermaking at Samarkand. Historians doubt it, since paper was probably already made there, but the canals of the Zarafshan valley soon made Samarkand paper famous across Islam.",
     target: [66.96, 39.65],
@@ -58,7 +60,7 @@ const steps: readonly StoryStep[] = [
     id: "paper-step-baghdad",
     year: 794,
     title: "Paper for the Caliph's Clerks",
-    narration: "Forty years later paper reached the new Abbasid capital. Around 794, under Harun al-Rashid, a paper mill was set up in Baghdad, traditionally credited to his Barmakid viziers. The Tigris supplied water to pound and wash the pulp, and the caliphate's ministries found paper cheaper than parchment and harder to alter than papyrus.",
+    narration: "Forty years later the craft itself was established in the new Abbasid capital. Around 794, under Harun al-Rashid, a paper mill was set up in Baghdad, traditionally credited to his Barmakid viziers. The Tigris supplied water to pound and wash the pulp, and the caliphate's ministries found paper cheaper than parchment and harder to alter than papyrus.",
     target: [44.37, 33.32],
     altitude: 0.9,
     tilt: 25,
@@ -96,6 +98,7 @@ const steps: readonly StoryStep[] = [
   {
     id: "paper-step-geniza",
     year: 1000,
+    act: "Along the Southern Shore",
     title: "The End of Papyrus",
     narration: "In Egypt, papyrus had been the writing material for more than three thousand years. By around 1000 paper had replaced it, made from the rags of a great linen industry fed by Nile flax. In Fustat, a synagogue storeroom called the Geniza kept every scrap of writing: some 400,000 fragments, mostly paper, that still tell of Mediterranean life.",
     target: [31.23, 30.01],
@@ -135,6 +138,7 @@ const steps: readonly StoryStep[] = [
   {
     id: "paper-step-aragon",
     year: 1244,
+    act: "Water Mills of Europe",
     title: "Under a Christian King",
     narration: "In 1244 James I of Aragon conquered Xàtiva. Its Muslim papermakers stayed and kept working under their new Christian lord, and their sheets went to the royal chancery. Yet Latin Europe hesitated: parchment seemed sturdier and more dignified, and some rulers allowed paper only for drafts and registers, never for solemn charters.",
     target: [-0.52, 38.99],
@@ -175,7 +179,7 @@ const steps: readonly StoryStep[] = [
     id: "paper-step-ready",
     year: 1390,
     title: "Ready for the Press",
-    narration: "From Cai Lun's workshop to Stromer's mill, paper had taken almost thirteen centuries to cross Eurasia, carried by merchants, prisoners, scholars and craftsmen. It arrived just in time. Some sixty years later, two hundred kilometres away in Mainz, Gutenberg would print his Bible, and the cheap sheet born in China would carry the printed word across Europe.",
+    narration: "From Cai Lun's workshop to Stromer's mill, paper had taken almost thirteen centuries to cross Eurasia, carried by merchants, prisoners, scholars and craftsmen. No one in 1390 could guess what it would be used for next. Some sixty years later, two hundred kilometres away in Mainz, Gutenberg would print his Bible, and the cheap sheet born in China would carry the printed word across Europe.",
     target: [55, 38],
     altitude: 2.6,
     tilt: 0,

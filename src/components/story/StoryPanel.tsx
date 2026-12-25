@@ -1,5 +1,6 @@
 "use client";
 
+import { actAt } from "@/components/story/acts";
 import { LinkedNarration } from "@/components/story/LinkedNarration";
 import { Portrait } from "@/components/story/Portrait";
 import { StepImage } from "@/components/story/StepImage";
@@ -38,6 +39,7 @@ export function StoryPanel() {
   if (!step) return null;
   const figures = story.figures.filter((figure) => step.figures.includes(figure.id));
   const lead = step.events[0];
+  const act = actAt(story.steps, stepIndex);
   const last = stepIndex >= story.steps.length - 1;
   const elapsed = step.year - (story.steps[stepIndex - 1]?.year ?? step.year);
 
@@ -69,6 +71,7 @@ export function StoryPanel() {
         </div>
         <div className="cascade relative space-y-3.5 px-5 pb-6 pt-1 md:-mt-7">
           <div>
+            {act ? <p className="mb-1.5 text-[12.5px] text-ink-muted">{t("story.act", { number: act.number, title: act.title })}</p> : null}
             <p className="text-[14px] font-semibold tabular-nums text-ochre-soft">
               {formatYear(step.year)}
               {elapsed > 0 ? <span className="font-normal text-ink-muted"> · {t(`story.later.${pluralForm(elapsed)}`, { count: elapsed })}</span> : null}

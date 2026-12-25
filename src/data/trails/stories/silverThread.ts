@@ -5,6 +5,7 @@ const steps: readonly StoryStep[] = [
   {
     id: "silver-step-two-worlds",
     year: 1545,
+    act: "A Mountain in the Andes",
     title: "Two Worlds Apart",
     narration: "In 1545 the Andes and China knew nothing of each other. Between them lay the widest ocean on Earth, and no ship had yet crossed it both ways. Within forty years a river of silver would join them, running from a mountain in the high Andes to the tax offices of the Ming emperors.",
     target: [-150, 5],
@@ -57,6 +58,7 @@ const steps: readonly StoryStep[] = [
   {
     id: "silver-step-tornaviaje",
     year: 1565,
+    act: "Across the Pacific",
     title: "The Way Back",
     narration: "Spanish ships could ride the trade winds west across the Pacific, but none had found a way home. In 1565 the friar Andrés de Urdaneta steered the San Pedro north from the Philippines to the belt of westerlies, crossed to California and ran down the coast. That October, after four months at sea, he anchored in the deep bay of Acapulco.",
     target: [-110, 25],
@@ -84,7 +86,7 @@ const steps: readonly StoryStep[] = [
     id: "silver-step-manila",
     year: 1571,
     title: "Where Two Currents Met",
-    narration: "In 1571 Miguel López de Legazpi made Manila the Spanish capital of the Philippines. Its great bay lay a few weeks' sail from Fujian and at the western end of the trade-wind road from Acapulco. Each spring Chinese junks unloaded silk and porcelain there, and the Spaniards paid in the one thing the Chinese wanted: silver.",
+    narration: "In 1571 Miguel López de Legazpi took the Muslim port of Maynila and made it the Spanish capital of the Philippines. Its great bay lay a few weeks' sail from Fujian and at the western end of the trade-wind road from Acapulco. Each spring Chinese junks unloaded silk and porcelain there, and the Spaniards paid in the one thing the Chinese wanted: silver.",
     target: [120.97, 14.59],
     altitude: 1.0,
     tilt: 25,
@@ -109,6 +111,7 @@ const steps: readonly StoryStep[] = [
   {
     id: "silver-step-toledo",
     year: 1572,
+    act: "The Price of Silver",
     title: "The Viceroy's Machine",
     narration: "Back in the Andes, Potosí's rich surface ores were running out. Viceroy Francisco de Toledo answered in the early 1570s with two reforms: amalgamation using Huancavelica mercury, and the mita, a forced-labour draft that sent thousands of Indigenous men to the mines every year. Output soared, at a terrible human cost.",
     target: [-69, -16.5],
@@ -135,6 +138,7 @@ const steps: readonly StoryStep[] = [
   {
     id: "silver-step-single-whip",
     year: 1581,
+    act: "China's Thirst for Silver",
     title: "Taxes Paid in Silver",
     narration: "Why did China want silver so badly? In Beijing, the grand secretary Zhang Juzheng extended the Single Whip reform across the empire in 1581, folding land tax and labour service into one payment in silver. China mined little of the metal, so it was worth far more there: an ounce bought about twice as much gold as in Europe.",
     target: [116.4, 39.91],
@@ -149,7 +153,7 @@ const steps: readonly StoryStep[] = [
     id: "silver-step-one-world",
     year: 1581,
     title: "One Metal Around the World",
-    narration: "Silver now flowed from Potosí and Mexico to Seville, Manila and the ports of Fujian, and Japanese silver joined the stream. Two centuries later Adam Smith saw that American silver carried the trade between the two ends of the Old World. It was the first global economy, and the hollowed mountain of Potosí still stands above the city.",
+    narration: "Silver now flowed from Potosí and Mexico to Seville, Manila and the ports of Fujian, joining the silver of Japan, at first China's largest supplier. Two centuries later Adam Smith saw that American silver carried the trade between the two ends of the Old World. Many historians see here the first global economy, and the hollowed mountain of Potosí still stands above the city.",
     target: [170, 15],
     altitude: 2.6,
     tilt: 0,

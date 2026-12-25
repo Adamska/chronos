@@ -5,8 +5,9 @@ const steps: readonly StoryStep[] = [
   {
     id: "numerals-step-before-zero",
     year: 499,
+    act: "Born in Verse",
     title: "Before Zero",
-    narration: "Around the year 500, Europe still wrote its numbers with Roman letters and did its sums with pebbles on counting boards. Far to the east, in the Ganges plain, Indian astronomers were working out a better way. Over seven centuries their nine signs and a small circle would cross the whole Islamic world to reach the merchants of Italy.",
+    narration: "Around the year 500, Europe still wrote its numbers with Roman letters and did its sums with pebbles on counting boards. The Babylonians and the Maya had already devised zero signs of their own. In the Ganges plain, Indian astronomers were working out another way. Over seven centuries their nine signs and a small circle would cross the whole Islamic world to reach the merchants of Italy.",
     target: [55, 30],
     altitude: 2.4,
     tilt: 0,
@@ -44,6 +45,7 @@ const steps: readonly StoryStep[] = [
   {
     id: "numerals-step-sebokht",
     year: 662,
+    act: "Praised in Syria and Baghdad",
     title: "Nine Signs Beyond India",
     narration: "Word of the method travelled west before the method itself. In 662, in a monastery above a crossing of the Euphrates, the Syriac bishop Severus Sebokht, tired of Greeks who thought they owned all learning, praised the Indians' way of calculating with just nine signs. It is the earliest known mention of Indian numerals outside India.",
     target: [38.03, 36.82],
@@ -83,6 +85,7 @@ const steps: readonly StoryStep[] = [
   {
     id: "numerals-step-dust",
     year: 950,
+    act: "Dust Digits in the West",
     title: "Numbers Written in Sand",
     narration: "The digits travelled west with books and scholars along the sea lanes of the Mediterranean, from Kairouan to Córdoba, the dazzling capital of al-Andalus. There they took new shapes, the ghubar or dust numerals, named after the sand-covered boards on which sums were traced and wiped away. These western forms, not those of Baghdad, are the ancestors of our own digits.",
     target: [-4.78, 37.89],
@@ -135,6 +138,7 @@ const steps: readonly StoryStep[] = [
   {
     id: "numerals-step-bugia",
     year: 1192,
+    act: "Merchants Take Over",
     title: "A Boy at the Customs House",
     narration: "Two centuries on, the breakthrough came through trade. Around 1192 a Pisan official at the customs house of Bugia, a harbour so famed for its beeswax that French still calls a candle a bougie, brought his son Leonardo to learn the local reckoning. The boy fell in love with the Indian figures and went on to study them across the Mediterranean.",
     target: [5.06, 36.75],

@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect } from "react";
 import { AmbientSound } from "@/components/atlas/AmbientSound";
+import { PeriodMusic } from "@/components/atlas/PeriodMusic";
 import { GraphicsNotice } from "@/components/atlas/GraphicsNotice";
 import { restoreSharedView, syncUrl } from "@/components/atlas/shareState";
 import { CampaignPalette, SearchPill } from "@/components/hud/CampaignPalette";
@@ -14,6 +15,7 @@ import { StoryIntro } from "@/components/story/StoryIntro";
 import { saveProgress } from "@/components/story/progress";
 import { pushRecent } from "@/components/hud/recent";
 import { DEFAULT_CHRONICLE_ID, findCatalogEntry, loadChronicle } from "@/data/catalog";
+import { watchErrors } from "@/lib/report";
 import { useT } from "@/i18n/I18nProvider";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
@@ -49,6 +51,8 @@ export function AtlasShell() {
         if (fallback && !useChronosStore.getState().campaign) useChronosStore.getState().loadCampaign(fallback);
       });
     }
+    const releaseErrors = watchErrors();
+    if (process.env.NODE_ENV === "production" && !useAtlasStore.getState().embedded) void navigator.serviceWorker?.register("/sw.js").catch(() => undefined);
     let timer = 0;
     const schedule = () => {
       window.clearTimeout(timer);
@@ -65,6 +69,7 @@ export function AtlasShell() {
     });
     const unsubscribeAtlas = useAtlasStore.subscribe(schedule);
     return () => {
+      releaseErrors();
       window.clearTimeout(timer);
       unsubscribeChronos();
       unsubscribeAtlas();
@@ -83,6 +88,7 @@ export function AtlasShell() {
       <CampaignPalette />
       <GraphicsNotice />
       <AmbientSound />
+      <PeriodMusic />
     </main>
   );
 }

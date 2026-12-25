@@ -14,9 +14,9 @@ export const figures: readonly KeyFigure[] = [
       { year: 1759, place: "St Margaret's, Westminster", coordinates: [-0.127, 51.4995], note: "Baptised as Gustavus Vassa while serving with his owner in the Royal Navy." },
       { year: 1766, place: "Plymouth, Montserrat", coordinates: [-62.22, 16.71], note: "Bought his freedom from the merchant Robert King for forty pounds." },
       { year: 1773, place: "North of Svalbard", coordinates: [20.5, 80.6], note: "Sailed as a free man on the Royal Navy's attempt to reach the North Pole." },
+      { year: 1776, place: "Mosquito Coast, Central America", coordinates: [-83.4, 14.0], note: "Helped Dr Irving buy enslaved Africans for a new plantation, then left after a few months." },
       { year: 1789, place: "London", coordinates: [-0.14, 51.52], note: "Published The Interesting Narrative and campaigned against the slave trade." },
       { year: 1792, place: "Soham, Cambridgeshire", coordinates: [0.34, 52.33], note: "Married Susannah Cullen, an Englishwoman; they had two daughters." },
-      { year: 1797, place: "London", coordinates: [-0.13, 51.51], note: "Died in London; his surviving daughter later inherited his considerable estate." },
     ],
   },
   {

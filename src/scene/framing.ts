@@ -36,7 +36,8 @@ export interface FreeArea {
 }
 
 export function freeArea(width: number): FreeArea {
-  const { landingOpen, introOpen, place, worldEventId } = useAtlasStore.getState();
+  const { landingOpen, introOpen, place, worldEventId, recording } = useAtlasStore.getState();
+  if (recording) return { left: 0, right: 0, bottom: 0, top: 0 };
   if (landingOpen) return { left: width < DESKTOP_MIN_WIDTH ? 0 : width * 0.44, right: 0, bottom: width < DESKTOP_MIN_WIDTH ? 330 : 0, top: 0 };
   if (introOpen) return { left: width < DESKTOP_MIN_WIDTH ? 0 : width * 0.44, right: 0, bottom: width < DESKTOP_MIN_WIDTH ? 300 : 0, top: 0 };
   if (width < DESKTOP_MIN_WIDTH) return { left: 0, right: 0, bottom: useSheetStore.getState().height, top: TOP_BAR };

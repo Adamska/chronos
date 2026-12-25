@@ -1,6 +1,7 @@
 "use client";
 
 import { Component, type ErrorInfo, type ReactNode } from "react";
+import { reportError } from "@/lib/report";
 
 interface Props {
   readonly name: string;
@@ -16,6 +17,7 @@ export class ErrorBoundary extends Component<Props, { readonly failed: boolean }
   }
 
   override componentDidCatch(error: Error, info: ErrorInfo): void {
+    reportError(this.props.name, error);
     console.error(`${this.props.name} stopped`, error, info.componentStack);
   }
 

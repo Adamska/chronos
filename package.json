@@ -21,7 +21,11 @@
     "data:covers": "tsx scripts/build-covers.mts",
     "data:credits": "tsx scripts/build-credits.mts",
     "data:borders": "tsx scripts/build-borders.mts",
-    "data:population": "tsx scripts/build-population.mts"
+    "data:population": "tsx scripts/build-population.mts",
+    "data:sky": "tsx scripts/build-sky.mts",
+    "data:catalog": "tsx scripts/build-catalog.mts && tsx scripts/build-fr-catalog.mts",
+    "data:thumbs": "tsx scripts/build-map-thumbs.mts",
+    "data:models": "blender -b --factory-startup -P scripts/models/build.py -- \"$PWD/public/models\""
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

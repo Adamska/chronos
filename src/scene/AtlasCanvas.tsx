@@ -1,8 +1,7 @@
 "use client";
 
-import { Stars } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
-import { type ComponentType, useState } from "react";
+import type { ComponentType } from "react";
 import { SRGBColorSpace } from "three";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 import { AdaptiveResolution } from "@/scene/AdaptiveResolution";
@@ -19,6 +18,7 @@ import { PoliticalLayer } from "@/scene/PoliticalLayer";
 import { GroundLabels } from "@/scene/GroundLabels";
 import { PopulationLayer } from "@/scene/PopulationLayer";
 import { RegionLayer } from "@/scene/RegionLayer";
+import { ClipCapture } from "@/scene/ClipCapture";
 import { PosterCapture } from "@/scene/PosterCapture";
 import { MiniatureStage } from "@/scene/miniatures/MiniatureStage";
 import { NightLights } from "@/scene/NightLights";
@@ -27,11 +27,15 @@ import { ViewOffset } from "@/scene/ViewOffset";
 import { IdleThrottle } from "@/scene/IdleThrottle";
 import { useQuality } from "@/scene/quality";
 import { useAtlasStore } from "@/store/useAtlasStore";
+import { CloudLayer } from "@/scene/CloudLayer";
+import { FrontLines } from "@/scene/FrontLines";
+import { Sky } from "@/scene/Sky";
 import { SmartLabels } from "@/scene/SmartLabels";
 import { TerritoryLayer } from "@/scene/TerritoryLayer";
 import { WorldLayers } from "@/scene/WorldLayers";
 
 const LAYERS: readonly (readonly [name: string, layer: ComponentType])[] = [
+  ["Sky", Sky],
   ["PoliticalLayer", PoliticalLayer],
   ["RegionLayer", RegionLayer],
   ["PopulationLayer", PopulationLayer],
@@ -46,6 +50,8 @@ const LAYERS: readonly (readonly [name: string, layer: ComponentType])[] = [
   ["MiniatureStage", MiniatureStage],
   ["WorldLayers", WorldLayers],
   ["FigurePath", FigurePath],
+  ["CloudLayer", CloudLayer],
+  ["FrontLines", FrontLines],
   ["GroundLabels", GroundLabels],
   ["SmartLabels", SmartLabels],
 ];
@@ -60,7 +66,6 @@ function watchContext(canvas: HTMLCanvasElement): void {
 
 export default function AtlasCanvas() {
   const quality = useQuality();
-  const [starCount] = useState(quality.stars);
 
   return (
     <Canvas
@@ -75,7 +80,6 @@ export default function AtlasCanvas() {
       }}
     >
       <color attach="background" args={["#0b0a08"]} />
-      <Stars radius={60} depth={40} count={starCount} factor={2.1} saturation={0} fade speed={0.25} />
       <EarthGlobe />
       {LAYERS.map(([name, Layer]) => (
         <ErrorBoundary key={name} name={name}>
@@ -87,6 +91,7 @@ export default function AtlasCanvas() {
       <ViewOffset />
       <IdleThrottle />
       <PosterCapture />
+      <ClipCapture />
       <AdaptiveResolution />
     </Canvas>
   );

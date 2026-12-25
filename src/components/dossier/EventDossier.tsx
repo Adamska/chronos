@@ -11,7 +11,7 @@ import { eraLabel, formatSpan, formatYear } from "@/data/campaigns/registry";
 import { uncertaintyFor } from "@/data/uncertainty";
 import { useT } from "@/i18n/I18nProvider";
 import { localUncertainty } from "@/i18n/reference";
-import { ARC_KIND_COLORS, LAYER_COLORS } from "@/scene/temporal";
+import { ARC_KIND_COLORS, LAYER_COLORS, onDark } from "@/scene/temporal";
 import { useChronosStore } from "@/store/useChronosStore";
 import type { ChronicleCampaign, GeoArc, HistoricalEvent } from "@/types/chronicle";
 
@@ -117,7 +117,7 @@ function EventBody({ event, campaign }: { readonly event: HistoricalEvent; reado
                 onClick={() => select({ kind: "arc", id: arc.id })}
                 className="flex items-center gap-2 rounded-lg border border-hairline px-3 py-2 text-left text-[14px] text-ink/85 transition hover:border-white/20"
               >
-                <span className="size-2 rounded-full" style={{ background: ARC_KIND_COLORS[arc.kind] }} />
+                <span className="size-2 rounded-full" style={{ background: onDark(ARC_KIND_COLORS[arc.kind]) }} />
                 {arc.label}
               </button>
             ))}

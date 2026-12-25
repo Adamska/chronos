@@ -42,6 +42,7 @@ export function StoryTimeline() {
                   aria-label={`${index + 1}. ${step.title} (${formatYear(step.year)})`}
                   className="group relative grid h-11 w-7 place-items-center"
                 >
+                  {step.act && index > 0 ? <span aria-hidden className="absolute right-full top-1/2 mr-0.5 h-4 w-px -translate-y-1/2 bg-ink/35" /> : null}
                   <span
                     className={`block rounded-full transition-all duration-300 ${current ? "size-[18px] border-[4px] border-panel bg-ochre-soft ring-2 ring-ochre-soft" : index < stepIndex ? "size-2.5 bg-ochre group-hover:scale-150" : "size-2.5 bg-[#8d8a7f] group-hover:scale-150 group-hover:bg-ink"}`}
                   />
