@@ -19,9 +19,11 @@ import courts
 import folk
 import frontier
 import havoc
+import leaders
 import medieval
 import modernity
 import monuments
+import naval
 import objects
 import places
 import sanctuaries
@@ -31,7 +33,7 @@ import strongholds
 import units
 import wonders
 
-MODELS = {name: make for module in (units, armies, folk, ships, places, cities, sanctuaries, antiquity, medieval, courts, modernity, objects, shrines, havoc, wonders, monuments, strongholds, frontier) for name, make in module.MODELS.items()}
+MODELS = {name: make for module in (units, armies, folk, ships, places, cities, sanctuaries, antiquity, medieval, courts, modernity, objects, shrines, havoc, wonders, monuments, strongholds, frontier, naval, leaders) for name, make in module.MODELS.items()}
 RAYS = 28
 
 
