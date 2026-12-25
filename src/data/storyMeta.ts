@@ -57,6 +57,15 @@ export const STORY_META: Readonly<Record<string, StoryMeta>> = {
   "renaissance-reformations": meta("early-modern", [9, 48], "What happens when Europe can no longer agree on who speaks for God?", "Que se passe-t-il quand l’Europe ne s’accorde plus sur qui parle au nom de Dieu ?"),
   "slave-trades": meta("early-modern", [-20, 8], "How did millions of captives resist a trade that spanned two oceans and a desert?", "Comment des millions de captifs ont-ils résisté à une traite qui traversait deux océans et un désert ?"),
   "cold-war": meta("modern", [15, 50], "How cold was the Cold War for the countries where it was fought?", "La guerre froide fut-elle vraiment froide pour les pays où elle s’est livrée ?"),
+  "phoenicians-carthage": meta("antiquity", [18,36.5], "How did a few ports below Mount Lebanon come to challenge Rome itself?", "Comment quelques ports au pied du mont Liban en sont-ils venus à défier Rome elle-même ?"),
+  buddhism: meta("antiquity", [90,27], "How did the words of one wandering teacher reach Java, Tibet and Japan, and almost fall silent where he spoke them?", "Comment les paroles d’un maître errant ont-elles atteint Java, le Tibet et le Japon, et presque disparu là où il les prononça ?"),
+  ethiopia: meta("antiquity", [38.7,14.1], "How did a kingdom in the mountains stay its own master for almost two thousand years?", "Comment un royaume des montagnes est-il resté son propre maître pendant près de deux mille ans ?"),
+  korea: meta("middle-ages", [127.8,36.5], "How did a peninsula surrounded by giants keep its own name, its own language and its own letters?", "Comment une péninsule entourée de géants a-t-elle gardé son nom, sa langue et ses propres lettres ?"),
+  russia: meta("early-modern", [60,57], "How did a small town on a forest river come to rule eleven time zones?", "Comment une petite ville au bord d’une rivière des forêts en est-elle venue à gouverner onze fuseaux horaires ?"),
+  "qing-china": meta("early-modern", [112,36], "How did a small people from the northeast come to govern a third of humanity, and why did it end with a child?", "Comment un petit peuple du Nord-Est en est-il venu à gouverner un tiers de l’humanité, et pourquoi tout s’achève-t-il avec un enfant ?"),
+  "american-independences": meta("modern", [-75,8], "When the Americas became independent, who actually became free?", "Quand les Amériques sont devenues indépendantes, qui est vraiment devenu libre ?"),
+  "american-west": meta("modern", [-100,40], "What did the winning of the West look like to those who were already there?", "À quoi ressemblait la conquête de l’Ouest pour ceux qui y vivaient déjà ?"),
+  "scramble-africa": meta("modern", [20,2], "What did the conquest of Africa look like from the African side?", "À quoi ressemblait la conquête de l’Afrique, vue du côté africain ?"),
 };
 
 export function eraOfStory(id: string, startYear: number, endYear: number): Era {

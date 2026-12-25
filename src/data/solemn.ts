@@ -28,6 +28,20 @@ const SOLEMN_EVENTS: ReadonlySet<string> = new Set([
   "decol-partition",
   "decol-kenya",
   "cold-war-indonesia",
+  "ethio-yekatit-massacre",
+  "scramble-rubber-atrocities",
+  "scramble-herero-genocide",
+  "indep-sullivan",
+  "qing-yangzhou",
+  "qing-dzungar",
+  "korea-march",
+  "west-tears",
+  "west-longwalk",
+  "west-sandcreek",
+  "west-bloody",
+  "west-woundedknee",
+  "russia-sunday",
+  "russia-bezdna",
 ]);
 
 export const isSolemn = (eventId: string | null | undefined): boolean => eventId !== null && eventId !== undefined && SOLEMN_EVENTS.has(eventId);

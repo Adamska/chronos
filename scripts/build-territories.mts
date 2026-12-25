@@ -6,6 +6,7 @@ import type { TerritoryZone } from "../src/types/chronicle";
 import { signedDistance } from "./distance-field.mjs";
 import { EARLY_SOURCES } from "./territories/early.mjs";
 import { LATE_SOURCES } from "./territories/late.mjs";
+import { REGIONAL_SOURCES } from "./territories/regional.mjs";
 import { loadPolities, type Shape } from "./territories/polities.mjs";
 import { fill, type Frame, landMask, loadLand, spread } from "./territories/raster.mjs";
 import type { BorderSource } from "./territories/source.mjs";
@@ -16,7 +17,7 @@ interface Stage {
 }
 
 const OUT_DIR = "public/data/territories";
-const SOURCES: Readonly<Record<string, BorderSource>> = { ...EARLY_SOURCES, ...LATE_SOURCES };
+const SOURCES: Readonly<Record<string, BorderSource>> = { ...EARLY_SOURCES, ...LATE_SOURCES, ...REGIONAL_SOURCES };
 const TEXTURE = 224;
 const SUPERSAMPLE = 3;
 const SHORE_REACH = 0.55;

@@ -1,0 +1,85 @@
+{
+ "meso-step-rivers": {
+  "image": "fbfc541859",
+  "en": "Cylinder seal with a cattle shed, Uruk period",
+  "fr": "Sceau-cylindre à l'étable, époque d'Uruk",
+  "page": "https://commons.wikimedia.org/wiki/File:Cylinder_seal_cowshed_Louvre_Klq17.jpg",
+  "licence": "Public domain"
+ },
+ "meso-step-writing": {
+  "image": "7a2a73ca0a",
+  "en": "Tablet in early signs, Uruk III, about 3200 BCE",
+  "fr": "Tablette aux signes précunéiformes, Uruk III, vers 3200 av. J.-C.",
+  "page": "https://commons.wikimedia.org/wiki/File:P1150884_Louvre_Uruk_III_tablette_%C3%A9criture_pr%C3%A9cun%C3%A9iforme_AO19936_rwk.jpg",
+  "licence": "CC BY 3.0",
+  "author": ""
+ },
+ "meso-step-gulf": {
+  "image": "f053706dfa",
+  "en": "Relief of King Ur-Nanshe, whose ships brought timber from Dilmun, about 2500 BCE",
+  "fr": "Relief du roi Ur-Nanshe, dont les navires rapportaient le bois de Dilmun, vers 2500 av. J.-C.",
+  "page": "https://commons.wikimedia.org/wiki/File:Relief_Ur-Nanshe_Louvre_AO2344.jpg",
+  "licence": "Public domain"
+ },
+ "meso-step-enheduanna": {
+  "image": "2da4272e09",
+  "en": "The disk of Enheduanna, Ur",
+  "fr": "Le disque d'Enheduanna, Ur",
+  "page": "https://commons.wikimedia.org/wiki/File:Disk_of_Enheduanna_(2).jpg",
+  "licence": "CC BY 4.0",
+  "author": "Mefman00"
+ },
+ "meso-step-ziggurat": {
+  "image": "dd097df090",
+  "en": "The ruined ziggurat of Ur, engraving, 1857",
+  "fr": "La ziggurat d'Ur en ruine, gravure, 1857",
+  "page": "https://commons.wikimedia.org/wiki/File:Discovery_of_the_Ziggurat_of_Ur_(The_Great_Temple_at_Mugeyer_from_the_west).jpg",
+  "licence": "Public domain"
+ },
+ "meso-step-kanesh": {
+  "image": "cd3604125f",
+  "en": "Letter envelope impressed with four seals, Kültepe, 20th-19th century BCE",
+  "fr": "Enveloppe de lettre scellée de quatre sceaux, Kültepe, XXe-XIXe siècle av. J.-C.",
+  "page": "https://commons.wikimedia.org/wiki/File:Cuneiform_tablet_case_impressed_with_four_cylinder_seals_in_Assyrian_and_Anatolian_styles%2C_for_cuneiform_tablet_66.245.17a-_loan_of_silver_MET_DP-13441-010.jpg",
+  "licence": "CC0"
+ },
+ "meso-step-hammurabi": {
+  "image": "fb671a45ff",
+  "en": "Hammurabi before the sun god Shamash, top of the law stele",
+  "fr": "Hammurabi devant le dieu soleil Shamash, sommet de la stèle des lois",
+  "page": "https://commons.wikimedia.org/wiki/File:F0182_Louvre_Code_Hammourabi_Bas-relief_Sb8_rwk.jpg",
+  "licence": "CC BY 3.0",
+  "author": "Mbzt"
+ },
+ "meso-step-amarna": {
+  "image": "63adaa2fd0",
+  "en": "Letter of Tushratta of Mitanni to Amenhotep III, Amarna archive",
+  "fr": "Lettre de Toushratta du Mitanni à Amenhotep III, archives d'Amarna",
+  "page": "https://commons.wikimedia.org/wiki/File:AmarnaLetterOfMarriageNegotiation-BritishMuseum-August19-08.jpg",
+  "licence": "CC BY 2.5",
+  "author": "CaptMondo"
+ },
+ "meso-step-library": {
+  "image": "4372da620d",
+  "en": "Tablets from the library of Ashurbanipal, British Museum",
+  "fr": "Tablettes de la bibliothèque d'Assurbanipal, British Museum",
+  "page": "https://commons.wikimedia.org/wiki/File:Library_of_Ashurbanipal.jpg",
+  "licence": "CC0"
+ },
+ "meso-step-babylon": {
+  "image": "27c81c8676",
+  "en": "The Ishtar Gate, Pergamon Museum, Berlin",
+  "fr": "La porte d'Ishtar, musée de Pergame, Berlin",
+  "page": "https://commons.wikimedia.org/wiki/File:Ishtar_Gate_at_Berlin_Museum.jpg",
+  "licence": "CC BY 2.0",
+  "author": "Rictor Norton"
+ },
+ "meso-step-cyrus": {
+  "image": "4c94f0e98c",
+  "en": "The Fall of Babylon, after John Martin, 1831",
+  "fr": "La Chute de Babylone, d'après John Martin, 1831",
+  "page": "https://commons.wikimedia.org/wiki/File:The_fall_of_Babylon%3B_Cyrus_the_Great_defeating_the_Chaldean_Wellcome_V0034440.jpg",
+  "licence": "CC BY 4.0",
+  "author": ""
+ }
+}

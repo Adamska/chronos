@@ -1,0 +1,65 @@
+{
+ "zhenghe-step-ocean": {
+  "image": "1d4177c384",
+  "en": "The Mao Kun sailing chart, Wubei zhi, 17th-century print",
+  "fr": "La carte de Mao Kun, Wubei zhi, estampe du XVIIe siècle",
+  "page": "https://commons.wikimedia.org/wiki/File:Wu_bei_zhi_LOC_2004633695-1.jpg",
+  "licence": "Public domain"
+ },
+ "zhenghe-step-champa": {
+  "image": "9c212627d4",
+  "en": "A couple from Champa, Boxer Codex, about 1590",
+  "fr": "Un couple du Champa, Boxer Codex, vers 1590",
+  "page": "https://commons.wikimedia.org/wiki/File:%E5%B0%96%E5%9F%8E_Chamcia_-_Couple_from_Champa_-_Boxer_Codex_(1590).jpg",
+  "licence": "Public domain"
+ },
+ "zhenghe-step-java": {
+  "image": "a2a1db705c",
+  "en": "Relief of Majapahit, photographed by Isidore van Kinsbergen",
+  "fr": "Relief de Majapahit, photographié par Isidore van Kinsbergen",
+  "page": "https://commons.wikimedia.org/wiki/File:Close-up_of_KITLV_28318_-_Isidore_van_Kinsbergen_-_Relief_on_the_first_gallery_on_the_east_side_of_Panataran_near_Blitar_-_1867-02-1867-06_walls%2C_gate%2C_and_tower.jpg",
+  "licence": "Public domain"
+ },
+ "zhenghe-step-pepper-coast": {
+  "image": "bf3074f996",
+  "en": "Calicut, Civitates orbis terrarum, 1572",
+  "fr": "Calicut, Civitates orbis terrarum, 1572",
+  "page": "https://commons.wikimedia.org/wiki/File:Calicut_1572.jpg",
+  "licence": "Public domain"
+ },
+ "zhenghe-step-hormuz": {
+  "image": "85aef055d3",
+  "en": "Hormuz, Civitates orbis terrarum, 1572",
+  "fr": "Ormuz, Civitates orbis terrarum, 1572",
+  "page": "https://commons.wikimedia.org/wiki/File:Braun_Hormus_UBHD.jpg",
+  "licence": "Public domain"
+ },
+ "zhenghe-step-malindi": {
+  "image": "f0dcf2a015",
+  "en": "The tribute giraffe from Bengal, 1414",
+  "fr": "La girafe offerte par le Bengale, 1414",
+  "page": "https://commons.wikimedia.org/wiki/File:Tribute_Giraffe_with_Attendant.jpg",
+  "licence": "Public domain"
+ },
+ "zhenghe-step-changle": {
+  "image": "784830ec75",
+  "en": "A great junk of the Indian Ocean, Fra Mauro map, 1450s",
+  "fr": "Une grande jonque de l'océan Indien, carte de Fra Mauro, années 1450",
+  "page": "https://commons.wikimedia.org/wiki/File:FraMauro1420Ship.png",
+  "licence": "Public domain"
+ },
+ "zhenghe-step-calicut": {
+  "image": "bf3074f996",
+  "en": "Calicut, Civitates orbis terrarum, 1572",
+  "fr": "Calicut, Civitates orbis terrarum, 1572",
+  "page": "https://commons.wikimedia.org/wiki/File:Calicut_1572.jpg",
+  "licence": "Public domain"
+ },
+ "zhenghe-step-legacy": {
+  "image": "2222298e37",
+  "en": "The tomb of Zheng He, Nanjing",
+  "fr": "Le tombeau de Zheng He, Nankin",
+  "page": "https://commons.wikimedia.org/wiki/File:Zheng_He's_tomb%2C_Nanjing.jpg",
+  "licence": "Public domain"
+ }
+}

@@ -25,4 +25,13 @@ export const SIGNATURE_SHOTS: Readonly<Record<string, SignatureShot>> = {
   "xuanzang-step-ice": { arcs: ["journey-xuanzang-leg-3"], altitude: 0.4, tilt: 46, seconds: 9 },
   "zhenghe-step-hormuz": { arcs: ["journey-zheng-he-leg-6"], altitude: 0.56, tilt: 38, seconds: 10 },
   "equiano-step-arctic": { arcs: ["journey-equiano-leg-6"], altitude: 0.7, tilt: 26, seconds: 11 },
+  "punic-step-hanno": { arcs: ["punic-arc-hanno"], altitude: 0.5, tilt: 40, seconds: 11 },
+  "buddha-step-faxian": { arcs: ["buddha-arc-faxian-out", "buddha-arc-faxian-home"], altitude: 0.5, tilt: 40, seconds: 11 },
+  "ethio-step-adwa": { arcs: ["ethio-arc-menelik"], altitude: 0.5, tilt: 40, seconds: 11 },
+  "korea-step-celadon": { arcs: ["korea-arc-celadon"], altitude: 0.5, tilt: 40, seconds: 11 },
+  "russia-step-siberia": { arcs: ["russia-arc-cossacks"], altitude: 0.5, tilt: 40, seconds: 11 },
+  "qing-step-dzungar": { arcs: ["qing-arc-dzungar"], altitude: 0.5, tilt: 40, seconds: 11 },
+  "indep-step-boyaca": { arcs: ["indep-arc-boyaca"], altitude: 0.5, tilt: 40, seconds: 11 },
+  "west-step-nimiipuu": { arcs: ["west-arc-nimiipuu"], altitude: 0.5, tilt: 40, seconds: 11 },
+  "scramble-step-fashoda": { arcs: ["scramble-arc-marchand"], altitude: 0.5, tilt: 40, seconds: 11 },
 };
