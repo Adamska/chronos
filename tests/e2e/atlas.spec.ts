@@ -82,7 +82,7 @@ test.describe("atlas", () => {
 
   test("follows a state through time", async ({ page }) => {
     await openApp(page, "/en?m=atlas&y=117");
-    await page.getByRole("button", { name: /Roman Empire/ }).first().click();
+    await page.getByRole("button", { name: /^Roman Empire .*km²/ }).click();
     await expect(page.getByText("Following Roman Empire")).toBeVisible();
     await page.getByRole("button", { name: "Stop following" }).click();
     await expect(page.getByText("Following Roman Empire")).toBeHidden();
@@ -113,7 +113,7 @@ test("goes from the welcome page to the title screen and into a story", async ({
   await openApp(page);
   const welcome = page.getByRole("dialog", { name: "Welcome to Chronos" });
   await expect(welcome.getByRole("heading", { level: 1 })).toHaveText("History happened somewhere");
-  await welcome.getByRole("button", { name: /Ancient Egypt/ }).first().click();
+  await welcome.getByRole("button", { name: /Egypt of the Pharaohs/ }).first().click();
   await expect(welcome).toBeHidden();
   await page.getByRole("button", { name: "Begin the story" }).click();
   await expect(page.getByText(/^Step 1 of \d+/)).toBeVisible();

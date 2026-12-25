@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useShareLink } from "@/components/atlas/useShareLink";
 import { LanguageSwitch } from "@/components/hud/LanguageSwitch";
+import { SwitchTrack } from "@/components/ui/Switch";
 import { useLocale, useT } from "@/i18n/I18nProvider";
 import { type QualityTier, useQualityStore } from "@/scene/quality";
 import { useAtlasStore } from "@/store/useAtlasStore";
@@ -11,13 +12,13 @@ const TIERS: readonly (QualityTier | "auto")[] = ["auto", "high", "balanced", "l
 
 function Toggle({ label, hint, checked, onChange }: { label: string; hint: string; checked: boolean; onChange: (value: boolean) => void }) {
   return (
-    <label className="flex cursor-pointer items-start justify-between gap-4 py-2">
+    <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)} className="flex w-full items-center justify-between gap-4 py-2.5 text-left">
       <span>
         <span className="block text-[14px] text-ink">{label}</span>
-        <span className="block text-[12.5px] text-ink-muted">{hint}</span>
+        <span className="block text-[12.5px] leading-snug text-ink-muted">{hint}</span>
       </span>
-      <input type="checkbox" className="mt-1 size-5 accent-[#e2ad54]" checked={checked} onChange={(event) => onChange(event.target.checked)} />
-    </label>
+      <SwitchTrack on={checked} />
+    </button>
   );
 }
 

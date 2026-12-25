@@ -1,5 +1,6 @@
 "use client";
 
+import { SwitchTrack } from "@/components/ui/Switch";
 import { useT } from "@/i18n/I18nProvider";
 import type { MessageKey } from "@/i18n/dictionaries";
 import { BASE_MAPS, type BaseMap, OVERLAYS, type Overlay, useAtlasStore } from "@/store/useAtlasStore";
@@ -52,9 +53,7 @@ export function OverlayToggles() {
       {OVERLAYS.map((overlay) => (
         <button key={overlay} type="button" role="switch" aria-checked={overlays[overlay]} onClick={() => toggle(overlay)} className="flex min-h-11 w-full items-center justify-between gap-3 text-left text-[14.5px] text-ink">
           {t(OVERLAY_LABELS[overlay])}
-          <span className={`flex h-6 w-10 shrink-0 items-center rounded-full p-0.5 transition-colors duration-200 ${overlays[overlay] ? "bg-ochre" : "bg-ink/25"}`}>
-            <span className={`size-5 rounded-full bg-ink shadow transition-transform duration-200 ease-settle ${overlays[overlay] ? "translate-x-4" : ""}`} />
-          </span>
+          <SwitchTrack on={overlays[overlay]} />
         </button>
       ))}
     </div>

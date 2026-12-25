@@ -39,7 +39,7 @@ function priorityOf(label: LabelSpec, hovered: string | null, selected: string |
   if (label.city) {
     const population = populationAt(label.city, useChronosStore.getState().year);
     const priority = population > 0 ? 8 + Math.log10(population) * 9 : 0;
-    return priority > (distance > 3 ? 56 : distance > 2 ? 44 : 20) ? priority : 0;
+    return priority > (distance > 3.4 ? 34 : distance > 2 ? 27 : 18) ? priority : 0;
   }
   return distance < 1.75 ? label.priority : 0;
 }

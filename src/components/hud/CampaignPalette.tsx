@@ -168,7 +168,6 @@ export function CampaignPalette() {
           </div>
           <div className="flex items-center justify-between border-t border-hairline px-5 py-2.5 tabular-nums text-[12px] text-ink-faint">
             <span>{t("palette.footer.keys")}</span>
-            <span>{t("palette.footer.note")}</span>
           </div>
         </div>
         <aside className="hidden w-[300px] shrink-0 border-l border-hairline md:block" aria-label={t("palette.preview")}>

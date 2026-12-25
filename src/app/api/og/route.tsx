@@ -33,7 +33,7 @@ export async function GET(request: Request): Promise<ImageResponse> {
   const step = campaign ? storyOf(campaign).steps[position - 1] : undefined;
   const year = Number(searchParams.get("y"));
   const image = await backdrop(new URL(entry ? coverUrl(entry.id) : "/maps/countries.webp", origin));
-  const date = step ? formatYear(step.year) : entry ? formatSpan(entry.startYear, entry.endYear) : searchParams.has("y") && Number.isFinite(year) ? formatYear(year) : "Chronos";
+  const date = step ? formatYear(step.year, locale) : entry ? formatSpan(entry.startYear, entry.endYear, locale) : searchParams.has("y") && Number.isFinite(year) ? formatYear(year, locale) : "Chronos";
 
   return new ImageResponse(
     (

@@ -30,6 +30,7 @@ export function FirstSteps() {
   const compact = useCompact();
   const mode = useChronosStore((state) => state.mode);
   const loaded = useChronosStore((state) => state.campaign !== null);
+  const panelOpen = useAtlasStore((state) => state.panel !== "none");
   const [open, setOpen] = useState(() => !wasSeen());
 
   useEffect(() => {
@@ -52,7 +53,7 @@ export function FirstSteps() {
     };
   }, [open]);
 
-  if (!open || !loaded) return null;
+  if (!open || !loaded || panelOpen) return null;
   const last = mode === "atlas" ? "hint.atlas" : compact ? "hint.swipe" : "hint.arrows";
   const dismiss = () => {
     remember();
