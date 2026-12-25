@@ -40,19 +40,22 @@ export function findCatalogEntry(id: string): CatalogEntry | undefined {
   return CATALOG.find((entry) => entry.id === id);
 }
 
-export function loadChronicle(id: string, locale: Locale = getActiveLocale()): Promise<ChronicleCampaign | null> {
-  const entry = findCatalogEntry(id);
-  if (!entry) return Promise.resolve(null);
-  const key = `${locale}:${id}`;
-  const cached = loaded.get(key) ?? Promise.all([entry.load(), loadPlates(id)]).then(([campaign]) => localized(campaign, locale));
+function loadStory(entry: CatalogEntry, locale: Locale): Promise<ChronicleCampaign> {
+  const key = `${locale}:${entry.id}`;
+  const cached = loaded.get(key) ?? entry.load().then((campaign) => localized(campaign, locale));
   loaded.set(key, cached);
   return cached;
 }
 
+export async function loadChronicle(id: string, locale: Locale = getActiveLocale()): Promise<ChronicleCampaign | null> {
+  const entry = findCatalogEntry(id);
+  if (!entry) return null;
+  const [campaign] = await Promise.all([loadStory(entry, locale), loadPlates(id)]);
+  return campaign;
+}
+
 export function loadLibrary(locale: Locale = getActiveLocale()): Promise<readonly ChronicleCampaign[]> {
-  const cached =
-    libraries.get(locale) ??
-    import("@/data/library").then((module) => Promise.all(module.LIBRARY.map((campaign) => localized(campaign, locale))));
+  const cached = libraries.get(locale) ?? Promise.all(CATALOG.map((entry) => loadStory(entry, locale)));
   libraries.set(locale, cached);
   return cached;
 }

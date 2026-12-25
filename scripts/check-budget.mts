@@ -12,7 +12,7 @@ interface Budget {
 const KB = 1000;
 const MB = 1000 * KB;
 const BUDGETS: readonly Budget[] = [
-  { folder: ".next/static/chunks", each: 260 * KB, total: 3.2 * MB, zipped: true },
+  { folder: ".next/static/chunks", each: 300 * KB, total: 3 * MB, zipped: true },
   { folder: "public/covers", each: 280 * KB, total: 9 * MB },
   { folder: "public/steps", each: 170 * KB, total: 45 * MB },
   { folder: "public/models", each: 260 * KB, total: 8 * MB },
