@@ -1,0 +1,101 @@
+{
+ "silk-step-envoy": {
+  "image": "e6476d645d",
+  "en": "Zhang Qian takes leave of Emperor Wu, Mogao Cave 323, 8th century",
+  "fr": "Zhang Qian prend congé de l'empereur Wu, grotte 323 de Mogao, VIIIe siècle",
+  "page": "https://commons.wikimedia.org/wiki/File:ZhangQianTravels.jpg",
+  "licence": "Public domain"
+ },
+ "silk-step-corridor": {
+  "image": "223dbe8f4b",
+  "en": "Horsemen of the Hexi corridor, Mogao Cave 156, 9th century",
+  "fr": "Cavaliers du corridor du Hexi, grotte 156 de Mogao, IXe siècle",
+  "page": "https://commons.wikimedia.org/wiki/File:Mogao_Cave_156_battle.jpg",
+  "licence": "Public domain"
+ },
+ "silk-step-gandhara": {
+  "image": "6384ca7b6d",
+  "en": "The Buddha teaching, Gandhara, Peshawar Museum",
+  "fr": "Le Bouddha enseignant, Gandhara, musée de Peshawar",
+  "page": "https://commons.wikimedia.org/wiki/File:Buddhist_Triad_Peshawar_Museum.jpg",
+  "licence": "Public domain"
+ },
+ "silk-step-sogdians": {
+  "image": "a0024b9b7d",
+  "en": "A contract written in Sogdian, 7th century",
+  "fr": "Un contrat écrit en sogdien, VIIe siècle",
+  "page": "https://commons.wikimedia.org/wiki/File:Contract_written_in_Sogdian_for_the_purchase_of_a_slave_in_639_CE%2C_Astana_Tomb_No._135.jpg",
+  "licence": "Public domain"
+ },
+ "silk-step-silkworms": {
+  "image": "fedbf7960e",
+  "en": "A Byzantine emperor in triumph, the Gunthertuch silk, 10th century",
+  "fr": "Un empereur byzantin en triomphe, soie dite Gunthertuch, Xe siècle",
+  "page": "https://commons.wikimedia.org/wiki/File:Gunthertuch.jpg",
+  "licence": "Public domain"
+ },
+ "silk-step-pilgrim": {
+  "image": "e8cafc8abf",
+  "en": "Xuanzang's return from India, Dunhuang mural, 8th century",
+  "fr": "Le retour d'Inde de Xuanzang, peinture murale de Dunhuang, VIIIe siècle",
+  "page": "https://commons.wikimedia.org/wiki/File:Eighth_century_Dunhuang_cave_mural_depicting_Xuanzang_returning_from_India.jpg",
+  "licence": "Public domain"
+ },
+ "silk-step-chang-an": {
+  "image": "d37584ac35",
+  "en": "A Tang watchtower, tomb of Prince Yide, 706",
+  "fr": "Une tour de guet Tang, tombe du prince Yide, 706",
+  "page": "https://commons.wikimedia.org/wiki/File:Prince_Yide's_tomb%2C_towers.jpg",
+  "licence": "Public domain"
+ },
+ "silk-step-talas": {
+  "image": "d361fa9846",
+  "en": "The Talas valley, where the two armies met",
+  "fr": "La vallée du Talas, où les deux armées se rencontrèrent",
+  "page": "https://commons.wikimedia.org/wiki/File:Talas_River.jpg",
+  "licence": "CC BY 2.0",
+  "author": "upyernoz"
+ },
+ "silk-step-baghdad": {
+  "image": "18ab59d088",
+  "en": "Plan of Baghdad and its Round City, published in 1883",
+  "fr": "Plan de Bagdad et de sa Ville ronde, publié en 1883",
+  "page": "https://commons.wikimedia.org/wiki/File:Baghdad_150_to_300_AH.png",
+  "licence": "Public domain"
+ },
+ "silk-step-dunhuang": {
+  "image": "05f8bc70bd",
+  "en": "Frontispiece of the Diamond Sutra, printed in 868",
+  "fr": "Frontispice du Sūtra du Diamant, imprimé en 868",
+  "page": "https://commons.wikimedia.org/wiki/File:Jingangjing.jpg",
+  "licence": "Public domain"
+ },
+ "silk-step-monsoon": {
+  "image": "add8ad4d03",
+  "en": "The port of Quanzhou, Book of Marvels, about 1410",
+  "fr": "Le port de Quanzhou, Livre des merveilles, vers 1410",
+  "page": "https://commons.wikimedia.org/wiki/File:La_cite_de_Caitan.jpg",
+  "licence": "Public domain"
+ },
+ "silk-step-polo": {
+  "image": "691dba1e3f",
+  "en": "The Polos leave Venice, 15th-century miniature",
+  "fr": "Les Polo quittent Venise, miniature du XVe siècle",
+  "page": "https://commons.wikimedia.org/wiki/File:Marco_Polo_traveling.JPG",
+  "licence": "Public domain"
+ },
+ "silk-step-handbook": {
+  "image": "d476797c23",
+  "en": "A caravan on the Silk Road, Catalan Atlas, 1375",
+  "fr": "Une caravane sur la route de la soie, Atlas catalan, 1375",
+  "page": "https://commons.wikimedia.org/wiki/File:Caravane_Marco_Polo.jpg",
+  "licence": "Public domain"
+ },
+ "silk-step-straits": {
+  "image": "8cb9e0fa80",
+  "en": "Mehmed II Before Constantinople, Fausto Zonaro, 1903",
+  "fr": "Mehmed II devant Constantinople, Fausto Zonaro, 1903",
+  "page": "https://commons.wikimedia.org/wiki/File:Conquest_of_Constantinople%2C_Zonaro.jpg",
+  "licence": "Public domain"
+ }
+}

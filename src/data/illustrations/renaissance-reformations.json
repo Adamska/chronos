@@ -1,0 +1,108 @@
+{
+ "renais-step-florence": {
+  "image": "cf1fad6b22",
+  "en": "The mosaics of the Florence Baptistery, 13th century",
+  "fr": "Les mosaïques du baptistère de Florence, XIIIe siècle",
+  "page": "https://commons.wikimedia.org/wiki/File:Christ_in_majesty_florence_baptistry.jpg",
+  "licence": "CC0"
+ },
+ "renais-step-dome": {
+  "image": "4e3afca283",
+  "en": "Brunelleschi's dome over Florence",
+  "fr": "Le dôme de Brunelleschi au-dessus de Florence",
+  "page": "https://commons.wikimedia.org/wiki/File:Cattedrale_di_Santa_Maria_del_Fiore_%E2%80%93_Il_Duomo_di_Firenze.jpg",
+  "licence": "CC BY 2.0",
+  "author": "Gary Campbell-Hall"
+ },
+ "renais-step-gutenberg": {
+  "image": "d95fa14800",
+  "en": "A Gutenberg Bible, Library of Congress",
+  "fr": "Une Bible de Gutenberg, Bibliothèque du Congrès",
+  "page": "https://commons.wikimedia.org/wiki/File:Gutenberg_Bible_on_display_at_the_U.S._Library_of_Congress.jpg",
+  "licence": "CC0"
+ },
+ "renais-step-sistine": {
+  "image": "e290be5d4f",
+  "en": "The Creation of Eve, Michelangelo, 1510",
+  "fr": "La Création d'Ève, Michel-Ange, 1510",
+  "page": "https://commons.wikimedia.org/wiki/File:Michelangelo%2C_Creation_of_Eve_00.jpg",
+  "licence": "Public domain"
+ },
+ "renais-step-erasmus": {
+  "image": "dd0ac49ad3",
+  "en": "Erasmus, Hans Holbein the Younger, 1532",
+  "fr": "Érasme, Hans Holbein le Jeune, 1532",
+  "page": "https://commons.wikimedia.org/wiki/File:Holbein-erasmus4.jpg",
+  "licence": "Public domain"
+ },
+ "renais-step-theses": {
+  "image": "8958d3b22b",
+  "en": "Luther Posts the 95 Theses, Julius Hübner, 1878",
+  "fr": "Luther affiche les 95 thèses, Julius Hübner, 1878",
+  "page": "https://commons.wikimedia.org/wiki/File:Der_Anschlag_von_Luthers_95_Thesen.jpg",
+  "licence": "Public domain"
+ },
+ "renais-step-worms": {
+  "image": "d6ca227e9b",
+  "en": "Luther Before the Diet of Worms, Anton von Werner, 1877",
+  "fr": "Luther devant la diète de Worms, Anton von Werner, 1877",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%9B%D1%8E%D1%82%D0%B5%D1%80_%D0%B2_%D0%92%D0%BE%D1%80%D0%BC%D1%81%D0%B5.jpg",
+  "licence": "Public domain"
+ },
+ "renais-step-peasants": {
+  "image": "72c32733cf",
+  "en": "Bands of insurgents during the Peasants' War, engraving, 1881",
+  "fr": "Bandes d'insurgés pendant la guerre des Paysans, gravure, 1881",
+  "page": "https://commons.wikimedia.org/wiki/File:Wandering_Bands_of_Insurgents_during_the_German_Peasants_War.jpg",
+  "licence": "Public domain"
+ },
+ "renais-step-trent": {
+  "image": "a18bd56777",
+  "en": "The Council of Trent, Pasquale Cati, 1588",
+  "fr": "Le Concile de Trente, Pasquale Cati, 1588",
+  "page": "https://commons.wikimedia.org/wiki/File:Council_of_Trent_by_Pasquale_Cati.jpg",
+  "licence": "Public domain"
+ },
+ "renais-step-geneva": {
+  "image": "02ecad03eb",
+  "en": "John Calvin, about 1550",
+  "fr": "Jean Calvin, vers 1550",
+  "page": "https://commons.wikimedia.org/wiki/File:John_Calvin_Museum_Catharijneconvent_RMCC_s84_cropped.png",
+  "licence": "Public domain"
+ },
+ "renais-step-antwerp": {
+  "image": "1e62f933d3",
+  "en": "Iconoclasts in a Church, Dirck van Delen, 1630",
+  "fr": "Iconoclastes dans une église, Dirck van Delen, 1630",
+  "page": "https://commons.wikimedia.org/wiki/File:Dirck_van_Delen_-_Beeldenstorm_in_een_kerk.jpg",
+  "licence": "Public domain"
+ },
+ "renais-step-paris": {
+  "image": "f6e94b437f",
+  "en": "The Saint Bartholomew's Day Massacre, François Dubois, about 1580",
+  "fr": "Le Massacre de la Saint-Barthélemy, François Dubois, vers 1580",
+  "page": "https://commons.wikimedia.org/wiki/File:La_masacre_de_San_Bartolom%C3%A9%2C_por_Fran%C3%A7ois_Dubois.jpg",
+  "licence": "Public domain"
+ },
+ "renais-step-nantes": {
+  "image": "2950ade552",
+  "en": "Henry IV, Frans Pourbus the Younger, about 1610",
+  "fr": "Henri IV, Frans Pourbus le Jeune, vers 1610",
+  "page": "https://commons.wikimedia.org/wiki/File:Henry_IV_of_france_by_pourbous_younger.jpg",
+  "licence": "Public domain"
+ },
+ "renais-step-magdeburg": {
+  "image": "5efb1eac2b",
+  "en": "The Siege of Magdeburg, Pieter Meulener, about 1650",
+  "fr": "Le Siège de Magdebourg, Pieter Meulener, vers 1650",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Siege_of_Magdeburg_(1631)_(Peeter_Meulener)_-_Nationalmuseum_-_17230.tif",
+  "licence": "Public domain"
+ },
+ "renais-step-westphalia": {
+  "image": "28492b8d31",
+  "en": "Adriaen Pauw enters Münster, Gerard ter Borch, 1646",
+  "fr": "L'entrée d'Adriaen Pauw à Münster, Gerard ter Borch, 1646",
+  "page": "https://commons.wikimedia.org/wiki/File:EinzugdesGesandten_AdriaenPauw.jpg",
+  "licence": "Public domain"
+ }
+}

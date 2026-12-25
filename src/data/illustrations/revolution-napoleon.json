@@ -1,0 +1,100 @@
+{
+ "napo-step-versailles": {
+  "image": "8c9bea43b6",
+  "en": "The Opening of the Estates General, Auguste Couder, 1839",
+  "fr": "L'Ouverture des États généraux, Auguste Couder, 1839",
+  "page": "https://commons.wikimedia.org/wiki/File:Couder_Stati_generali.jpg",
+  "licence": "Public domain"
+ },
+ "napo-step-bastille": {
+  "image": "c3d7c9925d",
+  "en": "The Storming of the Bastille, anonymous painting, about 1790",
+  "fr": "La Prise de la Bastille, peinture anonyme, vers 1790",
+  "page": "https://commons.wikimedia.org/wiki/File:Anonymous_-_Prise_de_la_Bastille.jpg",
+  "licence": "Public domain"
+ },
+ "napo-step-saint-domingue": {
+  "image": "17d31c5120",
+  "en": "The plantations of Saint-Domingue on fire, German engraving, 1791",
+  "fr": "Les plantations de Saint-Domingue en feu, gravure allemande, 1791",
+  "page": "https://commons.wikimedia.org/wiki/File:Fire_in_Saint-Domingo_1791%2C_German_copper_engraving.jpg",
+  "licence": "Public domain"
+ },
+ "napo-step-valmy": {
+  "image": "032893cd86",
+  "en": "The Battle of Valmy, Horace Vernet, 1826",
+  "fr": "La Bataille de Valmy, Horace Vernet, 1826",
+  "page": "https://commons.wikimedia.org/wiki/File:Valmy_Battle_painting.jpg",
+  "licence": "Public domain"
+ },
+ "napo-step-terror": {
+  "image": "e23053dc90",
+  "en": "An Execution on the Place de la Révolution, Pierre-Antoine Demachy, about 1793",
+  "fr": "Une exécution capitale, place de la Révolution, Pierre-Antoine Demachy, vers 1793",
+  "page": "https://commons.wikimedia.org/wiki/File:Pierre-Antoine_Demachy_(1723_%E2%80%93_1807)%3B_Une_ex%C3%A9cution_capitale%2C_place_de_la_R%C3%A9volution_(Place_de_la_Concorde)%2C_vers_1793._Huile_sur_papier_maroufl%C3%A9_sur_toile%2C_37_x_53%2C5_cm._Mus%C3%A9e_Carnavalet_%E2%80%93_Histoire_de_Paris.jpg",
+  "licence": "Public domain"
+ },
+ "napo-step-italy": {
+  "image": "e28efcd369",
+  "en": "The Battle of the Bridge of Arcole, Horace Vernet, 1826",
+  "fr": "La Bataille du pont d'Arcole, Horace Vernet, 1826",
+  "page": "https://commons.wikimedia.org/wiki/File:La_Bataille_du_Pont_d'Arcole.jpg",
+  "licence": "Public domain"
+ },
+ "napo-step-egypt": {
+  "image": "682e8e73cd",
+  "en": "General Bonaparte at the Council of Five Hundred, François Bouchot, 1840",
+  "fr": "Le Général Bonaparte au Conseil des Cinq-Cents, François Bouchot, 1840",
+  "page": "https://commons.wikimedia.org/wiki/File:Bouchot_-_Le_general_Bonaparte_au_Conseil_des_Cinq-Cents.jpg",
+  "licence": "Public domain"
+ },
+ "napo-step-atlantic": {
+  "image": "b574f2b47e",
+  "en": "The French flag comes down in New Orleans, December 1803, Thure de Thulstrup, 1902",
+  "fr": "Le drapeau français amené à La Nouvelle-Orléans, décembre 1803, Thure de Thulstrup, 1902",
+  "page": "https://commons.wikimedia.org/wiki/File:Handover_ceremony_of_Lousiana.jpg",
+  "licence": "CC0"
+ },
+ "napo-step-1805": {
+  "image": "c97c05f13e",
+  "en": "The Battle of Trafalgar, Clarkson Stanfield, 1836",
+  "fr": "La Bataille de Trafalgar, Clarkson Stanfield, 1836",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Battle_of_Trafalgar_by_William_Clarkson_Stanfield.jpg",
+  "licence": "Public domain"
+ },
+ "napo-step-tilsit": {
+  "image": "f04c794a90",
+  "en": "Napoleon Enters Berlin, Charles Meynier, 1810",
+  "fr": "Entrée de Napoléon à Berlin, Charles Meynier, 1810",
+  "page": "https://commons.wikimedia.org/wiki/File:Charles_Meynier_-_Entr%C3%A9e_de_Napol%C3%A9on_%C3%A0_Berlin._27_octobre_1806.jpg",
+  "licence": "Public domain"
+ },
+ "napo-step-spain": {
+  "image": "7ddd718007",
+  "en": "The Second of May, Joaquín Sorolla, 1884",
+  "fr": "Le Deux Mai, Joaquín Sorolla, 1884",
+  "page": "https://commons.wikimedia.org/wiki/File:Dos_de_mayo%2C_por_Joaqu%C3%ADn_Sorolla.jpg",
+  "licence": "Public domain"
+ },
+ "napo-step-russia": {
+  "image": "acc13941b4",
+  "en": "Napoleon in Burning Moscow, Albrecht Adam, 1841",
+  "fr": "Napoléon dans Moscou en flammes, Albrecht Adam, 1841",
+  "page": "https://commons.wikimedia.org/wiki/File:Napoleon_in_burning_Moscow_-_Adam_Albrecht_(1841).jpg",
+  "licence": "Public domain"
+ },
+ "napo-step-leipzig": {
+  "image": "fe1e223e08",
+  "en": "The Battle of Leipzig, Vladimir Moshkov, 1815",
+  "fr": "La Bataille de Leipzig, Vladimir Mochkov, 1815",
+  "page": "https://commons.wikimedia.org/wiki/File:MoshkovVI_SrazhLeypcigomGRM.jpg",
+  "licence": "Public domain"
+ },
+ "napo-step-waterloo": {
+  "image": "8e3f551c5a",
+  "en": "The Charge of the French Cuirassiers at Waterloo, Félix Philippoteaux, 1874",
+  "fr": "La Charge des cuirassiers français à Waterloo, Félix Philippoteaux, 1874",
+  "page": "https://commons.wikimedia.org/wiki/File:Charge_of_the_French_Cuirassiers_at_Waterloo.jpg",
+  "licence": "Public domain"
+ }
+}
