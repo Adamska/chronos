@@ -2,7 +2,7 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 
 export const story: StoryTranslation = {
   steps: {
-    "meso-step-rivers": {
+    "meso-step-rivers": { act: "Les cités de la plaine",
       title: "Deux fleuves, une plaine",
       narration:
         "Deux grands fleuves, le Tigre et l’Euphrate, descendent des montagnes d’Anatolie, gonflés par la fonte des neiges, jusqu’au golfe Persique. Entre eux s’étend une plaine plate où il ne pleut presque jamais. Vers 3500 av. J.-C., des paysans apprennent à mener l’eau des fleuves jusqu’à leurs champs par des canaux, et le surplus d’orge nourrit une chose entièrement neuve\u00a0: Uruk, une ville de plusieurs dizaines de milliers d’habitants.",
@@ -17,10 +17,10 @@ export const story: StoryTranslation = {
       narration:
         "Vers 2600 av. J.-C., Sumer est une mosaïque de cités-États fortifiées, Ur, Uruk, Lagash, Umma ou Kish, chacune avec son dieu et son roi. Les tombes royales d’Ur renferment du lapis-lazuli d’Afghanistan et de la cornaline de l’Indus. Les voisins se disputent canaux et champs\u00a0: vers 2450 av. J.-C., Lagash grave sa victoire sur Umma dans la stèle des Vautours.",
     },
-    "meso-step-sargon": {
-      title: "Le premier empereur",
+    "meso-step-sargon": { act: "Rois des quatre régions",
+      title: "L’empire de Sargon",
       narration:
-        "Vers 2334 av. J.-C., un échanson du roi de Kish s’empare du trône et prend le nom de Sargon, «\u00a0le roi légitime\u00a0». Il soumet toutes les cités de Sumer, puis remonte l’Euphrate vers les forêts de cèdres de Syrie. Pour la première fois, de nombreux peuples obéissent à un seul souverain, qui gouverne depuis une nouvelle capitale, Akkad, dont on n’a jamais retrouvé les ruines.",
+        "Vers 2334 av. J.-C., un échanson du roi de Kish s’empare du trône et prend le nom de Sargon, «\u00a0le roi légitime\u00a0». Il soumet toutes les cités de Sumer, puis remonte l’Euphrate vers les forêts de cèdres de Syrie. Aucun souverain antérieur connu n’avait réuni autant de peuples, et il les gouverne depuis une nouvelle capitale, Akkad, dont on n’a jamais retrouvé les ruines.",
     },
     "meso-step-gulf": {
       title: "Des navires au quai d’Akkad",
@@ -30,14 +30,14 @@ export const story: StoryTranslation = {
     "meso-step-enheduanna": {
       title: "Une poétesse au temple de la Lune",
       narration:
-        "Pour attacher le Sud conquis à sa dynastie, Sargon envoie sa fille à Ur comme grande prêtresse du dieu Lune Nanna. Sous son titre de prêtresse, Enheduanna, elle compose pour la déesse Inanna des hymnes que les scribes recopieront pendant des siècles. C’est le premier auteur de l’histoire dont nous connaissions le nom.",
+        "Pour attacher le Sud conquis à sa dynastie, Sargon envoie sa fille à Ur comme grande prêtresse du dieu Lune Nanna. Sous son titre de prêtresse, Enheduanna, on lui attribue des hymnes à la déesse Inanna que les scribes recopieront pendant des siècles. Les spécialistes débattent de ce qu’elle a écrit elle-même, mais on ne connaît le nom d’aucun auteur plus ancien.",
     },
     "meso-step-ziggurat": {
       title: "Une montagne de brique crue",
       narration:
-        "L’empire de Sargon se disloque vers 2154 av. J.-C. Une quarantaine d’années plus tard, Ur-Nammu d’Ur reconstruit un royaume et élève pour le dieu Lune une tour à degrés en brique crue, la ziggurat d’Ur. Ses poètes de cour chantent Gilgamesh, un ancien roi d’Uruk, dans des récits qui deviendront la plus ancienne grande épopée du monde.",
+        "L’empire de Sargon se disloque vers 2154 av. J.-C. Une quarantaine d’années plus tard, Ur-Nammu d’Ur reconstruit un royaume et élève pour le dieu Lune une tour à degrés en brique crue, la ziggurat d’Ur. Ses poètes de cour chantent Gilgamesh, un ancien roi d’Uruk, dans des récits qui deviendront l’une des plus anciennes épopées que nous puissions encore lire.",
     },
-    "meso-step-kanesh": {
+    "meso-step-kanesh": { act: "Marchands, lois et messagers",
       title: "L’étain contre l’argent",
       narration:
         "Vers 1900 av. J.-C., l’action se déplace vers le nord. Les familles marchandes d’Assur, sur le Tigre, chargent leurs ânes d’étain venu d’Iran et d’étoffes de laine, et les mènent à mille kilomètres de là, jusqu’à Kanesh, en Anatolie. Elles en rapportent argent et or, et leurs lettres, par milliers, parlent de prix, de dettes, de contrebande et de proches inquiets restés au pays.",
@@ -50,14 +50,14 @@ export const story: StoryTranslation = {
     "meso-step-hittites": {
       title: "Des pillards venus d’Anatolie",
       narration:
-        "Les héritiers d’Hammurabi règnent un siècle et demi sur un royaume qui rétrécit. Puis, en 1595 av. J.-C., le roi hittite Mursili Ier descend l’Euphrate depuis l’Anatolie, met Babylone à sac et emporte la statue de son dieu Marduk. Il ne reste pas. Les Kassites, un peuple des monts Zagros, prennent la place et tiennent Babylone pendant quatre siècles.",
+        "Les héritiers d’Hammurabi règnent un siècle et demi sur un royaume qui rétrécit. Puis, en 1595 av. J.-C., le roi hittite Mursili Ier descend l’Euphrate depuis l’Anatolie, met Babylone à sac et emporte la statue de son dieu Marduk. Il ne reste pas. Les Kassites, un peuple sans doute venu des monts Zagros, prennent la place et tiennent Babylone pendant quatre siècles.",
     },
     "meso-step-amarna": {
       title: "Lettres entre frères",
       narration:
         "La Babylone kassite compte désormais parmi les grandes puissances, aux côtés de l’Égypte, des Hittites, du Mitanni et de l’Assyrie. Leurs rois s’appellent «\u00a0frère\u00a0» et s’écrivent en akkadien babylonien, la langue diplomatique du Nil à l’Anatolie. Burna-Buriash envoie lapis-lazuli et chevaux en Égypte\u00a0; en retour, il exige de l’or, et se plaint quand le poids n’y est pas.",
     },
-    "meso-step-assyria": {
+    "meso-step-assyria": { act: "Le poids de l’Assyrie",
       title: "La machine assyrienne",
       narration:
         "Des siècles plus tard, l’Assyrie s’élève depuis son cœur arrosé par les pluies, sur le haut Tigre. Ses rois bâtissent à Kalhu des palais gardés par des taureaux ailés et, à partir de 745 av. J.-C., changent les royaumes conquis en provinces. Les rebelles sont déportés en masse\u00a0: vers 722 av. J.-C., Samarie tombe, et des dizaines de milliers d’Israélites sont emmenés en Assyrie et en Médie.",
@@ -72,7 +72,7 @@ export const story: StoryTranslation = {
       narration:
         "La mort d’Assurbanipal ouvre les failles. Babylone se libère sous Nabopolassar en 626 av. J.-C., et les Mèdes déferlent du plateau iranien. En 612 av. J.-C., leurs armées se rejoignent devant Ninive et la prennent d’assaut après trois mois de siège. La ville qui terrifiait le Proche-Orient n’est plus qu’un champ de ruines, et l’Assyrie disparaît en trois ans.",
     },
-    "meso-step-babylon": {
+    "meso-step-babylon": { act: "Les derniers rois de Babylone",
       title: "Babylone la Grande",
       narration:
         "Babylone hérite de l’empire. Nabuchodonosor II détruit Jérusalem révoltée en 587 av. J.-C. et emmène l’élite de Juda en exil, où elle pleure au bord des fleuves de Babylone. Chez lui, il rebâtit sa capitale en briques émaillées de bleu, avec la porte d’Ishtar et une immense ziggurat qui pourrait être à l’origine du récit de la tour de Babel.",
@@ -80,7 +80,7 @@ export const story: StoryTranslation = {
     "meso-step-cyrus": {
       title: "Les portes s’ouvrent",
       narration:
-        "En 539 av. J.-C., Cyrus de Perse bat l’armée babylonienne à Opis, et ses troupes entrent dans Babylone presque sans combat. La Mésopotamie devient une province d’un empire perse universel, et les exilés de Juda peuvent rentrer chez eux. Mais le pays entre les fleuves a déjà donné au monde les villes, l’écriture, la loi écrite et le calcul en base soixante qui rythme encore nos heures et nos minutes.",
+        "En 539 av. J.-C., Cyrus de Perse bat l’armée babylonienne à Opis, et ses troupes entrent dans Babylone presque sans combat. La Mésopotamie devient une province de l’Empire perse, et une partie des exilés de Juda rentre chez elle. Le pays entre les fleuves garde ses villes et son écriture pendant des siècles encore, et son calcul en base soixante divise toujours nos heures et nos minutes.",
     },
   },
   figures: {
@@ -123,7 +123,7 @@ export const story: StoryTranslation = {
         { place: "Ninive", note: "Devient roi d’Assyrie à l’apogée de sa puissance, de l’Égypte à l’ouest de l’Iran." },
         { place: "Thèbes, Égypte", note: "Son armée met Thèbes à sac, le point le plus lointain jamais atteint par les armées assyriennes." },
         { place: "Babylone", note: "Prend Babylone après un long siège\u00a0; son frère rebelle Shamash-shum-ukin meurt à la chute de la ville." },
-        { place: "Suse, Élam", note: "Saccage Suse et ses tombeaux royaux, anéantissant l’Élam, vieil ennemi de l’Assyrie." },
+        { place: "Suse, Élam", note: "Saccage Suse et ses tombeaux royaux, et brise la puissance de l’Élam, vieil ennemi de l’Assyrie." },
         { place: "Ninive", note: "Sa mort est mal connue\u00a0; moins de vingt ans plus tard, son empire avait disparu." },
       ],
     },

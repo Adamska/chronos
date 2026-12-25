@@ -2,7 +2,7 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 
 export const story: StoryTranslation = {
   steps: {
-    "greek-step-olympia": {
+    "greek-step-olympia": { act: "Un monde de cités",
       title: "Un monde de cités rivales",
       narration:
         "Au VIIIe siècle av. J.-C., la Grèce est un puzzle de montagnes, de baies et d’îles, où chaque vallée abrite sa propre cité, farouchement indépendante. Pourtant, tous les quatre ans, une trêve sacrée permet aux athlètes de gagner sans danger Olympie, sanctuaire de Zeus dans l’ouest du Péloponnèse. C’est là, se souviendront les Grecs, qu’un cuisinier nommé Corèbe remporte en 776 av. J.-C. la première course connue.",
@@ -10,19 +10,19 @@ export const story: StoryTranslation = {
     "greek-step-colonies": {
       title: "Des grenouilles autour d’une mare",
       narration:
-        "Les bonnes terres sont rares dans ce pays escarpé\u00a0: les cités envoient donc leurs jeunes hommes outre-mer. Vers 733 av. J.-C., des Corinthiens s’installent sur l’île d’Ortygie, en Sicile, et fondent Syracuse. En deux siècles, des villes grecques ceinturent la Méditerranée et la mer Noire, de Massalia, l’actuelle Marseille, jusqu’à la Crimée, comme des grenouilles autour d’une mare, dira Platon.",
+        "Les bonnes terres sont rares dans ce pays escarpé\u00a0: les cités envoient donc leurs jeunes hommes outre-mer. Vers 733 av. J.-C., des Corinthiens chassent les Sicules de l’île d’Ortygie, en Sicile, et fondent Syracuse. En deux siècles, des villes grecques ceinturent la Méditerranée et la mer Noire, de Massalia, l’actuelle Marseille, jusqu’à la Crimée, comme des grenouilles autour d’une mare, dira Platon.",
     },
     "greek-step-sparta": {
       title: "Une cité de soldats",
       narration:
-        "Dans la profonde vallée de l’Eurotas, Sparte choisit une autre voie. Elle franchit le Taygète, s’empare de la plaine de Messénie et réduit ses habitants à l’état d’hilotes, des serfs qui cultivent la terre pour leurs maîtres. Libéré du travail mais hanté par la peur d’une révolte, chaque citoyen spartiate s’entraîne à la guerre dès l’âge de sept ans.",
+        "Dans la profonde vallée de l’Eurotas, Sparte choisit une autre voie. Elle franchit le Taygète, s’empare de la plaine de Messénie et réduit ses habitants à l’état d’hilotes, des serfs qui cultivent la terre pour leurs maîtres. Vivant de ce labeur mais hantée par la peur d’une révolte, Sparte en viendra à former ses fils à la guerre dès l’âge de sept ans.",
     },
     "greek-step-democracy": {
       title: "Le pouvoir au peuple",
       narration:
         "Athènes prend le chemin inverse. En 508 av. J.-C., après la chute de ses tyrans, l’aristocrate Clisthène redessine la carte de l’Attique et mêle ville, côte et collines en dix tribus nouvelles. Désormais, l’Assemblée des citoyens décide de la guerre, de la paix et des lois. Femmes, esclaves et étrangers ne votent pas, mais le gouvernement du peuple est né.",
     },
-    "greek-step-marathon": {
+    "greek-step-marathon": { act: "La Perse et les rivales",
       title: "La charge de Marathon",
       narration:
         "De l’autre côté de l’Égée s’étend l’Empire perse, le plus vaste que le monde ait connu. Quand Athènes aide les cités grecques d’Ionie à se révolter, le roi Darius envoie une flotte pour la punir. En 490 av. J.-C., les Perses débarquent à Marathon, et les hoplites athéniens font l’impensable\u00a0: ils chargent au pas de course et rejettent les envahisseurs à la mer.",
@@ -30,7 +30,7 @@ export const story: StoryTranslation = {
     "greek-step-salamis": {
       title: "Le défilé et le détroit",
       narration:
-        "Dix ans plus tard, Xerxès vient en personne, et son armée franchit l’Hellespont sur des ponts de bateaux. Au défilé des Thermopyles, Léonidas et ses Spartiates meurent en tenant la route, et Athènes est incendiée. Mais Thémistocle attire la flotte perse dans le détroit de Salamine, trop étroit pour son nombre, et là, les trières grecques gagnent la guerre.",
+        "Dix ans plus tard, Xerxès vient en personne, et son armée franchit l’Hellespont sur des ponts de bateaux. Au défilé des Thermopyles, Léonidas et ses Spartiates meurent en tenant la route, et Athènes est incendiée. Mais Thémistocle attire la flotte perse dans le détroit de Salamine, trop étroit pour son nombre, et là, les trières grecques la brisent. Un an plus tard, à Platées, l’invasion prend fin.",
     },
     "greek-step-pericles": {
       title: "Du marbre sur l’Acropole",
@@ -42,7 +42,7 @@ export const story: StoryTranslation = {
       narration:
         "Sparte observe l’essor d’Athènes avec une inquiétude croissante, et en 431 av. J.-C. la puissance maritime et la puissance terrestre entrent en guerre. Athènes s’abrite derrière ses Longs Murs, mais la peste emporte Périclès, une immense expédition en Sicile tourne au désastre et, en 404 av. J.-C., la cité affamée capitule. La Grèce sort de la guerre épuisée et divisée.",
     },
-    "greek-step-chaeronea": {
+    "greek-step-chaeronea": { act: "La route d’Alexandre",
       title: "L’ombre de la Macédoine",
       narration:
         "Au nord grandit un royaume que les Athéniens méprisent comme à demi barbare. Philippe II de Macédoine arme son infanterie de longues piques et engage Aristote comme précepteur de son fils Alexandre. En 338 av. J.-C., à Chéronée, le père et le fils écrasent Athènes et Thèbes. Deux ans plus tard, Philippe est assassiné, et Alexandre, à vingt ans, hérite de son projet d’envahir la Perse.",
@@ -67,7 +67,7 @@ export const story: StoryTranslation = {
       narration:
         "Alexandre pousse plus loin, par-delà l’Hindou Kouch, jusqu’à la frontière de la steppe sur l’Iaxarte, puis descend vers l’Inde. En 326 av. J.-C., il franchit l’Hydaspe gonflé par la mousson et bat le roi Poros et ses éléphants de guerre. Mais sur les rives de l’Hyphase, ses vétérans, loin de chez eux depuis huit ans, refusent d’aller plus loin\u00a0: pour la première fois, Alexandre doit rebrousser chemin.",
     },
-    "greek-step-babylon": {
+    "greek-step-babylon": { act: "Après le conquérant",
       title: "La mort à Babylone",
       narration:
         "Le retour traverse le désert brûlant de Gédrosie, où beaucoup meurent de soif, pendant que Néarque explore la côte par la mer. De retour à Babylone, Alexandre tombe malade et meurt en juin 323 av. J.-C., à 32 ans. Ses généraux se déchirent l’empire, et après la bataille d’Ipsos, en 301 av. J.-C., nul ne pourra plus le reconstituer.",
@@ -80,7 +80,7 @@ export const story: StoryTranslation = {
     "greek-step-corinth": {
       title: "La Grèce sous Rome",
       narration:
-        "À l’ouest, une nouvelle puissance s’élève. En 212 av. J.-C., les soldats romains prennent Syracuse d’assaut et tuent Archimède, malgré ses ingénieuses machines de guerre. En 146 av. J.-C., Rome incendie Corinthe et fait de la Grèce sa possession. Mais les vainqueurs adoptent les dieux, les livres et les maîtres grecs, et par Rome, les idées d’Athènes et d’Alexandrie se transmettent à l’Europe.",
+        "À l’ouest, une nouvelle puissance s’élève. En 212 av. J.-C., les soldats romains prennent Syracuse d’assaut et tuent Archimède, malgré ses ingénieuses machines de guerre. En 146 av. J.-C., Rome incendie Corinthe et fait de la Grèce sa possession. Mais les vainqueurs adoptent les dieux, les livres et les maîtres grecs, et les idées d’Athènes et d’Alexandrie poursuivent leur route par Rome, Byzance et le monde de langue arabe.",
     },
   },
   figures: {

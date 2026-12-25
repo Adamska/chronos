@@ -2,7 +2,7 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 
 export const story: StoryTranslation = {
   steps: {
-    "pacific-step-ocean": {
+    "pacific-step-ocean": { act: "Quitter les îles proches",
       title: "Un tiers de la planète",
       narration:
         "Le Pacifique couvre un tiers de la Terre, et ses îles y sont semées comme une poussière sur le bleu. Bien avant que les Européens n’osent affronter le grand large, des gens partis de Taïwan et des Philippines commencent à le traverser. Vers 1500 av. J.-C., certains ont déjà franchi plus de deux mille kilomètres de mer vide pour atteindre les îles Mariannes.",
@@ -17,7 +17,7 @@ export const story: StoryTranslation = {
       narration:
         "Jusque-là, les marins voyaient toujours l’île suivante à l’horizon. Vers 1000 av. J.-C., des pirogues lapita dépassent l’extrémité de l’archipel des Salomon et s’aventurent sur des mers où aucune terre n’est visible. Elles trouvent des îles qu’aucun être humain n’avait foulées\u00a0: le Vanuatu, puis la Nouvelle-Calédonie et les Fidji. À Teouma, sur Efate, reposent certains des premiers colons.",
     },
-    "pacific-step-tonga": {
+    "pacific-step-tonga": { act: "La longue pause",
       title: "Les premiers Polynésiens",
       narration:
         "Cinglant vers l’est depuis les Fidji, des navigateurs atteignent Tonga. Des limes de corail du village de Nukuleka datent sa fondation de 888 av. J.-C. environ, à quelques années près\u00a0: c’est le premier établissement de Polynésie. Les Samoa suivent peu après. À Mulifanua, sur Upolu, leur village a plus tard sombré sous le lagon, à mesure que l’île s’enfonçait lentement.",
@@ -32,7 +32,7 @@ export const story: StoryTranslation = {
       narration:
         "À l’autre bout du monde austronésien, des marins des îles indonésiennes mettent le cap à l’ouest. Entre 500 et 800 de notre ère, ils traversent l’océan Indien et s’installent à Madagascar, à plus de 7\u00a0000 kilomètres de chez eux. Le malgache est encore aujourd’hui une langue austronésienne, très proche d’un parler du sud de Bornéo.",
     },
-    "pacific-step-wayfinding": {
+    "pacific-step-wayfinding": { act: "Cap sur l’Est",
       title: "Lire la mer",
       narration:
         "Comment trouver un point de terre dans l’immensité de l’océan, sans instruments\u00a0? Les navigateurs polynésiens mémorisent le lever et le coucher des étoiles, sentent la houle à travers la coque, suivent les oiseaux de mer qui rentrent à terre au crépuscule et guettent les nuages amoncelés au-dessus d’îles invisibles. Leurs pirogues doubles emportent familles, plantes et animaux.",
@@ -57,7 +57,7 @@ export const story: StoryTranslation = {
       narration:
         "Au même moment, d’autres pirogues filent vers le sud-est, via Mangareva, jusqu’à Rapa Nui, l’île habitée la plus isolée du globe. Ses colons y sculpteront des centaines de moai dans la pierre volcanique. Sur la route, Mangareva, Pitcairn et la minuscule Henderson restent liées pendant des siècles par des pirogues chargées de basalte à herminettes, de verre volcanique et de nacre.",
     },
-    "pacific-step-tui-tonga": {
+    "pacific-step-tui-tonga": { act: "Foyers et lieux sacrés",
       title: "Les rois de la mer à Tonga",
       narration:
         "À l’ouest, l’ancien berceau n’est pas resté immobile. Depuis Lapaha, sur Tongatapu, la lignée sacrée des Tuʻi Tonga bâtit une chefferie maritime dont les pirogues relient les Samoa, ʻUvea, Futuna et une partie des Fidji. La tradition attribue à un roi l’érection du Haʻamonga ʻa Maui, un grand portique de pierre, vers 1200.",
@@ -72,7 +72,7 @@ export const story: StoryTranslation = {
       narration:
         "À Raʻiātea, le marae de Taputapuātea est devenu le lieu le plus sacré de Polynésie orientale, où se réunissent chefs et prêtres venus de nombreuses îles. Vers 1500, des Polynésiens de Nouvelle-Zélande s’installent aux îles Chatham, 800 kilomètres plus à l’est. Les Moriori y renoncent à tuer à la guerre.",
     },
-    "pacific-step-tupaia": {
+    "pacific-step-tupaia": { act: "Face à l’Endeavour",
       title: "Un navigateur à bord de l’Endeavour",
       narration:
         "En 1769, l’Endeavour de James Cook mouille à Tahiti pour observer le passage de Vénus. Tupaia, prêtre et navigateur de Raʻiātea, monte à bord. Il guide le navire vers le sud jusqu’à Rurutu et dessine une carte de quelque 74 îles, placées selon des caps de navigation plutôt qu’en latitude\u00a0: une carte de navigateur qui laissera longtemps les Européens perplexes.",
@@ -80,7 +80,7 @@ export const story: StoryTranslation = {
     "pacific-step-one-ocean": {
       title: "Un peuple, un océan",
       narration:
-        "Quand l’Endeavour atteint la Nouvelle-Zélande, à plus de 4\u00a0000 kilomètres de Tahiti, Tupaia peut converser avec les Māori dans une langue proche de la sienne. Cook s’émerveillera plus tard qu’une seule nation se soit répandue sur un océan si vaste. Deux siècles après, des pirogues comme Hōkūleʻa prouveront à nouveau que ces voyages étaient affaire de savoir.",
+        "Quand l’Endeavour atteint la Nouvelle-Zélande, à plus de 4\u00a0000 kilomètres de Tahiti, Tupaia peut converser avec les Māori dans une langue proche de la sienne. Les premières rencontres n’en font pas moins plusieurs morts māori, abattus par l’équipage. Cook s’émerveillera plus tard qu’une seule nation se soit répandue sur un océan si vaste. Deux siècles après, des pirogues comme Hōkūleʻa prouveront à nouveau que ces voyages étaient affaire de savoir.",
     },
   },
   figures: {

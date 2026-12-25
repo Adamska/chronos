@@ -2,7 +2,7 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 
 export const story: StoryTranslation = {
   steps: {
-    "iga-step-revolution": {
+    "iga-step-revolution": { act: "La Cité de la paix",
       title: "Les bannières noires de l’Orient",
       narration:
         "En 750, un même empire s’étend de l’Espagne à l’Asie centrale. Cette année-là, des armées levées dans le lointain Khorassan, marchant sous des bannières noires, écrasent le dernier calife omeyyade, Marwan II, sur les rives du Grand Zab. Le pouvoir passe à la famille abbasside, et le cœur du monde islamique glisse vers l’est, de la Syrie vers l’Irak et l’Iran.",
@@ -17,7 +17,7 @@ export const story: StoryTranslation = {
       narration:
         "Depuis Samarcande, un matériau nouveau chemine vers l’ouest le long des routes caravanières\u00a0: le papier. Vers 794, dit la tradition, Bagdad se dote de son premier moulin à papier sous Haroun al-Rachid et ses vizirs barmakides. Moins cher que le parchemin, plus facile à obtenir que le papyrus d’Égypte, le papier envahit bientôt les bureaux du calife, puis les échoppes des libraires et des copistes.",
     },
-    "iga-step-algebra": {
+    "iga-step-algebra": { act: "Rassembler les savoirs",
       title: "Compléter et équilibrer",
       narration:
         "Des livres arrivent aussi de l’Inde, avec leur astronomie et une manière astucieuse d’écrire les nombres avec neuf chiffres et un zéro. Vers 820, un savant originaire du Khwarezm, Muhammad ibn Musa al-Khwarizmi, écrit un traité sur le calcul avec ces chiffres indiens, et un autre sur la résolution des équations par complétion et équilibrage. Son titre arabe, al-jabr, nous a donné le mot algèbre.",
@@ -25,7 +25,7 @@ export const story: StoryTranslation = {
     "iga-step-wisdom": {
       title: "La Maison de la sagesse",
       narration:
-        "Le calife al-Ma’mun veut le savoir de tous les peuples. Dans sa bibliothèque palatiale, la Maison de la sagesse, des savants traduisent en arabe des œuvres grecques, syriaques, persanes et sanskrites, et l’on va chercher des manuscrits grecs jusqu’en terre byzantine. Vingt ans plus tard, le médecin chrétien Hunayn ibn Ishaq et son atelier font passer presque tout Galien en syriaque et en arabe.",
+        "Sous le calife al-Ma’mun, des savants traduisent en arabe des œuvres grecques, syriaques, persanes et sanskrites, et l’on va chercher des manuscrits grecs jusqu’en terre byzantine. Quelle part revient à sa bibliothèque palatiale, la Maison de la sagesse, et quelle part aux maisons privées\u00a0? On en débat. Vingt ans plus tard, le médecin chrétien Hunayn ibn Ishaq et son atelier font passer presque tout Galien en syriaque et en arabe.",
     },
     "iga-step-monsoon": {
       title: "Au rythme de la mousson",
@@ -37,7 +37,7 @@ export const story: StoryTranslation = {
       narration:
         "Le savoir ne reste pas enfermé dans Bagdad. À Raqqa, sur l’Euphrate, al-Battani passe quarante ans à mesurer le ciel et précise la durée de l’année solaire. À Rayy, près de l’actuelle Téhéran, le médecin Abu Bakr al-Razi dirige un hôpital, remplit un immense carnet de ses observations et rédige un traité pionnier qui distingue la variole de la rougeole.",
     },
-    "iga-step-cordoba": {
+    "iga-step-cordoba": { act: "Trois califats",
       title: "Un calife en Occident",
       narration:
         "À l’autre bout de la Méditerranée, un rescapé de la famille omeyyade a soustrait al-Andalus à l’autorité abbasside. En 929, son descendant Abd al-Rahman III se proclame calife à Cordoue. Sous son règne et celui de son fils al-Hakam II, la ville du Guadalquivir devient l’une des plus grandes et des plus raffinées d’Europe, célèbre pour sa bibliothèque.",
@@ -52,7 +52,7 @@ export const story: StoryTranslation = {
       narration:
         "Dans les montagnes de l’ouest de l’Iran, Ibn Sina achève vers 1025 son Canon de la médecine, vaste synthèse de la médecine grecque, de la philosophie et de sa propre expérience clinique. Plus à l’est, à la cour de Mahmud de Ghazni, son ancien correspondant al-Biruni termine une étude patiente de l’Inde, de son astronomie, de ses religions et de ses habitants.",
     },
-    "iga-step-toledo-falls": {
+    "iga-step-toledo-falls": { act: "Les livres changent de mains",
       title: "Tolède change de mains",
       narration:
         "Le califat de Cordoue a volé en éclats en royaumes de taïfas rivaux, et les royaumes chrétiens du nord poussent vers le sud. En mai 1085, Alphonse VI de León et de Castille prend Tolède, la première grande ville d’al-Andalus à tomber entre leurs mains. Ses bibliothèques, pleines de livres arabes, se trouvent désormais en chrétienté latine.",
@@ -67,7 +67,7 @@ export const story: StoryTranslation = {
       narration:
         "La Sicile est un autre pont entre les deux mondes. Son roi normand, Roger II, entretient à Palerme une cour arabophone et invite le géographe al-Idrisi à décrire tout le monde connu. En 1154, al-Idrisi achève le Livre de Roger et ses soixante-dix cartes, réalisé en même temps qu’un grand planisphère d’argent.",
     },
-    "iga-step-averroes": {
+    "iga-step-averroes": { act: "Entre deux mondes",
       title: "Le Commentateur",
       narration:
         "Vers 1169, dans une al-Andalus désormais gouvernée par les Almohades, le philosophe Ibn Tufayl présente au calife Abu Yaqub Yusuf un juriste et médecin de Cordoue. On demande à Ibn Rushd d’expliquer Aristote, et il passera des décennies à le commenter. Les lecteurs latins l’appelleront Averroès, ou tout simplement le Commentateur, et débattront de ses idées pendant des siècles.",
@@ -94,7 +94,7 @@ export const story: StoryTranslation = {
       ],
     },
     "iga-fig-haytham": {
-      role: "Savant du Caire fatimide, fondateur de l’optique moderne",
+      role: "Savant du Caire fatimide, qui renouvela l’étude de la lumière et de la vision",
       places: [
         { place: "Bassora, Irak", note: "Naît dans le grand port situé au fond du Golfe." },
         { place: "Assouan, Égypte", note: "Envoyé par le calife al-Hakim pour régulariser le Nil, il comprend, dit-on, que le projet est irréalisable." },
@@ -139,7 +139,7 @@ export const story: StoryTranslation = {
       ],
     },
     "iga-fig-fibonacci": {
-      role: "Mathématicien pisan qui fit connaître à l’Europe les chiffres indo-arabes",
+      role: "Mathématicien pisan qui contribua à répandre en Europe les chiffres indo-arabes",
       places: [
         { place: "Pise", note: "Naît sous le nom de Leonardo, fils d’un marchand pisan, Guglielmo Bonacci." },
         { place: "Béjaïa (Bougie), Afrique du Nord", note: "Rejoint son père au comptoir pisan et apprend à calculer avec les chiffres indiens." },

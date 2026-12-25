@@ -41,7 +41,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "Trajan conquiert la Dacie",
     place: "Sarmizegetusa Regia, Dacie",
     summary:
-      "Trajan mena deux guerres contre Décébale, roi des Daces, et franchit le Danube sur un grand pont de pierre et de bois conçu par Apollodore de Damas. En 106, la capitale dace tomba, Décébale se donna la mort, et l’or de la Dacie paya le forum et la colonne de Trajan à Rome.",
+      "Trajan mena deux guerres contre Décébale, roi des Daces, et franchit le Danube sur un grand pont de pierre et de bois conçu par Apollodore de Damas. En 106, la capitale dace tomba, Décébale se donna la mort, beaucoup de Daces furent réduits en esclavage ou chassés, et l’or de la Dacie paya le forum et la colonne de Trajan à Rome.",
     context:
       "Trajan annexa ensuite l’Arabie et, en 116, descendit le Tigre jusqu’au golfe Persique. En 117, l’Empire atteignit son extension maximale, quelque cinq millions de kilomètres carrés, avant que son successeur Hadrien n’abandonne les nouvelles conquêtes de Mésopotamie.",
     whyHere:
@@ -53,7 +53,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Après sa visite en Bretagne en 122, Hadrien fit construire un mur à travers l’île, de la Tyne au Solway, long de 80 milles romains, avec des forts, des fortins, des tourelles et des fossés. Il marquait, gardait et surveillait la limite nord du monde romain.",
     context:
-      "Hadrien mit fin aux conquêtes de Trajan et passa une grande partie de son règne à parcourir les provinces et à fortifier les frontières, de la Bretagne au Rhin et au Danube. Son successeur bâtit un mur de gazon plus au nord, en Écosse, mais il fut abandonné en moins d’une génération.",
+      "Hadrien mit fin aux conquêtes de Trajan et passa une grande partie de son règne à parcourir les provinces et à fortifier les frontières, de la Bretagne au Rhin et au Danube. En Judée, ses légions écrasèrent la révolte de Bar Kokhba entre 132 et 136, tuant ou asservissant une grande partie de la population. Son successeur bâtit un mur de gazon plus au nord, en Écosse, vite abandonné.",
     whyHere:
       "Entre la Tyne et le Solway, la Grande-Bretagne se resserre en l’un de ses points les plus étroits. Dans sa partie centrale, le mur chevauche le Whin Sill, une crête de roche volcanique dure dont les falaises regardent vers le nord.",
   },
@@ -61,7 +61,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "La peste antonine",
     place: "Séleucie du Tigre",
     summary:
-      "Les troupes romaines qui rentraient d’une guerre contre les Parthes, au cours de laquelle elles avaient pillé Séleucie du Tigre en 165, rapportèrent une épidémie, probablement la variole. Elle ravagea l’Empire pendant une quinzaine d’années, et le médecin Galien en décrivit la fièvre, l’éruption et les selles noires.",
+      "Les troupes romaines qui rentraient d’une guerre contre les Parthes, au cours de laquelle elles avaient pillé Séleucie du Tigre en 165, furent accusées par les auteurs anciens d’avoir rapporté une épidémie, peut-être la variole. Elle ravagea l’Empire pendant une quinzaine d’années, et le médecin Galien en décrivit la fièvre, l’éruption et les selles noires.",
     context:
       "Marc Aurèle et Lucius Verus régnaient ensemble, tandis que la guerre faisait rage sur le Danube contre les Marcomans. Les estimations du nombre de morts varient beaucoup, mais l’épidémie décima l’armée et les contribuables au pire moment.",
     whyHere:
@@ -118,7 +118,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "Le christianisme devient religion d’État",
     place: "Thessalonique, Macédoine",
     summary:
-      "Le 27 février 380, Théodose Ier, avec ses coempereurs Gratien et Valentinien II, ordonna à tous les peuples de l’Empire de suivre la foi chrétienne de Nicée. En une douzaine d’années, les sacrifices païens furent interdits\u00a0: en moins de soixante-dix ans, le christianisme était passé de secte persécutée à religion d’État.",
+      "Le 27 février 380, Théodose Ier, avec ses coempereurs Gratien et Valentinien II, déclara que tous les peuples de l’Empire devaient suivre la foi de Nicée, dans un édit adressé aux habitants de Constantinople. Les sacrifices aux anciens dieux furent interdits en une douzaine d’années, mais pendant des générations une bonne partie de l’Empire ne fut pas chrétienne.",
     context:
       "Les chrétiens s’étaient violemment déchirés sur la nature du Christ, et l’empereur Julien avait brièvement tenté de restaurer les anciens dieux dans les années 360. L’édit tranchait en faveur du credo de Nicée et faisait de la dissidence un crime.",
     whyHere:

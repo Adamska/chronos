@@ -155,6 +155,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     whyHere:
       "Pelusium guarded the eastern edge of the Delta, where the coastal road from Gaza arrives after some 200 kilometres of waterless sand. Herodotus says Cambyses crossed that desert with water supplied by Arab allies, and every invader from Asia had to pass this gate.",
     keyFigures: ["Cambyses II", "Psamtik III", "Darius I"],
+    primarySource: { excerpt: "I have saved its inhabitants from the very large troubles which had come over the whole country and which had not yet existed before in this country.", attribution: "Statue inscription of Udjahorresnet, Egyptian physician and official under Cambyses and Darius I, c. 519 BCE (trans. Livius.org)" },
   },
   {
     id: "egypt-alexandria",
@@ -166,7 +167,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     significance: 5,
     wikipediaSlug: "Alexandria",
     summary:
-      "Welcomed as a liberator from the Persians, Alexander the Great founded a new city on the Mediterranean coast and crossed the desert to the oracle of Amun at Siwa, which hailed him as the god's son. Alexandria remained Egypt's capital for nearly a thousand years.",
+      "After the Persian governor surrendered without a fight, Alexander the Great founded a new city on the Mediterranean coast, beside an Egyptian settlement called Rhakotis, and crossed the desert to the oracle of Amun at Siwa, which hailed him as the god's son. Alexandria remained Egypt's capital for nearly a thousand years.",
     context:
       "When Alexander died in 323 BCE his general Ptolemy took Egypt, seized the conqueror's body for burial in his own realm, and in 305 BCE proclaimed himself king. His dynasty, Greek-speaking but crowned as pharaohs, ruled until Cleopatra.",
     whyHere:

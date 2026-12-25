@@ -34,7 +34,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "Moctezuma rencontre Cortés",
     place: "Chaussée du sud, Tenochtitlan",
     summary:
-      "Le 8 novembre 1519, Moctezuma II s’avança sur la chaussée du sud pour accueillir Cortés, puis logea les Espagnols et leurs alliés dans le palais de son père Axayacatl. En quelques jours, ses hôtes s’emparèrent de lui et le gardèrent en otage, gouvernant à travers lui pendant des mois.",
+      "Le 8 novembre 1519, Moctezuma II s’avança sur la chaussée du sud pour accueillir Cortés, puis logea les Espagnols et leurs alliés dans le palais de son père Axayacatl. En quelques jours, selon les récits espagnols, ses hôtes s’emparèrent de lui et gouvernèrent à travers lui pendant des mois\u00a0; des historiens doutent que cela se soit produit si tôt.",
     context:
       "On débat encore des raisons pour lesquelles Moctezuma les laissa entrer. L’idée célèbre selon laquelle il aurait pris Cortés pour le dieu Quetzalcoatl de retour n’apparaît que dans des sources rédigées des décennies plus tard, et beaucoup d’historiens en doutent\u00a0; l’usage diplomatique et la volonté d’observer ou de contenir les étrangers sont des explications plus probables.",
     whyHere:
@@ -82,7 +82,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "La guerre des deux frères",
     place: "Tomebamba, Andes du nord",
     summary:
-      "Vers 1527, Huayna Cápac, qui avait poussé l’empire jusqu’au sud de l’actuelle Colombie, mourut à Quito d’une épidémie, sans doute la variole, qui se propageait vers le sud en avance sur les Espagnols. Ses fils Huáscar, couronné à Cuzco, et Atahualpa, soutenu par l’armée aguerrie du nord, se livrèrent une guerre ruineuse qui s’acheva en 1532 par la capture de Huáscar.",
+      "Vers 1527, Huayna Cápac, qui avait poussé l’empire jusqu’au sud de l’actuelle Colombie, mourut à Quito d’un mal soudain, peut-être la variole, qui aurait devancé les Espagnols vers le sud\u00a0; sa nature reste débattue. Ses fils Huáscar, couronné à Cuzco, et Atahualpa, soutenu par l’armée aguerrie du nord, se livrèrent une guerre ruineuse qui s’acheva en 1532 par la capture de Huáscar.",
     context:
       "Les généraux d’Atahualpa, Quizquiz et Chalcuchímac, vainquirent à Quipaipan et prirent Cuzco, où la famille et les partisans de Huáscar furent massacrés. La guerre laissa l’empire divisé, épuisé et ses provinces pleines de rancœur, au moment même où Francisco Pizarro débarquait sur la côte.",
     whyHere:

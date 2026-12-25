@@ -4,7 +4,7 @@ export const meta: CampaignMetaTranslation = {
   title: "La Grèce antique et Alexandre le Grand",
   subtitle: "De cités rivales autour d’une mer à un empire qui touche l’Indus",
   summary:
-    "Des centaines de cités querelleuses, dispersées entre vallées rocailleuses, îles et rivages lointains, inventèrent la démocratie, repoussèrent la Perse et couvrirent Athènes de marbre et de philosophie. Puis le fils d’un roi de Macédoine marcha jusqu’aux portes de l’Inde, et ses héritiers semèrent dans tout l’Orient des cités, une science et une langue grecques. Suivez le monde grec des premiers Jeux olympiques, en 776 av. J.-C., au sac de Corinthe par Rome en 146 av. J.-C.",
+    "Des centaines de cités querelleuses, dispersées entre vallées rocailleuses, îles et rivages lointains, essayèrent rois, tyrans et assemblées de citoyens, repoussèrent la Perse et couvrirent Athènes de marbre et de philosophie. Puis le fils d’un roi de Macédoine marcha jusqu’aux portes de l’Inde, et ses héritiers semèrent dans tout l’Orient des cités, une science et une langue grecques. Suivez le monde grec des premiers Jeux olympiques, en 776 av. J.-C., au sac de Corinthe par Rome en 146 av. J.-C.",
   keywords: [
     "grèce antique",
     "alexandre le grand",

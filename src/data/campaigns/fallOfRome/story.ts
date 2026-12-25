@@ -3,7 +3,7 @@ import { figures } from "./storyFigures";
 
 const steps: readonly StoryStep[] = [
   {
-    id: "rome-late-step-strain",
+    id: "rome-late-step-strain", act: "An Empire Under Strain",
     year: 235,
     title: "Soldiers Make Emperors",
     narration: "In 235 the Roman Empire still ringed the whole Mediterranean, but its frontiers ran for thousands of kilometres along the Rhine, the Danube and the Euphrates. That year mutinous soldiers murdered Emperor Severus Alexander in his camp near Mainz. For half a century, more than two dozen emperors would be raised by armies and cut down by them.",
@@ -42,7 +42,7 @@ const steps: readonly StoryStep[] = [
     figures: ["rome-late-fig-diocletian"],
   },
   {
-    id: "rome-late-step-milvian",
+    id: "rome-late-step-milvian", act: "The New Christian Order",
     year: 312,
     title: "A Christian Sign",
     narration: "The system did not outlive its founder. Rival emperors fought for power, and in 312 Constantine marched from Gaul on Rome. At the Milvian Bridge he defeated Maxentius, who drowned in the Tiber. Constantine gave the credit to the God of the Christians, and the next year Christians won the freedom to worship openly.",
@@ -68,7 +68,7 @@ const steps: readonly StoryStep[] = [
     figures: ["rome-late-fig-constantine"],
   },
   {
-    id: "rome-late-step-adrianople",
+    id: "rome-late-step-adrianople", act: "Peoples on the Move",
     year: 378,
     title: "From the Steppe to Thrace",
     narration: "Far to the east, around 370, Hunnic horsemen crossed the Don and smashed the Goths north of the Black Sea. In 376 Gothic refugees were allowed across the Danube in their tens of thousands, then rebelled against Roman abuse. On 9 August 378, near Adrianople, they destroyed an eastern Roman army, and Emperor Valens died with his men.",
@@ -133,7 +133,7 @@ const steps: readonly StoryStep[] = [
     figures: [],
   },
   {
-    id: "rome-late-step-carthage",
+    id: "rome-late-step-carthage", act: "The West Comes Apart",
     year: 439,
     title: "The Grain Lifeline Cut",
     narration: "The Vandals, meanwhile, had crossed the whole of Hispania and leapt into Africa. In October 439 their king Gaiseric seized Carthage. It was a mortal blow: Africa was the West's richest region, and its grain and taxes fed Rome and paid the armies. Without them, the Western Empire could no longer defend itself.",
@@ -172,7 +172,7 @@ const steps: readonly StoryStep[] = [
     figures: [],
   },
   {
-    id: "rome-late-step-kingdoms",
+    id: "rome-late-step-kingdoms", act: "After the Western Court",
     year: 496,
     title: "Kings Among the Ruins",
     narration: "The West became a patchwork of kingdoms. In 493 the Ostrogoth Theodoric, sent west by Zeno, took Ravenna and killed Odoacer; he ruled Italy with its Senate and Roman officials. In Gaul, Clovis, king of the Franks, was baptised a Catholic at Reims. Unlike the Arian Goths, his Franks now shared the faith of their Gallo-Roman subjects.",
@@ -201,7 +201,7 @@ const steps: readonly StoryStep[] = [
     id: "rome-late-step-plague",
     year: 541,
     title: "Plague on the Grain Ships",
-    narration: "Then, in 541, bubonic plague appeared at Pelusium on the edge of the Nile Delta and rode the grain ships to Constantinople, where thousands died each day. It drained the empire just as Justinian stretched it around the Mediterranean once more. Yet Roman law, the Church and the city on the Bosporus would long outlive him, and shape Europe for centuries.",
+    narration: "Then, in 541, bubonic plague appeared at Pelusium on the edge of the Nile Delta and rode the grain ships to Constantinople, where Procopius reported thousands of deaths a day. How badly it weakened the empire is still debated. Justinian ruled on until 565, and in Constantinople people went on calling themselves Romans for another nine centuries.",
     target: [25.0, 37.0],
     altitude: 2.2,
     tilt: 10,

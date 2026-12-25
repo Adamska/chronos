@@ -101,7 +101,7 @@ export const vikingsCampaign: ChronicleCampaign = {
     {
       id: "viking-ch-vinland",
       year: 1000,
-      title: "To the New World",
+      title: "West to Vinland",
       caption: "From Iceland to Greenland, then to Newfoundland: Norse sailors reach North America five centuries before Columbus.",
       target: [-45.0, 60.0],
       altitude: 2.2,

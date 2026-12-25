@@ -33,7 +33,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "La pyramide à degrés de Djéser",
     place: "Saqqarah, près de Memphis",
     summary:
-      "Pour le roi Djéser, son haut dignitaire Imhotep empile six plateformes de pierre de taille décroissante en une tour à degrés d’environ 62 mètres. C’est le plus ancien grand édifice entièrement bâti en pierre taillée, au cœur d’une enceinte de chapelles destinées au jubilé éternel du roi.",
+      "Pour le roi Djéser, des bâtisseurs que la tradition place sous la direction de son haut dignitaire Imhotep empilent six plateformes de pierre de taille décroissante en une tour à degrés d’environ 62 mètres. C’est le plus ancien grand édifice en pierre taillée connu en Égypte, au cœur d’une enceinte de chapelles destinées au jubilé éternel du roi.",
     context:
       "Les rois précédents reposaient sous des tombes plates en brique crue, les mastabas. Imhotep traduisit en calcaire des formes jusque-là faites de bois, de roseau et de brique, et les Égyptiens le vénérèrent plus tard comme un sage, puis comme un dieu guérisseur.",
     whyHere:
@@ -57,7 +57,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     context:
       "Les inscriptions funéraires de gouverneurs comme Ânkhtifi de Moalla se vantent d’avoir nourri leur peuple pendant les années de famine. La littérature égyptienne a gardé de cette époque le souvenir d’un chaos, même si bien des provinces y gagnèrent leur propre art, leur richesse et leur assurance.",
     whyHere:
-      "Les récoltes de l’Égypte dépendaient entièrement de la hauteur de la crue d’été. Une série de crues faibles vers 2200 av. J.-C., que de nombreux chercheurs rattachent à une sécheresse plus vaste au Proche-Orient, vida les greniers royaux, et la vallée longue et étroite permettait à chaque district de se débrouiller seul.",
+      "Les récoltes de l’Égypte dépendaient entièrement de la hauteur de la crue d’été. Une série de crues faibles vers 2200 av. J.-C., que de nombreux chercheurs rattachent à une sécheresse plus vaste au Proche-Orient, entama sans doute les greniers royaux, et la vallée longue et étroite permettait à chaque district de se débrouiller seul.",
     schematic: {
       steps: [
         "Des crues du Nil trop basses",
@@ -123,7 +123,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
   },
   "egypt-punt": {
     title: "L’expédition d’Hatchepsout au pays de Pount",
-    place: "Pount, sur la côte sud de la mer Rouge",
+    place: "Pount, sans doute sur la côte sud de la mer Rouge",
     summary:
       "Vers la neuvième année de son règne, Hatchepsout envoie une flotte au pays de Pount par la mer Rouge. Elle en revient avec des arbres à myrrhe vivants, de l’encens, de l’ébène, de l’ivoire, de l’or, des babouins et des peaux de panthère, et le voyage est sculpté en détail sur son temple de Deir el-Bahari.",
     context:

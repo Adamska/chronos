@@ -3,7 +3,7 @@ import { figures } from "./storyFigures";
 
 const steps: readonly StoryStep[] = [
   {
-    id: "persia-step-plateau",
+    id: "persia-step-plateau", act: "Cyrus Builds an Empire",
     year: -550,
     title: "Kings of the High Plateau",
     narration: "Between the Zagros mountains and the deserts of central Iran lies a high, dry plateau of oases and mountain pastures. Here two related peoples, the Medes and the Persians, raised horses and served Median kings. Around 550 BCE Cyrus, ruler of the small Persian kingdom of Anshan, turned on his Median overlord and took his capital, Ecbatana.",
@@ -28,7 +28,7 @@ const steps: readonly StoryStep[] = [
     id: "persia-step-babylon",
     year: -539,
     title: "Babylon Without a Siege",
-    narration: "Eight years later Cyrus came down from the Zagros on the greatest city in the world. After a victory at Opis, his troops walked into Babylon without a siege. Cyrus presented himself as the chosen one of Babylon's own god, Marduk, and had a clay cylinder buried in the city wall to say so, in the local language and style.",
+    narration: "Eight years later Cyrus came down from the Zagros on Babylon, one of the largest cities of the age. After a bloody victory at Opis, his troops walked into Babylon without a siege. Cyrus presented himself as the chosen one of Babylon's own god, Marduk, and had a clay cylinder buried in the city wall to say so, in the local language and style.",
     target: [44.4, 33.0], altitude: 1.0, tilt: 25,
     events: ["persia-babylon", "persia-cylinder"],
     arcs: ["persia-arc-cyrus-babylon"],
@@ -39,7 +39,7 @@ const steps: readonly StoryStep[] = [
     id: "persia-step-return",
     year: -538,
     title: "Home to Jerusalem",
-    narration: "Babylon's kings had uprooted whole peoples and their gods. Cyrus reversed the policy. Judeans exiled by Nebuchadnezzar could go home and rebuild their Temple, a journey of some 1,500 kilometres up the Euphrates and down through Syria. Persia would rule by keeping its subjects content and by honouring their gods and customs.",
+    narration: "Babylon's kings had uprooted whole peoples and their gods. The Bible says Cyrus let the Judeans go home and rebuild their Temple, some 1,500 kilometres up the Euphrates and down through Syria. His own cylinder speaks only of other sanctuaries. Persia often honoured local gods where it kept subjects loyal, and deported rebels when it did not.",
     target: [39.0, 33.0], altitude: 1.3, tilt: 15,
     events: ["persia-return"],
     arcs: ["persia-arc-exiles"],
@@ -58,7 +58,7 @@ const steps: readonly StoryStep[] = [
     figures: ["persia-fig-cyrus"],
   },
   {
-    id: "persia-step-egypt",
+    id: "persia-step-egypt", act: "The Reach of Darius",
     year: -525,
     title: "A Pharaoh from Persia",
     narration: "His son Cambyses turned to the last great independent kingdom of the Near East. With Arab tribes carrying water across the Sinai, his army reached Pelusium, the gate of the Nile Delta, and beat Pharaoh Psamtik III. Cambyses took Memphis and was crowned pharaoh. The grain and gold of Egypt now served Persia.",
@@ -102,10 +102,10 @@ const steps: readonly StoryStep[] = [
     figures: ["persia-fig-darius"],
   },
   {
-    id: "persia-step-royal-road",
+    id: "persia-step-royal-road", act: "The Western Edge",
     year: -500,
     title: "Neither Snow Nor Rain",
-    narration: "What held this giant together was movement. Along the Royal Road from Sardis to Susa, a station waited at every day's ride with fresh horses and rations, and couriers covered in about a week what took a walker three months. In Egypt, Darius finished a canal from the Nile to the Red Sea, so ships could sail on towards Persia.",
+    narration: "What held this giant together was movement. Along the Royal Road from Sardis to Susa, a station waited at every day's ride with fresh horses and rations, and couriers covered in perhaps a week or two what took a walker three months. In Egypt, Darius finished a canal from the Nile to the Red Sea, so ships could sail on towards Persia.",
     target: [38.0, 34.5], altitude: 2.0, tilt: 10,
     events: ["persia-royal-road", "persia-canal"],
     arcs: ["persia-arc-royal-road", "persia-arc-canal"],
@@ -146,7 +146,7 @@ const steps: readonly StoryStep[] = [
     figures: ["persia-fig-xerxes", "persia-fig-artemisia"],
   },
   {
-    id: "persia-step-kings-peace",
+    id: "persia-step-kings-peace", act: "Gold, Then Fire",
     year: -387,
     title: "Gold Instead of Armies",
     narration: "For a century and a half the empire endured, rich and patient. Its kings learned that darics worked better than armies against the quarrelsome Greeks, paying Sparta against Athens and then Athens against Sparta. In 387 BCE Artaxerxes II dictated a peace: the cities of Asia were his, and any Greek state that broke the terms would face the king.",
@@ -171,7 +171,7 @@ const steps: readonly StoryStep[] = [
     id: "persia-step-end",
     year: -330,
     title: "The End of the House of Cyrus",
-    narration: "In 330 BCE the palaces of Persepolis burned, and months later Darius was stabbed by his own nobles as he fled east. Yet the empire's roads, provinces and court ceremony passed to Alexander and his heirs, and Persian kings would rule this plateau again. Cyrus and Darius had shown how one king could govern many peoples through roads and tolerance.",
+    narration: "In 330 BCE the palaces of Persepolis burned, and months later Darius was stabbed by his own nobles as he fled east. Yet the empire's roads, provinces and court ceremony passed to Alexander and his heirs, and Persian kings would rule this plateau again. How one king could govern so many peoples, through roads, records and force, was a lesson others would study.",
     target: [52.0, 33.0], altitude: 1.6, tilt: 15,
     events: ["persia-persepolis-burned", "persia-darius-death"],
     arcs: ["persia-arc-darius-flight"],

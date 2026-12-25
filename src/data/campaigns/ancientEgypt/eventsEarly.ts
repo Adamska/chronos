@@ -54,7 +54,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     significance: 4,
     wikipediaSlug: "Pyramid_of_Djoser",
     summary:
-      "For King Djoser, his official Imhotep stacked six stone platforms of shrinking size into a stepped tower about 62 metres high. It is the oldest large building made entirely of cut stone, set inside a walled precinct of shrines for the king's eternal jubilee.",
+      "For King Djoser, builders whom later tradition placed under his official Imhotep stacked six stone platforms of shrinking size into a stepped tower about 62 metres high. It is the oldest large building of cut stone known in Egypt, set inside a walled precinct of shrines for the king's eternal jubilee.",
     context:
       "Earlier kings lay under flat-topped mud-brick tombs called mastabas. Imhotep translated shapes once made of wood, reed and brick into limestone, and later Egyptians revered him as a sage, then as a god of healing.",
     whyHere:
@@ -94,7 +94,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     context:
       "Tomb inscriptions of governors such as Ankhtifi of Mo'alla boast of feeding their people in years of famine. Later Egyptian literature remembered the age as chaos, though many provinces also gained their own art, wealth and self-confidence.",
     whyHere:
-      "Egypt's harvest depended entirely on the height of the summer flood. A run of low floods around 2200 BCE, which many researchers link to a wider drought across the Near East, emptied royal granaries, and the long, thin valley made it easy for each district to fend for itself.",
+      "Egypt's harvest depended entirely on the height of the summer flood. A run of low floods around 2200 BCE, which many researchers link to a wider drought across the Near East, probably strained the royal granaries, and the long, thin valley made it easy for each district to fend for itself.",
     keyFigures: ["Pepi II", "Ankhtifi", "Mentuhotep II"],
     schematic: {
       kind: "causal",
@@ -185,7 +185,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     id: "egypt-punt",
     title: "Hatshepsut's Expedition to Punt",
     year: -1470,
-    place: "Punt, on the southern Red Sea coast",
+    place: "Punt, probably on the southern Red Sea coast",
     coordinates: [39.4, 15.6],
     layer: "trade",
     significance: 4,

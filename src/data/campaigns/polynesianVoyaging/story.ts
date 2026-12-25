@@ -3,7 +3,7 @@ import { figures } from "./storyFigures";
 
 const steps: readonly StoryStep[] = [
   {
-    id: "pacific-step-ocean",
+    id: "pacific-step-ocean", act: "Leaving the Near Islands",
     year: -1500,
     title: "A Third of the Planet",
     narration: "The Pacific covers a third of the Earth, its islands scattered like dust across the blue. Long before Europeans dared the open ocean, people from Taiwan and the Philippines began to cross it. By 1500 BCE some of them had sailed more than two thousand kilometres of empty sea to reach the Mariana Islands.",
@@ -42,7 +42,7 @@ const steps: readonly StoryStep[] = [
     figures: [],
   },
   {
-    id: "pacific-step-tonga",
+    id: "pacific-step-tonga", act: "The Long Pause",
     year: -888,
     title: "The First Polynesians",
     narration: "Sailing east from Fiji, voyagers reached Tonga. Coral files from the village of Nukuleka date its founding to about 888 BCE, within a few years: the first settlement in Polynesia. Samoa followed soon after. At Mulifanua, on Upolu, their village later sank beneath the lagoon as the island slowly subsided.",
@@ -81,7 +81,7 @@ const steps: readonly StoryStep[] = [
     figures: [],
   },
   {
-    id: "pacific-step-wayfinding",
+    id: "pacific-step-wayfinding", act: "Out Across the East",
     year: 1000,
     title: "Reading the Sea",
     narration: "How do you find a speck of land in the vast ocean without instruments? Polynesian navigators memorised where the stars rose and set, felt the swells through the hull, followed seabirds that fly home at dusk and watched for clouds piled over unseen islands. Their double-hulled canoes carried families, plants and animals.",
@@ -146,7 +146,7 @@ const steps: readonly StoryStep[] = [
     figures: [],
   },
   {
-    id: "pacific-step-tui-tonga",
+    id: "pacific-step-tui-tonga", act: "Homes and Sacred Places",
     year: 1200,
     title: "Sea Kings of Tonga",
     narration: "Back in the west, the old homeland had not stood still. From Lapaha on Tongatapu, the sacred Tuʻi Tonga line built a maritime chiefdom whose canoes linked Samoa, ʻUvea, Futuna and parts of Fiji. Tradition credits a king with raising the Haʻamonga ʻa Maui, a great stone gateway, around 1200.",
@@ -185,7 +185,7 @@ const steps: readonly StoryStep[] = [
     figures: [],
   },
   {
-    id: "pacific-step-tupaia",
+    id: "pacific-step-tupaia", act: "Meeting the Endeavour",
     year: 1769,
     title: "A Navigator Joins the Endeavour",
     narration: "In 1769 James Cook's Endeavour anchored at Tahiti to watch the transit of Venus. Aboard came Tupaia, a priest and navigator from Raʻiātea. He guided the ship south to Rurutu and drew a chart of some 74 islands, placing them by sailing bearings rather than latitude, a navigator's map that long puzzled European readers.",
@@ -201,7 +201,7 @@ const steps: readonly StoryStep[] = [
     id: "pacific-step-one-ocean",
     year: 1769,
     title: "One People, One Ocean",
-    narration: "When the Endeavour reached New Zealand, more than 4,000 kilometres from Tahiti, Tupaia could talk with Māori in a language close to his own. Cook would later marvel that one nation had spread itself over so vast an ocean. Two centuries later, canoes like Hōkūleʻa showed again that these voyages had been made by skill.",
+    narration: "When the Endeavour reached New Zealand, more than 4,000 kilometres from Tahiti, Tupaia could talk with Māori in a language close to his own. Even so, the first encounters left several Māori shot dead. Cook would later marvel that one nation had spread itself over so vast an ocean. Two centuries later, canoes like Hōkūleʻa showed again that these voyages had been made by skill.",
     target: [-170.0, -25.0],
     altitude: 2.5,
     tilt: 5,

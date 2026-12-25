@@ -2,7 +2,7 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 
 export const story: StoryTranslation = {
   steps: {
-    "persia-step-plateau": {
+    "persia-step-plateau": { act: "Cyrus bâtit un empire",
       title: "Les rois du haut plateau",
       narration:
         "Entre les monts Zagros et les déserts du centre de l’Iran s’étend un haut plateau sec, fait d’oasis et de pâturages d’altitude. Deux peuples apparentés y élèvent des chevaux, les Mèdes et les Perses, ces derniers au service des rois mèdes. Vers 550 av. J.-C., Cyrus, souverain du petit royaume perse d’Anshan, se retourne contre son suzerain et s’empare de sa capitale, Ecbatane.",
@@ -15,19 +15,19 @@ export const story: StoryTranslation = {
     "persia-step-babylon": {
       title: "Babylone sans siège",
       narration:
-        "Huit ans plus tard, Cyrus descend du Zagros sur la plus grande ville du monde. Après une victoire à Opis, ses troupes entrent dans Babylone sans avoir à l’assiéger. Cyrus se présente comme l’élu de Marduk, le dieu même de Babylone, et le fait proclamer sur un cylindre d’argile enfoui dans le rempart, dans la langue et le style du pays.",
+        "Huit ans plus tard, Cyrus descend du Zagros sur Babylone, l’une des plus grandes villes de l’époque. Après une victoire sanglante à Opis, ses troupes y entrent sans avoir à l’assiéger. Cyrus se présente comme l’élu de Marduk, le dieu même de Babylone, et le fait proclamer sur un cylindre d’argile enfoui dans le rempart, dans la langue et le style du pays.",
     },
     "persia-step-return": {
       title: "Le retour à Jérusalem",
       narration:
-        "Les rois de Babylone avaient déraciné des peuples entiers avec leurs dieux. Cyrus prend le contre-pied de cette politique. Les Judéens exilés par Nabuchodonosor peuvent rentrer rebâtir leur Temple, au terme d’un voyage de quelque 1\u00a0500 kilomètres en remontant l’Euphrate puis en redescendant par la Syrie. La Perse gouvernera en ménageant ses sujets, leurs dieux et leurs coutumes.",
+        "Les rois de Babylone avaient déraciné des peuples entiers avec leurs dieux. La Bible dit que Cyrus laisse les Judéens rentrer rebâtir leur Temple, à quelque 1\u00a0500 kilomètres, en remontant l’Euphrate puis en redescendant par la Syrie. Son propre cylindre ne parle que d’autres sanctuaires. La Perse honore souvent les dieux locaux quand cela lui assure la loyauté, et déporte les rebelles quand cela ne suffit pas.",
     },
     "persia-step-pasargadae": {
       title: "Un tombeau dans le jardin",
       narration:
         "Cyrus passe ses dernières années à l’est, repoussant la frontière jusqu’à l’Iaxarte, en Asie centrale. En 530 av. J.-C., il meurt en combattant les nomades de la steppe. Son corps est ramené à Pasargades, la capitale-jardin qu’il avait bâtie en Perside, et déposé dans un sobre tombeau de pierre qui se dresse toujours sur le haut plateau.",
     },
-    "persia-step-egypt": {
+    "persia-step-egypt": { act: "Jusqu’où va Darius",
       title: "Un pharaon venu de Perse",
       narration:
         "Son fils Cambyse se tourne vers le dernier grand royaume indépendant du Proche-Orient. Grâce aux tribus arabes qui portent l’eau à travers le Sinaï, son armée atteint Péluse, porte du delta du Nil, et bat le pharaon Psammétique III. Cambyse prend Memphis et ceint la couronne des pharaons. Le blé et l’or d’Égypte servent désormais la Perse.",
@@ -47,10 +47,10 @@ export const story: StoryTranslation = {
       narration:
         "En Perside, Darius entreprend Persépolis, terrasse de palais dont les escaliers montrent les peuples soumis défilant avec leurs présents. Certains venaient de très loin. Darius avait poussé jusqu’à la vallée de l’Indus, dont la poudre d’or faisait la plus riche des provinces, et envoyé le capitaine grec Scylax descendre le fleuve puis contourner l’Arabie jusqu’en Égypte.",
     },
-    "persia-step-royal-road": {
+    "persia-step-royal-road": { act: "La lisière de l’Ouest",
       title: "Ni la neige ni la pluie",
       narration:
-        "Ce qui tenait ce géant ensemble, c’était le mouvement. Sur la route royale de Sardes à Suse, un relais attendait à chaque journée de cheval, avec des montures fraîches et des rations, et les courriers parcouraient en une semaine environ ce qu’un marcheur couvrait en trois mois. En Égypte, Darius achève un canal du Nil à la mer Rouge, pour que les navires puissent cingler vers la Perse.",
+        "Ce qui tenait ce géant ensemble, c’était le mouvement. Sur la route royale de Sardes à Suse, un relais attendait à chaque journée de cheval, avec des montures fraîches et des rations, et les courriers parcouraient en une ou deux semaines peut-être ce qu’un marcheur couvrait en trois mois. En Égypte, Darius achève un canal du Nil à la mer Rouge, pour que les navires puissent cingler vers la Perse.",
     },
     "persia-step-ionia": {
       title: "L’Ionie se révolte, Athènes résiste",
@@ -67,7 +67,7 @@ export const story: StoryTranslation = {
       narration:
         "Athènes brûle, mais Xerxès joue alors la carte de la mer, et dans l’étroit détroit de Salamine sa flotte entassée est éperonnée et brisée sous ses yeux. La reine Artémise d’Halicarnasse, qui avait déconseillé la bataille, gagne pourtant son estime. Un an plus tard, son général Mardonios tombe à Platées. La Perse a perdu une frontière, non son empire.",
     },
-    "persia-step-kings-peace": {
+    "persia-step-kings-peace": { act: "L’or, puis le feu",
       title: "L’or plutôt que les armées",
       narration:
         "Pendant un siècle et demi, l’empire dure, riche et patient. Ses rois ont compris que les dariques valent mieux que les armées face aux Grecs querelleurs\u00a0: ils paient Sparte contre Athènes, puis Athènes contre Sparte. En 387 av. J.-C., Artaxerxès II dicte la paix\u00a0: les cités d’Asie sont à lui, et toute cité grecque qui en violera les clauses aura affaire au roi.",
@@ -80,7 +80,7 @@ export const story: StoryTranslation = {
     "persia-step-end": {
       title: "La fin de la maison de Cyrus",
       narration:
-        "En 330 av. J.-C., les palais de Persépolis brûlent, et quelques mois plus tard Darius est poignardé par ses propres nobles alors qu’il fuit vers l’est. Mais les routes, les provinces et le cérémonial de l’empire passent à Alexandre et à ses héritiers, et des rois perses régneront de nouveau sur ce plateau. Cyrus et Darius avaient montré comment un roi pouvait gouverner tant de peuples, par les routes et la tolérance.",
+        "En 330 av. J.-C., les palais de Persépolis brûlent, et quelques mois plus tard Darius est poignardé par ses propres nobles alors qu’il fuit vers l’est. Mais les routes, les provinces et le cérémonial de l’empire passent à Alexandre et à ses héritiers, et des rois perses régneront de nouveau sur ce plateau. Gouverner tant de peuples par les routes, les archives et la force\u00a0: d’autres sauront en retenir la leçon.",
     },
   },
   figures: {

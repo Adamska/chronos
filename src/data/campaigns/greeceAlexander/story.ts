@@ -3,7 +3,7 @@ import { figures } from "./storyFigures";
 
 const steps: readonly StoryStep[] = [
   {
-    id: "greek-step-olympia",
+    id: "greek-step-olympia", act: "A World of Cities",
     year: -776,
     title: "A World of Rival Cities",
     narration: "In the eighth century BCE, Greece was a jigsaw of mountains, bays and islands, each valley home to its own fiercely independent city. Yet every four years a sacred truce let athletes travel safely to Olympia, a sanctuary of Zeus in the western Peloponnese. There, the Greeks remembered, a cook named Coroebus won the first recorded race in 776 BCE.",
@@ -19,7 +19,7 @@ const steps: readonly StoryStep[] = [
     id: "greek-step-colonies",
     year: -733,
     title: "Frogs Around a Pond",
-    narration: "Good farmland was scarce in this rugged country, so cities sent their young men overseas. Around 733 BCE Corinthians settled the island of Ortygia in Sicily and founded Syracuse. Within two centuries Greek towns ringed the Mediterranean and the Black Sea, from Massalia, today's Marseille, to the Crimea, like frogs around a pond, as Plato later put it.",
+    narration: "Good farmland was scarce in this rugged country, so cities sent their young men overseas. Around 733 BCE Corinthians drove the Sicels off the island of Ortygia in Sicily and founded Syracuse. Within two centuries Greek towns ringed the Mediterranean and the Black Sea, from Massalia, today's Marseille, to the Crimea, like frogs around a pond, as Plato later put it.",
     target: [19.0, 38.5],
     altitude: 2.0,
     tilt: 10,
@@ -32,7 +32,7 @@ const steps: readonly StoryStep[] = [
     id: "greek-step-sparta",
     year: -650,
     title: "A City of Soldiers",
-    narration: "In the deep valley of the Eurotas, Sparta chose another path. It crossed Mount Taygetus, seized the plain of Messenia and turned its people into helots, serfs who farmed for their masters. Freed from work but haunted by the fear of revolt, every Spartan citizen trained for war from the age of seven.",
+    narration: "In the deep valley of the Eurotas, Sparta chose another path. It crossed Mount Taygetus, seized the plain of Messenia and turned its people into helots, serfs who farmed for their masters. Living off that labour but haunted by the fear of revolt, Sparta came in time to train its sons for war from the age of seven.",
     target: [22.3, 37.2],
     altitude: 0.8,
     tilt: 30,
@@ -55,7 +55,7 @@ const steps: readonly StoryStep[] = [
     figures: [],
   },
   {
-    id: "greek-step-marathon",
+    id: "greek-step-marathon", act: "Persia and the Rivals",
     year: -490,
     title: "The Charge at Marathon",
     narration: "Across the Aegean lay the Persian Empire, the largest the world had yet known. When Athens helped the Greek cities of Ionia rebel, King Darius sent a fleet to punish it. In 490 BCE the Persians landed at Marathon, and the Athenian hoplites did the unthinkable: they charged at a run and drove the invaders back into the sea.",
@@ -71,7 +71,7 @@ const steps: readonly StoryStep[] = [
     id: "greek-step-salamis",
     year: -480,
     title: "The Pass and the Strait",
-    narration: "Ten years later Xerxes came in person, his army crossing the Hellespont on bridges of boats. At the narrow pass of Thermopylae, Leonidas and his Spartans died holding the road, and Athens was burned. But Themistocles lured the Persian fleet into the strait of Salamis, too tight for its numbers, and there the Greek triremes won the war.",
+    narration: "Ten years later Xerxes came in person, his army crossing the Hellespont on bridges of boats. At the narrow pass of Thermopylae, Leonidas and his Spartans died holding the road, and Athens was burned. But Themistocles lured the Persian fleet into the strait of Salamis, too tight for its numbers, and there the Greek triremes broke it. A year later, at Plataea, the invasion ended.",
     target: [23.2, 38.4],
     altitude: 1.0,
     tilt: 25,
@@ -107,7 +107,7 @@ const steps: readonly StoryStep[] = [
     figures: ["greek-fig-pericles"],
   },
   {
-    id: "greek-step-chaeronea",
+    id: "greek-step-chaeronea", act: "Alexander's Road",
     year: -338,
     title: "The Shadow of Macedon",
     narration: "In the north, a kingdom the Athenians looked down on as half-barbarian was rising. Philip II of Macedon armed his infantry with long pikes and hired Aristotle to teach his son Alexander. In 338 BCE, at Chaeronea, father and son crushed Athens and Thebes. Two years later Philip was murdered, and Alexander, aged twenty, inherited his plan to invade Persia.",
@@ -172,7 +172,7 @@ const steps: readonly StoryStep[] = [
     figures: ["greek-fig-alexander"],
   },
   {
-    id: "greek-step-babylon",
+    id: "greek-step-babylon", act: "After the Conqueror",
     year: -323,
     title: "Death in Babylon",
     narration: "The way home crossed the scorching Gedrosian desert, where many died of thirst, while Nearchus explored the coast by sea. Back in Babylon, Alexander fell ill and died in June 323 BCE, aged 32. His generals tore the empire apart, and after the battle of Ipsus in 301 BCE no one could put it back together.",
@@ -201,7 +201,7 @@ const steps: readonly StoryStep[] = [
     id: "greek-step-corinth",
     year: -146,
     title: "Greece Under Rome",
-    narration: "From the west a new power was rising. In 212 BCE Roman soldiers stormed Syracuse and killed Archimedes, despite his ingenious war machines. In 146 BCE Rome burned Corinth and made Greece its own. Yet the conquerors adopted Greek gods, books and teachers, and through Rome the ideas of Athens and Alexandria passed on to Europe.",
+    narration: "From the west a new power was rising. In 212 BCE Roman soldiers stormed Syracuse and killed Archimedes, despite his ingenious war machines. In 146 BCE Rome burned Corinth and made Greece its own. Yet the conquerors adopted Greek gods, books and teachers, and the ideas of Athens and Alexandria travelled on through Rome, Byzantium and the Arabic-speaking world.",
     target: [20.0, 39.0],
     altitude: 1.8,
     tilt: 15,

@@ -3,7 +3,7 @@ import { figures } from "./storyFigures";
 
 const steps: readonly StoryStep[] = [
   {
-    id: "iga-step-revolution",
+    id: "iga-step-revolution", act: "The City of Peace",
     year: 750,
     title: "Black Banners from the East",
     narration: "In 750 a single empire stretched from Spain to Central Asia. That year armies raised in distant Khurasan, marching under black banners, routed the last Umayyad caliph, Marwan II, on the Great Zab river. Power passed to the Abbasid family, and the heart of the Islamic world moved east, from Syria towards Iraq and Iran.",
@@ -42,7 +42,7 @@ const steps: readonly StoryStep[] = [
     figures: [],
   },
   {
-    id: "iga-step-algebra",
+    id: "iga-step-algebra", act: "Gathering Knowledge",
     year: 820,
     title: "Completion and Balancing",
     narration: "Books came from India too, bringing astronomy and a clever way of writing numbers with nine digits and a zero. Around 820 a scholar from Khwarazm, Muhammad ibn Musa al-Khwarizmi, wrote one treatise on calculating with these Hindu numerals and another on solving equations by completion and balancing. Its Arabic title, al-jabr, gave us the word algebra.",
@@ -58,7 +58,7 @@ const steps: readonly StoryStep[] = [
     id: "iga-step-wisdom",
     year: 830,
     title: "The House of Wisdom",
-    narration: "Caliph al-Ma'mun wanted the knowledge of every people. In his palace library, the House of Wisdom, scholars turned Greek, Syriac, Persian and Sanskrit works into Arabic, and Greek manuscripts were sought out in Byzantine lands. Twenty years later the Christian physician Hunayn ibn Ishaq and his workshop put almost all of Galen into Syriac and Arabic.",
+    narration: "Under Caliph al-Ma'mun, scholars turned Greek, Syriac, Persian and Sanskrit works into Arabic, and Greek manuscripts were sought out in Byzantine lands. How much was done in his palace library, the House of Wisdom, and how much in private houses is debated. Twenty years later the Christian physician Hunayn ibn Ishaq and his workshop put almost all of Galen into Syriac and Arabic.",
     target: [38.0, 37.0],
     altitude: 1.8,
     tilt: 15,
@@ -94,7 +94,7 @@ const steps: readonly StoryStep[] = [
     figures: [],
   },
   {
-    id: "iga-step-cordoba",
+    id: "iga-step-cordoba", act: "Three Caliphates",
     year: 929,
     title: "A Caliph in the West",
     narration: "At the far end of the Mediterranean, a survivor of the Umayyad family had kept al-Andalus out of Abbasid hands. In 929 his descendant Abd al-Rahman III proclaimed himself caliph in Córdoba. Under him and his son al-Hakam II, the city on the Guadalquivir became one of the largest and most cultured in Europe, famed for its library.",
@@ -133,7 +133,7 @@ const steps: readonly StoryStep[] = [
     figures: ["iga-fig-ibn-sina"],
   },
   {
-    id: "iga-step-toledo-falls",
+    id: "iga-step-toledo-falls", act: "Books Change Hands",
     year: 1085,
     title: "Toledo Changes Hands",
     narration: "The caliphate of Córdoba had shattered into rival taifa kingdoms, and the Christian kingdoms of the north pushed south. In May 1085 Alfonso VI of León and Castile took Toledo, the first great city of al-Andalus to fall to them. Its libraries, full of Arabic books, now lay inside Latin Christendom.",
@@ -172,7 +172,7 @@ const steps: readonly StoryStep[] = [
     figures: ["iga-fig-idrisi"],
   },
   {
-    id: "iga-step-averroes",
+    id: "iga-step-averroes", act: "Between Two Worlds",
     year: 1169,
     title: "The Commentator",
     narration: "Around 1169, in an al-Andalus now ruled by the Almohads, the philosopher Ibn Tufayl introduced a jurist and physician from Córdoba to the caliph Abu Yaqub Yusuf. Ibn Rushd was asked to explain Aristotle, and he spent decades writing commentaries on him. Latin readers would call him Averroes, or simply the Commentator, and argue over his ideas for centuries.",

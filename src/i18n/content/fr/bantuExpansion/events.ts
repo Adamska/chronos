@@ -33,7 +33,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "La métallurgie d’Urewe autour du lac Victoria",
     place: "Urewe, près du lac Victoria (ouest du Kenya)",
     summary:
-      "À partir du milieu du Ier millénaire av. J.-C. environ, les communautés riveraines du lac Victoria produisirent une céramique caractéristique à fond en cupule, aujourd’hui appelée céramique d’Urewe, et réduisirent le fer. Les archéologues associent Urewe aux agriculteurs bantouphones du courant oriental, et les Grands Lacs devinrent un second foyer de l’expansion.",
+      "À partir du milieu du Ier millénaire av. J.-C. environ, les communautés riveraines du lac Victoria produisirent une céramique caractéristique à fond en cupule, aujourd’hui appelée céramique d’Urewe, et réduisirent le fer. Les archéologues associent Urewe à des agriculteurs bantouphones, dont l’itinéraire reste débattu, et les Grands Lacs devinrent un second foyer de l’expansion.",
     context:
       "Mary Leakey et ses collègues décrivirent cette céramique pour la première fois dans les années 1940. Certaines datations au radiocarbone provenant du Rwanda, du Burundi et du nord-ouest de la Tanzanie feraient remonter la métallurgie plusieurs siècles plus tôt, mais elles sont contestées. Selon les linguistes historiens, les locuteurs bantous de la région empruntèrent à leurs voisins de langues soudaniques centrales et couchitiques des mots désignant le bétail et les céréales.",
     whyHere:
@@ -117,7 +117,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Ezana d’Aksoum se tourne vers le christianisme",
     place: "Aksoum, hautes terres du Tigré",
     summary:
-      "Vers les années 330, le roi Ezana d’Aksoum se convertit au christianisme sous l’influence de Frumence, un chrétien de Tyr devenu le premier évêque d’Aksoum. Ses monnaies ultérieures remplacèrent le disque et le croissant païens par la croix : elles comptent parmi les toutes premières pièces au monde à la porter.",
+      "Vers les années 330, le roi Ezana d’Aksoum se convertit au christianisme sous l’influence de Frumence, un chrétien de Tyr devenu le premier évêque d’Aksoum. Ses monnaies ultérieures remplacèrent le disque et le croissant des anciens dieux par la croix : elles comptent parmi les toutes premières pièces au monde à la porter.",
     context:
       "Les monnaies d’or d’Aksoum, ses stèles de pierre et ses inscriptions en guèze, en grec et en sabéen témoignent d’un État lettré lié à Rome et à l’océan Indien, sur une trajectoire bien différente de celle des sociétés villageoises plus au sud. Les inscriptions d’Ezana relatent aussi une campagne contre les Noba, en direction du Nil.",
     whyHere:

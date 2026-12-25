@@ -15,12 +15,12 @@ const arc = (
 
 export const arcs: readonly GeoArc[] = [
   arc("rome-arc-via-appia", "Via Appia: Rome to Brundisium", "communication", "trade",
-    [[12.49, 41.89], [13.25, 41.29], [14.25, 41.08], [14.78, 41.13], [17.24, 40.47], [17.94, 40.64]],
+    [[12.49, 41.89], [13.25, 41.45], [14.25, 41.15], [15.6, 41], [17.24, 40.55], [17.94, 40.64]],
     -312, 476, 0.8, ["legions", "couriers", "wine", "grain"], "rome-appian-way"),
   arc("rome-arc-sicily", "Across the Strait to Sicily", "military", "conflict",
-    [[15.65, 38.11], [15.55, 38.19], [14.0, 38.1], [12.44, 37.8]], -264, -241, 0.7, undefined, "rome-first-punic"),
+    [[15.65, 38.11], [15.6, 38.35], [14, 38.3], [12.6, 38.3], [12.3, 38], [12.44, 37.8]], -264, -241, 0.7, undefined, "rome-first-punic"),
   arc("rome-arc-hannibal-alps", "Hannibal's march: New Carthage to the Po", "military", "conflict",
-    [[-0.98, 37.6], [2.17, 41.39], [2.9, 42.5], [4.7, 43.9], [6.9, 45.2], [7.68, 45.07]],
+    [[-0.98, 37.6], [-0.6, 39.2], [1.2, 41.3], [2.1, 41.6], [3.4, 43.5], [7.68, 45.07]],
     -218, -218, 1, ["elephants", "Numidian cavalry", "Spanish infantry"], "rome-hannibal-alps"),
   arc("rome-arc-hannibal-italy", "Hannibal in Italy: Trebia, Trasimene, Cannae", "military", "conflict",
     [[7.68, 45.07], [9.6, 45.0], [11.3, 44.1], [12.1, 43.2], [14.4, 42.3], [16.13, 41.31]],
@@ -31,7 +31,7 @@ export const arcs: readonly GeoArc[] = [
     [[17.94, 40.64], [19.47, 40.72], [21.4, 39.6], [22.55, 38.8], [22.88, 37.91]],
     -200, -146, 0.7, undefined, "rome-corinth"),
   arc("rome-arc-egnatia", "Via Egnatia: Dyrrachium to Byzantium", "communication", "trade",
-    [[19.45, 41.32], [20.8, 41.12], [22.94, 40.64], [23.85, 40.82], [26.0, 40.9], [28.98, 41.01]],
+    [[19.45, 41.32], [22.94, 40.68], [25, 41.05], [26.3, 40.95], [28, 41.2], [28.98, 41.01]],
     -146, 476, 0.7, ["couriers", "legions", "merchants"], "rome-thessalonica"),
   arc("rome-arc-caesar-gaul", "Caesar's Gallic campaigns", "military", "conflict",
     [[6.14, 46.2], [4.03, 46.93], [3.32, 49.38], [2.4, 47.08], [3.12, 45.71], [4.5, 47.54]],
@@ -45,7 +45,7 @@ export const arcs: readonly GeoArc[] = [
     [[29.92, 31.2], [24.5, 34.4], [18.5, 36.6], [15.62, 38.2], [14.08, 40.82], [12.26, 41.78]],
     -30, 476, 1, ["wheat", "papyrus", "linen", "glass"], "rome-portus"),
   arc("rome-arc-baetica", "Olive oil from Baetica", "trade", "trade",
-    [[-5.99, 37.39], [-6.29, 36.53], [-5.6, 35.95], [2.5, 38.4], [9.0, 38.6], [12.26, 41.78]],
+    [[-5.99, 37.39], [-6.2, 36], [-2.2, 36.4], [0, 37.8], [9, 38.6], [12.26, 41.78]],
     -20, 410, 0.8, ["olive oil", "fish sauce", "wine", "silver"], "rome-portus"),
   arc("rome-arc-limes", "The Rhine and Danube frontier road", "communication", "borders",
     [[6.96, 50.94], [8.27, 50.0], [12.1, 49.02], [16.37, 48.21], [19.04, 47.56], [22.66, 44.63]],
@@ -59,7 +59,7 @@ export const arcs: readonly GeoArc[] = [
   arc("rome-arc-christianity", "Christianity spreads from Jerusalem to Rome", "knowledge", "science",
     [[35.23, 31.78], [36.16, 36.2], [27.34, 37.94], [22.88, 37.91], [12.49, 41.89]], 40, 380, 0.7, ["gospels", "letters", "missionaries"], "rome-thessalonica"),
   arc("rome-arc-alaric", "Alaric's march on Rome", "military", "conflict",
-    [[20.85, 39.67], [14.5, 46.05], [13.37, 45.77], [12.57, 44.06], [12.49, 41.89]], 408, 410, 0.8, undefined, "rome-sack-410"),
+    [[20.85, 39.67], [18.2, 43.7], [13.6, 45.95], [11.6, 44.7], [12.7, 43.3], [12.49, 41.89]], 408, 410, 0.8, undefined, "rome-sack-410"),
 ];
 
 export const territories: readonly TerritoryZone[] = [

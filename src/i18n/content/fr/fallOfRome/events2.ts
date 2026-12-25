@@ -103,7 +103,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Bélisaire appareilla de Constantinople avec environ 15 000 soldats, l’emporta à Ad Decimum et à Tricamarum, et entra dans Carthage. Le roi vandale Gélimer se rendit en 534.",
     context:
-      "Cette victoire facile encouragea Justinien à attaquer l’Italie ostrogothique en 535, ouvrant une guerre qui dura jusqu’en 554 et laissa la péninsule dévastée.",
+      "L’Afrique n’était pas en paix pour autant : des peuples berbères, que les Romains appelaient Maures, combattirent les nouveaux maîtres pendant des années. Cette victoire rapide encouragea néanmoins Justinien à attaquer l’Italie ostrogothique en 535, ouvrant une guerre qui dura jusqu’en 554 et laissa la péninsule dévastée.",
     whyHere:
       "La flotte longea les côtes de la Grèce et se ravitailla en Sicile avant de débarquer à Caput Vada, à plusieurs jours de marche au sud de Carthage, évitant ainsi une bataille navale. La flotte vandale était alors en Sardaigne pour mater une révolte, laissant la côte sans défense.",
   },
@@ -123,7 +123,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "La peste bubonique apparut à Péluse en 541 et atteignit Constantinople en 542, où Procope rapporta des milliers de morts par jour. L’ADN ancien a confirmé que Yersinia pestis en était la cause.",
     context:
-      "Justinien lui-même contracta la maladie et y survécut. La peste revint par vagues pendant deux siècles, éclaircissant les rangs des soldats et des contribuables dont ses reconquêtes avaient besoin ; il régna jusqu’à sa mort en 565, laissant un empire à bout de forces.",
+      "Justinien lui-même contracta la maladie et y survécut. La peste revint par vagues pendant deux siècles. Les historiens ne s’accordent pas sur son bilan, entre catastrophe qui décima soldats et contribuables et choc que l’empire absorba pour l’essentiel. Il régna jusqu’à sa mort en 565.",
     whyHere:
       "Péluse gardait la lisière orientale du delta du Nil, là où les routes de la mer Rouge et du Sinaï rejoignaient la navigation méditerranéenne. D’Égypte, la maladie emprunta les mêmes routes maritimes que le blé destiné à la capitale.",
     schematic: {

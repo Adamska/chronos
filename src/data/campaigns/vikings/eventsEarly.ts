@@ -174,7 +174,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     significance: 4,
     wikipediaSlug: "Settlement_of_Iceland",
     summary: "Icelandic tradition names Ingólfr Arnarson as the first permanent settler, building his farm at Reykjavík around 874. Within sixty years some 400 settler families, recorded in the Book of Settlements, had claimed all the usable land.",
-    context: "Most settlers came from western Norway, many by way of the Norse colonies in Scotland and Ireland, bringing Gaelic wives and slaves. Irish monks had visited before them but left. A layer of volcanic ash from the 870s marks the moment people arrived.",
+    context: "Most settlers came from western Norway, many by way of the Norse colonies in Scotland and Ireland, and brought Gaelic women with them, many of them enslaved. Medieval writers say Irish monks had been there before and left. A layer of volcanic ash from the 870s marks the moment people arrived.",
     whyHere: "Iceland was empty land, its southern and western coasts warmed by the Gulf Stream, with grass for cattle and sheep and driftwood on the shores. Reykjavík, the Smoky Bay, was named after the steam rising from its hot springs.",
     keyFigures: ["Ingólfr Arnarson", "Ari Thorgilsson"],
   },

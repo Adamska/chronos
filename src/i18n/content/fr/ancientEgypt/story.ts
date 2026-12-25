@@ -2,7 +2,7 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 
 export const story: StoryTranslation = {
   steps: {
-    "egypt-step-river": {
+    "egypt-step-river": { act: "Des rois le long du fleuve",
       title: "Un fleuve à travers le désert",
       narration:
         "Vu d’en haut, le nord-est de l’Afrique n’est presque que désert. Un seul fil vert le traverse : le Nil, qui déborde chaque été et laisse derrière lui une bande de limon noir et fertile. Vers 3200 av. J.-C., des chefferies rivales s’enrichissent de ses récoltes le long de cette vallée étroite.",
@@ -15,12 +15,12 @@ export const story: StoryTranslation = {
     "egypt-step-pyramids": {
       title: "Le temps des pyramides",
       narration:
-        "Vers 2670 av. J.-C., l’architecte Imhotep empile des plateformes de pierre en un escalier géant pour le roi Djéser, à Saqqarah. Moins d’un siècle plus tard, Khéops élève la grande pyramide de Gizeh. Au moment de la crue, des canaux permettent aux bateaux d’apporter calcaire et granite presque au pied du chantier.",
+        "Vers 2670 av. J.-C., des plateformes de pierre s’élèvent en un escalier géant pour le roi Djéser, à Saqqarah, un ouvrage attribué plus tard à son dignitaire Imhotep. Moins d’un siècle plus tard, Khéops élève la grande pyramide de Gizeh. Au moment de la crue, des canaux permettent aux bateaux d’apporter calcaire et granite presque au pied du chantier.",
     },
-    "egypt-step-famine": {
+    "egypt-step-famine": { act: "Fractures et frontières",
       title: "Quand la crue manqua",
       narration:
-        "L’Égypte vit ou meurt selon la hauteur de la crue. Après 2200 av. J.-C., une série de crues trop faibles vide les greniers royaux, et le pouvoir glisse de Memphis vers les gouverneurs de province. Pendant plus d’un siècle, des cours rivales du Nord et du Sud se disputent la vallée.",
+        "L’Égypte vit ou meurt selon la hauteur de la crue. Après 2200 av. J.-C., une série de crues trop faibles entame sans doute les greniers royaux, alors que le pouvoir glisse déjà de Memphis vers les gouverneurs de province. Pendant plus d’un siècle, des cours rivales du Nord et du Sud se disputent la vallée.",
     },
     "egypt-step-frontier": {
       title: "Des forts sur les rapides",
@@ -32,10 +32,10 @@ export const story: StoryTranslation = {
       narration:
         "L’Égypte s’affaiblit de nouveau, et des colons venus de Canaan prennent le pouvoir dans le Delta oriental, qu’ils gouvernent depuis Avaris. Les Égyptiens les appellent les chefs des pays étrangers : les Hyksôs. Vers 1550 av. J.-C., les princes de Thèbes, qui combattent désormais en char, descendent le fleuve et les chassent.",
     },
-    "egypt-step-punt": {
+    "egypt-step-punt": { act: "Un empire à son apogée",
       title: "Cap sur le pays de Pount",
       narration:
-        "Hatchepsout règne en pharaon, et ses statues portent la barbe postiche des rois. Vers 1470 av. J.-C., sa flotte descend la mer Rouge jusqu’à Pount, un pays d’encens sur la côte africaine. Elle revient chargée d’arbres à myrrhe vivants, d’ébène et d’or, et la reine fait sculpter le voyage sur les murs de son temple.",
+        "Hatchepsout règne en pharaon, et ses statues portent la barbe postiche des rois. Vers 1470 av. J.-C., sa flotte descend la mer Rouge jusqu’à Pount, un pays d’encens situé sans doute sur la côte africaine. Elle revient chargée d’arbres à myrrhe vivants, d’ébène et d’or, et la reine fait sculpter le voyage sur les murs de son temple.",
     },
     "egypt-step-megiddo": {
       title: "Le défilé de Megiddo",
@@ -57,10 +57,10 @@ export const story: StoryTranslation = {
       narration:
         "De retour chez lui, Ramsès raconte une tout autre histoire. Loin en amont, en Nubie, la terre de l’or égyptien, ses bâtisseurs taillent dans la falaise d’Abou Simbel quatre statues géantes du roi assis. Chaque bateau qui descend de Koush doit passer sous leur regard.",
     },
-    "egypt-step-collapse": {
+    "egypt-step-collapse": { act: "Des couronnes venues d’ailleurs",
       title: "Les Peuples de la mer",
       narration:
-        "Vers 1200 av. J.-C., le monde interconnecté de l’âge du bronze se défait. Sécheresse, guerres et migrations abattent les Hittites et incendient les villes du Levant. Ramsès III repousse les Peuples de la mer aux bouches du Nil, mais l’Égypte perd son empire et ne le retrouvera jamais vraiment.",
+        "Vers 1200 av. J.-C., le monde interconnecté de l’âge du bronze se défait. Sécheresse, guerres et migrations, dans des proportions encore débattues, contribuent à la chute des Hittites, et des villes du Levant brûlent. Ramsès III repousse les Peuples de la mer aux bouches du Nil, mais l’Égypte perd son empire et ne le retrouvera jamais vraiment.",
     },
     "egypt-step-kush": {
       title: "Des pharaons venus de Koush",
@@ -72,7 +72,7 @@ export const story: StoryTranslation = {
       narration:
         "La porte orientale de l’Égypte s’appelle Péluse, au bout d’une longue route sans eau à travers le Sinaï. En 525 av. J.-C., le roi perse Cambyse la franchit grâce à l’eau portée par des alliés arabes et bat le dernier pharaon saïte. L’Égypte devient la province d’un empire qui s’étend jusqu’à l’Inde.",
     },
-    "egypt-step-alexandria": {
+    "egypt-step-alexandria": { act: "Entre la Grèce et Rome",
       title: "Alexandrie, la cité des livres",
       narration:
         "En 331 av. J.-C., Alexandre le Grand fonde une ville sur une langue de terre entre la mer et un lac, à l’abri du limon du Nil. Son général Ptolémée en fait une capitale royale. Sa Bibliothèque rassemble les livres du monde grec, et le Phare guide les navires entre les récifs.",

@@ -58,7 +58,7 @@ export const figures: readonly KeyFigure[] = [
       { year: -668, place: "Nineveh", coordinates: [43.15, 36.36], note: "Became king of Assyria at the height of its power, from Egypt to western Iran." },
       { year: -663, place: "Thebes, Egypt", coordinates: [32.64, 25.7], note: "His army sacked Thebes, the furthest point Assyrian armies ever reached." },
       { year: -648, place: "Babylon", coordinates: [44.42, 32.54], note: "Took Babylon after a long siege; his rebel brother Shamash-shum-ukin died as the city fell." },
-      { year: -647, place: "Susa, Elam", coordinates: [48.25, 32.19], note: "Sacked Susa and its royal tombs, wiping out Assyria's old enemy Elam." },
+      { year: -647, place: "Susa, Elam", coordinates: [48.25, 32.19], note: "Sacked Susa and its royal tombs, crippling Assyria's old enemy Elam." },
       { year: -631, place: "Nineveh", coordinates: [43.15, 36.36], note: "His death is poorly documented; within twenty years his empire had vanished." },
     ],
   },

@@ -38,7 +38,7 @@ export const figures: readonly KeyFigure[] = [
   {
     id: "silk-fig-marco-polo",
     name: "Marco Polo",
-    role: "Venetian merchant whose book revealed Asia to Europe",
+    role: "Venetian merchant whose book shaped Europe's picture of Asia",
     born: 1254,
     died: 1324,
     wikipediaSlug: "Marco_Polo",

@@ -25,7 +25,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Pachacutec refonde Cuzco",
     place: "Cuzco, Andes",
     summary:
-      "Vers 1438, lorsque les Chancas attaquèrent Cuzco, un fils cadet du souverain Viracocha Inca resta défendre la ville tandis que son père s’enfuyait. Vainqueur, il prit le nom de Pachacutec, «\u00a0celui qui renverse le monde\u00a0», s’empara du pouvoir et entreprit de changer un petit royaume des hautes terres en Tahuantinsuyu, le «\u00a0pays des quatre quartiers\u00a0».",
+      "Vers 1438 selon la chronologie traditionnelle, lorsque les Chancas attaquèrent Cuzco, un fils cadet du souverain Viracocha Inca resta défendre la ville tandis que son père s’enfuyait. Vainqueur, il prit le nom de Pachacutec, «\u00a0celui qui renverse le monde\u00a0», s’empara du pouvoir et entreprit de changer un petit royaume des hautes terres en Tahuantinsuyu, le «\u00a0pays des quatre quartiers\u00a0».",
     context:
       "Les dates traditionnelles proviennent des reconstructions des chroniqueurs espagnols et restent incertaines. On attribue à Pachacutec la reconstruction de Cuzco en pierres ajustées, les débuts de la forteresse-temple de Sacsayhuamán, la conquête du bassin du Titicaca et l’élévation du culte solaire du Coricancha au-dessus de tous les autres.",
     whyHere:
@@ -54,7 +54,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Machu Picchu",
     place: "Machu Picchu, au-dessus de l’Urubamba",
     summary:
-      "Au milieu du XVe siècle, des bâtisseurs incas élevèrent Machu Picchu sur une crête dominant de très haut l’Urubamba, très probablement comme domaine royal de Pachacutec. Temples, résidences et escaliers de granit finement ajusté s’y mêlent à plus d’une centaine de terrasses agricoles.",
+      "Au XVe siècle, peut-être dès les années 1420 selon de récentes datations au radiocarbone, des bâtisseurs incas élevèrent Machu Picchu sur une crête dominant de très haut l’Urubamba, très probablement comme domaine royal de Pachacutec. Temples, résidences et escaliers de granit finement ajusté s’y mêlent à plus d’une centaine de terrasses agricoles.",
     context:
       "Les souverains incas possédaient des domaines autour de Cuzco, exploités par des familles de serviteurs et abandonnés après la conquête espagnole. Les conquistadors ne trouvèrent jamais Machu Picchu, d’où son remarquable état de conservation\u00a0; les paysans des environs le connaissaient bien avant que Hiram Bingham ne le fasse connaître en 1911.",
     whyHere:
@@ -93,7 +93,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Tlatelolco et son grand marché",
     place: "Tlatelolco, vallée de Mexico",
     summary:
-      "En 1473, Axayacatl, souverain de Tenochtitlan, conquit la cité jumelle de Tlatelolco, qui abritait le plus grand marché de Mésoamérique. Des dizaines de milliers de personnes y échangeaient maïs, étoffes, obsidienne, plumes, sel, esclaves et or, en payant avec des fèves de cacao et des capes de coton, sous l’œil de juges qui surveillaient prix et mesures.",
+      "En 1473, Axayacatl, souverain de Tenochtitlan, conquit la cité jumelle de Tlatelolco, qui abritait le plus grand marché de Mésoamérique. Des dizaines de milliers de personnes y échangeaient maïs, étoffes, obsidienne, plumes, sel, or et personnes réduites en esclavage, en payant avec des fèves de cacao et des capes de coton, sous l’œil de juges qui surveillaient prix et mesures.",
     context:
       "Tlatelolco était aussi la base des pochtecas, marchands au long cours qui voyageaient jusqu’aux confins de la Mésoamérique et servaient d’espions à l’empire. Les Espagnols qui virent le marché en 1519 le comparèrent aux grandes foires d’Europe.",
     whyHere:

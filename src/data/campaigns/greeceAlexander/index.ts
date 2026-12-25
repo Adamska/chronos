@@ -9,7 +9,7 @@ export const greeceAlexanderCampaign: ChronicleCampaign = {
   title: "Ancient Greece and Alexander the Great",
   subtitle: "From rival cities around a sea to an empire reaching the Indus",
   summary:
-    "Hundreds of quarrelsome city-states, scattered over rocky valleys, islands and distant shores, invented democracy, turned back Persia and filled Athens with marble and philosophy. Then a Macedonian king's son marched to the edge of India, and his heirs spread Greek cities, science and language across the east. Follow the Greek world from the first Olympic Games in 776 BCE to Rome's sack of Corinth in 146 BCE.",
+    "Hundreds of quarrelsome city-states, scattered over rocky valleys, islands and distant shores, tried out kings, tyrants and citizen assemblies, turned back Persia and filled Athens with marble and philosophy. Then a Macedonian king's son marched to the edge of India, and his heirs spread Greek cities, science and language across the east. Follow the Greek world from the first Olympic Games in 776 BCE to Rome's sack of Corinth in 146 BCE.",
   startYear: -776,
   endYear: -146,
   accent: "#5b8fb9",

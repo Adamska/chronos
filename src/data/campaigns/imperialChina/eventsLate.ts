@@ -67,7 +67,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     significance: 5,
     wikipediaSlug: "Emperor_Wen_of_Sui",
     summary: "In 589 Sui armies crossed the Yangtze and took Jiankang, capital of the southern Chen dynasty. Yang Jian, who had seized the throne of the Northern Zhou in 581, now ruled a united China for the first time in nearly three centuries.",
-    context: "As Emperor Wen, Yang Jian rebuilt the state: a new capital beside the ruins of Han Chang'an, a simpler law code, great granaries, land allotments and a census. Selection of officials by written examination began under his dynasty and grew into the imperial examinations, which chose China's officials until 1905.",
+    context: "As Emperor Wen, Yang Jian rebuilt the state: a new capital beside the ruins of Han Chang'an, a simpler law code, great granaries, land allotments and a census. Selection of officials by written examination began under his dynasty and grew into the imperial examinations, which chose many of China's officials, with interruptions, until 1905.",
     whyHere: "Jiankang, on the south bank of the Yangtze, had sheltered southern dynasties behind the river for centuries. The Sui built war fleets upstream in Sichuan and crossed on a broad front, so the great river could no longer protect the south.",
     keyFigures: ["Emperor Wen of Sui", "Emperor Yang of Sui", "Yang Su"],
   },
@@ -123,7 +123,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
   },
   {
     id: "china-changan",
-    title: "Chang'an, World City",
+    title: "Chang'an, Open City",
     year: 742,
     place: "West Market, Chang'an",
     coordinates: [108.92, 34.26],
@@ -163,8 +163,8 @@ export const lateEvents: readonly HistoricalEvent[] = [
     layer: "conflict",
     significance: 5,
     wikipediaSlug: "An_Lushan_rebellion",
-    summary: "In December 755 An Lushan, a general of Sogdian and Turkic descent who commanded the north-eastern frontier armies, marched on the capitals. Luoyang fell within weeks and Chang'an in 756, and the war dragged on until 763, killing millions.",
-    context: "Emperor Xuanzong fled toward Sichuan, and at Mawei his guards forced him to have his beloved consort Yang Guifei put to death, blaming her family for the disaster. The Tang survived with the help of Uyghur cavalry, but census registers fell by two-thirds and regional military governors became nearly independent.",
+    summary: "In December 755 An Lushan, a general of Sogdian and Turkic descent who commanded the north-eastern frontier armies, marched on the capitals. Luoyang fell within weeks and Chang'an in 756, and the war dragged on until 763. It killed a great many people, but no reliable count exists.",
+    context: "Emperor Xuanzong fled toward Sichuan, and at Mawei his guards forced him to have his beloved consort Yang Guifei put to death, blaming her family for the disaster. The Tang survived with the help of Uyghur cavalry, but census registers fell by two-thirds, largely because the state could no longer count its people, and regional military governors became nearly independent.",
     whyHere: "Fanyang, near modern Beijing, guarded the north-eastern frontier against the Khitan and the Xi, so the Tang had massed its best armies there under one commander. From this corner of the North China Plain the road ran south across open country to the Yellow River and Luoyang, with almost nothing to stop a veteran army.",
     keyFigures: ["An Lushan", "Emperor Xuanzong of Tang", "Yang Guifei", "Guo Ziyi"],
     primarySource: {

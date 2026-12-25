@@ -1,0 +1,51 @@
+import type { GeoArc } from "@/types/chronicle";
+
+export { territories } from "./territories";
+
+const arc = (
+  id: string,
+  label: string,
+  kind: GeoArc["kind"],
+  layer: GeoArc["layer"],
+  path: GeoArc["path"],
+  startYear: number,
+  endYear: number,
+  intensity: number,
+  eventId: string,
+  cargo?: readonly string[],
+): GeoArc => ({ id, label, kind, layer, path, startYear, endYear, intensity, eventId, ...(cargo ? { cargo } : {}) });
+
+export const arcs: readonly GeoArc[] = [
+  arc("india-arc-royal-road", "The royal road from Pataliputra to Taxila", "communication", "trade",
+    [[85.14, 25.61], [81.39, 25.34], [77.67, 27.5], [76.5, 30.0], [74.3, 32.0], [72.83, 33.75]], -321, -232, 0.8, "india-chandragupta", ["envoys", "taxes", "elephants"]),
+  arc("india-arc-kalinga", "Ashoka's army marches on Kalinga", "military", "conflict",
+    [[85.14, 25.61], [85.0, 24.79], [86.2, 22.8], [86.9, 21.5], [85.84, 20.19]], -261, -261, 0.9, "india-kalinga"),
+  arc("india-arc-lanka", "Monks and the Bodhi tree sail to Lanka", "knowledge", "science",
+    [[87.93, 22.0], [87.6, 19.5], [83.5, 15.0], [81.4, 11.0], [80.2, 9.75], [80.4, 8.35]], -250, -232, 0.6, "india-lanka", ["Buddhist teaching", "Bodhi tree cutting"]),
+  arc("india-arc-pepper", "Monsoon ships from the Red Sea to Muziris", "trade", "trade",
+    [[35.6, 23.9], [39.0, 19.2], [43.25, 12.6], [48.0, 12.6], [64.0, 12.0], [76.15, 10.15]], 1, 250, 0.8, "india-muziris", ["gold", "wine", "pepper", "pearls"]),
+  arc("india-arc-karakoram", "Monks and merchants over the Karakoram", "knowledge", "science",
+    [[71.58, 34.01], [72.35, 34.75], [74.3, 35.9], [75.4, 36.85], [75.99, 39.47]], 127, 450, 0.6, "india-kanishka", ["Buddhist texts", "images", "silk"]),
+  arc("india-arc-samudragupta", "Samudragupta's southern campaign", "military", "borders",
+    [[85.14, 25.61], [82.0, 21.5], [83.6, 18.7], [81.1, 16.8], [79.7, 12.83]], 350, 360, 0.8, "india-samudragupta"),
+  arc("india-arc-chola-fleet", "The Chola fleet crosses the Bay of Bengal", "military", "conflict",
+    [[79.85, 10.76], [82.0, 9.5], [90.0, 7.0], [96.0, 6.4], [98.5, 5.7], [100.35, 5.7]], 1025, 1025, 0.7, "india-chola", ["soldiers", "elephants"]),
+  arc("india-arc-ghurid", "The Ghurids: Ghazni to Delhi", "military", "conflict",
+    [[68.42, 33.55], [71.47, 30.2], [74.34, 31.55], [76.94, 29.78], [77.19, 28.52]], 1191, 1206, 0.8, "india-tarain", ["horse archers"]),
+  arc("india-arc-daulatabad", "The forced road from Delhi to Daulatabad", "migration", "borders",
+    [[77.21, 28.61], [78.17, 26.22], [75.78, 23.18], [76.23, 21.31], [75.21, 19.94]], 1327, 1334, 0.7, "india-daulatabad", ["officials", "families", "treasure"]),
+  arc("india-arc-horses", "War horses from Hormuz to Vijayanagara", "trade", "trade",
+    [[56.46, 27.0], [57.0, 25.9], [60.0, 23.8], [68.0, 18.0], [73.75, 15.45], [76.46, 15.335]], 1336, 1565, 0.7, "india-vijayanagara", ["horses", "cotton", "pepper"]),
+  arc("india-arc-timur", "Timur's raid on Delhi", "military", "conflict",
+    [[66.97, 39.65], [69.17, 34.53], [71.47, 30.2], [74.3, 29.6], [77.21, 28.63]], 1398, 1398, 0.8, "india-timur"),
+  arc("india-arc-babur", "Babur descends from Kabul", "military", "conflict",
+    [[69.17, 34.53], [71.58, 34.01], [74.34, 31.55], [76.97, 29.4], [77.21, 28.61], [78.02, 27.18]], 1525, 1526, 0.9, "india-panipat", ["matchlocks", "cannon", "horses"]),
+  arc("india-arc-talikota", "The sultans march on Vijayanagara", "military", "conflict",
+    [[75.71, 16.83], [76.31, 16.47], [76.5, 16.0], [76.46, 15.335]], 1565, 1565, 0.9, "india-talikota"),
+  arc("india-arc-surat", "Gujarati cloth to the Gulf", "trade", "trade",
+    [[72.7, 21.05], [71.5, 20.0], [66.0, 21.5], [60.0, 24.2], [57.0, 25.9], [56.35, 27.1]], 1573, 1739, 0.8, "india-surat", ["cotton cloth", "indigo", "silver"]),
+  arc("india-arc-aurangzeb", "Aurangzeb moves to the Deccan", "military", "conflict",
+    [[74.64, 26.45], [76.23, 21.31], [75.34, 19.88], [75.71, 16.83], [78.4, 17.38]], 1681, 1687, 0.9, "india-golconda", ["siege guns", "imperial camp"]),
+  arc("india-arc-nader", "Nader Shah's march on Delhi", "military", "conflict",
+    [[69.17, 34.53], [71.58, 34.01], [74.34, 31.55], [76.99, 29.69], [77.235, 28.655]], 1738, 1739, 1, "india-nader", ["cavalry", "swivel guns"]),
+];

@@ -161,7 +161,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     summary:
       "Belisarius sailed from Constantinople with about 15,000 soldiers, won at Ad Decimum and Tricamarum, and entered Carthage. The Vandal king Gelimer surrendered in 534.",
     context:
-      "The easy victory encouraged Justinian to attack Ostrogothic Italy in 535, beginning a war that lasted until 554 and left the peninsula devastated.",
+      "Africa was not at peace: Berber peoples, whom the Romans called Moors, fought the new rulers for years. The quick victory still encouraged Justinian to attack Ostrogothic Italy in 535, beginning a war that lasted until 554 and left the peninsula devastated.",
     whyHere:
       "The fleet hugged the coasts of Greece and supplied itself in Sicily before landing at Caput Vada, several days' march south of Carthage, avoiding a sea battle. The Vandal fleet was away in Sardinia putting down a revolt, leaving the coast unguarded.",
     keyFigures: ["Belisarius", "Gelimer", "Justinian I", "Procopius"],
@@ -201,7 +201,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     summary:
       "Bubonic plague appeared at Pelusium in 541 and reached Constantinople in 542, where Procopius reported thousands of deaths a day. Ancient DNA has confirmed the cause as Yersinia pestis.",
     context:
-      "Justinian himself caught the disease and survived. The plague returned in waves for two centuries, thinning the armies and taxpayers his reconquests needed; he ruled until his death in 565, leaving an empire overstretched.",
+      "Justinian himself caught the disease and survived. The plague returned in waves for two centuries. Historians disagree about its toll, from a catastrophe that thinned armies and taxpayers to a blow the empire largely absorbed. He ruled until his death in 565.",
     whyHere:
       "Pelusium guarded the eastern edge of the Nile Delta, where routes from the Red Sea and Sinai met Mediterranean shipping. From Egypt the disease rode the same sea lanes that carried grain to the capital.",
     keyFigures: ["Justinian I", "Procopius"],

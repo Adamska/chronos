@@ -46,7 +46,7 @@ export const figures: readonly KeyFigure[] = [
       { year: 1355, place: "Bordeaux, Gascony", coordinates: [-0.58, 44.84], note: "As his father's lieutenant he leads a destructive raid across Languedoc to Narbonne and back." },
       { year: 1356, place: "Poitiers, Poitou", coordinates: [0.42, 46.52], note: "Defeats a far larger French army and takes King John II prisoner." },
       { year: 1367, place: "Nájera, Castile", coordinates: [-2.73, 42.42], note: "Wins his last great victory, restoring Peter of Castile, but the campaign ruins his health." },
-      { year: 1370, place: "Limoges, Limousin", coordinates: [1.26, 45.83], note: "Already ill, he retakes the city by storm in a sack long remembered for its brutality." },
+      { year: 1370, place: "Limoges, Limousin", coordinates: [1.26, 45.83], note: "Already ill, he retakes the city by storm; Froissart wrote of 3,000 civilians killed, a figure historians now doubt." },
       { year: 1376, place: "Canterbury Cathedral, Kent", coordinates: [1.08, 51.28], note: "Dies a year before his father and is buried at Canterbury." },
     ],
   },

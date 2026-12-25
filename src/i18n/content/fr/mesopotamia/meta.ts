@@ -2,7 +2,7 @@ import type { CampaignMetaTranslation } from "@/i18n/contentTypes";
 
 export const meta: CampaignMetaTranslation = {
   title: "La Mésopotamie",
-  subtitle: "Le pays entre les fleuves, où naquirent les villes, l’écriture et les empires",
+  subtitle: "Le pays entre les fleuves, où grandirent quelques-unes des premières villes, l’écriture et des empires",
   summary:
     "Sur une plaine sans pluie, entre le Tigre et l’Euphrate, l’irrigation nourrit les premières villes, des scribes inventèrent l’écriture et des rois bâtirent les premiers empires. Suivez trois mille ans d’histoire mésopotamienne, d’Uruk et des cités-États sumériennes à Sargon, Hammurabi et aux rois d’Assyrie, jusqu’à la Babylone de Nabuchodonosor et sa prise par Cyrus le Perse en 539 av. J.-C.",
   keywords: [
@@ -31,7 +31,7 @@ export const meta: CampaignMetaTranslation = {
     "meso-ch-uruk": {
       title: "La première ville",
       caption:
-        "Des canaux amènent l’Euphrate sur une plaine sans pluie, et l’orge qu’ils font naître nourrit Uruk, la première véritable ville.",
+        "Des canaux amènent l’Euphrate sur une plaine sans pluie, et l’orge qu’ils font naître nourrit Uruk, souvent appelée la première ville.",
     },
     "meso-ch-writing": {
       title: "Des signes sur l’argile",
@@ -63,7 +63,7 @@ export const meta: CampaignMetaTranslation = {
     "meso-ch-nineveh": {
       title: "Ninive en flammes",
       caption:
-        "Mèdes descendus des montagnes et Babyloniens venus du sud convergent sur la plus grande ville du monde et la laissent en ruines.",
+        "Mèdes descendus des montagnes et Babyloniens venus du sud convergent sur l’une des plus grandes villes de l’époque et la laissent en ruines.",
     },
     "meso-ch-cyrus": {
       title: "Babylone ouvre ses portes",

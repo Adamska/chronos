@@ -3,6 +3,7 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 export const story: StoryTranslation = {
   steps: {
     "ottoman-step-frontier": {
+      act: "Aux marges de Byzance",
       title: "Une troupe sur la frontière",
       narration:
         "Vers 1299, l’Anatolie n’est plus qu’une mosaïque de principautés turkmènes, nées de l’effondrement des Seldjoukides. L’une des plus petites appartient à Osman, installé à Söğüt, au bord du plateau. En contrebas s’étendent les vallées verdoyantes de la Bithynie byzantine, riches, mal défendues, à quelques jours seulement de Constantinople.",
@@ -20,7 +21,7 @@ export const story: StoryTranslation = {
     "ottoman-step-kosovo": {
       title: "Le Champ des Merles",
       narration:
-        "Depuis Edirne, les armées remontent les vallées des Balkans. En juin 1389, sur le champ de Kosovo, Murad Ier affronte le prince serbe Lazar, et les deux souverains meurent ce jour-là. Bayezid, fils de Murad, saisit le commandement et l’emporte. La Serbie devient vassale, et la bataille entre dans la mémoire serbe comme une défaite sacrée.",
+        "Depuis Edirne, les armées remontent les vallées des Balkans. En juin 1389, sur le champ de Kosovo, Murad Ier affronte le prince serbe Lazar, et les deux souverains meurent ce jour-là. Bayezid, fils de Murad, saisit le commandement et sauve la cohésion de son armée. La Serbie devient vassale, et la bataille entre dans la mémoire serbe comme une défaite sacrée.",
     },
     "ottoman-step-ankara": {
       title: "La Foudre foudroyée",
@@ -28,6 +29,7 @@ export const story: StoryTranslation = {
         "Bayezid, surnommé la Foudre, annexe les beylicats turkmènes et bloque Constantinople. Leurs seigneurs exilés courent chez Tamerlan, qui marche vers l’ouest et l’écrase près d’Ankara en juillet 1402. Le sultan meurt captif, et ses fils se déchirent onze ans durant, jusqu’à ce que Mehmed Ier réunifie le domaine en 1413.",
     },
     "ottoman-step-walls": {
+      act: "Un trône sur le Bosphore",
       title: "Des navires sur la colline",
       narration:
         "En 1453, Mehmed II, 21 ans, assiège Constantinople avec des canons géants. Une chaîne barre la Corne d’Or\u00a0: ses hommes hissent alors des dizaines de navires sur des rondins graissés, par-dessus la colline de Galata, jusque dans le port. Le 29 mai, l’assaut perce les murailles terrestres, et le dernier empereur byzantin meurt en combattant.",
@@ -35,9 +37,10 @@ export const story: StoryTranslation = {
     "ottoman-step-capital": {
       title: "Une capitale sur deux continents",
       narration:
-        "Mehmed prie à Sainte-Sophie, devenue mosquée, et entreprend de repeupler la ville à demi vide de Turcs, de Grecs, d’Arméniens et de Juifs. En 1459, il lance le palais de Topkapı sur l’ancienne acropole, face au Bosphore. Istanbul, à cheval sur le passage entre l’Europe et l’Asie, redevient la capitale d’un empire.",
+        "Mehmed prie à Sainte-Sophie, devenue mosquée, et entreprend de repeupler la ville à demi vide de Turcs, de Grecs, d’Arméniens et de Juifs, souvent déplacés de force. En 1459, il lance le palais de Topkapı sur l’ancienne acropole, face au Bosphore. Istanbul, à cheval sur le passage entre l’Europe et l’Asie, redevient la capitale d’un empire.",
     },
     "ottoman-step-selim": {
+      act: "Maîtres de trois continents",
       title: "Sélim se tourne vers le sud",
       narration:
         "Petit-fils de Mehmed, Sélim bat d’abord les Safavides d’Iran à Tchaldiran. Puis il se retourne contre les Mamelouks, qu’il écrase près d’Alep en 1516 et aux portes du Caire en 1517. La Syrie, l’Égypte et la garde de La Mecque et de Médine lui reviennent en à peine un an, et les revenus de l’empire doublent presque.",
@@ -55,7 +58,7 @@ export const story: StoryTranslation = {
     "ottoman-step-east-west": {
       title: "Alliés et ennemis",
       narration:
-        "En 1534, Soliman marche vers l’est et prend Bagdad aux Safavides. Au palais, sa favorite Hürrem, la Roxelane des Européens, une captive venue de Ruthénie, est devenue son épouse légitime, au mépris de toutes les coutumes dynastiques. Deux ans plus tard, ses envoyés scellent une alliance avec François Ier, au grand scandale de l’Europe chrétienne.",
+        "En 1534, Soliman marche vers l’est et prend Bagdad aux Safavides. Au palais, sa favorite Hürrem, la Roxelane des Européens, une captive venue de Ruthénie, est devenue son épouse légitime, au mépris de toutes les coutumes dynastiques. Deux ans plus tard, les envoyés des deux cours scellent une alliance avec François Ier, au grand scandale de l’Europe chrétienne.",
     },
     "ottoman-step-preveza": {
       title: "L’amiral corsaire",
@@ -65,9 +68,10 @@ export const story: StoryTranslation = {
     "ottoman-step-sinan": {
       title: "Des coupoles sur la Corne d’Or",
       narration:
-        "La paix apporte la splendeur. Soliman codifie les lois, ce qui lui vaut le nom de Kanuni, le Législateur. Son architecte Sinan, un garçon né chrétien et levé pour les janissaires, couronne en 1557 la troisième colline de la Süleymaniye. Tout près, on goûte une boisson nouvelle venue du Yémen dans les premiers cafés d’Istanbul.",
+        "Entre deux campagnes, la capitale se transforme. Soliman codifie les lois, ce qui lui vaut le nom de Kanuni, le Législateur. Son architecte Sinan, un garçon né chrétien et levé pour les janissaires, couronne en 1557 la troisième colline de la Süleymaniye. Tout près, on goûte une boisson nouvelle venue du Yémen dans les premiers cafés d’Istanbul.",
     },
     "ottoman-step-lepanto": {
+      act: "Tenir les frontières",
       title: "Une victoire sans lendemain",
       narration:
         "En octobre 1571, la Sainte Ligue détruit la flotte ottomane au large de Lépante, et l’Europe exulte. Pourtant Chypre est déjà tombée, une nouvelle flotte est lancée en moins d’un an, et Venise signe une paix séparée en 1573. Le commerce entre Venise et Istanbul reprend bientôt, comme toujours entre ces partenaires querelleurs.",
@@ -80,7 +84,7 @@ export const story: StoryTranslation = {
     "ottoman-step-karlowitz": {
       title: "Le premier grand recul",
       narration:
-        "Seize ans de guerre suivent. À Karlowitz, en 1699, le sultan cède la Hongrie et la Transylvanie aux Habsbourg, la Podolie à la Pologne et la Morée à Venise. L’expansion en Europe est terminée, mais l’empire fondé par Osman s’étend encore sur trois continents et durera plus de deux siècles.",
+        "Seize ans de guerre suivent. À Karlowitz, en 1699, le sultan cède l’essentiel de la Hongrie et la Transylvanie aux Habsbourg, la Podolie à la Pologne et la Morée à Venise. En Europe, l’empire défend désormais plus qu’il ne conquiert, mais l’État fondé par Osman s’étend encore sur trois continents et durera plus de deux siècles.",
     },
   },
   figures: {

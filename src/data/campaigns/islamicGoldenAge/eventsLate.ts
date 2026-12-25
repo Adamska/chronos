@@ -35,11 +35,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     whyHere:
       "Fatimid Cairo offered a rich court and libraries independent of Baghdad. The Nile itself drew Ibn al-Haytham there: by the biographers' account, the caliph hoped he could tame the river's annual flood near the first cataract at Aswan.",
     keyFigures: ["Ibn al-Haytham", "Al-Hakim bi-Amr Allah"],
-    primarySource: {
-      excerpt:
-        "The seeker after the truth is not one who studies the writings of the ancients and, following his natural disposition, puts his trust in them",
-      attribution: "Ibn al-Haytham, Doubts Concerning Ptolemy (11th century), in English translation",
-    },
+    primarySource: { excerpt: "The seeker after the truth is not one who studies the writings of the ancients and, following his natural disposition, puts his trust in them", attribution: "Ibn al-Haytham, Doubts Concerning Ptolemy (11th century), in English translation" },
   },
   {
     id: "iga-canon-of-medicine",
@@ -72,11 +68,11 @@ export const lateEvents: readonly HistoricalEvent[] = [
     context:
       "Travelling with Ghaznavid campaigns into the Punjab, al-Biruni learned Sanskrit and estimated the Earth's radius from the dip of the horizon seen from a hilltop fort at Nandana. His India described Indian numerals, calendars and philosophy on their own terms, a landmark of comparative scholarship.",
     whyHere:
-      "Ghazni sat on the high road between Kabul and Kandahar, at the head of the passes that descend to the Indus plain. Mahmud's raids through those passes gave al-Biruni access to Indian scholars and texts that earlier writers in Baghdad never saw.",
+      "Ghazni sat on the high road between Kabul and Kandahar, at the head of the passes that descend to the Indus plain. Mahmud's raids through those passes brought plunder and captives to the city, and gave al-Biruni access to Indian scholars and texts that earlier writers in Baghdad never saw.",
     keyFigures: ["Al-Biruni", "Mahmud of Ghazni"],
     primarySource: {
       excerpt:
-        "The Hindus believe that there is no country but theirs, no nation like theirs, no kings like theirs, no religion like theirs, no science like theirs.",
+        "Mahmud utterly ruined the prosperity of the country, and performed there wonderful exploits, by which the Hindus became like atoms of dust scattered in all directions, and like a tale of old in the mouth of the people.",
       attribution: "Al-Biruni, India (c. 1030), trans. Edward C. Sachau (1888)",
     },
   },
@@ -96,6 +92,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     whyHere:
       "Toledo stands on a granite rock almost encircled by a gorge of the Tagus, the strongest natural fortress in central Iberia and the old Visigothic capital. Commanding the route between the northern meseta and the Guadalquivir valley, it was the first great prize for the advancing kingdoms.",
     keyFigures: ["Alfonso VI of León and Castile", "Al-Qadir of Toledo"],
+    primarySource: { excerpt: "Oh people of al-Andalus, urge on your mounts. Stay here only by mistake. Clothing frays from the edges, but I see the clothing of the Peninsula coming apart in the middle.", attribution: "Ibn al-Assal, ascetic of Toledo, after 1085 (trans. in C. Melville and A. Ubaydli, as printed by Muslim Heritage)" },
   },
   {
     id: "iga-crusader-antioch",

@@ -5,7 +5,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "La route royale",
     place: "Route royale, de Sardes à Suse",
     summary:
-      "Une route d’environ 2\u00a0500 kilomètres reliait Sardes à Suse, jalonnée d’un relais tenu à chaque étape d’une journée. Un voyageur à pied mettait environ trois mois, mais les courriers royaux, changeant de cheval à chaque relais, portaient les ordres du roi en un peu plus d’une semaine.",
+      "Une route d’environ 2\u00a0500 kilomètres reliait Sardes à Suse, jalonnée d’un relais tenu à chaque étape d’une journée. Un voyageur à pied mettait environ trois mois, mais les courriers royaux, changeant de cheval à chaque relais, portaient les ordres du roi en une ou deux semaines peut-être.",
     context:
       "La route royale n’était que la branche la plus célèbre d’un réseau qui reliait Suse, Babylone, Ecbatane, Persépolis, Bactres, l’Inde et l’Égypte. Les voyageurs portaient des autorisations scellées qui leur donnaient droit à des rations à chaque relais, et les tablettes d’argile de Persépolis enregistrent des milliers de ces distributions.",
     whyHere:
@@ -18,7 +18,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "La révolte de l’Ionie",
     place: "Milet, Ionie",
     summary:
-      "Menées par Aristagoras de Milet, les cités grecques d’Ionie se soulèvent contre les tyrans soutenus par la Perse. Aidées de navires d’Athènes et d’Érétrie, elles incendient la ville basse de Sardes en 498 av. J.-C., mais une flotte phénicienne les écrase à Ladé en 494 et Milet est mise à sac.",
+      "Menées par Aristagoras de Milet, les cités grecques d’Ionie se soulèvent contre les tyrans soutenus par la Perse. Aidées de navires d’Athènes et d’Érétrie, elles incendient la ville basse de Sardes en 498 av. J.-C., mais une flotte phénicienne les écrase à Ladé en 494. Milet tombe\u00a0: la plupart des hommes sont tués, femmes et enfants réduits en esclavage, et des survivants déportés vers le Golfe.",
     context:
       "Après la révolte, le satrape Artapherne fait arpenter les terres ioniennes pour que le tribut soit réparti équitablement, et Mardonios va jusqu’à tolérer des démocraties dans certaines cités. Mais Darius n’oublie pas les Athéniens qui ont aidé à brûler Sardes.",
     whyHere:

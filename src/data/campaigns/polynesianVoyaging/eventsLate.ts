@@ -59,7 +59,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     summary:
       "Polynesian voyagers reached Rapa Nui, the most remote inhabited island on Earth, around 1200 CE. Over the following centuries they carved and moved hundreds of monumental moai statues.",
     context:
-      "Older estimates put settlement as early as 400 to 800 CE, but radiocarbon work led by Terry Hunt and Carl Lipo favoured about 1200. How the island's palm forest disappeared, and whether it caused a social collapse, is fiercely debated; Pacific rats eating palm seeds played a part.",
+      "Older estimates put settlement as early as 400 to 800 CE, but radiocarbon work led by Terry Hunt and Carl Lipo favoured about 1200. The island lost its palm forest, partly to rats eating the seeds, but the old story of a collapse before Europeans came finds little support: ancient genomes published in 2024 show a small population growing steadily until the 1860s, when slave raids and epidemics struck.",
     whyHere:
       "Rapa Nui lies more than 2,000 kilometres from Pitcairn and over 3,500 from South America. At 27 degrees south it is cooler, drier and windier than the tropical islands, so breadfruit and coconut struggled and sweet potato became the staple.",
     keyFigures: ["Terry Hunt", "Carl Lipo"],
@@ -189,7 +189,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     summary:
       "In July 1769 the Raʻiātean priest and navigator Tupaia joined James Cook's Endeavour at Tahiti. He guided the ship through the Society Islands to Rurutu and drew a chart of some 74 islands spread across the central Pacific.",
     context:
-      "In New Zealand Tupaia could talk with Māori, whose language was close to his own, and served as the expedition's interpreter. He died at Batavia in 1770, but his chart survives in copies as a unique record of Polynesian geographical knowledge at the moment of contact.",
+      "In New Zealand Tupaia could talk with Māori, whose language was close to his own, and served as the expedition's interpreter. He could not prevent the first landing at Tūranganui-a-Kiwa, in October 1769, from ending with Te Maro, Te Rākau and several others shot dead by Cook's men. He died at Batavia in 1770, but his chart survives in copies as a unique record of Polynesian geographical knowledge at the moment of contact.",
     whyHere:
       "Tahiti's Matavai Bay was the favoured anchorage for European ships, and Tupaia had fled there from Raʻiātea after warriors from Bora Bora conquered his home island. Recent scholars argue his chart placed islands by sailing bearings from a navigator's point of view rather than by latitude and longitude, which long baffled European readers.",
     keyFigures: ["Tupaia", "James Cook", "Joseph Banks"],

@@ -15,7 +15,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "La grande colonisation",
     place: "Syracuse, Sicile",
     summary:
-      "Vers 733 av. J.-C., des colons venus de Corinthe sous la conduite d’Archias débarquèrent sur l’île d’Ortygie, à l’est de la Sicile, et fondèrent Syracuse. Entre 750 et 550 av. J.-C. environ, les cités grecques essaimèrent des centaines d’établissements de l’Espagne à la Crimée, si bien que les Grecs vivaient autour de la mer, dirait Platon, comme des grenouilles autour d’une mare.",
+      "Vers 733 av. J.-C., des colons venus de Corinthe sous la conduite d’Archias débarquèrent sur l’île d’Ortygie, à l’est de la Sicile, en chassèrent les Sicules qui y vivaient et fondèrent Syracuse. Entre 750 et 550 av. J.-C. environ, les cités grecques essaimèrent des centaines d’établissements de l’Espagne à la Crimée, si bien que les Grecs vivaient autour de la mer, dirait Platon, comme des grenouilles autour d’une mare.",
     context:
       "Croissance de la population, manque de terres, commerce et querelles politiques poussaient des groupes de jeunes hommes outre-mer, le plus souvent après avoir consulté l’oracle de Delphes. Chaque colonie devenait une cité indépendante, liée à sa métropole par les cultes et la parenté. La Sicile et l’Italie du Sud devinrent si grecques que les Romains les appelèrent Grande-Grèce.",
     whyHere:
@@ -31,7 +31,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Sparte devient un État guerrier",
     place: "Sparte, Laconie",
     summary:
-      "Vers le milieu du VIIe siècle av. J.-C., Sparte avait conquis la riche plaine de Messénie, au-delà du Taygète, et réduit ses habitants à l’état d’hilotes, des serfs qui cultivaient la terre pour leurs maîtres. Libéré du travail, chaque citoyen spartiate devenait un soldat à plein temps, formé dès sept ans par une rude éducation d’État.",
+      "Vers le milieu du VIIe siècle av. J.-C., Sparte avait conquis la riche plaine de Messénie, au-delà du Taygète, et réduit ses habitants à l’état d’hilotes, des serfs qui cultivaient la terre pour leurs maîtres. Vivant de ce labeur, les citoyens spartiates se consacraient à la politique et à la guerre, et à l’époque classique, disent les auteurs anciens, leurs fils entraient dès sept ans dans une rude éducation d’État.",
     context:
       "Les Spartiates attribuaient leurs lois à un législateur légendaire, Lycurgue. Ils avaient deux rois, un conseil des anciens et cinq éphores élus, et vivaient dans la peur constante d’une révolte des hilotes. Leur infanterie lourde fit de Sparte la première puissance terrestre de la Grèce pendant près de trois siècles.",
     whyHere:
@@ -91,7 +91,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "En septembre 480 av. J.-C., alors qu’Athènes avait été évacuée et son Acropole incendiée, quelque 370 trières grecques attirèrent la flotte perse, plus nombreuse, dans l’étroit chenal qui sépare Salamine de la côte attique. Incapables de manœuvrer, les navires perses furent éperonnés et coulés sous les yeux de Xerxès, qui se replia bientôt en Asie.",
     context:
-      "Trois ans plus tôt, Thémistocle avait convaincu les Athéniens de consacrer un riche filon d’argent découvert au Laurion à une flotte de 200 navires de guerre. Après Salamine, l’armée de terre perse fut battue à Platées en 479 av. J.-C., et les Grecs portèrent la guerre de l’autre côté de l’Égée pour libérer les cités d’Ionie.",
+      "Trois ans plus tôt, Thémistocle avait convaincu les Athéniens de consacrer un riche filon d’argent découvert au Laurion, creusé par des mineurs esclaves, à une flotte de 200 navires de guerre. Après Salamine, l’armée de terre perse fut battue à Platées en 479 av. J.-C., et les Grecs portèrent la guerre de l’autre côté de l’Égée pour libérer les cités d’Ionie.",
     whyHere:
       "Entre l’île de Salamine et le continent, le chenal se resserre à un kilomètre et demi environ, trop peu pour qu’une grande flotte déploie sa ligne. Les Grecs combattaient près de leur propre rivage, où les lourdes trières athéniennes pouvaient éperonner des navires ennemis entassés.",
     schematic: {

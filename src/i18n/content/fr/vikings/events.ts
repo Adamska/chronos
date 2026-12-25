@@ -116,7 +116,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "La tradition islandaise fait d’Ingólfr Arnarson le premier colon permanent, installé à Reykjavík vers 874. En soixante ans, quelque 400 familles de colons, consignées dans le Livre de la colonisation, s’étaient partagé toutes les terres exploitables.",
     context:
-      "La plupart des colons venaient de l’ouest de la Norvège, souvent après un passage par les colonies nordiques d’Écosse et d’Irlande, d’où ils amenaient épouses et esclaves gaéliques. Des moines irlandais les avaient précédés, puis étaient partis. Une couche de cendres volcaniques des années 870 marque l’arrivée des hommes.",
+      "La plupart des colons venaient de l’ouest de la Norvège, souvent après un passage par les colonies nordiques d’Écosse et d’Irlande, d’où ils amenaient des femmes gaéliques, dont beaucoup d’esclaves. Selon des auteurs médiévaux, des moines irlandais les avaient précédés, puis étaient partis. Une couche de cendres volcaniques des années 870 marque l’arrivée des hommes.",
     whyHere:
       "L’Islande était une terre vide, aux côtes sud et ouest adoucies par le Gulf Stream, avec de l’herbe pour le bétail et les moutons et du bois flotté sur les rivages. Reykjavík, la «\u00a0baie des fumées\u00a0», doit son nom à la vapeur de ses sources chaudes.",
   },

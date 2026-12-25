@@ -3,7 +3,7 @@ import { figures } from "./storyFigures";
 
 const steps: readonly StoryStep[] = [
   {
-    id: "silk-step-envoy",
+    id: "silk-step-envoy", act: "Envoys and Empires",
     year: -128,
     title: "An Envoy Goes West",
     narration: "In the second century BCE, the Han empire of China and the Parthians of Iran knew almost nothing of each other. Between them lay deserts, the high Pamirs and the horsemen of the steppe. Around 128 BCE a Han envoy named Zhang Qian, escaped after ten years as a prisoner of the Xiongnu, reached Bactria on the Oxus and glimpsed a whole new world.",
@@ -42,7 +42,7 @@ const steps: readonly StoryStep[] = [
     figures: [],
   },
   {
-    id: "silk-step-gandhara",
+    id: "silk-step-gandhara", act: "Faiths, Letters, Secrets",
     year: 127,
     title: "The Buddha Crosses the Passes",
     narration: "Goods were not the only travellers. Between the great empires, the Kushan ruler Kanishka held the passes from Bactria to the Ganges and became a famous patron of Buddhism. In the workshops of Gandhara, sculptors gave the Buddha a human face, and monks carried his teachings over the mountains to the oases of the Tarim and, in time, to Luoyang.",
@@ -71,7 +71,7 @@ const steps: readonly StoryStep[] = [
     id: "silk-step-silkworms",
     year: 552,
     title: "Smuggled Silkworms",
-    narration: "For centuries only China knew how silk was made, and Persia grew rich selling it on to the Romans of the East. Around 552, Procopius tells us, monks who had lived in a land called Serinda brought silkworm eggs to Emperor Justinian in Constantinople. Byzantium could now weave its own silk, without Persian middlemen.",
+    narration: "For centuries China guarded the making of silk, though the skill had already reached oases such as Khotan, and Persia grew rich selling it on to the Romans of the East. Around 552, Procopius tells us, monks who had lived in a land called Serinda brought silkworm eggs to Emperor Justinian in Constantinople. Byzantium could now weave its own silk, without Persian middlemen.",
     target: [28.98, 41.01],
     altitude: 1.0,
     tilt: 25,
@@ -94,7 +94,7 @@ const steps: readonly StoryStep[] = [
     figures: ["silk-fig-xuanzang"],
   },
   {
-    id: "silk-step-chang-an",
+    id: "silk-step-chang-an", act: "Great Cities, New Crafts",
     year: 742,
     title: "A Million Souls in Chang'an",
     narration: "At the eastern end of the road, Tang Chang'an was perhaps the largest city on earth, a walled grid of some eighty-four square kilometres. In its West Market, Sogdian, Persian, Turkic and Arab traders sold horses, glass, spices and silver. Under Emperor Xuanzong the capital adored all things foreign: music, dances, fashions and faiths.",
@@ -135,7 +135,7 @@ const steps: readonly StoryStep[] = [
   {
     id: "silk-step-dunhuang",
     year: 868,
-    title: "The Oldest Printed Book",
+    title: "A Book With a Date",
     narration: "Meanwhile at Dunhuang, where the desert routes split around the Taklamakan, a man named Wang Jie paid in 868 for a printed copy of the Diamond Sutra. It is the earliest dated printed book known. Sealed in a cave library with tens of thousands of manuscripts, it waited there, untouched, for nearly nine centuries.",
     target: [94.8, 40.04],
     altitude: 0.8,
@@ -146,7 +146,7 @@ const steps: readonly StoryStep[] = [
     figures: [],
   },
   {
-    id: "silk-step-monsoon",
+    id: "silk-step-monsoon", act: "From the Sea to the Steppe",
     year: 1087,
     title: "The Road Goes to Sea",
     narration: "More and more of the trade now took to the sea. A ship could carry porcelain and pepper by the ton, and the monsoon winds blew it across the Indian Ocean in a single season. In 1087 Song China opened a trade office at Quanzhou, which became one of the busiest ports on earth, home to Arab, Persian and Tamil merchants.",
@@ -162,7 +162,7 @@ const steps: readonly StoryStep[] = [
     id: "silk-step-polo",
     year: 1275,
     title: "A Venetian at Xanadu",
-    narration: "Then the Mongols united almost the whole of Asia, and the land roads reopened from China to the Black Sea. Around 1275 a young Venetian, Marco Polo, reached Kublai Khan's summer capital at Shangdu after crossing Persia, the Pamirs and the Taklamakan with his father and uncle. He would stay some sixteen years at the Khan's court.",
+    narration: "Then the Mongols brought much of Eurasia under one family, and the land roads reopened from China to the Black Sea. Around 1275 a young Venetian, Marco Polo, reached Kublai Khan's summer capital at Shangdu after crossing Persia, the Pamirs and the Taklamakan with his father and uncle. By his own account he would stay some sixteen years in the Khan's lands.",
     target: [78.0, 40.0],
     altitude: 2.4,
     tilt: 10,
@@ -185,7 +185,7 @@ const steps: readonly StoryStep[] = [
     figures: ["silk-fig-ibn-battuta"],
   },
   {
-    id: "silk-step-plague",
+    id: "silk-step-plague", act: "A World Reshuffled",
     year: 1346,
     title: "Death Rides the Caravans",
     narration: "The same roads carried something deadlier. In 1346 plague broke out among Golden Horde troops besieging the Genoese port of Caffa in Crimea, and a notary wrote that they hurled corpses over the walls. In 1347 ships fleeing the Black Sea carried the Black Death to Constantinople and Italy.",
@@ -200,8 +200,8 @@ const steps: readonly StoryStep[] = [
   {
     id: "silk-step-straits",
     year: 1453,
-    title: "The Straits Close",
-    narration: "The Mongol world broke apart. Timur tried to rebuild it by the sword and filled Samarkand with captive craftsmen, but he died in 1405 setting out for China. Then, on 29 May 1453, the Ottomans took Constantinople and held the straits to the Black Sea. Europe's merchants would soon seek another way east, by sailing around Africa.",
+    title: "The Straits Change Hands",
+    narration: "The Mongol world broke apart. Timur tried to rebuild it by the sword and filled Samarkand with captive craftsmen, but he died in 1405 setting out for China. Then, on 29 May 1453, the Ottomans took Constantinople and held the straits to the Black Sea. Trade went on under Ottoman rule, while Portuguese ships were already feeling their way down the African coast.",
     target: [48.0, 40.0],
     altitude: 2.3,
     tilt: 10,

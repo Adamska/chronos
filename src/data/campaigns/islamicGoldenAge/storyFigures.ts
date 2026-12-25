@@ -18,7 +18,7 @@ export const figures: readonly KeyFigure[] = [
   {
     id: "iga-fig-haytham",
     name: "Ibn al-Haytham",
-    role: "Scientist of Fatimid Cairo who founded modern optics",
+    role: "Scientist of Fatimid Cairo who reshaped the study of light and vision",
     born: 965,
     died: 1040,
     wikipediaSlug: "Ibn_al-Haytham",
@@ -80,7 +80,7 @@ export const figures: readonly KeyFigure[] = [
   {
     id: "iga-fig-fibonacci",
     name: "Fibonacci",
-    role: "Pisan mathematician who brought Hindu-Arabic numerals to Europe",
+    role: "Pisan mathematician who helped spread Hindu-Arabic numerals in Europe",
     born: 1170,
     died: 1250,
     wikipediaSlug: "Fibonacci",

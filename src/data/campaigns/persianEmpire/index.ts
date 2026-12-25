@@ -9,7 +9,7 @@ export const persianEmpireCampaign: ChronicleCampaign = {
   title: "The Persian Empire",
   subtitle: "Roads, satraps and the King of Kings, from Cyrus to Darius III",
   summary:
-    "From a small kingdom in the highlands of southern Iran, Cyrus the Great and his heirs built the largest empire the world had yet seen, stretching from the Aegean to the Indus and from Central Asia to the Nile. Follow the Achaemenid Persians as they ruled through roads, couriers, tribute and tolerance, fought the Greeks, and fell to Alexander in 330 BCE.",
+    "From a small kingdom in the highlands of southern Iran, Cyrus the Great and his heirs built the largest empire the world had yet seen, stretching from the Aegean to the Indus and from Central Asia to the Nile. Follow the Achaemenid Persians as they ruled through roads, couriers, tribute and bargains with local gods and elites, fought the Greeks, and fell to Alexander in 330 BCE.",
   startYear: -559,
   endYear: -330,
   accent: "#8a7bb5",
@@ -51,7 +51,7 @@ export const persianEmpireCampaign: ChronicleCampaign = {
       id: "persia-ch-babylon",
       year: -539,
       title: "Babylon Opens Its Gates",
-      caption: "Cyrus enters the greatest city of the age without a siege and rules it in the name of its own god.",
+      caption: "Cyrus enters one of the largest cities of the age without a siege and rules it in the name of its own god.",
       target: [44.42, 32.8],
       altitude: 1.1,
       tilt: 20,

@@ -64,9 +64,9 @@ export const meta: CampaignMetaTranslation = {
         "Depuis Napata, au pied de la montagne sacrée du Gebel Barkal, les rois koushites descendent le Nil et règnent sur l’Égypte pendant près d’un siècle.",
     },
     "egypt-ch-alexandria": {
-      title: "Une cité grecque au bord du Nil",
+      title: "Une cité grecque sur la côte égyptienne",
       caption:
-        "Alexandre fonde Alexandrie entre la mer et le lac Maréotis, et les Ptolémées en font la ville la plus brillante de la Méditerranée.",
+        "Alexandre fonde Alexandrie entre la mer et le lac Maréotis, et les Ptolémées en font l’une des grandes villes de la Méditerranée.",
     },
     "egypt-ch-cleopatra": {
       title: "Le dernier pharaon",

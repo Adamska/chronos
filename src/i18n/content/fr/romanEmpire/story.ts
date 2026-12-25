@@ -2,7 +2,7 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 
 export const story: StoryTranslation = {
   steps: {
-    "rome-step-seven-hills": {
+    "rome-step-seven-hills": { act: "Une cité parmi d’autres",
       title: "Des cabanes au-dessus du Tibre",
       narration:
         "Au VIIIe siècle av. J.-C., quelques villages de cabanes s’accrochent aux collines qui dominent un méandre du Tibre. En amont s’étendent les riches cités étrusques, au sud les colonies grecques. C’est ici, au gué de l’île où la route du sel franchit le fleuve, que les Romains placeront plus tard la naissance de leur ville\u00a0: le 21 avril 753 av. J.-C.",
@@ -12,7 +12,7 @@ export const story: StoryTranslation = {
       narration:
         "Les derniers rois de Rome étaient étrusques et, en 509 av. J.-C., racontent les Romains, ils furent chassés. Deux consuls élus chaque année remplacent le roi, sous la conduite du Sénat. La jeune République se tourne alors contre ses voisins\u00a0: en 396 av. J.-C., elle prend Véies, la grande rivale étrusque, juste de l’autre côté du Tibre.",
     },
-    "rome-step-roads-and-sea": {
+    "rome-step-roads-and-sea": { act: "Maîtresse de la mer",
       title: "Des routes, puis la mer",
       narration:
         "Deux siècles plus tard, Rome domine la péninsule, cousue de routes pavées et rectilignes comme la voie Appienne. Elle regarde alors vers la Sicile, de l’autre côté d’un détroit large d’à peine trois kilomètres, et s’y heurte à Carthage, maîtresse des mers occidentales. Pour vaincre, un peuple de paysans doit apprendre à construire des flottes et à se battre sur l’eau.",
@@ -27,7 +27,7 @@ export const story: StoryTranslation = {
       narration:
         "Rome se relève, bat Hannibal à Zama et se tourne vers l’est, contre les royaumes grecs. En 146 av. J.-C., elle montre ce qu’il en coûte de lui résister\u00a0: Carthage est rasée après trois ans de siège, et Corinthe saccagée la même année. L’art et le savoir grecs affluent vers l’ouest, et la puissance romaine s’étend désormais de l’Espagne à l’Égée.",
     },
-    "rome-step-alesia": {
+    "rome-step-alesia": { act: "La République défaite",
       title: "César en Gaule",
       narration:
         "Les richesses de la conquête nourrissent désormais les ambitions de quelques grands généraux. Jules César passe huit ans à conquérir la Gaule, des Alpes à la Manche. À Alésia, en 52 av. J.-C., il enferme Vercingétorix dans un double anneau de fossés et de remparts, repousse une immense armée de secours, et le chef gaulois finit par rendre les armes.",
@@ -42,7 +42,7 @@ export const story: StoryTranslation = {
       narration:
         "L’héritier de César, son petit-neveu Octave, se fraie un chemin vers le pouvoir et affronte Marc Antoine et Cléopâtre, qui gouvernent l’Orient depuis l’Égypte. Au large d’Actium, en 31 av. J.-C., sa flotte piège la leur. Quatre ans plus tard, il prend le nom d’Auguste\u00a0: il prétend restaurer la République, mais Rome a désormais un empereur, sauf de nom.",
     },
-    "rome-step-pax": {
+    "rome-step-pax": { act: "Vivre sous les empereurs",
       title: "La paix romaine",
       narration:
         "Après un siècle de guerres civiles, la Méditerranée devient un lac romain. Les navires de blé cinglent d’Alexandrie vers le grand port neuf de Portus, et l’huile d’Espagne remplit des millions d’amphores. Dans les provinces, des aqueducs comme le pont du Gard portent l’eau sur des kilomètres, en pente douce, jusqu’aux thermes et aux fontaines des villes romaines.",
@@ -62,8 +62,8 @@ export const story: StoryTranslation = {
       narration:
         "En 165, les légions romaines pillent Séleucie du Tigre et rapportent un ennemi invisible, probablement la variole. Les routes et les voies maritimes qui transportaient le blé et les soldats portent désormais la maladie dans chaque province. Sous Marc Aurèle, l’empereur philosophe, l’épidémie sévit quinze ans et décime l’armée au moment même où la guerre éclate sur le Danube.",
     },
-    "rome-step-crisis": {
-      title: "Un empereur enchaîné",
+    "rome-step-crisis": { act: "Briser et refaire",
+      title: "Un empereur captif",
       narration:
         "Le IIIe siècle manque de briser l’Empire. Les armées font et défont les empereurs, les Goths franchissent le Danube, et la monnaie n’est plus qu’un métal presque sans valeur. En 260, le roi perse Shapur capture l’empereur Valérien près d’Édesse, et l’Empire se brise en trois, jusqu’à ce qu’Aurélien en recouse les morceaux.",
     },
@@ -78,7 +78,7 @@ export const story: StoryTranslation = {
         "En 380, Théodose fait de la foi chrétienne de Nicée celle de tous les Romains. À sa mort à Milan, en 395, ses deux jeunes fils se partagent l’Empire\u00a0: Arcadius prend l’Orient grec depuis Constantinople, Honorius l’Occident latin. Plus jamais un seul empereur ne régnera sur les deux moitiés.",
     },
     "rome-step-fall": {
-      title: "La Ville éternelle tombe",
+      title: "L’Occident sans empereur",
       narration:
         "En 410, les Goths d’Alaric pillent Rome\u00a0: aucune armée étrangère n’y était entrée depuis huit siècles. L’Occident ne cesse de rétrécir et, en 476, un général germanique dépose son dernier empereur, un adolescent réfugié à Ravenne. Mais les routes, le droit, la langue et l’Église de Rome lui survivent, et sa moitié orientale tiendra encore mille ans.",
     },

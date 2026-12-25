@@ -59,7 +59,7 @@ export const meta: CampaignMetaTranslation = {
         "Des colons peuplent une île déserte et fondent l’Althing, une assemblée en plein air dans une faille entre deux continents.",
     },
     "viking-ch-vinland": {
-      title: "Vers le Nouveau Monde",
+      title: "À l’ouest, le Vinland",
       caption:
         "De l’Islande au Groenland, puis à Terre-Neuve\u00a0: des marins nordiques atteignent l’Amérique du Nord cinq siècles avant Christophe Colomb.",
     },

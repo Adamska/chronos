@@ -3,6 +3,7 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 export const story: StoryTranslation = {
   steps: {
     "amer-step-two-worlds": {
+      act: "L’essor de deux peuples",
       title: "Deux mondes séparés",
       narration:
         "Au XIVe siècle, deux civilisations s’élèvent en Amérique, chacune ignorée de l’autre comme de l’Europe. Sur les hauts plateaux du Mexique, un peuple errant, les Mexicas, s’installe sur les îles marécageuses d’un lac, là où un aigle s’est posé sur un cactus. Loin au sud, le long de l’échine des Andes, les Incas ne sont encore qu’un petit peuple autour de Cuzco.",
@@ -10,7 +11,7 @@ export const story: StoryTranslation = {
     "amer-step-lake-city": {
       title: "Une ville sur le lac",
       narration:
-        "Un siècle plus tard, les Mexicas ne sont plus les vassaux de personne. En 1428, Tenochtitlan s’allie à Texcoco et Tlacopan, renverse ses maîtres tépanèques et fonde la Triple Alliance. Autour de l’île, les paysans façonnent des chinampas, champs fertiles nés de la vase du lac, et les canots portent leurs récoltes vers une ville qui rivalisera bientôt avec les plus grandes du monde.",
+        "Un siècle plus tard, les Mexicas ne sont plus les vassaux de personne. En 1428, Tenochtitlan s’allie à Texcoco et Tlacopan, renverse ses maîtres tépanèques et fonde la Triple Alliance. Autour de l’île, les paysans façonnent des chinampas, champs fertiles nés de la vase du lac, et les canots portent leurs récoltes vers une ville qui comptera bientôt parmi les plus grandes du monde.",
     },
     "amer-step-pachacuti": {
       title: "Celui qui renverse le monde",
@@ -18,6 +19,7 @@ export const story: StoryTranslation = {
         "Dix ans plus tard, à près de 5 000 kilomètres au sud, les Chancas marchent sur Cuzco. Le vieux souverain inca s’enfuit, mais l’un de ses fils reste, se bat et l’emporte. Sous le nom de Pachacutec, «\u00a0celui qui renverse le monde\u00a0», il rebâtit Cuzco en pierres ajustées et lance les conquêtes qui feront de son peuple le maître des Andes.",
     },
     "amer-step-roads": {
+      act: "Empires de routes et de tribut",
       title: "Des routes au-dessus des nuages",
       narration:
         "Les Incas cousent leur royaume grandissant de routes\u00a0: une voie à travers les montagnes, une autre le long de la côte, des ponts de corde au-dessus des gorges et des relais à une journée de marche. Des coureurs relayeurs portent les messages sur des centaines de kilomètres par jour. Sur une crête dominant l’Urubamba, les bâtisseurs de Pachacutec élèvent le domaine que nous appelons Machu Picchu.",
@@ -35,9 +37,10 @@ export const story: StoryTranslation = {
     "amer-step-moctezuma": {
       title: "Un empire du tribut",
       narration:
-        "En 1502, Moctezuma II prend la tête d’un empire qui s’étend du golfe du Mexique au Pacifique, et le tribut afflue vers sa capitale depuis des dizaines de provinces. Mais l’empire a ses failles. À l’ouest, les Tarasques ont mis en déroute les armées mexicas, et Tlaxcala, État montagnard encerclé mais jamais conquis, nourrit une haine tenace.",
+        "En 1502, Moctezuma II prend la tête d’un empire qui s’étend du golfe du Mexique au Pacifique, et le tribut afflue vers sa capitale depuis des dizaines de provinces. Mais l’empire a ses failles. À l’ouest, les Purépechas, ou Tarasques, ont mis en déroute une armée mexica, et Tlaxcala, État montagnard encerclé mais jamais conquis, nourrit une haine tenace.",
     },
     "amer-step-landing": {
+      act: "La guerre pour Mexico",
       title: "Des étrangers sur la côte",
       narration:
         "En 1519, onze navires apparaissent au large de la côte du Golfe. Hernán Cortés débarque quelque 500 soldats, fonde la ville de Veracruz et fait échouer ses navires pour que personne ne puisse rebrousser chemin. À ses côtés se tient Malintzin, une noble nahua réduite en esclavage, dont le don des langues fait la voix de l’expédition.",
@@ -50,7 +53,7 @@ export const story: StoryTranslation = {
     "amer-step-meeting": {
       title: "Moctezuma rencontre Cortés",
       narration:
-        "Le 8 novembre 1519, les nouveaux venus franchissent la chaussée du sud et découvrent une ville surgie des eaux, plus grande qu’aucune ville d’Espagne. Moctezuma vient en personne les accueillir, et Malintzin traduit chaque mot. Moins d’une semaine plus tard, ses hôtes le retiennent en otage dans son propre palais.",
+        "Le 8 novembre 1519, les nouveaux venus franchissent la chaussée du sud et découvrent une ville surgie des eaux, plus grande qu’aucune ville d’Espagne. Moctezuma vient en personne les accueillir, et Malintzin traduit chaque mot. Moins d’une semaine plus tard, à en croire Cortés, ses hôtes le retiennent en otage dans sa propre ville.",
     },
     "amer-step-noche-triste": {
       title: "La nuit triste",
@@ -63,9 +66,10 @@ export const story: StoryTranslation = {
         "Regroupé à Tlaxcala, Cortés revient avec treize brigantins, portés en pièces détachées à travers les montagnes par des porteurs tlaxcaltèques, et des dizaines de milliers d’alliés autochtones. Pendant près de trois mois, ils affament et démolissent la ville insulaire rue par rue. Le 13 août 1521, son dernier souverain, Cuauhtémoc, est capturé, et sur les ruines s’élève Mexico.",
     },
     "amer-step-two-brothers": {
+      act: "La guerre dans les Andes",
       title: "La guerre des deux frères",
       narration:
-        "La maladie a devancé les Espagnols. Vers 1527, une épidémie, sans doute la variole, emporte le Sapa Inca Huayna Cápac et son héritier désigné. Deux autres de ses fils, Huáscar à Cuzco et Atahualpa à Quito avec l’armée du nord, se livrent une guerre civile ruineuse. En 1532, Atahualpa l’a emporté, et ses généraux tiennent Cuzco.",
+        "La maladie a peut-être devancé les Espagnols. Vers 1527, un mal soudain, peut-être la variole, emporte le Sapa Inca Huayna Cápac et son héritier désigné. Deux autres de ses fils, Huáscar à Cuzco et Atahualpa à Quito avec l’armée du nord, se livrent une guerre civile ruineuse. En 1532, Atahualpa l’a emporté, et ses généraux tiennent Cuzco.",
     },
     "amer-step-cajamarca": {
       title: "Guet-apens à Cajamarca",
@@ -130,7 +134,7 @@ export const story: StoryTranslation = {
       ],
     },
     "amer-fig-atahualpa": {
-      role: "Dernier Sapa Inca régnant, capturé et exécuté par Pizarro",
+      role: "Sapa Inca capturé et exécuté par Pizarro",
       places: [
         { place: "Quito", note: "Naît fils de Huayna Cápac, à Quito ou à Cuzco\u00a0; son lieu de naissance reste discuté." },
         { place: "Quito", note: "À la mort de son père, il tient le nord avec l’armée aguerrie tandis que Huáscar règne à Cuzco." },

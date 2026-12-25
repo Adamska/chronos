@@ -68,7 +68,7 @@ export const meta: CampaignMetaTranslation = {
         "La peste suit les mêmes routes que la soie, de la steppe à la Crimée, puis jusqu’aux ports de la Méditerranée.",
     },
     "silk-ch-straits": {
-      title: "Les détroits se ferment",
+      title: "Les détroits changent de mains",
       caption:
         "Les canons ottomans s’emparent de Constantinople, et la ville qui reliait la mer Noire à la Méditerranée change de maîtres.",
     },

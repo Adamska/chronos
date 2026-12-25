@@ -34,6 +34,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     whyHere:
       "Edessa and nearby Carrhae lie on the open plain of upper Mesopotamia, where no mountain or river line separates Rome from Persia. Armies could march up the Euphrates and Khabur valleys from Ctesiphon straight toward Syria, making this the empire's most exposed frontier.",
     keyFigures: ["Valerian", "Shapur I", "Gallienus"],
+    primarySource: { excerpt: "And beyond Carrhae and Edessa we had a great battle with Valerian Caesar. We made prisoner ourselves with our own hands Valerian Caesar", attribution: "Shapur I, inscription at Naqsh-e Rustam, c. 262 CE (trans. R. N. Frye, adapted by ToposText)" },
   },
   {
     id: "rome-palmyrene-empire",
@@ -144,7 +145,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     summary:
       "Hunnic horsemen from beyond the Volga overran the Alans and then the Greuthungi Goths north of the Black Sea. The Tervingi Goths, unable to hold the Dniester, fled to the Roman Danube.",
     context:
-      "The Huns' origins remain debated, but their arrival set off a chain reaction across the steppe and the Gothic lands. By 376 tens of thousands of refugees stood on the Danube's north bank asking to enter the empire.",
+      "Ammianus, our main witness, probably never visited their lands and described them with stock images of the savage. The Huns' origins remain debated, but their arrival set off a chain reaction across the steppe and the Gothic lands. By 376 tens of thousands of refugees stood on the Danube's north bank asking to enter the empire.",
     whyHere:
       "The steppe is a continuous belt of grassland running from Central Asia to the Carpathians, where mounted herders could move fast and feed their horses anywhere. Its great rivers run north to south and could be forded or crossed on winter ice, so they offered no lasting barrier to riders moving west.",
     keyFigures: ["Ermanaric", "Athanaric", "Fritigern"],

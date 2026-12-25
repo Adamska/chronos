@@ -2,7 +2,7 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 
 export const story: StoryTranslation = {
   steps: {
-    "viking-step-north": {
+    "viking-step-north": { act: "Des pillards venus de la mer",
       title: "Au sortir des fjords",
       narration:
         "Au VIIIe siècle, la Scandinavie est un pays de fjords, de forêts et d’étés brefs, où la mer est la route la plus commode et où grandissent des villes marchandes comme Hedeby. Ses charpentiers construisent des bateaux légers et rapides, dotés d’une quille et d’une voile. En juin 793, certains traversent la mer du Nord et fondent sur le monastère sans défense de Lindisfarne. L’Europe chrétienne est horrifiée.",
@@ -22,7 +22,7 @@ export const story: StoryTranslation = {
       narration:
         "Pendant ce temps, les petits-fils de Charlemagne se disputent son empire. À Pâques 845, quelque 120 navires remontent la Seine, dont le courant paisible laisse les bateaux plats glisser loin dans les terres, et occupent Paris. Le roi Charles le Chauve leur paie 7\u00a0000 livres d’argent pour qu’ils s’en aillent. La leçon porte\u00a0: les fleuves mènent aux richesses, et les rois paient.",
     },
-    "viking-step-great-army": {
+    "viking-step-great-army": { act: "S’installer",
       title: "Une armée qui reste",
       narration:
         "En 865, une grande armée débarque en Est-Anglie, et cette fois elle ne repart pas. Par les fleuves et les voies romaines, elle prend York et abat trois royaumes anglais. Seul le Wessex résiste. En 878, le roi Alfred, sorti des marais du Somerset où il se cachait, bat les Danois à Edington, et l’Angleterre est coupée en deux\u00a0: le nord et l’est deviennent le Danelaw.",
@@ -30,14 +30,14 @@ export const story: StoryTranslation = {
     "viking-step-iceland": {
       title: "Une île déserte",
       narration:
-        "Loin au nord-ouest s’étend une île où ne vit personne. Vers 874, Ingólfr Arnarson bâtit sa ferme au bord d’une baie que noie la vapeur des sources chaudes\u00a0: Reykjavík, la baie des fumées. En soixante ans, des familles venues de Norvège et des colonies nordiques d’Écosse et d’Irlande se partagent chaque parcelle de bonne herbe.",
+        "Loin au nord-ouest s’étend une île sans habitants permanents, où des moines irlandais avaient peut-être séjourné. Vers 874, Ingólfr Arnarson bâtit sa ferme au bord d’une baie que noie la vapeur des sources chaudes\u00a0: Reykjavík, la baie des fumées. En soixante ans, des familles venues de Norvège et des colonies nordiques d’Écosse et d’Irlande se partagent chaque parcelle de bonne herbe.",
     },
     "viking-step-rus": {
       title: "Par les fleuves jusqu’à Kiev",
       narration:
-        "Les Vikings de Suède regardent vers l’est. Remontant les fleuves et tirant leurs bateaux de l’un à l’autre, les Rus’ atteignent Novgorod, berceau de la dynastie de Riourik, puis Kiev, prise par Oleg en 882. En aval de Kiev grondent les rapides du Dniepr, et au-delà s’ouvre la mer Noire. En échange de fourrures et d’esclaves, l’argent islamique remonte vers le nord et finit enfoui dans les trésors de Gotland.",
+        "Les Vikings de Suède regardent vers l’est. Remontant les fleuves et tirant leurs bateaux de l’un à l’autre, les Rus’ atteignent Novgorod, puis Kiev, que le successeur de Riourik, Oleg, aurait prise en 882 selon une chronique plus tardive. En aval de Kiev grondent les rapides du Dniepr, et au-delà s’ouvre la mer Noire. En échange de fourrures et d’esclaves, l’argent islamique remonte vers le nord et finit enfoui dans les trésors de Gotland.",
     },
-    "viking-step-normandy": {
+    "viking-step-normandy": { act: "Terres et lois nouvelles",
       title: "La terre des hommes du Nord",
       narration:
         "En 885, Paris tient près d’un an derrière ses ponts fortifiés, mais les raids sur la Seine continuent. Le roi Charles le Simple tente alors autre chose. En 911, il cède la basse Seine au chef viking Rollon, à condition qu’il se fasse baptiser et tienne les autres pillards à distance. La terre des hommes du Nord devient la Normandie.",
@@ -52,7 +52,7 @@ export const story: StoryTranslation = {
       narration:
         "L’Islande n’a pas de roi\u00a0: ses colons inventent donc une autre manière de vivre ensemble. À partir de 930, ils se réunissent chaque été à Þingvellir, dans une vallée de rift où deux continents s’écartent. Un diseur de lois y récite la loi depuis un rocher, et les chefs règlent les vendettas. En l’an 1000, cette assemblée accepte même le christianisme sans guerre.",
     },
-    "viking-step-jelling": {
+    "viking-step-jelling": { act: "Couronnes et horizons lointains",
       title: "La pierre, la croix et la couronne",
       narration:
         "En Scandinavie, les rois bâtissent des États. À Jelling, sur la vieille route qui suit l’échine du Jutland, Harald à la Dent bleue dresse une grande pierre runique gravée de la figure du Christ, se vantant d’avoir conquis tout le Danemark et la Norvège et fait des Danois des chrétiens. Forteresses circulaires et ponts suivent bientôt.",
@@ -72,7 +72,7 @@ export const story: StoryTranslation = {
       narration:
         "Le Groenland a de l’herbe, mais pas de grands arbres. Vers l’an 1000, Leif, le fils d’Érik, part vers l’ouest puis longe vers le sud des côtes inconnues, jusqu’à une terre qu’il nomme Vinland. À L’Anse aux Meadows, à Terre-Neuve, les Nordiques bâtissent des halles et réparent leurs navires, cinq siècles avant Christophe Colomb. Les conflits avec les peuples autochtones et l’éloignement mettent fin à l’aventure en quelques années.",
     },
-    "viking-step-cnut": {
+    "viking-step-cnut": { act: "Les rois de la mer du Nord",
       title: "Le roi de la mer du Nord",
       narration:
         "Le temps des raids éclairs est passé\u00a0: désormais, les rois se disputent des royaumes. En 1016, le Danois Knut devient roi d’Angleterre, puis du Danemark et de la Norvège, à la tête d’un empire dont la mer du Nord est la grand-route. En Irlande, deux ans plus tôt, Brian Boru est mort victorieux à Clontarf, mais la Dublin norroise a survécu.",

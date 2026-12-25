@@ -44,7 +44,7 @@ export const lateSteps: readonly StoryStep[] = [
     id: "rival-step-calais-lost",
     year: 1558,
     title: "The Last Foothold Falls",
-    narration: "Calais held out for another century. Then, in the first days of 1558, the Duke of Guise struck in midwinter, when no one expected an attack, and took it within a week. With its last foothold on the continent gone, England turned toward the oceans, where the next round of the rivalry would be fought.",
+    narration: "Calais held out for another century. Then, in the first days of 1558, the Duke of Guise struck in midwinter, when no one expected an attack, and took it within a week. England had lost its last foothold on the continent. Over the following decades its merchants and privateers looked further across the oceans, where France too was seeking trade and land.",
     target: [1.86, 50.95],
     altitude: 0.8,
     tilt: 20,
@@ -56,6 +56,7 @@ export const lateSteps: readonly StoryStep[] = [
   {
     id: "rival-step-blenheim",
     year: 1704,
+    act: "Rivals Across the World",
     title: "Marlborough on the Danube",
     narration: "By 1700 Louis XIV's France was the strongest state in Europe, and England joined the Dutch and the Habsburgs to contain it. In 1704 the Duke of Marlborough marched his army from the Low Countries deep into Germany and, with Prince Eugene, destroyed a Franco-Bavarian army at Blenheim on the Danube. A palace in Oxfordshire still bears the name.",
     target: [8.8, 49.8],

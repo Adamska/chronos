@@ -17,7 +17,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Crésus de Lydie franchit le fleuve Halys pour frapper le premier, livre une bataille indécise à Ptérie et se retire pour l’hiver. Cyrus le suit contre toute attente, bat la cavalerie lydienne devant Sardes et prend la citadelle après un bref siège.",
     context:
-      "Crésus était synonyme de richesse, et son royaume fut l’un des premiers à frapper monnaie. Hérodote raconte que l’oracle de Delphes lui avait promis qu’en attaquant la Perse il détruirait un grand empire\u00a0: ce fut le sien. Avec la Lydie, les cités grecques d’Ionie passent sous domination perse.",
+      "Crésus était synonyme de richesse, et son royaume fut l’un des premiers à frapper monnaie. Hérodote raconte que l’oracle de Delphes lui avait promis qu’en attaquant la Perse il détruirait un grand empire\u00a0: ce fut le sien. L’année exacte de sa chute est débattue. Avec la Lydie, les cités grecques d’Ionie passent sous domination perse.",
     whyHere:
       "Sardes se dressait sur un contrefort du mont Tmolos, au-dessus de la fertile vallée de l’Hermos, et le Pactole, à ses pieds, charriait des paillettes d’or. De là, des routes descendaient vers les ports de l’Égée\u00a0: la ville était la clé naturelle de l’Anatolie occidentale.",
   },
@@ -35,7 +35,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Babylone ouvre ses portes",
     place: "Babylone, Mésopotamie",
     summary:
-      "À l’automne 539 av. J.-C., Cyrus bat l’armée babylonienne à Opis, sur le Tigre. Quelques jours plus tard, ses troupes entrent dans Babylone sans combattre, le roi Nabonide est capturé, et Cyrus fait son entrée dans la plus grande ville de son temps en nouveau souverain.",
+      "À l’automne 539 av. J.-C., Cyrus bat l’armée babylonienne à Opis, sur le Tigre, et en massacre les habitants, selon une chronique babylonienne. Quelques jours plus tard, ses troupes entrent dans Babylone sans combattre, le roi Nabonide est capturé, et Cyrus fait son entrée dans la ville en nouveau souverain.",
     context:
       "Nabonide avait passé dix ans dans l’oasis de Tayma, en Arabie, et s’était aliéné les prêtres de Marduk, le dieu de Babylone. Avec Babylone, Cyrus obtient toute la Mésopotamie, la Syrie et le Levant\u00a0: la Perse devient le plus vaste empire que le monde ait encore connu.",
     whyHere:
@@ -58,7 +58,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Le retour des exilés",
     place: "Jérusalem, Juda",
     summary:
-      "Cyrus autorise les Judéens déportés en Babylonie par Nabuchodonosor à rentrer chez eux et à rebâtir le Temple de Jérusalem. Des groupes de rapatriés entreprennent le long voyage du retour, et le Second Temple est achevé vers 516 av. J.-C., sous Darius.",
+      "Selon la Bible, Cyrus autorise les Judéens déportés en Babylonie par Nabuchodonosor à rentrer chez eux et à rebâtir le Temple de Jérusalem. Des groupes de rapatriés entreprennent le long voyage du retour, et le Second Temple est achevé vers 516 av. J.-C., sous Darius.",
     context:
       "Le livre d’Isaïe appelle Cyrus l’oint du Seigneur, le seul étranger à recevoir ce titre dans la Bible hébraïque. Beaucoup de Juifs choisirent de rester en Babylonie, où leur communauté prospéra pendant des siècles. Juda devint Yehud, petite province autonome de l’empire.",
     whyHere:

@@ -147,6 +147,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     whyHere:
       "Dunhuang guarded the point where the Hexi Corridor ends and the routes around the Taklamakan begin, so mail between China and Sogdiana passed its frontier posts. The dry desert air preserved paper that would have rotted almost anywhere else.",
     keyFigures: ["Nanai-vandak", "Miwnay", "Aurel Stein"],
+    primarySource: { excerpt: "I obeyed your command and came to Dunhuang and I did not observe my mother's bidding nor my brothers'. Surely the gods were angry with me on the day when I did your bidding! I would rather be a dog's or a pig's wife than yours!", attribution: "Miwnay to her husband Nanai-dhat, Sogdian Ancient Letter 3, c. 313 (trans. Nicholas Sims-Williams)" },
   },
   {
     id: "silk-silkworms",

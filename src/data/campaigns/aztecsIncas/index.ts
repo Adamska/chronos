@@ -9,7 +9,7 @@ export const aztecsIncasCampaign: ChronicleCampaign = {
   title: "The Aztecs and the Incas",
   subtitle: "Lake cities, mountain roads and the fall of two empires",
   summary:
-    "On islands in a highland lake and in a valley high in the Andes, two peoples built the greatest empires of the Americas, one on tribute and markets, the other on roads, storehouses and labour. Follow them from the founding of Tenochtitlan in 1325 to the execution of the last Inca in 1572, and see how small bands of Spaniards toppled both with the help of Indigenous allies, civil war and devastating epidemics.",
+    "On islands in a highland lake and in a valley high in the Andes, two peoples built two of the largest empires of the Americas, one on tribute and markets, the other on roads, storehouses and labour. Follow them from the founding of Tenochtitlan in 1325 to the execution of the last Inca in 1572, and see how vast Indigenous coalitions, a civil war and devastating epidemics, alongside small Spanish forces, brought both down.",
   startYear: 1325,
   endYear: 1572,
   accent: "#d07a3a",

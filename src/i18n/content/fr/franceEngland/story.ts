@@ -3,14 +3,15 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 export const story: StoryTranslation = {
   steps: {
     "rival-step-narrow-sea": {
+      act: "Un duc devient roi",
       title: "Un bras de mer",
       narration:
-        "Entre la Normandie et l’Angleterre s’étend un bras de mer large d’à peine 34 kilomètres en son point le plus étroit. À l’automne 1066, un duc normand embarque chevaliers et chevaux sur des centaines de navires et le franchit. Pendant sept siècles, les deux rives vont échanger des rois, de la laine, du vin et des boulets de canon.",
+        "Entre la France et l’Angleterre s’étend un bras de mer large d’à peine 34 kilomètres en son point le plus étroit. À l’automne 1066, un duc normand embarque chevaliers et chevaux sur des centaines de navires et le franchit. Pendant sept siècles, les deux rives vont échanger des rois, de la laine, du vin et des boulets de canon.",
     },
     "rival-step-hastings": {
       title: "Mort sur la colline de Senlac",
       narration:
-        "Le 14 octobre, le mur de boucliers d’Harold tient la crête au-dessus d’Hastings presque toute la journée. Le soir venu, le roi anglais est mort et son armée brisée. Vingt ans plus tard, les clercs de Guillaume recensent chaque domaine, chaque moulin et chaque cochon d’Angleterre\u00a0: un royaume désormais gouverné en français par un duc qui reste le vassal du roi de France.",
+        "Le 14 octobre, le mur de boucliers d’Harold tient la crête au-dessus d’Hastings presque toute la journée. Le soir venu, le roi anglais est mort et son armée brisée. Vingt ans plus tard, les clercs de Guillaume recensent domaines, moulins et charrues dans presque toute l’Angleterre\u00a0: un royaume désormais gouverné en français par un duc qui reste le vassal du roi de France.",
     },
     "rival-step-angevin": {
       title: "Un empire né d’un mariage",
@@ -25,9 +26,10 @@ export const story: StoryTranslation = {
     "rival-step-wine": {
       title: "Du clairet pour Londres",
       narration:
-        "Ce que l’Angleterre conserve, c’est la Gascogne, et la Gascogne, c’est le vin. Chaque automne, des centaines de navires descendent la Gironde, contournent la Bretagne et remontent la Manche, chargés de ce rouge pâle que les Anglais appellent claret. Les marchands bordelais préfèrent de loin un roi lointain à Londres à un roi tout proche à Paris.",
+        "Ce que l’Angleterre conserve, c’est la Gascogne, et la Gascogne, c’est le vin. Chaque automne, des centaines de navires descendent la Gironde, contournent la Bretagne et remontent la Manche, chargés de ce rouge pâle que les Anglais appelleront plus tard claret. Les marchands bordelais préfèrent de loin un roi lointain à Londres à un roi tout proche à Paris.",
     },
     "rival-step-crown": {
+      act: "Cent ans de guerre",
       title: "Une querelle pour une couronne",
       narration:
         "En 1328, la vieille lignée royale française s’éteint. Édouard III d’Angleterre, petit-fils de Philippe le Bel par sa mère, est écarté au profit de Philippe de Valois. Quand Philippe confisque la Gascogne en 1337, Édouard revendique la couronne de France elle-même et rallie la Flandre, dont les métiers ne peuvent vivre sans la laine anglaise.",
@@ -60,9 +62,10 @@ export const story: StoryTranslation = {
     "rival-step-calais-lost": {
       title: "Le dernier bastion tombe",
       narration:
-        "Calais tient encore un siècle. Puis, dans les premiers jours de 1558, le duc de Guise frappe en plein hiver, quand personne n’attend d’attaque, et s’en empare en une semaine. Privée de son dernier pied sur le continent, l’Angleterre se tourne vers les océans, où se jouera la manche suivante de la rivalité.",
+        "Calais tient encore un siècle. Puis, dans les premiers jours de 1558, le duc de Guise frappe en plein hiver, quand personne n’attend d’attaque, et s’en empare en une semaine. L’Angleterre a perdu son dernier pied sur le continent. Dans les décennies qui suivent, ses marchands et ses corsaires regardent plus loin sur les océans, où la France cherche elle aussi commerce et terres.",
     },
     "rival-step-blenheim": {
+      act: "Rivaux à travers le monde",
       title: "Marlborough sur le Danube",
       narration:
         "Vers 1700, la France de Louis XIV est l’État le plus puissant d’Europe, et l’Angleterre s’unit aux Hollandais et aux Habsbourg pour la contenir. En 1704, le duc de Marlborough mène son armée des Pays-Bas jusqu’au cœur de l’Allemagne et, avec le prince Eugène, anéantit une armée franco-bavaroise à Blenheim, sur le Danube. Un palais de l’Oxfordshire porte encore ce nom.",
@@ -117,7 +120,7 @@ export const story: StoryTranslation = {
         { place: "Bordeaux, Gascogne", note: "Lieutenant de son père, il mène une chevauchée dévastatrice à travers le Languedoc jusqu’à Narbonne." },
         { place: "Poitiers, Poitou", note: "Bat une armée française bien plus nombreuse et fait prisonnier le roi Jean le Bon." },
         { place: "Nájera, Castille", note: "Remporte sa dernière grande victoire en rétablissant Pierre de Castille, mais la campagne ruine sa santé." },
-        { place: "Limoges, Limousin", note: "Déjà malade, il reprend la ville d’assaut lors d’un sac resté tristement célèbre." },
+        { place: "Limoges, Limousin", note: "Déjà malade, il reprend la ville d’assaut\u00a0; Froissart parle de 3\u00a0000 civils tués, chiffre aujourd’hui contesté." },
         { place: "Cathédrale de Canterbury, Kent", note: "Meurt un an avant son père et est inhumé à Canterbury." },
       ],
     },

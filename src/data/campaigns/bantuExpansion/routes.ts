@@ -14,7 +14,7 @@ export const arcs: readonly GeoArc[] = [
   },
   {
     id: "bantu-arc-eastern-stream",
-    label: "Eastern Stream Around the Forest to the Great Lakes",
+    label: "Eastern Stream to the Great Lakes (older model, now debated)",
     kind: "migration",
     layer: "borders",
     path: [[10.15, 5.96], [14.5, 7.0], [19.5, 6.0], [24.5, 4.0], [29.5, 1.5], [33.5, 0.0]],
@@ -39,7 +39,7 @@ export const arcs: readonly GeoArc[] = [
     label: "Down the Coast to Southern Africa",
     kind: "migration",
     layer: "borders",
-    path: [[39.45, -4.17], [38.7, -8.0], [39.8, -12.5], [37.0, -17.0], [34.8, -21.5], [32.46, -25.96]],
+    path: [[39.45, -4.17], [38.6, -5.5], [39, -14.5], [34.2, -20], [34.6, -23.8], [32.46, -25.96]],
     startYear: 100,
     endYear: 400,
     intensity: 0.5,

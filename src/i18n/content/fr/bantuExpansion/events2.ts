@@ -17,7 +17,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "À partir du VIIIe siècle environ, des villes marchandes se développèrent le long de la côte, du sud de la Somalie au Mozambique. À Shanga, les fouilles de Mark Horton ont mis au jour une succession de mosquées rebâties au fil des siècles, la plus ancienne en bois.",
     context:
-      "L’archéologie et la linguistique montrent que ces villes furent fondées par des communautés locales de langue bantoue qui adoptèrent l’islam et s’insérèrent dans le commerce de l’océan Indien, et non par des colons arabes ou persans comme l’affirmaient des récits plus anciens. Le swahili est une langue bantoue, enrichie plus tard d’emprunts à l’arabe.",
+      "L’archéologie et la linguistique montrent que ces villes furent fondées par des communautés locales de langue bantoue qui adoptèrent l’islam et s’insérèrent dans le commerce de l’océan Indien, et non par des colons arabes ou persans comme l’affirmaient des récits plus anciens. L’ADN ancien publié en 2023 nuance le tableau : à partir de l’an 1000 environ, beaucoup de citadins descendent de mères africaines et de pères d’ascendance persane, et en partie indienne. Le swahili est une langue bantoue, enrichie plus tard d’emprunts à l’arabe.",
     whyHere:
       "La côte est un chapelet d’îles, de criques et de ports abrités par des récifs coralliens, à portée de la mousson. Les navires d’Arabie, du Golfe et d’Inde arrivaient avec la mousson du nord-est et repartaient avec celle du sud-ouest : les villes côtières devinrent ainsi des courtiers saisonniers entre l’intérieur et l’océan.",
   },
@@ -101,7 +101,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "En 1491, après l’arrivée de prêtres, de soldats et d’artisans portugais, Nzinga a Nkuwu fut baptisé sous le nom de João Ier. Son fils Mvemba a Nzinga, baptisé Afonso, fit plus tard du christianisme un pilier du pouvoir royal.",
     context:
-      "La conversion lia le Kongo au Portugal mais divisa la cour, et le roi lui-même s’éloigna ensuite de la nouvelle foi. Au XVIe siècle, l’alliance allait aussi entraîner le Kongo dans la traite atlantique.",
+      "La conversion lia le Kongo au Portugal mais divisa la cour, et le roi lui-même s’éloigna ensuite de la nouvelle foi. Au XVIe siècle, l’alliance allait aussi entraîner le Kongo dans la traite atlantique, ce dont Afonso se plaignit au roi du Portugal en 1526.",
     whyHere:
       "La capitale se trouvait à quelques jours de marche à l’intérieur des terres depuis le port de Mpinda, près de l’embouchure du Congo : assez proche pour des contacts réguliers avec les navires portugais, assez éloignée pour les tenir à distance.",
   },

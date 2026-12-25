@@ -7,7 +7,7 @@ import { story } from "./story";
 export const mesopotamiaCampaign: ChronicleCampaign = {
   id: "mesopotamia",
   title: "Mesopotamia",
-  subtitle: "The land between the rivers, where cities, writing and empires began",
+  subtitle: "The land between the rivers, where some of the first cities, writing and empires grew",
   summary:
     "On a rainless plain between the Tigris and the Euphrates, irrigation fed the first cities, scribes invented writing and kings built the first empires. Follow three thousand years of Mesopotamian history, from Uruk and the Sumerian city-states through Sargon, Hammurabi and the Assyrian kings to Nebuchadnezzar's Babylon and its capture by Cyrus of Persia in 539 BCE.",
   startYear: -3500,
@@ -41,7 +41,7 @@ export const mesopotamiaCampaign: ChronicleCampaign = {
       id: "meso-ch-uruk",
       year: -3500,
       title: "The First City",
-      caption: "Canals carry the Euphrates onto a rainless plain, and the barley surplus they create feeds Uruk, the first true city.",
+      caption: "Canals carry the Euphrates onto a rainless plain, and the barley surplus they create feeds Uruk, often called the first city.",
       target: [45.4, 31.8],
       altitude: 1.1,
       tilt: 20,
@@ -111,7 +111,7 @@ export const mesopotamiaCampaign: ChronicleCampaign = {
       id: "meso-ch-nineveh",
       year: -612,
       title: "Nineveh Burns",
-      caption: "Medes from the mountains and Babylonians from the south converge on the greatest city in the world and leave it in ruins.",
+      caption: "Medes from the mountains and Babylonians from the south converge on one of the largest cities of the age and leave it in ruins.",
       target: [43.5, 35.5],
       altitude: 1.2,
       tilt: 20,

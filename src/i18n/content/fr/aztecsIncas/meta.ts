@@ -4,7 +4,7 @@ export const meta: CampaignMetaTranslation = {
   title: "Les Aztèques et les Incas",
   subtitle: "Villes lacustres, routes des Andes et chute de deux empires",
   summary:
-    "Sur les îles d’un lac d’altitude et dans une haute vallée des Andes, deux peuples bâtirent les plus grands empires des Amériques, l’un fondé sur le tribut et les marchés, l’autre sur les routes, les entrepôts et le travail. Suivez-les de la fondation de Tenochtitlan en 1325 à l’exécution du dernier Inca en 1572, et découvrez comment de petites troupes espagnoles les abattirent tous deux grâce à leurs alliés autochtones, à la guerre civile et à des épidémies dévastatrices.",
+    "Sur les îles d’un lac d’altitude et dans une haute vallée des Andes, deux peuples bâtirent deux des plus vastes empires des Amériques, l’un fondé sur le tribut et les marchés, l’autre sur les routes, les entrepôts et le travail. Suivez-les de la fondation de Tenochtitlan en 1325 à l’exécution du dernier Inca en 1572, et découvrez comment de vastes coalitions autochtones, une guerre civile et des épidémies dévastatrices, aux côtés de petites troupes espagnoles, les firent tomber.",
   keywords: [
     "aztèques",
     "incas",

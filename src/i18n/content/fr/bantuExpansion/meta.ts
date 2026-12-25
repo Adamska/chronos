@@ -76,7 +76,7 @@ export const meta: CampaignMetaTranslation = {
   },
   arcs: {
     "bantu-arc-sangha": { label: "Le courant occidental par le couloir de la Sangha" },
-    "bantu-arc-eastern-stream": { label: "Le courant oriental contourne la forêt jusqu’aux Grands Lacs" },
+    "bantu-arc-eastern-stream": { label: "Le courant oriental jusqu’aux Grands Lacs (modèle ancien, débattu)" },
     "bantu-arc-lakes-coast": { label: "Des Grands Lacs à la côte de l’océan Indien" },
     "bantu-arc-coast-south": { label: "Le long de la côte jusqu’en Afrique australe" },
     "bantu-arc-iron": { label: "La métallurgie du fer gagne le sud depuis les Grands Lacs" },

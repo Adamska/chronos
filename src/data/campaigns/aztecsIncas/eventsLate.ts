@@ -42,7 +42,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     layer: "conflict",
     significance: 4,
     wikipediaSlug: "Moctezuma_II",
-    summary: "On 8 November 1519 Moctezuma II came out along the southern causeway to greet Cortés, then lodged the Spaniards and their allies in the palace of his father Axayacatl. Within days the guests seized him and held him hostage, ruling through him for months.",
+    summary: "On 8 November 1519 Moctezuma II came out along the southern causeway to greet Cortés, then lodged the Spaniards and their allies in the palace of his father Axayacatl. Within days, Spanish accounts say, the guests seized him and ruled through him for months; some historians doubt it happened so early.",
     context: "Why Moctezuma admitted them is still debated. The famous idea that he took Cortés for the returning god Quetzalcoatl appears only in sources written decades later, and many historians doubt it; diplomatic custom and a wish to study or contain the strangers are likelier explanations.",
     whyHere: "Tenochtitlan could be reached only by causeways several kilometres long, broken by bridges that could be lifted. Once inside the island city, the few hundred Spaniards were impressive guests but also prisoners of its geography.",
     keyFigures: ["Moctezuma II", "Hernán Cortés", "La Malinche"],
@@ -111,7 +111,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     layer: "conflict",
     significance: 4,
     wikipediaSlug: "Inca_Civil_War",
-    summary: "Around 1527 Huayna Capac, who had pushed the empire into southern Colombia, died at Quito of an epidemic, probably smallpox spreading south ahead of the Spaniards. His sons Huáscar, crowned in Cusco, and Atahualpa, backed by the veteran northern army, fought a ruinous war that ended in 1532 with Huáscar's capture.",
+    summary: "Around 1527 Huayna Capac, who had pushed the empire into southern Colombia, died at Quito of a sudden illness, perhaps smallpox spreading south ahead of the Spaniards, though its nature is debated. His sons Huáscar, crowned in Cusco, and Atahualpa, backed by the veteran northern army, fought a ruinous war that ended in 1532 with Huáscar's capture.",
     context: "Atahualpa's generals Quizquiz and Chalcuchimac won at Quipaipan and took Cusco, where Huáscar's family and supporters were massacred. The war left the empire divided and exhausted, its provinces resentful, just as Francisco Pizarro landed on the coast.",
     whyHere: "An empire stretched along 4,000 kilometres of mountains had two poles: Cusco, the sacred capital in the south, and Quito and Tomebamba in the north, where Huayna Capac had spent years campaigning. The long road between them became the battlefront when each backed a rival brother.",
     keyFigures: ["Huayna Capac", "Atahualpa", "Huáscar"],
@@ -162,6 +162,10 @@ export const lateEvents: readonly HistoricalEvent[] = [
     context: "Manco had been humiliated and abused by Pizarro's brothers, and his generals also attacked the new Spanish capital of Lima. After beating Hernando Pizarro at Ollantaytambo in 1537, Manco retreated into the forested mountains of Vilcabamba and founded an independent Neo-Inca state.",
     whyHere: "Cusco lies in a bowl ringed by hills, and the zigzag walls of Sacsayhuamán on the heights above it commanded the whole city. Manco's warriors hurled red-hot sling stones onto the thatched roofs below and set the capital ablaze.",
     keyFigures: ["Manco Inca Yupanqui", "Hernando Pizarro", "Juan Pizarro"],
+    primarySource: {
+      excerpt: "How dare those people intrude into my country without my authorisation and permission? Who are these people and what are their ways?",
+      attribution: "Manco Inca, as reported by his son Titu Cusi Yupanqui (1570), trans. Ralph Bauer (2005)",
+    },
   },
   {
     id: "amer-potosi",
@@ -176,6 +180,10 @@ export const lateEvents: readonly HistoricalEvent[] = [
     context: "From the 1570s Viceroy Francisco de Toledo turned the Inca mit'a into a forced labour draft that sent thousands of Andean men each year into the mines, where many died. Refined with mercury from Huancavelica, Potosí silver flowed to Seville and across the Pacific to Manila, where Chinese merchants exchanged silks and porcelain for it.",
     whyHere: "The Cerro Rico held unusually rich silver veins near the surface, in a cold, treeless puna where little grew. Food, fuel, llamas and workers had to be brought from distant valleys, and the silver went down to the Pacific at Arica before sailing north.",
     keyFigures: ["Diego Huallpa", "Francisco de Toledo"],
+    primarySource: {
+      excerpt: "The quicksilver mines of Huancavelica are where the poor Indians are so harshly punished, where they are tortured and so many Indians die.",
+      attribution: "Felipe Guaman Poma de Ayala, The First New Chronicle and Good Government (c. 1615)",
+    },
     schematic: {
       kind: "causal",
       steps: ["Silver veins claimed in 1545", "Mit'a drafts Andean workers", "Mercury refining multiplies output", "Silver reaches Seville and Manila", "World money supply transformed"],

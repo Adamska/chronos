@@ -67,7 +67,7 @@ export const figures: readonly KeyFigure[] = [
   {
     id: "amer-fig-atahualpa",
     name: "Atahualpa",
-    role: "Last ruling Sapa Inca, captured and executed by Pizarro",
+    role: "Sapa Inca captured and executed by Pizarro",
     born: 1502,
     died: 1533,
     wikipediaSlug: "Atahualpa",

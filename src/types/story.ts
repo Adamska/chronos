@@ -24,6 +24,7 @@ export interface KeyFigure {
 export interface StoryStep {
   readonly id: string;
   readonly year: number;
+  readonly act?: string;
   readonly title: string;
   readonly narration: string;
   readonly target: LonLat;

@@ -33,7 +33,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "Le Sûtra du diamant de Dunhuang",
     place: "Grottes de Mogao, Dunhuang",
     summary:
-      "Un Sûtra du diamant imprimé par xylographie et daté de 868 est le plus ancien livre imprimé daté que l’on connaisse. Il fut emmuré, avec des dizaines de milliers de manuscrits, dans la grotte-bibliothèque de Mogao vers le début du XIe siècle, puis acquis par Aurel Stein en 1907.",
+      "Un Sûtra du diamant imprimé par xylographie et daté de 868 est le plus ancien livre imprimé daté que l’on connaisse. Il fut emmuré, avec des dizaines de milliers de manuscrits, dans la grotte-bibliothèque de Mogao vers le début du XIe siècle, puis Aurel Stein l’acheta avec des milliers d’autres au gardien des grottes en 1907, un départ encore mal vécu en Chine.",
     context:
       "Les grottes de Mogao, commencées au IVe siècle, devinrent un ensemble de centaines de sanctuaires peints financés par les seigneurs locaux, les moines et les marchands. La grotte-bibliothèque renfermait des textes en chinois, tibétain, sogdien, khotanais, vieux ouïghour, sanskrit et hébreu, instantané du brassage de peuples et de croyances le long de la route de la soie.",
     whyHere:

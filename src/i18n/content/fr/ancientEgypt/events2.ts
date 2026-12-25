@@ -101,7 +101,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "Alexandre fonde Alexandrie",
     place: "Alexandrie, côte ouest du Delta",
     summary:
-      "Accueilli en libérateur face aux Perses, Alexandre le Grand fonde une ville nouvelle sur la côte méditerranéenne et traverse le désert jusqu’à l’oracle d’Amon à Siwa, qui le salue comme fils du dieu. Alexandrie restera la capitale de l’Égypte pendant près de mille ans.",
+      "Le gouverneur perse s’étant rendu sans combat, Alexandre le Grand fonde une ville nouvelle sur la côte méditerranéenne, à côté d’un bourg égyptien nommé Rhakôtis, et traverse le désert jusqu’à l’oracle d’Amon à Siwa, qui le salue comme fils du dieu. Alexandrie restera la capitale de l’Égypte pendant près de mille ans.",
     context:
       "À la mort d’Alexandre en 323 av. J.-C., son général Ptolémée prend l’Égypte, s’empare de la dépouille du conquérant pour l’inhumer dans son royaume et se proclame roi en 305 av. J.-C. Sa dynastie, de langue grecque mais couronnée à la manière des pharaons, règne jusqu’à Cléopâtre.",
     whyHere:

@@ -2,7 +2,7 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 
 export const story: StoryTranslation = {
   steps: {
-    "rome-late-step-strain": {
+    "rome-late-step-strain": { act: "Un empire sous tension",
       title: "Les soldats font les empereurs",
       narration:
         "En 235, l’Empire romain entoure encore toute la Méditerranée, mais ses frontières courent sur des milliers de kilomètres le long du Rhin, du Danube et de l’Euphrate. Cette année-là, des soldats mutinés assassinent l’empereur Sévère Alexandre dans son camp près de Mayence. Pendant un demi-siècle, plus de vingt empereurs seront portés au pouvoir par les armées, puis abattus par elles.",
@@ -17,7 +17,7 @@ export const story: StoryTranslation = {
       narration:
         "Dioclétien, un soldat venu de Dalmatie, trouve un remède au chaos\u00a0: partager la tâche. En 293, il répartit le pouvoir entre deux empereurs principaux et deux césars, chacun gardant un groupe de frontières depuis une capitale proche du front, comme Nicomédie, Trèves, Milan ou Sirmium. Rome n’est plus la ville où vivent les empereurs.",
     },
-    "rome-late-step-milvian": {
+    "rome-late-step-milvian": { act: "Le nouvel ordre chrétien",
       title: "Un signe chrétien",
       narration:
         "Le système ne survit pas à son fondateur. Des empereurs rivaux se disputent le pouvoir et, en 312, Constantin marche de la Gaule sur Rome. Au pont Milvius, il bat Maxence, qui se noie dans le Tibre. Constantin attribue sa victoire au Dieu des chrétiens et, l’année suivante, ceux-ci obtiennent la liberté de pratiquer leur culte au grand jour.",
@@ -27,7 +27,7 @@ export const story: StoryTranslation = {
       narration:
         "En mai 330, Constantin inaugure une nouvelle ville impériale sur le site de l’antique Byzance, sur un promontoire entre la mer Noire et l’Égée, là où l’Europe et l’Asie se touchent presque. Deux ans plus tard, la grande flotte frumentaire d’Égypte qui nourrissait Rome est détournée vers Constantinople. Le centre de gravité de l’Empire s’est déplacé vers l’est.",
     },
-    "rome-late-step-adrianople": {
+    "rome-late-step-adrianople": { act: "Des peuples en marche",
       title: "De la steppe à la Thrace",
       narration:
         "Loin à l’est, vers 370, des cavaliers huns franchissent le Don et écrasent les Goths au nord de la mer Noire. En 376, des dizaines de milliers de réfugiés goths sont autorisés à passer le Danube, puis se révoltent contre les exactions romaines. Le 9 août 378, près d’Andrinople, ils anéantissent une armée romaine d’Orient, et l’empereur Valens meurt avec ses hommes.",
@@ -52,7 +52,7 @@ export const story: StoryTranslation = {
       narration:
         "L’Orient retient la leçon. En 413, sous la régence d’Anthémius, Constantinople achève une immense muraille terrestre, longue de six kilomètres, de la mer de Marmara à la Corne d’Or. Après un séisme en 447, elle est rebâtie en hâte et doublée d’un mur extérieur et d’un fossé. Pendant mille ans, cette triple barrière rendra la ville presque imprenable.",
     },
-    "rome-late-step-carthage": {
+    "rome-late-step-carthage": { act: "L’Occident se défait",
       title: "Le cordon nourricier tranché",
       narration:
         "Les Vandales, eux, ont traversé toute l’Hispanie et sauté en Afrique. En octobre 439, leur roi Genséric s’empare de Carthage. Le coup est mortel\u00a0: l’Afrique est la région la plus riche de l’Occident, et son blé comme ses impôts nourrissent Rome et paient les armées. Sans eux, l’Empire d’Occident ne peut plus se défendre.",
@@ -67,7 +67,7 @@ export const story: StoryTranslation = {
       narration:
         "Les empereurs d’Occident ne sont plus que les jouets de leurs propres généraux. En 476, à Ravenne, cernée de marais, le général germanique Odoacre dépose le jeune empereur Romulus Augustule et renvoie les insignes impériaux à Constantinople. Il ne se proclame pas empereur\u00a0: il gouverne l’Italie comme roi, en théorie sous l’autorité de l’empereur d’Orient Zénon. Peu de contemporains ont alors le sentiment qu’un empire vient de finir.",
     },
-    "rome-late-step-kingdoms": {
+    "rome-late-step-kingdoms": { act: "Après la cour d’Occident",
       title: "Des rois parmi les ruines",
       narration:
         "L’Occident devient une mosaïque de royaumes. En 493, l’Ostrogoth Théodoric, envoyé par Zénon, prend Ravenne et tue Odoacre\u00a0; il gouverne l’Italie avec son Sénat et ses fonctionnaires romains. En Gaule, Clovis, roi des Francs, reçoit le baptême catholique à Reims. Contrairement aux Goths ariens, ses Francs partagent désormais la foi de leurs sujets gallo-romains.",
@@ -80,7 +80,7 @@ export const story: StoryTranslation = {
     "rome-late-step-plague": {
       title: "La peste sur les navires du blé",
       narration:
-        "Puis, en 541, la peste bubonique apparaît à Péluse, aux portes du delta du Nil, et gagne Constantinople à bord des navires frumentaires\u00a0: des milliers de personnes y meurent chaque jour. Elle saigne l’Empire au moment même où Justinien l’étend de nouveau autour de la Méditerranée. Pourtant, le droit romain, l’Église et la ville du Bosphore lui survivront longtemps et façonneront l’Europe pendant des siècles.",
+        "Puis, en 541, la peste bubonique apparaît à Péluse, aux portes du delta du Nil, et gagne Constantinople à bord des navires frumentaires\u00a0: Procope y compte des milliers de morts par jour. À quel point a-t-elle affaibli l’Empire\u00a0? On en débat encore. Justinien règne jusqu’en 565, et à Constantinople on se dira romain pendant neuf siècles de plus.",
     },
   },
   figures: {
@@ -121,7 +121,7 @@ export const story: StoryTranslation = {
       ],
     },
     "rome-late-fig-attila": {
-      role: "Roi des Huns, terreur des deux empires romains",
+      role: "Roi des Huns, qui fit payer tribut à Constantinople",
       places: [
         { place: "Plaine hongroise", note: "Devient roi des Huns avec son frère Bleda, qu’il fera plus tard assassiner." },
         { place: "Thrace, près de Constantinople", note: "Ravage les Balkans pendant qu’on rebâtit en hâte les murailles de Constantinople ébranlées par un séisme." },

@@ -56,7 +56,7 @@ export const arcs: readonly GeoArc[] = [
     [[112.45, 34.62], [113.9, 35.3], [114.9, 36.3], [116.0, 38.0], [116.4, 39.9]],
     608, 907, 0.7, ["troops", "grain", "weapons"], "china-grand-canal"),
   arc("china-arc-japan", "Japanese embassies to the Tang", "knowledge", "science",
-    [[135.8, 34.68], [130.4, 33.6], [125.5, 31.5], [119.42, 32.39], [112.45, 34.62], [108.94, 34.27]],
+    [[135.8, 34.68], [131.6, 33.9], [130.4, 33.9], [122.2, 31.6], [112.45, 34.62], [108.94, 34.27]],
     630, 838, 0.6, ["envoys", "monks", "students", "books"], "china-changan"),
   arc("china-arc-talas", "Gao Xianzhi marches to the Talas", "military", "conflict",
     [[82.96, 41.72], [80.26, 41.17], [75.2, 42.8], [71.6, 42.6]],

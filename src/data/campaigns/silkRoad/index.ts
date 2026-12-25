@@ -120,7 +120,7 @@ export const silkRoadCampaign: ChronicleCampaign = {
     {
       id: "silk-ch-straits",
       year: 1453,
-      title: "The Straits Close",
+      title: "The Straits Change Hands",
       caption: "Ottoman guns take Constantinople, and the city that joined the Black Sea to the Mediterranean changes hands.",
       target: [29, 41],
       altitude: 0.9,

@@ -121,7 +121,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Jules César enferma Vercingétorix et son armée dans l’oppidum perché d’Alésia et l’encercla de deux lignes de fossés, de remparts et de tours, l’une tournée vers la ville, l’autre vers l’extérieur. Quand une immense armée gauloise de secours échoua à percer, Vercingétorix se rendit.",
     context:
-      "César faisait campagne en Gaule depuis 58 av. J.-C. En 52, les peuples gaulois se soulevèrent ensemble derrière Vercingétorix, chef des Arvernes. La victoire rendit César immensément riche et lui donna une armée aguerrie, fidèle à lui seul.",
+      "César faisait campagne en Gaule depuis 58 av. J.-C. En 52, les peuples gaulois se soulevèrent ensemble derrière Vercingétorix, chef des Arvernes. Les auteurs anciens attribuent à César un million de morts et un million d’esclaves en Gaule\u00a0; les historiens doutent des chiffres, non de l’ampleur du massacre. La victoire le rendit immensément riche et lui donna une armée aguerrie, fidèle à lui seul.",
     whyHere:
       "Alésia se dressait sur un plateau escarpé entre deux rivières, trop solide pour être pris d’assaut. Les collines et les vallées alentour permirent à César de construire des lignes de siège continues et d’affamer les défenseurs.",
   },
@@ -148,7 +148,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "La bataille d’Actium",
     place: "Actium, Grèce occidentale",
     summary:
-      "Le 2 septembre 31 av. J.-C., la flotte d’Octave, commandée par Agrippa, vainquit Marc Antoine et Cléopâtre au large d’Actium. L’escadre de Cléopâtre força le passage et s’enfuit vers l’Égypte, Antoine sur ses talons. Un an plus tard, Octave prit Alexandrie, les deux amants se donnèrent la mort et l’Égypte devint romaine.",
+      "Le 2 septembre 31 av. J.-C., la flotte d’Octave, commandée par Agrippa, vainquit Marc Antoine et Cléopâtre au large d’Actium. L’escadre de Cléopâtre força le passage et s’enfuit vers l’Égypte, Antoine sur ses talons. Un an plus tard, Octave prit Alexandrie, Antoine et Cléopâtre se donnèrent la mort et l’Égypte devint romaine.",
     context:
       "Après le meurtre de César, son héritier Octave et Antoine partagèrent d’abord le pouvoir, puis se divisèrent le monde romain, Antoine gouvernant l’Orient aux côtés de la reine d’Égypte. Actium laissa Octave seul maître de la Méditerranée.",
     whyHere:

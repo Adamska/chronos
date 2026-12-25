@@ -35,7 +35,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Des navigateurs polynésiens atteignirent vers 1200 Rapa Nui, l’île habitée la plus isolée du globe. Au cours des siècles suivants, ils sculptèrent et déplacèrent des centaines de statues monumentales, les moai.",
     context:
-      "Des estimations plus anciennes situaient le peuplement dès 400 à 800 de notre ère, mais les datations au radiocarbone conduites par Terry Hunt et Carl Lipo ont plaidé pour 1200 environ. La disparition de la forêt de palmiers de l’île, et la question de savoir si elle provoqua un effondrement social, font l’objet de vifs débats ; les rats polynésiens, friands des graines de palmier, y ont joué un rôle.",
+      "Des estimations plus anciennes situaient le peuplement dès 400 à 800 de notre ère, mais les datations au radiocarbone conduites par Terry Hunt et Carl Lipo ont plaidé pour 1200 environ. L’île perdit sa forêt de palmiers, en partie à cause des rats friands de ses graines, mais le vieux récit d’un effondrement avant l’arrivée des Européens est peu étayé : des génomes anciens publiés en 2024 montrent une petite population en croissance régulière jusqu’aux années 1860, quand frappèrent raids esclavagistes et épidémies.",
     whyHere:
       "Rapa Nui se trouve à plus de 2 000 kilomètres de Pitcairn et à plus de 3 500 de l’Amérique du Sud. Par 27 degrés de latitude sud, elle est plus fraîche, plus sèche et plus venteuse que les îles tropicales : l’arbre à pain et le cocotier y peinaient, et la patate douce devint l’aliment de base.",
   },
@@ -109,7 +109,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "En juillet 1769, le prêtre et navigateur Tupaia, originaire de Raʻiātea, rejoignit à Tahiti l’Endeavour de James Cook. Il guida le navire à travers les îles de la Société jusqu’à Rurutu et dessina une carte d’environ 74 îles réparties à travers le Pacifique central.",
     context:
-      "En Nouvelle-Zélande, Tupaia pouvait converser avec les Māori, dont la langue était proche de la sienne, et servit d’interprète à l’expédition. Il mourut à Batavia en 1770, mais sa carte survit à travers des copies, témoignage unique du savoir géographique polynésien au moment du contact.",
+      "En Nouvelle-Zélande, Tupaia pouvait converser avec les Māori, dont la langue était proche de la sienne, et servit d’interprète à l’expédition. Il ne put empêcher que le premier débarquement, à Tūranganui-a-Kiwa en octobre 1769, ne se solde par la mort de Te Maro, de Te Rākau et de plusieurs autres, abattus par les hommes de Cook. Il mourut à Batavia en 1770, mais sa carte survit à travers des copies, témoignage unique du savoir géographique polynésien au moment du contact.",
     whyHere:
       "La baie de Matavai, à Tahiti, était le mouillage favori des navires européens, et Tupaia s’y était réfugié après la conquête de son île natale, Raʻiātea, par des guerriers de Bora Bora. Selon des travaux récents, sa carte situait les îles d’après des caps de navigation, du point de vue d’un navigateur, plutôt qu’en latitude et en longitude, ce qui déconcerta longtemps les lecteurs européens.",
   },

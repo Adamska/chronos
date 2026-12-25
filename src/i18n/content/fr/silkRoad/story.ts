@@ -2,7 +2,7 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 
 export const story: StoryTranslation = {
   steps: {
-    "silk-step-envoy": {
+    "silk-step-envoy": { act: "Envoyés et empires",
       title: "Un envoyé part vers l’ouest",
       narration:
         "Au IIe siècle av. J.-C., l’empire chinois des Han et les Parthes d’Iran ignorent presque tout les uns des autres. Entre eux s’étendent des déserts, les hauts plateaux du Pamir et les cavaliers de la steppe. Vers 128 av. J.-C., un envoyé han, Zhang Qian, échappé après dix ans de captivité chez les Xiongnu, atteint la Bactriane, sur l’Oxus, et entrevoit un monde nouveau.",
@@ -17,7 +17,7 @@ export const story: StoryTranslation = {
       narration:
         "Deux siècles plus tard, la soie chinoise parvient à Rome par une longue chaîne d’intermédiaires et, en 77, Pline l’Ancien peste contre ces luxes d’Orient qui coûtent à l’Empire cent millions de sesterces par an. Pourtant, les deux bouts de la route ne se rencontrent jamais. En 97, l’envoyé han Gan Ying atteint le golfe Persique, mais des marins parthes lui promettent deux ans de traversée, et il rebrousse chemin.",
     },
-    "silk-step-gandhara": {
+    "silk-step-gandhara": { act: "Croyances, lettres, secrets",
       title: "Le Bouddha franchit les cols",
       narration:
         "Les marchandises ne voyagent pas seules. Entre les grands empires, le souverain kouchan Kanishka tient les cols, de la Bactriane au Gange, et devient un célèbre protecteur du bouddhisme. Dans les ateliers du Gandhara, les sculpteurs donnent au Bouddha un visage humain, et des moines portent son enseignement par-delà les montagnes, jusqu’aux oasis du Tarim puis, avec le temps, jusqu’à Luoyang.",
@@ -30,14 +30,14 @@ export const story: StoryTranslation = {
     "silk-step-silkworms": {
       title: "Des vers à soie en contrebande",
       narration:
-        "Pendant des siècles, seule la Chine sait fabriquer la soie, et la Perse s’enrichit en la revendant aux Romains d’Orient. Vers 552, raconte Procope, des moines ayant vécu dans un pays nommé Sérinde apportent des œufs de vers à soie à l’empereur Justinien, à Constantinople. Byzance peut désormais tisser sa propre soie, sans passer par les Perses.",
+        "Pendant des siècles, la Chine garde l’art de la soie, même s’il a déjà gagné des oasis comme Khotan, et la Perse s’enrichit en la revendant aux Romains d’Orient. Vers 552, raconte Procope, des moines ayant vécu dans un pays nommé Sérinde apportent des œufs de vers à soie à l’empereur Justinien, à Constantinople. Byzance peut désormais tisser sa propre soie, sans passer par les Perses.",
     },
     "silk-step-pilgrim": {
       title: "La route du pèlerin",
       narration:
         "En 629, un jeune moine nommé Xuanzang quitte la Chine en cachette, malgré l’interdiction impériale, bien décidé à trouver les textes bouddhiques originaux. Il franchit les déserts par Tourfan, la steppe jusqu’à Samarcande puis l’Hindou Kouch enneigé, où les Bouddhas géants de Bamiyan veillent sur la vallée. Seize ans plus tard, il rentre par les oasis du sud avec plus de six cents textes.",
     },
-    "silk-step-chang-an": {
+    "silk-step-chang-an": { act: "Grandes villes, nouveaux savoirs",
       title: "Un million d’âmes à Chang’an",
       narration:
         "À l’extrémité orientale de la route, Chang’an, capitale des Tang, est peut-être la plus grande ville du monde, un damier fortifié de quelque quatre-vingt-quatre kilomètres carrés. Sur son Marché de l’Ouest, marchands sogdiens, perses, turcs et arabes vendent chevaux, verre, épices et argent. Sous l’empereur Xuanzong, la capitale raffole de tout ce qui vient d’ailleurs\u00a0: musiques, danses, modes et religions.",
@@ -53,11 +53,11 @@ export const story: StoryTranslation = {
         "Onze ans plus tard, le calife abbasside al-Mansur fonde sa Ville ronde sur le Tigre, là où la route du Khorassan rejoint les fleuves qui descendent vers le Golfe. En quelques décennies, Bagdad rivalise avec Chang’an et, dès les années 790, elle possède un moulin à papier. Ce papier bon marché portera les livres d’un nouvel âge du savoir dans tout le monde islamique.",
     },
     "silk-step-dunhuang": {
-      title: "Le plus vieux livre imprimé",
+      title: "Un livre daté",
       narration:
         "Pendant ce temps, à Dunhuang, là où les pistes se séparent pour contourner le Taklamakan, un certain Wang Jie finance en 868 un exemplaire imprimé du Sûtra du diamant. C’est le plus ancien livre imprimé daté que l’on connaisse. Emmuré dans une grotte-bibliothèque avec des dizaines de milliers de manuscrits, il y attendra, intact, près de neuf siècles.",
     },
-    "silk-step-monsoon": {
+    "silk-step-monsoon": { act: "De la mer à la steppe",
       title: "La route prend la mer",
       narration:
         "Une part croissante du commerce passe désormais par la mer. Un navire peut emporter porcelaine et poivre à la tonne, et les vents de la mousson lui font traverser l’océan Indien en une seule saison. En 1087, la Chine des Song ouvre un bureau du commerce maritime à Quanzhou, qui devient l’un des ports les plus actifs du monde, peuplé de marchands arabes, perses et tamouls.",
@@ -65,22 +65,22 @@ export const story: StoryTranslation = {
     "silk-step-polo": {
       title: "Un Vénitien à Xanadu",
       narration:
-        "Puis les Mongols unifient presque toute l’Asie, et les routes terrestres se rouvrent de la Chine à la mer Noire. Vers 1275, un jeune Vénitien, Marco Polo, atteint Shangdu, la capitale d’été de Kubilaï Khan, après avoir traversé la Perse, le Pamir et le Taklamakan avec son père et son oncle. Il restera quelque seize ans à la cour du Khan.",
+        "Puis les Mongols réunissent une grande partie de l’Eurasie sous une seule famille, et les routes terrestres se rouvrent de la Chine à la mer Noire. Vers 1275, un jeune Vénitien, Marco Polo, atteint Shangdu, la capitale d’été de Kubilaï Khan, après avoir traversé la Perse, le Pamir et le Taklamakan avec son père et son oncle. À l’en croire, il restera quelque seize ans sur les terres du Khan.",
     },
     "silk-step-handbook": {
       title: "Un guide marchand pour le Cathay",
       narration:
         "Vers 1340, le voyage est devenu assez ordinaire pour qu’un agent bancaire florentin, Pegolotti, en rédige le manuel\u00a0: en chariot de la Tana à Saraï, à dos de chameau jusqu’à Ourguentch et Otrar, puis jusqu’à Khanbaliq. Les mers sont tout aussi animées. À Calicut, le voyageur marocain Ibn Battuta trouve des jonques chinoises qui attendent la mousson dans le port.",
     },
-    "silk-step-plague": {
+    "silk-step-plague": { act: "Un monde redistribué",
       title: "La mort voyage en caravane",
       narration:
         "Les mêmes routes transportent un fléau bien plus redoutable. En 1346, la peste éclate dans l’armée de la Horde d’or qui assiège le comptoir génois de Caffa, en Crimée, et un notaire raconte que les assiégeants catapultent des cadavres par-dessus les murs. En 1347, des navires fuyant la mer Noire apportent la peste noire à Constantinople et en Italie.",
     },
     "silk-step-straits": {
-      title: "Les détroits se ferment",
+      title: "Les détroits changent de mains",
       narration:
-        "Le monde mongol se disloque. Tamerlan tente de le reconstruire par l’épée et remplit Samarcande d’artisans captifs, mais il meurt en 1405 en partant à la conquête de la Chine. Puis, le 29 mai 1453, les Ottomans prennent Constantinople et tiennent les détroits de la mer Noire. Les marchands d’Europe chercheront bientôt une autre route vers l’Orient, en contournant l’Afrique.",
+        "Le monde mongol se disloque. Tamerlan tente de le reconstruire par l’épée et remplit Samarcande d’artisans captifs, mais il meurt en 1405 en partant à la conquête de la Chine. Puis, le 29 mai 1453, les Ottomans prennent Constantinople et tiennent les détroits de la mer Noire. Le commerce continue sous leur autorité, tandis que des navires portugais descendent déjà à tâtons la côte africaine.",
     },
   },
   figures: {
@@ -109,7 +109,7 @@ export const story: StoryTranslation = {
       ],
     },
     "silk-fig-marco-polo": {
-      role: "Marchand vénitien dont le livre révéla l’Asie à l’Europe",
+      role: "Marchand vénitien dont le livre façonna l’image de l’Asie en Europe",
       places: [
         { place: "Venise", note: "Naît dans une famille de marchands qui commerce avec Constantinople et la mer Noire." },
         { place: "Saint-Jean-d’Acre", note: "Part avec son père Niccolò et son oncle Maffeo, portant de l’huile du Saint-Sépulcre." },

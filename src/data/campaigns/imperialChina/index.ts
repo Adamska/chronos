@@ -100,7 +100,7 @@ export const imperialChinaCampaign: ChronicleCampaign = {
     {
       id: "china-ch-tang",
       year: 742,
-      title: "Chang'an, City of the World",
+      title: "Chang'an, Open City",
       caption: "Laid out on a vast grid, the Tang capital draws merchants, monks and students from Japan to Persia.",
       target: [108.94, 34.27],
       altitude: 0.9,

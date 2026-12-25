@@ -55,7 +55,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     significance: 4,
     wikipediaSlug: "Urewe",
     summary:
-      "From around the middle of the first millennium BCE, communities around Lake Victoria made a distinctive dimple-based pottery, now called Urewe ware, and smelted iron. Archaeologists link Urewe with Bantu-speaking farmers of the eastern stream, and the Great Lakes became a second centre of expansion.",
+      "From around the middle of the first millennium BCE, communities around Lake Victoria made a distinctive dimple-based pottery, now called Urewe ware, and smelted iron. Archaeologists link Urewe with Bantu-speaking farmers, though by which route they came is debated, and the Great Lakes became a second centre of expansion.",
     context:
       "Mary Leakey and colleagues first described the pottery in the 1940s. Some radiocarbon dates from Rwanda, Burundi and north-western Tanzania would push smelting back several centuries earlier, but they are disputed. Historical linguists argue that Bantu speakers here borrowed words for cattle and grain crops from Central Sudanic and Cushitic-speaking neighbours.",
     whyHere:
@@ -200,7 +200,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     significance: 3,
     wikipediaSlug: "Ezana_of_Axum",
     summary:
-      "Around the 330s King Ezana of Aksum became a Christian, influenced by Frumentius, a Christian from Tyre who became the first bishop of Aksum. His later coins replaced the pagan disc and crescent with the cross, among the earliest coins anywhere to carry it.",
+      "Around the 330s King Ezana of Aksum became a Christian, influenced by Frumentius, a Christian from Tyre who became the first bishop of Aksum. His later coins replaced the disc and crescent of the older gods with the cross, among the earliest coins anywhere to carry it.",
     context:
       "Aksum's gold coinage, stone stelae and inscriptions in Ge'ez, Greek and Sabaean mark a literate state tied to Rome and the Indian Ocean, a path quite unlike that of the village societies further south. Ezana's inscriptions also record a campaign against the Noba toward the Nile.",
     whyHere:

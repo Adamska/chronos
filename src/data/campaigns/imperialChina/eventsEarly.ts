@@ -30,7 +30,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     wikipediaSlug: "Small_seal_script",
     summary: "The new empire imposed a single script, the small seal style promoted by the chancellor Li Si, along with common weights and measures, round coins with a square hole and a standard axle width for carts. The conquered kingdoms became 36 commanderies run by salaried officials.",
     context: "Each Warring State had its own variant characters, coins and units, which made a single administration impossible. Qin's Legalist ministers also wanted to control ideas: in 213 BCE Li Si had history and philosophy books outside the official copies burned, sparing only manuals on medicine, divination and farming.",
-    whyHere: "Xianyang was the hub of the empire's new roads, and edicts sent from here had to be read the same way from the Great Plain to the Yangtze. Because Chinese characters record meaning rather than sound, one script let speakers of very different dialects share a written language for the next two thousand years.",
+    whyHere: "Xianyang was the hub of the empire's new roads, and edicts sent from here had to be read the same way from the Great Plain to the Yangtze. Because each Chinese character stands for a word or part of a word rather than a single sound, one script let speakers of very different dialects share a written language for the next two thousand years.",
     keyFigures: ["Li Si", "Qin Shi Huang"],
   },
   {
@@ -42,7 +42,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     layer: "borders",
     significance: 4,
     wikipediaSlug: "Great_Wall_of_China",
-    summary: "In 215 BCE General Meng Tian led some 300,000 men north, drove the Xiongnu from the Ordos and began joining the older walls of Qin, Zhao and Yan into a single frontier. A Straight Road was cut through the hills to rush troops from the capital to the wall.",
+    summary: "In 215 BCE General Meng Tian led north 300,000 men, by Sima Qian's count, drove the Xiongnu from the Ordos and began joining the older walls of Qin, Zhao and Yan into a single frontier. A Straight Road was cut through the hills to rush troops from the capital to the wall.",
     context: "These walls were mostly rammed earth and stone, far from the brick Ming wall seen today. Building them, along with roads and palaces, cost countless forced labourers their lives, and their suffering lived on in later legends such as that of Lady Meng Jiang.",
     whyHere: "The great northward loop of the Yellow River encloses the Ordos, grassland where farming country meets the steppe. Holding the river line gave Qin a natural moat and pastures for its horses, and kept nomad cavalry far from the Wei valley, only a few days' ride to the south.",
     keyFigures: ["Meng Tian", "Qin Shi Huang"],
@@ -71,7 +71,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     significance: 4,
     wikipediaSlug: "Battle_of_Gaixia",
     summary: "A year after the First Emperor's death revolt swept the empire, and Qin fell in 207 BCE. Two rebel leaders then fought for the spoils until Liu Bang trapped Xiang Yu of Chu at Gaixia in 202 BCE. Xiang Yu fled and took his own life, and Liu Bang founded the Han dynasty.",
-    context: "The revolt began in 209 BCE when conscripts led by Chen Sheng and Wu Guang, late for frontier duty and facing death under Qin law, rose at Dazexiang. Liu Bang, a village official of peasant birth, kept many Qin institutions but softened its harsh laws and taxes.",
+    context: "The revolt began in 209 BCE when conscripts led by Chen Sheng and Wu Guang, late for frontier duty and, Sima Qian says, facing death for it, rose at Dazexiang. Qin statutes found in an official's tomb set milder penalties for lateness. Liu Bang, a village official of peasant birth, kept many Qin institutions but softened its harsh laws and taxes.",
     whyHere: "Gaixia lay on the open plain between the Huai and the Yellow River, Chu's home ground. Cut off from supplies and surrounded on flat land with no pass to hold, Xiang Yu could not break out, and legend says his men lost heart when they heard the songs of Chu sung in the enemy camp.",
     keyFigures: ["Liu Bang", "Xiang Yu", "Han Xin"],
     primarySource: {
@@ -114,6 +114,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     context: "Ever since the Xiongnu surrounded Liu Bang at Baideng in 200 BCE, Han had bought peace with silk, grain and princess brides. Emperor Wu reversed the policy in 133 BCE and launched decades of war; in 119 BCE Wei Qing and Huo Qubing struck deep across the Gobi into Mongolia.",
     whyHere: "The corridor is a chain of oases fed by snowmelt from the Qilian Mountains, squeezed between those peaks and the Gobi. Holding it cut the Xiongnu off from their Qiang allies to the south and gave Han the only easy road from China to Central Asia.",
     keyFigures: ["Huo Qubing", "Wei Qing", "Emperor Wu of Han"],
+    primarySource: { excerpt: "We lost the Qilian Mountains, and our livestock failed to thrive; we lost the Yanzhi Mountains, and our women lost their beauty.", attribution: "Lament attributed to the Xiongnu, preserved in the Chinese Old Stories of Xihe (English version from Wikipedia, Yanzhi Mountains)" },
   },
   {
     id: "china-salt-iron",

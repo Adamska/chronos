@@ -47,7 +47,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "En 589, les armées Sui franchissent le Yangzi et prennent Jiankang, capitale de la dynastie Chen du Sud. Yang Jian, qui s’était emparé du trône des Zhou du Nord en 581, règne désormais sur une Chine unie pour la première fois depuis près de trois siècles.",
     context:
-      "Devenu l’empereur Wen, Yang Jian rebâtit l’État\u00a0: une nouvelle capitale à côté des ruines de la Chang’an des Han, un code de lois simplifié, de grands greniers, des attributions de terres et un recensement. Le recrutement des fonctionnaires par examen écrit commença sous sa dynastie et devint le système des examens impériaux, qui choisit les fonctionnaires chinois jusqu’en 1905.",
+      "Devenu l’empereur Wen, Yang Jian rebâtit l’État\u00a0: une nouvelle capitale à côté des ruines de la Chang’an des Han, un code de lois simplifié, de grands greniers, des attributions de terres et un recensement. Le recrutement des fonctionnaires par examen écrit commença sous sa dynastie et devint le système des examens impériaux, qui choisit une grande part des fonctionnaires chinois, avec des interruptions, jusqu’en 1905.",
     whyHere:
       "Jiankang, sur la rive sud du Yangzi, abritait depuis des siècles les dynasties du Sud derrière le fleuve. Les Sui construisirent des flottes de guerre en amont, au Sichuan, et traversèrent sur un large front\u00a0: le grand fleuve ne pouvait plus protéger le Sud.",
   },
@@ -120,9 +120,9 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "La révolte d’An Lushan",
     place: "Fanyang (Pékin)",
     summary:
-      "En décembre 755, An Lushan, général d’ascendance sogdienne et turque qui commande les armées de la frontière nord-est, marche sur les capitales. Luoyang tombe en quelques semaines et Chang’an en 756\u00a0; la guerre traîne jusqu’en 763 et fait des millions de morts.",
+      "En décembre 755, An Lushan, général d’ascendance sogdienne et turque qui commande les armées de la frontière nord-est, marche sur les capitales. Luoyang tombe en quelques semaines et Chang’an en 756\u00a0; la guerre traîne jusqu’en 763. Elle tue énormément, mais on n’en a aucun décompte fiable.",
     context:
-      "L’empereur Xuanzong s’enfuit vers le Sichuan et, à Mawei, ses gardes le forcent à faire mettre à mort sa favorite Yang Guifei, dont ils accusent la famille du désastre. Les Tang survivent grâce à la cavalerie ouïghoure, mais les registres du recensement perdent les deux tiers de leurs noms, et les gouverneurs militaires régionaux deviennent presque indépendants.",
+      "L’empereur Xuanzong s’enfuit vers le Sichuan et, à Mawei, ses gardes le forcent à faire mettre à mort sa favorite Yang Guifei, dont ils accusent la famille du désastre. Les Tang survivent grâce à la cavalerie ouïghoure, mais les registres du recensement perdent les deux tiers de leurs noms, surtout parce que l’État ne peut plus compter sa population, et les gouverneurs militaires régionaux deviennent presque indépendants.",
     whyHere:
       "Fanyang, près de l’actuelle Pékin, gardait la frontière nord-est contre les Khitans et les Xi\u00a0: les Tang y avaient donc concentré leurs meilleures armées sous un seul chef. De ce coin de la plaine de Chine du Nord, la route filait vers le sud à travers un pays ouvert jusqu’au fleuve Jaune et à Luoyang, sans presque rien pour arrêter une armée aguerrie.",
     schematic: {

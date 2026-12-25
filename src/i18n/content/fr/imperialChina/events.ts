@@ -28,13 +28,13 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     context:
       "Chaque royaume combattant avait ses propres variantes de caractères, ses monnaies et ses unités, ce qui rendait impossible une administration unique. Les ministres légistes de Qin voulaient aussi contrôler les idées\u00a0: en 213 av. J.-C., Li Si fit brûler les livres d’histoire et de philosophie hors des copies officielles, n’épargnant que les traités de médecine, de divination et d’agriculture.",
     whyHere:
-      "Xianyang était le nœud des nouvelles routes impériales, et les édits qui en partaient devaient se lire de la même façon de la Grande Plaine au Yangzi. Comme les caractères chinois notent le sens plutôt que le son, une seule écriture permit à des locuteurs de dialectes très différents de partager une même langue écrite pendant deux mille ans.",
+      "Xianyang était le nœud des nouvelles routes impériales, et les édits qui en partaient devaient se lire de la même façon de la Grande Plaine au Yangzi. Comme chaque caractère chinois note un mot ou un élément de mot plutôt qu’un simple son, une seule écriture permit à des locuteurs de dialectes très différents de partager une même langue écrite pendant deux mille ans.",
   },
   "china-great-wall": {
     title: "Meng Tian et la première Grande Muraille",
     place: "Boucle des Ordos, fleuve Jaune",
     summary:
-      "En 215 av. J.-C., le général Meng Tian mène quelque 300 000 hommes vers le nord, chasse les Xiongnu des Ordos et commence à relier les anciens murs de Qin, de Zhao et de Yan en une seule frontière. Une Route droite est taillée à travers les collines pour acheminer vite les troupes de la capitale jusqu’au mur.",
+      "En 215 av. J.-C., le général Meng Tian mène, selon Sima Qian, quelque 300 000 hommes vers le nord, chasse les Xiongnu des Ordos et commence à relier les anciens murs de Qin, de Zhao et de Yan en une seule frontière. Une Route droite est taillée à travers les collines pour acheminer vite les troupes de la capitale jusqu’au mur.",
     context:
       "Ces murailles étaient surtout faites de terre damée et de pierre, bien loin du mur de briques des Ming que l’on visite aujourd’hui. Leur construction, avec celle des routes et des palais, coûta la vie à d’innombrables travailleurs forcés, dont les souffrances survécurent dans des légendes comme celle de dame Meng Jiang.",
     whyHere:
@@ -56,7 +56,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Un an après la mort du Premier Empereur, la révolte embrase l’empire, et Qin tombe en 207 av. J.-C. Deux chefs rebelles se disputent alors le butin, jusqu’à ce que Liu Bang encercle Xiang Yu, roi de Chu, à Gaixia en 202 av. J.-C. Xiang Yu s’enfuit et se donne la mort, et Liu Bang fonde la dynastie Han.",
     context:
-      "La révolte avait éclaté en 209 av. J.-C., quand des conscrits menés par Chen Sheng et Wu Guang, en retard pour leur service à la frontière et promis à la mort par la loi de Qin, se soulevèrent à Dazexiang. Liu Bang, petit fonctionnaire de village né paysan, conserva bien des institutions de Qin mais en adoucit les lois et les impôts.",
+      "La révolte avait éclaté en 209 av. J.-C., quand des conscrits menés par Chen Sheng et Wu Guang, en retard pour leur service à la frontière et promis à la mort, dit Sima Qian, se soulevèrent à Dazexiang. Des lois de Qin trouvées dans la tombe d’un fonctionnaire punissent pourtant moins durement les retards. Liu Bang, petit fonctionnaire de village né paysan, conserva bien des institutions de Qin mais en adoucit les lois et les impôts.",
     whyHere:
       "Gaixia se trouvait dans la plaine ouverte entre la Huai et le fleuve Jaune, le pays même de Chu. Coupé de ses vivres et cerné en terrain plat, sans défilé à tenir, Xiang Yu ne put percer\u00a0; la légende veut que ses hommes aient perdu courage en entendant chanter les airs de Chu dans le camp ennemi.",
     schematic: {

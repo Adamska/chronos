@@ -9,7 +9,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     context:
       "Édouard le Confesseur mourut sans enfant en janvier 1066, et trois prétendants se disputèrent son trône. Harold venait d’écraser le roi de Norvège Harald Hardrada à Stamford Bridge, près d’York, et dut faire traverser toute l’Angleterre à son armée épuisée pour affronter les Normands.",
     whyHere:
-      "La Manche est la plus étroite entre la Normandie, la Picardie et le Sussex, et la lagune abritée de Pevensey offrit à Guillaume un débarquement sûr. Il resta près de ses navires, sur la presqu’île d’Hastings\u00a0: c’est Harold qui dut venir à lui et barrer la route de Londres sur la crête où s’élève aujourd’hui l’abbaye de Battle.",
+      "Depuis Saint-Valery, à l’embouchure de la Somme, la traversée vers le Sussex tenait en une seule nuit, et la lagune abritée de Pevensey offrit à Guillaume un débarquement sûr. Il resta près de ses navires, sur la presqu’île d’Hastings\u00a0: c’est Harold qui dut venir à lui et barrer la route de Londres sur la crête où s’élève aujourd’hui l’abbaye de Battle.",
     schematic: {
       steps: [
         "Édouard le Confesseur meurt sans héritier",
@@ -23,7 +23,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Le grand inventaire du Domesday Book",
     place: "Winchester, trésor royal d’Angleterre",
     summary:
-      "Craignant une invasion danoise, Guillaume ordonna à Noël 1085 le recensement de chaque domaine de son royaume. En un an, ses enquêteurs consignèrent qui tenait la terre, ce qu’elle valait et combien de charrues, de moulins et d’habitants elle faisait vivre.",
+      "Craignant une invasion danoise, Guillaume ordonna à Noël 1085 le recensement des domaines de son royaume. En un an, ses enquêteurs consignèrent qui tenait la terre, ce qu’elle valait et combien de charrues, de moulins et d’habitants elle faisait vivre.",
     context:
       "Vingt ans après Hastings, presque tous les grands domaines étaient passés de mains anglaises en mains normandes, et le français était devenu la langue de la cour, du droit et de la noblesse. Le Domesday Book chiffre ce transfert, qui liait durablement les rois d’Angleterre à leur duché d’outre-Manche.",
     whyHere:
@@ -81,11 +81,11 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "La flotte du vin gascon",
     place: "Bordeaux, sur la Garonne",
     summary:
-      "Au cours de l’année record 1308-1309, Bordeaux expédia près de 100 000 tonneaux de vin, en grande partie ce rouge clair que les Anglais appelaient claret. La Gascogne, dernière grande possession anglaise en France, vivait de ce commerce.",
+      "Au cours de l’année record 1308-1309, Bordeaux expédia près de 100 000 tonneaux de vin, en grande partie ce rouge clair que les Anglais appelleraient plus tard claret. La Gascogne, dernière grande possession anglaise en France, vivait de ce commerce.",
     context:
       "Par le traité de Paris de 1259, Henri III renonça à la Normandie et garda la Gascogne en tant que vassal du roi de France. Les marchands bordelais jouissaient de privilèges royaux et préféraient un roi lointain à Londres à un roi tout proche à Paris.",
     whyHere:
-      "La Garonne et la Dordogne se rejoignent dans l’estuaire de la Gironde, qui permet aux navires de haute mer d’atteindre les quais de Bordeaux. Par la mer, Bordeaux était plus proche de Southampton et de Bristol que de Paris, et la flotte du vin cinglait vers le nord chaque automne, après les vendanges.",
+      "La Garonne et la Dordogne se rejoignent dans l’estuaire de la Gironde, qui permet aux navires de haute mer d’atteindre les quais de Bordeaux. Pour de lourds tonneaux, la mer jusqu’à Southampton ou Bristol était plus commode que le long charroi jusqu’à Paris, et la flotte du vin cinglait vers le nord chaque automne, après les vendanges.",
     schematic: {
       westLabel: "Bordeaux",
       eastLabel: "Angleterre",

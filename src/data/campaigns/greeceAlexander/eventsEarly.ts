@@ -24,7 +24,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     layer: "trade",
     significance: 4,
     wikipediaSlug: "Greek_colonisation",
-    summary: "Around 733 BCE settlers from Corinth led by Archias landed on the island of Ortygia in eastern Sicily and founded Syracuse. Between about 750 and 550 BCE Greek cities planted hundreds of settlements from Spain to the Crimea, so that, as Plato later put it, the Greeks lived around the sea like frogs around a pond.",
+    summary: "Around 733 BCE settlers from Corinth led by Archias landed on the island of Ortygia in eastern Sicily, drove out the Sicels who lived there and founded Syracuse. Between about 750 and 550 BCE Greek cities planted hundreds of settlements from Spain to the Crimea, so that, as Plato later put it, the Greeks lived around the sea like frogs around a pond.",
     context: "Growing populations, scarce farmland, trade and political feuds pushed bands of young men overseas, usually after consulting the oracle at Delphi. Each colony became an independent city, tied to its mother city by cults and kinship. Sicily and southern Italy grew so Greek that the Romans called them Magna Graecia, Great Greece.",
     whyHere: "Ortygia is a small island hugging the coast, with a freshwater spring, the fountain of Arethusa, and a natural harbour on either side. Behind it stretched the fertile plains of eastern Sicily, and the site lay on the sea route from Greece to the western Mediterranean.",
     keyFigures: ["Archias of Corinth"],
@@ -45,7 +45,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     layer: "borders",
     significance: 3,
     wikipediaSlug: "Sparta",
-    summary: "By the mid-seventh century BCE Sparta had conquered the rich plain of Messenia beyond Mount Taygetus and reduced its people to helots, serfs who farmed the land for their masters. Freed from work, every Spartan citizen became a full-time soldier, trained from the age of seven in a harsh state education.",
+    summary: "By the mid-seventh century BCE Sparta had conquered the rich plain of Messenia beyond Mount Taygetus and reduced its people to helots, serfs who farmed the land for their masters. Living off that labour, Spartan citizens gave themselves to politics and war, and by the classical period, writers tell us, their sons entered a harsh state education at the age of seven.",
     context: "Spartans credited their laws to a legendary lawgiver, Lycurgus. They kept two kings, a council of elders and five elected ephors, and lived in constant fear of a helot revolt. Their heavy infantry made Sparta the leading land power of Greece for some three centuries.",
     whyHere: "Sparta lay in the Eurotas valley, a fertile trough walled in by the Taygetus and Parnon ranges, so well protected that the city needed no walls for centuries. Over the Taygetus lay Messenia, a larger and richer plain that Sparta could seize but had to hold down forever.",
     keyFigures: ["Lycurgus", "Tyrtaeus"],
@@ -104,8 +104,8 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     whyHere: "Here the only road from Thessaly into central Greece squeezed between the cliffs of Mount Kallidromo and the shallows of the Malian Gulf, in places barely wider than a cart track. In such a corridor Persian numbers counted for little; river silt has since pushed the shoreline several kilometres away.",
     keyFigures: ["Leonidas I", "Xerxes I", "Ephialtes of Trachis"],
     primarySource: {
-      excerpt: "Go tell the Spartans, stranger passing by, that here, obedient to their laws, we lie.",
-      attribution: "Epitaph attributed to Simonides, recorded by Herodotus, Histories 7.228",
+      excerpt: "Foreigner, go tell the Spartans that we lie here obedient to their commands.",
+      attribution: "Epitaph attributed to Simonides, recorded by Herodotus, Histories 7.228, trans. A. D. Godley",
     },
   },
   {
@@ -118,7 +118,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     significance: 5,
     wikipediaSlug: "Battle_of_Salamis",
     summary: "In September 480 BCE, with Athens evacuated and its Acropolis burned, some 370 Greek triremes lured the larger Persian fleet into the narrow strait between Salamis and the Attic coast. Unable to manoeuvre, the Persian ships were rammed and sunk as Xerxes watched from the shore, and he soon withdrew to Asia.",
-    context: "Three years earlier Themistocles had persuaded the Athenians to spend a rich new silver strike at Laurium on a fleet of 200 warships. After Salamis, the Persian land army was defeated at Plataea in 479 BCE, and the Greeks carried the war across the Aegean to free the cities of Ionia.",
+    context: "Three years earlier Themistocles had persuaded the Athenians to spend a rich new silver strike at Laurium, dug by enslaved miners, on a fleet of 200 warships. After Salamis, the Persian land army was defeated at Plataea in 479 BCE, and the Greeks carried the war across the Aegean to free the cities of Ionia.",
     whyHere: "Between the island of Salamis and the mainland the channel narrows to about a kilometre and a half, too tight for a large fleet to spread its line. The Greeks fought close to their own shore, where the heavier Athenian triremes could ram crowded enemy ships.",
     keyFigures: ["Themistocles", "Xerxes I", "Eurybiades", "Artemisia I of Caria"],
     schematic: {

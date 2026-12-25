@@ -32,7 +32,7 @@ export interface FigureTranslation {
 }
 
 export interface StoryTranslation {
-  readonly steps?: Readonly<Record<string, { readonly title?: string; readonly narration?: string }>>;
+  readonly steps?: Readonly<Record<string, { readonly act?: string; readonly title?: string; readonly narration?: string }>>;
   readonly figures?: Readonly<Record<string, FigureTranslation>>;
 }
 

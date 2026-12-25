@@ -2,7 +2,7 @@ import type { StoryTranslation } from "@/i18n/contentTypes";
 
 export const story: StoryTranslation = {
   steps: {
-    "china-step-warring-states": {
+    "china-step-warring-states": { act: "Un seul pouvoir sous le ciel",
       title: "Sept royaumes n’en font plus qu’un",
       narration:
         "Pendant deux siècles et demi, sept royaumes se disputent les plaines du fleuve Jaune et du Yangzi. Depuis sa vallée de l’ouest, protégée par les montagnes, Qin les avale un à un, et en 221 av. J.-C. son roi se proclame Premier Empereur. Il dote son nouvel empire d’une seule écriture, d’une seule monnaie, d’un seul système de poids et mesures.",
@@ -15,9 +15,9 @@ export const story: StoryTranslation = {
     "china-step-han": {
       title: "Du rebelle à l’empereur",
       narration:
-        "Qin ne survit guère à son fondateur. En 209 av. J.-C., des conscrits en retard pour leur service à la frontière, promis à la mort par la loi de Qin, se révoltent, et l’empire s’embrase. Du chaos surgit un homme du peuple, Liu Bang. En 202 av. J.-C., il accule son dernier rival à Gaixia et fonde les Han, une dynastie qui durera quatre siècles.",
+        "Qin ne survit guère à son fondateur. En 209 av. J.-C., des conscrits en retard pour leur service à la frontière, craignant l’exécution, disent les chroniques, se révoltent, et l’empire s’embrase. Du chaos surgit un homme du peuple, Liu Bang. En 202 av. J.-C., il accule son dernier rival à Gaixia et fonde les Han, une dynastie qui durera quatre siècles.",
     },
-    "china-step-academy": {
+    "china-step-academy": { act: "Le monde des Han",
       title: "La voie du lettré",
       narration:
         "En 141 av. J.-C., un garçon de quinze ans monte sur le trône\u00a0: l’empereur Wu, qui régnera cinquante-quatre ans. Il fait des classiques confucéens le savoir de l’État et, en 124 av. J.-C., ouvre une Académie impériale à Chang’an. Les jeunes gens qui maîtrisent les textes peuvent désormais devenir fonctionnaires\u00a0: c’est le germe d’une administration choisie pour son savoir.",
@@ -37,7 +37,7 @@ export const story: StoryTranslation = {
       narration:
         "Deux siècles plus tard, après le bref règne d’un usurpateur, les Han gouvernent de nouveau, depuis Luoyang, plus à l’est. C’est là qu’en 105 l’eunuque Cai Lun présente une meilleure façon de fabriquer du papier, avec de l’écorce, du chanvre, des chiffons et de vieux filets. Plus léger que le bambou, moins cher que la soie, il portera les livres et les archives de l’empire, puis ceux du monde.",
     },
-    "china-step-three-kingdoms": {
+    "china-step-three-kingdoms": { act: "Une terre divisée",
       title: "Les Trois Royaumes",
       narration:
         "À la fin du IIe siècle, la cour Han est rongée par les intrigues. En 184, les Turbans jaunes se soulèvent dans la plaine, et les généraux envoyés pour les écraser deviennent seigneurs de guerre. En 208, à la Falaise rouge, sur le Yangzi, des brûlots empêchent Cao Cao de conquérir le Sud. En 220, son fils met fin aux Han, et la Chine se brise en trois royaumes.",
@@ -45,14 +45,14 @@ export const story: StoryTranslation = {
     "china-step-buddha-frontier": {
       title: "Le Bouddha aux confins",
       narration:
-        "Les Jin réunifient brièvement la Chine, mais en 311 des guerriers de la steppe saccagent Luoyang. Le Nord éclate en royaumes rivaux, et les réfugiés affluent au sud du Yangzi. Dans cet âge de peur, une foi nouvelle chemine le long des routes du commerce. En 366, un moine creuse la première grotte dans une falaise près de Dunhuang, d’où les voyageurs s’élancent dans le désert.",
+        "Les Jin réunifient brièvement la Chine, mais en 311 des armées menées par des Xiongnu installés de longue date dans l’empire saccagent Luoyang. Le Nord éclate en royaumes rivaux, et les réfugiés affluent au sud du Yangzi. Dans cet âge de peur, une foi nouvelle chemine le long des routes du commerce. En 366, un moine creuse la première grotte dans une falaise près de Dunhuang, d’où les voyageurs s’élancent dans le désert.",
     },
     "china-step-dragon-gate": {
       title: "La porte du Dragon",
       narration:
         "Les Wei du Nord, une dynastie de cavaliers xianbei, réunifient le Nord et embrassent le bouddhisme. En 493, l’empereur Xiaowen quitte la lisière de la steppe et installe sa cour à Luoyang, et les sculpteurs attaquent les falaises calcaires de Longmen, là où la rivière Yi passe entre deux collines. En quatre siècles, ils y tailleront quelque cent mille statues.",
     },
-    "china-step-canal": {
+    "china-step-canal": { act: "Sui et Tang",
       title: "Un fleuve creusé à la main",
       narration:
         "En 589, les Sui franchissent le Yangzi et prennent la capitale du Sud\u00a0: après près de trois siècles, la Chine ne fait plus qu’une. L’empereur Yang fait alors creuser par des millions d’hommes un Grand Canal qui relie les rizières du Sud aux capitales du Nord. Ces corvées et ses guerres ratées en Corée ruinent la dynastie, mais le canal demeure.",
@@ -63,19 +63,19 @@ export const story: StoryTranslation = {
         "Les Sui tombent en 618, et le général Li Yuan fonde les Tang. En 626, son ambitieux deuxième fils, Li Shimin, tue deux de ses frères dans une embuscade à la porte Xuanwu du palais. Couronné sous le nom de Taizong, il devient l’un des souverains les plus admirés de la Chine, et les Turcs de la steppe le saluent comme leur «\u00a0Khagan céleste\u00a0».",
     },
     "china-step-empress": {
-      title: "La seule impératrice",
+      title: "La femme devenue empereur",
       narration:
         "Une jeune concubine du palais de Taizong s’élève plus haut qu’aucune femme avant elle. Wu Zetian épouse son fils, devient impératrice, gouverne à travers son mari puis ses fils et, en 690, fonde sa propre dynastie, qu’elle dirige depuis Luoyang. Elle élargit les examens et comble le bouddhisme de dons, dont le Bouddha géant de Longmen.",
     },
     "china-step-world-city": {
-      title: "La capitale du monde",
+      title: "Étrangers à Chang’an",
       narration:
         "Sous l’empereur Xuanzong, Chang’an est peut-être la plus grande ville du monde, un damier de quartiers clos où vivent environ un million de personnes. Marchands sogdiens, exilés perses et étudiants japonais arpentent ses avenues. Les garnisons Tang veillent sur les oasis du lointain Ouest, jusqu’à ce qu’une armée abbasside les mette en déroute près de la rivière Talas, en 751.",
     },
     "china-step-rebellion": {
       title: "La frontière se retourne",
       narration:
-        "En 755, An Lushan, le général à qui l’on a confié les armées de la frontière nord-est, les retourne contre l’empire. Luoyang tombe, puis Chang’an. Le vieil empereur fuit vers le Sichuan et, en chemin, ses soldats le forcent à faire tuer sa bien-aimée Yang Guifei. Huit ans de guerre suivent, et le recensement perd les deux tiers de ses noms.",
+        "En 755, An Lushan, le général à qui l’on a confié les armées de la frontière nord-est, les retourne contre l’empire. Luoyang tombe, puis Chang’an. Le vieil empereur fuit vers le Sichuan et, en chemin, ses soldats le forcent à faire tuer sa bien-aimée Yang Guifei. Huit ans de guerre suivent. Le recensement perd les deux tiers de ses noms, les uns morts, beaucoup d’autres simplement hors de portée de l’État.",
     },
     "china-step-fall": {
       title: "La fin des Tang",

@@ -30,7 +30,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     summary:
       "From around the eighth century, trading towns grew along the coast from southern Somalia to Mozambique. At Shanga, Mark Horton's excavations uncovered a sequence of mosques rebuilt over centuries, the earliest of timber.",
     context:
-      "Archaeology and linguistics show these towns were founded by local Bantu-speaking communities who adopted Islam and joined Indian Ocean trade, not by Arab or Persian colonists as older accounts claimed. Swahili is a Bantu language, later enriched with Arabic loanwords.",
+      "Archaeology and linguistics show these towns were founded by local Bantu-speaking communities who adopted Islam and joined Indian Ocean trade, not by Arab or Persian colonists as older accounts claimed. Ancient DNA published in 2023 adds nuance: from about 1000 CE, many townspeople descended from African mothers and from fathers of Persian, and partly Indian, ancestry. Swahili is a Bantu language, later enriched with Arabic loanwords.",
     whyHere:
       "The coast is a chain of islands, creeks and harbours sheltered by coral reefs, within reach of the monsoon. Ships from Arabia, the Gulf and India arrived on the northeast monsoon and left on the southwest, so coastal towns became seasonal brokers between interior and ocean.",
     keyFigures: ["Mark Horton"],
@@ -167,10 +167,11 @@ export const lateEvents: readonly HistoricalEvent[] = [
     summary:
       "In 1491, after Portuguese priests, soldiers and craftsmen arrived, Nzinga a Nkuwu was baptised as João I. His son Mvemba a Nzinga, baptised as Afonso, later made Christianity central to royal power.",
     context:
-      "The conversion bound Kongo to Portugal but divided the court, and the king himself later drifted from the new faith. In the sixteenth century the alliance would also draw Kongo into the Atlantic slave trade.",
+      "The conversion bound Kongo to Portugal but divided the court, and the king himself later drifted from the new faith. In the sixteenth century the alliance would also draw Kongo into the Atlantic slave trade, as Afonso protested to the king of Portugal in 1526.",
     whyHere:
       "The capital lay a few days' march inland from the port of Mpinda near the Congo mouth, close enough for regular contact with Portuguese ships yet far enough to keep them at arm's length.",
     keyFigures: ["Nzinga a Nkuwu", "Afonso I of Kongo"],
+    primarySource: { excerpt: "And we cannot reckon how great the damage is, since the mentioned merchants are taking every day our natives, sons of the land and the sons of our noblemen and vassals and our relatives", attribution: "Afonso I of Kongo, letter to João III of Portugal, 1526 (English version from World History Commons)" },
   },
   {
     id: "bantu-malindi-gama",

@@ -96,7 +96,7 @@ export const arcs: readonly GeoArc[] = [
     label: "Cook Islands to Aotearoa via the Kermadecs",
     kind: "exploration",
     layer: "borders",
-    path: [[-151.4, -16.8], [-159.8, -21.3], [-177.9, -29.3], [175.5, -35.5], [174.3, -41.0]],
+    path: [[-151.4, -16.8], [-177.9, -29.3], [178, -34], [179.3, -37.5], [176, -41.8], [174.3, -41]],
     startYear: 1230,
     endYear: 1400,
     intensity: 0.7,

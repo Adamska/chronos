@@ -6,7 +6,7 @@ export const story: StoryLayer = {
   figures,
   steps: [
     {
-      id: "egypt-step-river",
+      id: "egypt-step-river", act: "Kings Along the River",
       year: -3200,
       title: "A River Through the Desert",
       narration:
@@ -34,7 +34,7 @@ export const story: StoryLayer = {
       year: -2580,
       title: "The Age of Pyramids",
       narration:
-        "Around 2670 BCE the architect Imhotep stacks stone platforms into a giant staircase for King Djoser at Saqqara. Less than a century later, Khufu raises the Great Pyramid at Giza. At flood time, canals let boats carry limestone and granite almost to the foot of the building site.",
+        "Around 2670 BCE stone platforms rise into a giant staircase for King Djoser at Saqqara, a design later credited to his official Imhotep. Less than a century later, Khufu raises the Great Pyramid at Giza. At flood time, canals let boats carry limestone and granite almost to the foot of the building site.",
       target: [31.17, 29.9], altitude: 0.6, tilt: 30,
       events: ["egypt-giza", "egypt-djoser"],
       arcs: ["egypt-arc-byblos", "egypt-arc-sinai"],
@@ -42,11 +42,11 @@ export const story: StoryLayer = {
       figures: ["egypt-fig-khufu"],
     },
     {
-      id: "egypt-step-famine",
+      id: "egypt-step-famine", act: "Fractures and Frontiers",
       year: -2180,
       title: "When the Flood Failed",
       narration:
-        "Egypt lives or dies by the height of the flood. After 2200 BCE a run of weak floods empties the royal granaries, and power slips from Memphis to local governors. For more than a century, rival courts in the north and the south fight over the valley.",
+        "Egypt lives or dies by the height of the flood. After 2200 BCE a run of weak floods probably strains the royal granaries, while power has already been slipping from Memphis to local governors. For more than a century, rival courts in the north and the south fight over the valley.",
       target: [31.5, 27.5], altitude: 1.3, tilt: 15,
       events: ["egypt-first-intermediate"],
       arcs: [],
@@ -78,11 +78,11 @@ export const story: StoryLayer = {
       figures: [],
     },
     {
-      id: "egypt-step-punt",
+      id: "egypt-step-punt", act: "An Empire at Its Height",
       year: -1470,
       title: "Ships to the Land of Punt",
       narration:
-        "Hatshepsut rules as pharaoh, and her statues wear a king's false beard. Around 1470 BCE her fleet sails down the Red Sea to Punt, a land of incense on the African coast. It comes home loaded with living myrrh trees, ebony and gold, and she has the voyage carved on her temple walls.",
+        "Hatshepsut rules as pharaoh, and her statues wear a king's false beard. Around 1470 BCE her fleet sails down the Red Sea to Punt, a land of incense probably on the African coast. It comes home loaded with living myrrh trees, ebony and gold, and she has the voyage carved on her temple walls.",
       target: [36.5, 21.5], altitude: 1.6, tilt: 15,
       events: ["egypt-punt"],
       arcs: ["egypt-arc-punt"],
@@ -138,11 +138,11 @@ export const story: StoryLayer = {
       figures: ["egypt-fig-ramesses"],
     },
     {
-      id: "egypt-step-collapse",
+      id: "egypt-step-collapse", act: "Crowns From Elsewhere",
       year: -1177,
       title: "The Sea Peoples",
       narration:
-        "Around 1200 BCE the connected world of the Bronze Age falls apart. Drought, war and migration topple the Hittites and burn the cities of the Levant. Ramesses III beats back the Sea Peoples at the mouths of the Nile, but Egypt loses its empire and never fully regains it.",
+        "Around 1200 BCE the connected world of the Bronze Age falls apart. Drought, war and migration, in a mix still debated, help bring down the Hittites, and cities of the Levant burn. Ramesses III beats back the Sea Peoples at the mouths of the Nile, but Egypt loses its empire and never fully regains it.",
       target: [31.0, 33.5], altitude: 1.8, tilt: 10,
       events: ["egypt-sea-peoples"],
       arcs: ["egypt-arc-sea-peoples"],
@@ -174,7 +174,7 @@ export const story: StoryLayer = {
       figures: [],
     },
     {
-      id: "egypt-step-alexandria",
+      id: "egypt-step-alexandria", act: "Between Greece and Rome",
       year: -320,
       title: "Alexandria, City of Books",
       narration:

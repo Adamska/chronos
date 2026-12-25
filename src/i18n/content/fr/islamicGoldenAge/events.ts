@@ -61,7 +61,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "La Maison de la sagesse",
     place: "Bagdad",
     summary:
-      "Sous le calife al-Ma’mun (813–833), la bibliothèque palatiale connue sous le nom de Maison de la sagesse devint un foyer du mouvement de traduction, qui rendit en arabe des œuvres grecques, syriaques, persanes et sanskrites.",
+      "Sous le calife al-Ma’mun (813–833), la bibliothèque palatiale connue sous le nom de Maison de la sagesse fut l’un des lieux qui nourrirent le mouvement de traduction, qui rendit en arabe des œuvres grecques, syriaques, persanes et sanskrites.",
     context:
       "Le mouvement de traduction, né sous al-Mansur, dura deux siècles, financé par les califes, les courtisans et de riches mécènes comme les frères Banu Musa. Aristote, Galien, Euclide et Ptolémée devinrent les fondements de la philosophie, de la médecine, de la géométrie et de l’astronomie arabes, même si les historiens débattent encore du degré d’institutionnalisation de la Maison de la sagesse.",
     whyHere:

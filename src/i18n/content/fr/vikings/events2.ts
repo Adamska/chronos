@@ -5,7 +5,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "Oleg s’empare de Kiev",
     place: "Kiev, sur le Dniepr",
     summary:
-      "Oleg, successeur de Riourik, descend de Novgorod vers le sud, tue les seigneurs varègues Askold et Dir et fait de Kiev sa capitale. L’État fluvial de la Rus’ de Kiev s’étend désormais de la Baltique aux confins de la steppe\u00a0; en 907 et 911, il arrache à Byzance des traités de commerce.",
+      "Selon la Chronique des temps passés, écrite deux siècles plus tard, Oleg, successeur de Riourik, descend de Novgorod vers le sud, tue les seigneurs varègues Askold et Dir et fait de Kiev sa capitale. L’État fluvial de la Rus’ de Kiev s’étend désormais de la Baltique aux confins de la steppe\u00a0; en 907 et 911, il arrache à Byzance des traités de commerce.",
     context:
       "Le traité de 911 énumère les envoyés d’Oleg, aux noms nordiques comme Karl, Farulf ou Vermund. Un empereur byzantin décrira plus tard comment, chaque mois de juin, les Rus’ descendaient le Dniepr dans des pirogues chargées de fourrures, de cire, de miel et d’esclaves.",
     whyHere:

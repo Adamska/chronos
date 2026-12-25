@@ -27,7 +27,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "En 1595 av. J.-C. (chronologie moyenne), le roi hittite Mursili Ier parcourut quelque 1\u00a0500 kilomètres depuis l’Anatolie centrale en descendant l’Euphrate, mit Babylone à sac et emporta la statue de son dieu Marduk. La dynastie d’Hammurabi prit brutalement fin.",
     context:
-      "Ce raid était une démonstration de force, non une conquête\u00a0: Mursili rentra chez lui et fut bientôt assassiné. Dans le vide laissé s’engouffrèrent les Kassites, un peuple des monts Zagros qui régna sur la Babylonie pendant plus de quatre siècles.",
+      "Ce raid était une démonstration de force, non une conquête\u00a0: Mursili rentra chez lui et fut bientôt assassiné. Dans le vide laissé s’engouffrèrent les Kassites, un peuple sans doute venu des monts Zagros, qui régna sur la Babylonie pendant plus de quatre siècles.",
     whyHere:
       "L’Euphrate était une grand-route autant qu’une artère vitale\u00a0: une armée pouvait suivre ses rives depuis le coude syrien jusqu’à Babylone, en trouvant de l’eau et du grain dans chaque ville du parcours.",
   },
@@ -61,9 +61,9 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "La déportation comme politique d’empire",
     place: "Samarie, royaume d’Israël",
     summary:
-      "Après un long siège, Samarie tomba aux mains des Assyriens vers 722 av. J.-C., et Sargon II en déporta plus de 27\u00a0000 habitants vers l’Assyrie et la Médie. Israël devint une province assyrienne, et le sort de ses déportés fit naître la légende des dix tribus perdues.",
+      "Après un long siège, Samarie tomba aux mains des Assyriens vers 722 av. J.-C., et Sargon II affirme en avoir déporté plus de 27\u00a0000 habitants, vers l’Assyrie et la Médie. Israël devint une province assyrienne, et le sort de ses déportés fit naître la légende des dix tribus perdues.",
     context:
-      "À partir du règne de Teglath-Phalasar III (745-727 av. J.-C.), l’Assyrie changea les royaumes conquis en provinces et déplaça des populations entières\u00a0: des millions de personnes en trois siècles, selon certaines estimations. Les déportations brisaient les résistances locales et fournissaient au cœur de l’empire main-d’œuvre, soldats et artisans.",
+      "À partir du règne de Teglath-Phalasar III (745-727 av. J.-C.), l’Assyrie changea les royaumes conquis en provinces et déplaça des populations entières\u00a0: des millions de personnes en trois siècles si l’on additionne les inscriptions royales, un total dont beaucoup d’historiens doutent. Les déportations brisaient les résistances locales et fournissaient au cœur de l’empire main-d’œuvre, soldats et artisans.",
     whyHere:
       "Samarie tenait les collines du centre de la Palestine, tout près de la route côtière entre l’Égypte et la Syrie. Ce couloir menait à l’Égypte, la seule rivale que l’Assyrie ne pouvait ignorer.",
     schematic: {
@@ -100,7 +100,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "La chute de Ninive",
     place: "Ninive, Assyrie",
     summary:
-      "En 612 av. J.-C., après un siège d’environ trois mois, une alliance de Babyloniens menés par Nabopolassar et de Mèdes conduits par Cyaxare prit Ninive d’assaut et l’incendia. La plus grande ville du monde ne fut plus qu’une ruine, et l’empire assyrien s’effondra en quelques années.",
+      "En 612 av. J.-C., après un siège d’environ trois mois, une alliance de Babyloniens menés par Nabopolassar et de Mèdes conduits par Cyaxare prit Ninive d’assaut et l’incendia. L’une des plus grandes villes de son temps ne fut plus qu’une ruine, et l’empire assyrien s’effondra en quelques années.",
     context:
       "Après la mort d’Assurbanipal, l’Assyrie fut déchirée par la guerre civile. Babylone se libéra en 626 av. J.-C., les Mèdes prirent Assur en 614 av. J.-C., et le dernier roi assyrien livra un ultime combat à Harran jusqu’en 609 av. J.-C.",
     whyHere:
@@ -141,7 +141,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "À l’automne 539 av. J.-C., Cyrus le Grand, roi de Perse, battit l’armée babylonienne à Opis, sur le Tigre\u00a0; Sippar puis Babylone ouvrirent leurs portes presque sans combat. La Mésopotamie devint une province d’un empire perse qui s’étendait de l’Égée à l’Asie centrale.",
     context:
-      "Le roi Nabonide avait passé dix ans dans l’oasis arabe de Tayma et s’était aliéné les prêtres de Marduk. Cyrus se présenta en libérateur choisi par Marduk, et la tradition cunéiforme du pays survécut encore des siècles sous des maîtres étrangers.",
+      "Le roi Nabonide avait passé dix ans dans l’oasis arabe de Tayma et s’était aliéné les prêtres de Marduk. La chronique babylonienne rapporte un massacre à Opis avant l’entrée pacifique\u00a0; les textes écrits pour Cyrus le taisent. Il se présenta en libérateur choisi par Marduk, et la tradition cunéiforme du pays survécut encore des siècles sous des maîtres étrangers.",
     whyHere:
       "Opis gardait le point où le Tigre s’approchait le plus de Babylone. Une fois le fleuve franchi à cet endroit, il n’y avait plus entre les Perses et la capitale qu’une plaine ouverte, découpée de canaux.",
   },

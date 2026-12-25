@@ -99,7 +99,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     significance: 5,
     wikipediaSlug: "House_of_Wisdom",
     summary:
-      "Under Caliph al-Ma'mun (813–833) the palace library known as the House of Wisdom became a hub of the translation movement, which rendered Greek, Syriac, Persian and Sanskrit works into Arabic.",
+      "Under Caliph al-Ma'mun (813–833) the palace library known as the House of Wisdom was one of the places that nourished the translation movement, which rendered Greek, Syriac, Persian and Sanskrit works into Arabic.",
     context:
       "The translation movement began under al-Mansur and lasted two centuries, funded by caliphs, courtiers and wealthy patrons such as the Banu Musa brothers. Aristotle, Galen, Euclid and Ptolemy became the foundations of Arabic philosophy, medicine, geometry and astronomy, though historians still debate how formal an institution the House of Wisdom was.",
     whyHere:

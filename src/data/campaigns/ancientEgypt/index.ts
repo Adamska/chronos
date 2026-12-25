@@ -113,9 +113,9 @@ export const ancientEgyptCampaign: ChronicleCampaign = {
     {
       id: "egypt-ch-alexandria",
       year: -331,
-      title: "A Greek City on the Nile",
+      title: "A Greek City on the Egyptian Shore",
       caption:
-        "Alexander founds Alexandria between the sea and Lake Mareotis, and the Ptolemies make it the brightest city of the Mediterranean.",
+        "Alexander founds Alexandria between the sea and Lake Mareotis, and the Ptolemies make it one of the great cities of the Mediterranean.",
       target: [29.9, 31.2],
       altitude: 0.6,
       tilt: 30,

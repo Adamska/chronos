@@ -4,7 +4,7 @@ export const meta: CampaignMetaTranslation = {
   title: "L’Empire perse",
   subtitle: "Routes, satrapes et Roi des rois, de Cyrus à Darius III",
   summary:
-    "Parti d’un petit royaume des hautes terres du sud de l’Iran, Cyrus le Grand et ses héritiers bâtirent le plus vaste empire que le monde eût encore connu, de l’Égée à l’Indus et de l’Asie centrale au Nil. Suivez les Perses achéménides, qui régnèrent par les routes, les courriers, le tribut et la tolérance, affrontèrent les Grecs et tombèrent devant Alexandre en 330 av. J.-C.",
+    "Parti d’un petit royaume des hautes terres du sud de l’Iran, Cyrus le Grand et ses héritiers bâtirent le plus vaste empire que le monde eût encore connu, de l’Égée à l’Indus et de l’Asie centrale au Nil. Suivez les Perses achéménides, qui régnèrent par les routes, les courriers, le tribut et des arrangements avec les dieux et les élites du pays, affrontèrent les Grecs et tombèrent devant Alexandre en 330 av. J.-C.",
   keywords: [
     "empire perse",
     "empire achéménide",
@@ -35,7 +35,7 @@ export const meta: CampaignMetaTranslation = {
     },
     "persia-ch-babylon": {
       title: "Babylone ouvre ses portes",
-      caption: "Cyrus entre sans siège dans la plus grande ville de son temps et la gouverne au nom de son propre dieu.",
+      caption: "Cyrus entre sans siège dans l’une des plus grandes villes de son temps et la gouverne au nom de son propre dieu.",
     },
     "persia-ch-egypt": {
       title: "Un pharaon venu de Perse",

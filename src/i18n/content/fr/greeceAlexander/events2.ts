@@ -15,7 +15,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "L’Égypte, Siwa et une ville nouvelle",
     place: "Alexandrie, Égypte",
     summary:
-      "L’Égypte accueillit Alexandre en libérateur de la domination perse à la fin de 332 av. J.-C. Au début de l’année suivante, il traça une ville nouvelle sur la côte, à l’ouest du delta du Nil, Alexandrie, et traversa le désert jusqu’à l’oracle d’Amon, dans l’oasis de Siwa, qui le salua comme fils du dieu.",
+      "Le gouverneur perse d’Égypte se rendit à Alexandre sans combat à la fin de 332 av. J.-C., et les auteurs grecs disent que les Égyptiens l’accueillirent avec joie. Au début de l’année suivante, il traça une ville nouvelle sur la côte, à l’ouest du delta du Nil, Alexandrie, et traversa le désert jusqu’à l’oracle d’Amon, dans l’oasis de Siwa, qui le salua comme fils du dieu.",
     context:
       "En Égypte, Alexandre fut traité en pharaon, et pour les Grecs, Amon n’était qu’une forme de Zeus. Tracée selon un plan en damier aux larges avenues, Alexandrie devint sous les Ptolémées la plus grande ville du monde grec et la plaque tournante du commerce méditerranéen.",
     whyHere:
@@ -60,7 +60,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "La guerre aux confins de la steppe",
     place: "Alexandrie Eschatè (Khodjent), Sogdiane",
     summary:
-      "Lancé à la poursuite de Bessos, Alexandre franchit en 329 av. J.-C. l’Hindou Kouch enneigé, entra en Bactriane et atteignit l’Iaxarte, où il fonda Alexandrie Eschatè, «\u00a0la plus lointaine\u00a0». Pendant deux ans, il mena une âpre guérilla en Bactriane et en Sogdiane, puis épousa Roxane, fille d’un noble du pays.",
+      "Lancé à la poursuite de Bessos, Alexandre franchit en 329 av. J.-C. l’Hindou Kouch enneigé, entra en Bactriane et atteignit l’Iaxarte, où il fonda Alexandrie Eschatè, «\u00a0la plus lointaine\u00a0». Pendant deux ans, il affronta une âpre guérilla en Bactriane et en Sogdiane, massacra les habitants de villes révoltées comme Cyropolis, puis épousa Roxane, fille d’un noble du pays.",
     context:
       "Bessos, qui avait tué Darius et s’était proclamé roi, fut capturé et exécuté. La résistance menée par Spitaménès, et le meurtre de Cleitos, l’ami d’Alexandre, lors d’une querelle d’ivrognes à Maracanda, montrèrent combien la conquête de l’Asie centrale était dure et coûteuse.",
     whyHere:
@@ -72,7 +72,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "En 326 av. J.-C., sous les pluies de la mousson, Alexandre franchit de nuit l’Hydaspe en crue, en amont de l’armée du roi Poros, et le vainquit au terme d’une rude bataille contre ses éléphants de guerre. Impressionné par le courage de Poros, Alexandre lui laissa son royaume en tant qu’allié.",
     context:
-      "Alexandre était entré en Inde avec l’appui du souverain de Taxila. Après la bataille, son cheval Bucéphale mourut et donna son nom à une ville nouvelle. Plus à l’est, sur les rives de l’Hyphase, ses soldats épuisés refusèrent d’aller plus loin, et Alexandre dut faire demi-tour.",
+      "Alexandre était entré en Inde avec l’appui du souverain de Taxila. Après la bataille, son cheval Bucéphale mourut et donna son nom à une ville nouvelle. Plus à l’est, sur les rives de l’Hyphase, ses soldats épuisés refusèrent d’aller plus loin, et Alexandre dut faire demi-tour. En descendant vers l’Indus, son armée massacra les habitants de ville en ville chez les Malles.",
     whyHere:
       "Grossi par la fonte des neiges himalayennes et les pluies de mousson, l’Hydaspe, l’actuelle Jhelum, ne pouvait être passé à gué sous les yeux d’un ennemi dont les éléphants terrifiaient les chevaux. Alexandre profita d’une île boisée et d’un promontoire en amont pour cacher sa traversée et prendre Poros de flanc.",
   },
@@ -120,7 +120,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "Ératosthène mesure la Terre",
     place: "Syène (Assouan), Égypte",
     summary:
-      "Vers 240 av. J.-C., Ératosthène, directeur de la bibliothèque d’Alexandrie, compara le soleil de midi au solstice d’été à Syène, où il brillait presque à la verticale, et à Alexandrie, où il projetait une ombre d’un cinquantième de cercle. De la distance entre les deux villes, il déduisit que la Terre mesurait environ 250\u00a0000 stades de tour, un résultat remarquablement proche de la réalité.",
+      "Vers 240 av. J.-C., Ératosthène, directeur de la bibliothèque d’Alexandrie, compara le soleil de midi au solstice d’été à Syène, où il brillait presque à la verticale, et à Alexandrie, où il projetait une ombre d’un cinquantième de cercle. De la distance entre les deux villes, il déduisit que la Terre mesurait environ 250\u00a0000 stades de tour. La justesse du résultat dépend de la longueur de son stade, que l’on ne connaît pas avec certitude.",
     context:
       "Les penseurs grecs savaient au moins depuis Aristote que la Terre était une sphère\u00a0; Ératosthène la mesura. Il dressa aussi une carte du monde quadrillée de parallèles et de méridiens, et on lui attribue l’invention du mot géographie.",
     whyHere:

@@ -3,7 +3,7 @@ import { figures } from "./storyFigures";
 
 const steps: readonly StoryStep[] = [
   {
-    id: "rome-step-seven-hills",
+    id: "rome-step-seven-hills", act: "A City Among Others",
     year: -753,
     title: "Huts Above the Tiber",
     narration: "In the eighth century BCE, a few hut villages clung to the hills above a bend of the Tiber. Rich Etruscan cities lay upstream, Greek colonies to the south. Here, at the island ford where the salt road crossed the river, the Romans would later place the birth of their city: 21 April 753 BCE.",
@@ -29,7 +29,7 @@ const steps: readonly StoryStep[] = [
     figures: [],
   },
   {
-    id: "rome-step-roads-and-sea",
+    id: "rome-step-roads-and-sea", act: "Master of the Sea",
     year: -264,
     title: "Roads, Then the Sea",
     narration: "Two centuries later Rome ruled the peninsula, stitched together by straight paved roads like the Appian Way. Then it looked across a strait barely three kilometres wide to Sicily, and met Carthage, mistress of the western seas. To win, a nation of farmers had to learn to build fleets and fight on water.",
@@ -68,7 +68,7 @@ const steps: readonly StoryStep[] = [
     figures: [],
   },
   {
-    id: "rome-step-alesia",
+    id: "rome-step-alesia", act: "The Republic Undone",
     year: -52,
     title: "Caesar in Gaul",
     narration: "The riches of conquest now fed the ambitions of a few great generals. Julius Caesar spent eight years conquering Gaul, from the Alps to the Channel. At Alesia in 52 BCE he trapped Vercingetorix inside two rings of ditches and walls, beat off a vast relief army, and the Gallic leader laid down his arms.",
@@ -107,7 +107,7 @@ const steps: readonly StoryStep[] = [
     figures: ["rome-fig-augustus"],
   },
   {
-    id: "rome-step-pax",
+    id: "rome-step-pax", act: "Life Under the Emperors",
     year: 50,
     title: "The Roman Peace",
     narration: "After a century of civil wars, the Mediterranean became a Roman lake. Grain ships sailed from Alexandria to the great new harbour of Portus, and oil from Spain filled millions of jars. Across the provinces, aqueducts like the Pont du Gard carried water for miles on gentle slopes to fill the baths and fountains of Roman towns.",
@@ -159,9 +159,9 @@ const steps: readonly StoryStep[] = [
     figures: [],
   },
   {
-    id: "rome-step-crisis",
+    id: "rome-step-crisis", act: "Breaking and Remaking",
     year: 260,
-    title: "An Emperor in Chains",
+    title: "A Captive Emperor",
     narration: "The third century nearly broke the empire. Armies made and murdered emperors, Goths crossed the Danube, and the coinage turned to almost worthless metal. In 260 the Persian king Shapur captured Emperor Valerian near Edessa, and the empire split into three until Aurelian stitched it back together.",
     target: [36.0, 38.0],
     altitude: 1.6,
@@ -200,7 +200,7 @@ const steps: readonly StoryStep[] = [
   {
     id: "rome-step-fall",
     year: 476,
-    title: "The Eternal City Falls",
+    title: "The West Without an Emperor",
     narration: "In 410 Alaric's Goths plundered Rome, the first foreign army inside its walls in eight centuries. The West kept shrinking, and in 476 a Germanic general deposed its last emperor, a teenager in Ravenna. Yet Rome's roads, laws, language and Church outlived it, and its eastern half endured for another thousand years.",
     target: [13.0, 43.0],
     altitude: 1.4,

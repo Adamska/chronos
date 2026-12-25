@@ -157,7 +157,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     significance: 4,
     wikipediaSlug: "Battle_of_Alesia",
     summary: "Julius Caesar trapped Vercingetorix and his army in the hilltop town of Alesia and surrounded it with two rings of ditches, walls and towers, one facing in and one facing out. When a huge Gallic relief army failed to break through, Vercingetorix surrendered.",
-    context: "Caesar had been campaigning in Gaul since 58 BCE. In 52 BCE the Gallic peoples rose together under Vercingetorix of the Arverni. Victory made Caesar immensely rich and gave him a battle-hardened army loyal to him alone.",
+    context: "Caesar had been campaigning in Gaul since 58 BCE. In 52 BCE the Gallic peoples rose together under Vercingetorix of the Arverni. Ancient writers credit Caesar with a million dead and a million enslaved in Gaul; historians doubt the figures, not the scale of the slaughter. Victory made him immensely rich and gave him a battle-hardened army loyal to him alone.",
     whyHere: "Alesia stood on a steep plateau between two rivers, too strong to storm. The surrounding hills and valleys let Caesar build continuous siege lines and starve the defenders out.",
     keyFigures: ["Julius Caesar", "Vercingetorix"],
     primarySource: {
@@ -193,7 +193,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     layer: "conflict",
     significance: 4,
     wikipediaSlug: "Battle_of_Actium",
-    summary: "On 2 September 31 BCE, Octavian's fleet under Agrippa defeated Mark Antony and Cleopatra off Actium. Cleopatra's squadron broke out and fled to Egypt with Antony close behind. A year later Octavian took Alexandria, the lovers killed themselves and Egypt became Roman.",
+    summary: "On 2 September 31 BCE, Octavian's fleet under Agrippa defeated Mark Antony and Cleopatra off Actium. Cleopatra's squadron broke out and fled to Egypt with Antony close behind. A year later Octavian took Alexandria, Antony and Cleopatra killed themselves and Egypt became Roman.",
     context: "After Caesar's murder, his heir Octavian and Antony first shared power, then split the Roman world, with Antony ruling the East alongside the queen of Egypt. Actium left Octavian sole master of the Mediterranean.",
     whyHere: "Antony's fleet wintered inside the Ambracian Gulf, a vast sheltered bay with a mouth less than a kilometre wide at Actium. Agrippa blockaded the exit and cut the supply line from Egypt, so Antony had to break out or starve.",
     keyFigures: ["Augustus", "Marcus Vipsanius Agrippa", "Mark Antony", "Cleopatra"],

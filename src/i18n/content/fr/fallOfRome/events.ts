@@ -85,7 +85,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Des cavaliers huns venus d’au-delà de la Volga submergèrent les Alains, puis les Goths greuthunges au nord de la mer Noire. Les Goths tervinges, incapables de tenir le Dniestr, s’enfuirent vers le Danube romain.",
     context:
-      "Les origines des Huns restent débattues, mais leur arrivée déclencha une réaction en chaîne à travers la steppe et les terres gothiques. En 376, des dizaines de milliers de réfugiés se pressaient sur la rive nord du Danube, demandant à entrer dans l’empire.",
+      "Ammien, notre principal témoin, n’est sans doute jamais allé chez eux et les décrit avec les clichés du sauvage. Les origines des Huns restent débattues, mais leur arrivée déclencha une réaction en chaîne à travers la steppe et les terres gothiques. En 376, des dizaines de milliers de réfugiés se pressaient sur la rive nord du Danube, demandant à entrer dans l’empire.",
     whyHere:
       "La steppe est une ceinture continue de prairies qui s’étend de l’Asie centrale aux Carpates, où des éleveurs montés pouvaient se déplacer vite et nourrir leurs chevaux partout. Ses grands fleuves coulent du nord au sud et se franchissaient à gué ou sur la glace hivernale : ils n’opposaient aucune barrière durable à des cavaliers en marche vers l’ouest.",
     schematic: {

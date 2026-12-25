@@ -52,7 +52,7 @@ export const figures: readonly KeyFigure[] = [
   {
     id: "rome-late-fig-attila",
     name: "Attila",
-    role: "King of the Huns, terror of both Roman empires",
+    role: "King of the Huns, who drew tribute from Constantinople",
     born: 406,
     died: 453,
     wikipediaSlug: "Attila",

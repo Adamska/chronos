@@ -10,7 +10,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     layer: "borders",
     significance: 4,
     wikipediaSlug: "Oleg_of_Novgorod",
-    summary: "Oleg, Rurik's successor, sailed south from Novgorod, killed the Varangian lords Askold and Dir and made Kiev his capital. The river state of Kievan Rus' now stretched from the Baltic to the edge of the steppe, and in 907 and 911 it won trade treaties from Byzantium.",
+    summary: "By the account of the Primary Chronicle, written two centuries later, Oleg, Rurik's successor, sailed south from Novgorod, killed the Varangian lords Askold and Dir and made Kiev his capital. The river state of Kievan Rus' now stretched from the Baltic to the edge of the steppe, and in 907 and 911 it won trade treaties from Byzantium.",
     context: "The 911 treaty lists Oleg's envoys with Norse names such as Karl, Farulf and Vermund. A Byzantine emperor later described how each June the Rus' floated down the Dnieper in dugout boats laden with furs, wax, honey and slaves.",
     whyHere: "Kiev sits on high bluffs above the Dnieper, just below the rivers that drain the northern forests, where woodland gives way to open steppe. Downstream, a chain of rapids forced crews to haul their boats overland, where steppe nomads such as the Pechenegs lay in ambush.",
     keyFigures: ["Oleg of Novgorod", "Askold and Dir", "Igor of Kiev"],

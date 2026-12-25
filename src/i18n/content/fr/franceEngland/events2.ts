@@ -15,7 +15,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "La bataille d’Azincourt",
     place: "Azincourt, Artois",
     summary:
-      "Le 25 octobre 1415, l’armée épuisée et malade d’Henri V écrasa une armée française bien plus nombreuse sur la route de Calais. Des milliers de nobles français périrent dans la boue, et le duc Charles d’Orléans entama vingt-cinq ans de captivité en Angleterre.",
+      "Le 25 octobre 1415, l’armée épuisée et malade d’Henri V écrasa sur la route de Calais une armée française plus nombreuse, dans une proportion encore débattue. Des milliers de nobles français périrent dans la boue, et le duc Charles d’Orléans entama vingt-cinq ans de captivité en Angleterre.",
     context:
       "La France était déchirée par la guerre civile entre Armagnacs et Bourguignons, et son roi, Charles VI, souffrait de crises de folie. Henri avait pris Harfleur au prix d’un siège coûteux avant de marcher vers le nord à travers un pays hostile.",
     whyHere:
@@ -65,7 +65,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "En janvier 1558, le duc de Guise enleva les forts avancés de Calais au cours d’une foudroyante campagne d’hiver, et la ville se rendit en moins d’une semaine. La dernière possession anglaise sur le continent disparaissait après 211 ans.",
     context:
-      "Marie Tudor avait épousé Philippe II d’Espagne et entraîné l’Angleterre dans sa guerre contre la France. La paix du Cateau-Cambrésis, en 1559, laissa Calais aux Français\u00a0: l’avenir de l’Angleterre se jouerait désormais sur les océans plutôt que sur le continent.",
+      "Marie Tudor avait épousé Philippe II d’Espagne et entraîné l’Angleterre dans sa guerre contre la France. La paix du Cateau-Cambrésis, en 1559, laissa Calais aux Français. L’Angleterre ne renonça pas aussitôt au continent\u00a0: Élisabeth Ire tenta de récupérer la ville en occupant Le Havre en 1562.",
     whyHere:
       "Calais reposait sur ses marais et ses écluses, qui permettaient d’inonder les abords. Guise frappa au cœur de l’hiver, quand la garnison était réduite et les secours d’Angleterre lents à venir, et s’empara des forts qui commandaient la chaussée et l’entrée du port.",
   },
@@ -105,7 +105,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Mettant fin à la guerre de Sept Ans, la France céda à la Grande-Bretagne le Canada et toutes ses terres à l’est du Mississippi. Elle conserva ses comptoirs de l’Inde, sans fortifications, ainsi que les îles de pêche de Saint-Pierre-et-Miquelon, et récupéra la Guadeloupe et la Martinique.",
     context:
-      "La guerre s’était livrée en Europe, en Amérique, aux Antilles, en Afrique de l’Ouest et en Inde, et la Grande-Bretagne en sortit première puissance maritime et coloniale. La France avait préféré ses riches îles à sucre aux neiges du Canada, et commença à préparer sa revanche.",
+      "La guerre s’était livrée en Europe, en Amérique, aux Antilles, en Afrique de l’Ouest et en Inde, et la Grande-Bretagne en sortit première puissance maritime et coloniale. La France avait préféré ses riches îles à sucre aux neiges du Canada. Une grande partie des terres cédées appartenait à des nations autochtones, que nul ne consulta\u00a0; la guerre de Pontiac éclata ce printemps-là.",
     whyHere:
       "Les batailles décisives furent gagnées en mer\u00a0: en 1759, les flottes britanniques battirent les Français au large de Lagos, au Portugal, puis dans la baie de Quiberon, en Bretagne. L’Atlantique fermé, les armées françaises d’outre-mer ne pouvaient plus être ni renforcées ni ravitaillées.",
     schematic: {
@@ -131,7 +131,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "La bataille de Trafalgar",
     place: "Au large du cap Trafalgar, Andalousie",
     summary:
-      "Le 21 octobre 1805, la flotte d’Horatio Nelson coupa la ligne franco-espagnole de l’amiral Villeneuve et prit ou détruisit 22 de ses 33 vaisseaux de ligne sans en perdre un seul. Nelson fut tué par un tireur au plus fort de la bataille.",
+      "Le 21 octobre 1805, la flotte d’Horatio Nelson coupa la ligne franco-espagnole de l’amiral Villeneuve et prit ou détruisit 18 de ses 33 vaisseaux de ligne sans en perdre un seul. Nelson fut mortellement blessé d’une balle de mousquet au plus fort de la bataille.",
     context:
       "Napoléon avait déjà renoncé à envahir l’Angleterre depuis Boulogne et lancé son armée vers l’est, contre l’Autriche. Trafalgar confirma la maîtrise britannique des mers pour le reste du siècle.",
     whyHere:

@@ -27,7 +27,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Se tournant vers l’Iran safavide, Soliman occupa Tabriz puis franchit le Zagros en plein hiver pour entrer à Bagdad, l’ancienne capitale abbasside, à la fin de 1534. L’Irak devint ottoman, et Bassora, avec son débouché sur le Golfe, suivit en 1546.",
     context:
-      "La lutte contre les Safavides chiites était religieuse autant que politique. La paix d’Amasya, en 1555, laissa l’Irak et l’est de l’Anatolie aux Ottomans et Tabriz à l’Iran, à peu près la frontière qui sépare encore l’Irak et la Turquie de l’Iran.",
+      "La lutte contre les Safavides chiites était religieuse autant que politique. La paix d’Amasya, en 1555, laissa l’Irak et l’est de l’Anatolie aux Ottomans et Tabriz à l’Iran. Une frontière proche de l’actuelle ne fut fixée que par un autre traité, en 1639.",
     whyHere:
       "Bagdad est située là où le Tigre et l’Euphrate se rapprochent le plus, au cœur irrigué de la Mésopotamie et sur la route fluviale du golfe Persique. Ses sanctuaires, dont le tombeau d’Abou Hanifa que Soliman fit restaurer, comptaient pour les sunnites comme pour les chiites.",
   },
@@ -73,7 +73,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Bâtie par l’architecte en chef Sinan entre 1550 et 1557, la mosquée Süleymaniye couronna la troisième colline d’Istanbul d’une vaste coupole et de quatre minarets. Autour s’élevèrent des collèges, un hôpital, une cuisine populaire et des bains\u00a0: toute une cité de bienfaisance financée par le sultan.",
     context:
-      "Les Turcs se souviennent de Soliman comme du Kanuni, le Législateur\u00a0: avec le juriste Ebussuud Efendi, il codifia le droit séculier, le kanun, et l’harmonisa avec la loi islamique. Sinan lui-même était un garçon né chrétien, levé pour les janissaires, preuve que le talent pouvait s’élever au service ottoman.",
+      "Les Turcs se souviennent de Soliman comme du Kanuni, le Législateur\u00a0: avec le juriste Ebussuud Efendi, il codifia le droit séculier, le kanun, et l’harmonisa avec la loi islamique. Sinan lui-même était un garçon né chrétien, pris pour les janissaires\u00a0: une carrière menée jusqu’au sommet avait commencé par un enrôlement forcé.",
     whyHere:
       "La troisième colline domine la Corne d’Or\u00a0: la silhouette de la mosquée dessinait l’horizon pour chaque navire entrant au port. Installée sur le site de l’ancien palais, elle occupait l’emplacement le plus en vue qui restât dans la ville.",
   },
@@ -81,7 +81,7 @@ export const events2: Readonly<Record<string, EventTranslation>> = {
     title: "La bataille de Lépante",
     place: "Golfe de Patras, au large de Lépante",
     summary:
-      "Le 7 octobre 1571, la flotte de la Sainte Ligue, réunissant l’Espagne, Venise et la papauté sous don Juan d’Autriche, détruisit la flotte ottomane de Müezzinzade Ali Pacha à l’entrée du golfe de Patras. Plus de 400 galères y prirent part\u00a0: ce fut la plus grande bataille de galères de l’histoire.",
+      "Le 7 octobre 1571, la flotte de la Sainte Ligue, réunissant l’Espagne, Venise et la papauté sous don Juan d’Autriche, détruisit la flotte ottomane de Müezzinzade Ali Pacha à l’entrée du golfe de Patras. Plus de 400 galères y prirent part\u00a0: ce fut la dernière grande bataille livrée surtout par des galères.",
     context:
       "La Ligue s’était formée pour sauver Chypre, vénitienne, mais Famagouste était déjà tombée en août. Les Ottomans reconstruisirent une flotte entière en un an, Venise signa une paix séparée en 1573 en renonçant à Chypre, et Tunis fut reprise en 1574\u00a0: Lépante fut une grande victoire morale, non un tournant.",
     whyHere:

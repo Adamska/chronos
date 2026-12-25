@@ -7,7 +7,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     summary:
       "Entre 3500 et 3100 av. J.-C. environ, Uruk passa du gros village à ce que beaucoup d’historiens tiennent pour la première vraie ville, peuplée de peut-être 25\u00a0000 à 40\u00a0000 habitants. De grands temples s’élevèrent dans les quartiers sacrés de l’Eanna et d’Anu, servis par des potiers, des tisserands, des métallurgistes et des scribes à plein temps.",
     context:
-      "Des villages d’agriculteurs parsemaient la plaine du Sud depuis l’époque d’Obeid, mais rien de cette ampleur n’avait encore existé nulle part. Les maisonnées des temples d’Uruk collectaient l’orge, la laine et le travail, redistribuaient des rations et dirigeaient des ateliers\u00a0: elles inventaient la bureaucratie que les États suivants allaient copier.",
+      "Des villages d’agriculteurs parsemaient la plaine du Sud depuis l’époque d’Obeid, et dans le Nord, Tell Brak devenait une ville à peu près au même moment. Uruk les dépassa toutes\u00a0: les maisonnées de ses temples collectaient l’orge, la laine et le travail, redistribuaient des rations, dirigeaient des ateliers, et durent inventer des moyens de tenir les comptes.",
     whyHere:
       "Il ne pleut pas assez dans le sud de l’Irak pour cultiver, mais l’Euphrate étalait un limon fertile sur une plaine si plate que de courts canaux suffisaient à mener l’eau aux champs. L’orge irriguée donnait des rendements sans commune mesure avec l’agriculture pluviale, et ce surplus nourrissait des gens qui n’avaient plus à cultiver.",
     schematic: {
@@ -73,7 +73,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "Sargon fonde le premier empire",
     place: "Akkad (site inconnu), Mésopotamie centrale",
     summary:
-      "Vers 2334 av. J.-C., Sargon, ancien échanson du roi de Kish, s’empara du pouvoir et conquit toutes les cités de Sumer. Ses armées atteignirent ensuite la côte méditerranéenne et les montagnes d’Élam\u00a0: pour la première fois, de nombreux peuples étaient réunis sous un seul souverain.",
+      "Vers 2334 av. J.-C., Sargon, ancien échanson du roi de Kish, s’empara du pouvoir et conquit toutes les cités de Sumer. Ses armées atteignirent ensuite la côte méditerranéenne et les montagnes d’Élam\u00a0: aucun texte antérieur ne montre autant de peuples réunis sous un seul souverain.",
     context:
       "Sargon régnait depuis une nouvelle capitale, Akkad, dont on n’a jamais retrouvé le site. Sa langue sémitique, l’akkadien, devint celle du gouvernement, et son petit-fils Naram-Sin se proclama roi des quatre régions du monde. L’empire se disloqua vers 2154 av. J.-C., entre révoltes, invasions et sécheresse.",
     whyHere:
@@ -119,7 +119,7 @@ export const events: Readonly<Record<string, EventTranslation>> = {
     title: "L’Épopée de Gilgamesh",
     place: "Uruk, sud de la Mésopotamie",
     summary:
-      "Gilgamesh fut probablement un véritable roi d’Uruk vers 2700 av. J.-C. Vers 2100 av. J.-C., à la cour des rois d’Ur, des poèmes sumériens contaient ses aventures\u00a0; ils furent plus tard fondus dans l’épopée akkadienne d’un roi qui cherche l’immortalité et échoue.",
+      "Gilgamesh fut peut-être un véritable roi d’Uruk, vers 2700 av. J.-C., mais aucun texte de son temps ne le nomme. Vers 2100 av. J.-C., à la cour des rois d’Ur, des poèmes sumériens contaient ses aventures\u00a0; ils furent plus tard fondus dans l’épopée akkadienne d’un roi qui cherche l’immortalité et échoue.",
     context:
       "La version la plus connue, en douze tablettes, fut mise en forme vers 1200 av. J.-C. et retrouvée dans les ruines de Ninive dans les années 1850. Son récit du Déluge, identifié par George Smith en 1872, rappelle de très près l’histoire biblique de Noé.",
     whyHere:

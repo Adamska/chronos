@@ -58,7 +58,7 @@ export const lateEvents: readonly HistoricalEvent[] = [
     significance: 3,
     wikipediaSlug: "Diamond_Sutra",
     summary:
-      "A woodblock-printed Diamond Sutra dated 868 is the earliest dated printed book known. It was sealed with tens of thousands of manuscripts in Mogao's Library Cave around the early eleventh century and acquired by Aurel Stein in 1907.",
+      "A woodblock-printed Diamond Sutra dated 868 is the earliest dated printed book known. It was sealed with tens of thousands of manuscripts in Mogao's Library Cave around the early eleventh century and Aurel Stein bought it with thousands of others from the cave's caretaker in 1907, a removal still resented in China.",
     context:
       "The Mogao Caves, begun in the fourth century, grew into hundreds of painted shrines funded by local rulers, monks and merchants. The Library Cave held texts in Chinese, Tibetan, Sogdian, Khotanese, Old Uyghur, Sanskrit and Hebrew, a snapshot of the Silk Road's mix of peoples and faiths.",
     whyHere:
