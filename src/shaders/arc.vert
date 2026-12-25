@@ -16,10 +16,12 @@ varying float vLane;
 varying float vWidth;
 varying float vSolid;
 varying float vMeasured;
+varying float vFlown;
 varying float vPresence;
 varying float vSelected;
 varying float vFacing;
 varying vec3 vColor;
+varying vec3 vNormalWorld;
 
 void main() {
   int arcIndex = int(aStyle.x + 0.5);
@@ -29,10 +31,12 @@ void main() {
   vLength = aAlong.y;
   vWidth = aStyle.y * uScale * (1.0 + vSelected * 0.3);
   vLane = aAlong.z * vWidth * SPREAD;
-  vSolid = min(aStyle.z, 1.0);
-  vMeasured = max(aStyle.z - 1.0, 0.0);
+  vSolid = aStyle.z > 2.5 ? 0.0 : min(aStyle.z, 1.0);
+  vMeasured = aStyle.z > 1.5 && aStyle.z < 2.5 ? 1.0 : 0.0;
+  vFlown = step(2.5, aStyle.z);
   vColor = aColor;
   vec3 normal = normalize(position);
+  vNormalWorld = normal;
   float horizon = 1.0 / length(cameraPosition);
   vFacing = smoothstep(horizon, horizon + 0.08, dot(normal, normalize(cameraPosition)));
   vec3 world = position + aSide * vWidth * SPREAD;

@@ -4,6 +4,7 @@ import { type ThreeEvent, useFrame } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
 import { Color, DoubleSide, ShaderMaterial } from "three";
 import { MAX_ARCS, buildArcBundle } from "@/scene/arcGeometry";
+import { coastUniform } from "@/scene/sharedTextures";
 import { easeToward } from "@/scene/temporal";
 import arcFragment from "@/shaders/arc.frag";
 import arcVertex from "@/shaders/arc.vert";
@@ -33,7 +34,7 @@ export function ArcField({ arcs: source, target, selectedIndex, onSelect }: ArcF
         depthTest: false,
         depthWrite: false,
         side: DoubleSide,
-        uniforms: { uPresence: { value: presence }, uSelected: { value: -1 }, uTime: { value: 0 }, uScale: { value: 1 }, uPaper: { value: new Color("#efdfb8") } },
+        uniforms: { uPresence: { value: presence }, uSelected: { value: -1 }, uTime: { value: 0 }, uScale: { value: 1 }, uPaper: { value: new Color("#efdfb8") }, uCoast: coastUniform },
       }),
     [presence],
   );

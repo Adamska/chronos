@@ -1,4 +1,8 @@
 uniform sampler2D uField;
+uniform sampler2D uNext;
+uniform float uMorph;
+uniform float uZero;
+uniform float uSpan;
 uniform sampler2D uCoast;
 uniform vec3 uColor;
 uniform float uOpacity;
@@ -16,7 +20,7 @@ void main() {
   vec3 n = normalize(vNormalWorld);
   vec2 uv = vec2(atan(n.x, n.z) / (2.0 * PI) + 0.5, asin(clamp(n.y, -1.0, 1.0)) / PI + 0.5);
   float coast = (textureLod(uCoast, uv, 0.0).r - 0.5) * 80.0 * 0.04395;
-  float raw = (texture2D(uField, vField).r - 0.25) * 12.0;
+  float raw = (mix(texture2D(uField, vField).r, texture2D(uNext, vField).r, uMorph) - uZero) * uSpan;
   float front = mix(uDepth, 0.0, uGrowth);
   float border = raw - front;
   float pixel = max(fwidth(raw), 1e-4);

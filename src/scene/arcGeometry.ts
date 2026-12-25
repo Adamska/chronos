@@ -1,5 +1,6 @@
 import { BufferGeometry, Color, Float32BufferAttribute, TubeGeometry, Vector3 } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { FLOWN_ARCS } from "@/data/flownArcs";
 import { SurfaceCurve } from "@/geo/sphericalMath";
 import { ARC_KIND_COLORS } from "@/scene/temporal";
 import type { ArcKind, GeoArc } from "@/types/chronicle";
@@ -10,6 +11,7 @@ export const ARC_SURFACE_RADIUS = 1.0022;
 const PICK_RADIUS = 0.011;
 const LANES = 2;
 const MEASURED = 2;
+const FLOWN = 3;
 const MEASURED_WIDTH = 0.0105;
 const MEASURED_MIN = 0.0007;
 const ARROW_KINDS: ReadonlySet<ArcKind> = new Set(["military", "migration"]);
@@ -39,7 +41,7 @@ function appendRibbon(data: RibbonData, curve: SurfaceCurve, arc: GeoArc, arcInd
   const solid = ARROW_KINDS.has(arc.kind) ? 1 : 0;
   const width = (solid ? 0.0033 : 0.0015) * (0.55 + arc.intensity * 0.75);
   const force = arc.strength;
-  const style = force ? MEASURED : solid;
+  const style = force ? MEASURED : FLOWN_ARCS.has(arc.id) ? FLOWN : solid;
   const widthAt = (share: number): number => {
     if (!force) return width;
     const place = curve.getUtoTmapping(share, share * length) * (force.length - 1);

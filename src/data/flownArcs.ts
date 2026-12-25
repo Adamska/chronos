@@ -1,0 +1,15 @@
+export const FLOWN_ARCS: ReadonlySet<string> = new Set([
+  "cold-war-arc-airlift",
+  "cold-war-arc-kissinger",
+  "cold-arc-airlift-frankfurt",
+  "cold-arc-airlift-hamburg",
+  "cold-arc-polar-soviet",
+  "cold-arc-polar-american",
+  "cold-arc-telstar",
+  "cold-arc-hotline",
+  "cold-arc-apollo-soyuz",
+  "decol-arc-round-table",
+  "decol-arc-bandung-west",
+  "decol-arc-bandung-north",
+  "decol-arc-accra-1958",
+]);

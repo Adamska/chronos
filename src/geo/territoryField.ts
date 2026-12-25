@@ -7,7 +7,7 @@ export interface TerritoryField {
   readonly height: number;
   readonly size: number;
   readonly depth: number;
-  readonly data: Uint8Array;
+  readonly data: Uint8Array<ArrayBuffer>;
 }
 
 const SIZE = 192;

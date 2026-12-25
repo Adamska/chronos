@@ -2,6 +2,7 @@
 
 uniform float uTime;
 uniform vec3 uPaper;
+uniform sampler2D uCoast;
 
 varying float vAlong;
 varying float vLength;
@@ -9,10 +10,13 @@ varying float vLane;
 varying float vWidth;
 varying float vSolid;
 varying float vMeasured;
+varying float vFlown;
 varying float vPresence;
 varying float vSelected;
 varying float vFacing;
 varying vec3 vColor;
+varying vec3 vNormalWorld;
+#define PI 3.141592653589793
 
 void main() {
   float headLength = min(vWidth * mix(4.6, 4.2, vSolid), vLength * 0.35);
@@ -26,9 +30,17 @@ void main() {
   float arrow = fromTip < headLength ? head - lane : -1.0;
 
   float pixel = max(fwidth(vLane), 1e-6);
+  vec3 n = normalize(vNormalWorld);
+  float coast = textureLod(uCoast, vec2(atan(n.x, n.z) / (2.0 * PI) + 0.5, asin(clamp(n.y, -1.0, 1.0)) / PI + 0.5), 0.0).r;
+  float ashore = step(0.5, coast) * (1.0 - vFlown);
   float period = vWidth * 6.0;
-  float dash = abs(fract((vAlong - uTime * 0.006) / period) - 0.5) * period - period * 0.17;
-  shaft = mix(min(shaft, dash), shaft, vSolid);
+  float phase = vAlong - uTime * 0.006;
+  float dash = abs(fract(phase / period) - 0.5) * period - period * 0.17;
+  float beat = vWidth * 3.4;
+  float dot = vWidth * 0.95 - length(vec2((fract(phase / beat) - 0.5) * beat, vLane));
+  float line = mix(min(shaft, dash), min(shaft, vWidth * 0.62 - lane), ashore);
+  line = mix(line, min(shaft, dot), vFlown);
+  shaft = mix(line, shaft, vSolid);
 
   float edge = max(shaft, arrow);
   float inside = smoothstep(-0.6 * pixel, 0.6 * pixel, edge);
