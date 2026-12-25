@@ -4,7 +4,7 @@ import type { GeometryCollection, Topology } from "topojson-specification";
 import { LANGUAGE_STYLES, RELIGION_STYLES } from "@/data/world/regionStyles";
 import { REGION_HISTORIES } from "@/data/world/regions";
 import type { LonLat } from "@/types/chronicle";
-import type { LanguageId, RegionHistory, ReligionId, Timeline } from "@/types/world";
+import type { CategoryStyle, LanguageId, RegionHistory, ReligionId, Timeline } from "@/types/world";
 
 export type RegionKind = "religion" | "language";
 
@@ -152,6 +152,33 @@ export async function rasterizeRegions(kind: RegionKind, year: number, width: nu
   context.fillStyle = "#000";
   context.fillRect(0, 0, width, height);
   return { key, width, height, pixels: context.getImageData(0, 0, width, height).data };
+}
+
+const GRID = 360;
+const SPACING = 9;
+
+export async function regionGrid(kind: RegionKind, year: number, locale: "en" | "fr") {
+  const list = await loadRegionShapes();
+  const values = list.map((shape) => regionValue(shape.history, kind, year));
+  const canvas = document.createElement("canvas");
+  canvas.width = GRID;
+  canvas.height = GRID / 2;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context) return null;
+  const present = [...new Set(values.filter((value) => value !== null))];
+  present.forEach((value, index) => {
+    context.beginPath();
+    list.forEach((shape, at) => values[at] === value && trace(context, shape, GRID));
+    context.lineWidth = 1.8;
+    context.fillStyle = context.strokeStyle = `rgb(${(index + 1) * SPACING} 0 0)`;
+    context.fill("evenodd");
+    context.stroke();
+  });
+  const { data } = context.getImageData(0, 0, GRID, GRID / 2);
+  const cells = new Uint8Array(GRID * (GRID / 2)).map((_, cell) => ((data[cell * 4 + 3] ?? 0) > 200 ? Math.round((data[cell * 4] ?? 0) / SPACING) : 0));
+  const styles: Readonly<Record<string, CategoryStyle>> = kind === "religion" ? RELIGION_STYLES : LANGUAGE_STYLES;
+  const names = present.map((value) => (styles[value]?.[locale] ?? "").replace(/ \(.*\)/, ""));
+  return { key: `${kind}:${locale}:${values.join(",")}`, cells, width: GRID, height: GRID / 2, names };
 }
 
 export async function regionAt(point: LonLat): Promise<RegionHistory | null> {

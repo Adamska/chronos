@@ -8,6 +8,7 @@ import { DEG2RAD, lonLatToVector3 } from "@/geo/sphericalMath";
 import { type GroundLabel, placeLabels, realmLabels, zoneLabels } from "@/scene/groundModel";
 import { placeGroundLabels, registerSheet } from "@/scene/groundPlacement";
 import { type AtlasCell, buildLabelAtlas } from "@/scene/labelAtlas";
+import { useRegionLabels } from "@/scene/useRegionLabels";
 import { easeToward } from "@/scene/temporal";
 import groundFragment from "@/shaders/ground.frag";
 import groundVertex from "@/shaders/ground.vert";
@@ -21,6 +22,7 @@ const RANGE: Record<GroundLabel["style"], readonly [number, number, number, numb
   land: [21, 34, 0.9, 0.16],
   river: [23, 28, 1, 0.1],
   realm: [25, 58, 1, 0.42],
+  region: [22, 40, 1, 0.2],
 };
 
 type Side = -1 | 0 | 1;
@@ -140,6 +142,7 @@ export function GroundLabels() {
     return active.size > 0 ? zoneLabels(campaign.territories.filter((zone) => active.has(zone.id))) : NONE;
   }, [campaign, story, stepIndex]);
   const realms = useMemo(() => (polities.length > 0 ? realmLabels(polities.map((polity) => ({ ...polity, name: nameOf(polity.name) }))) : NONE), [polities, nameOf]);
+  const regions = useRegionLabels();
   const former = useMemo(() => (past.length > 0 ? realmLabels(past.map((polity) => ({ ...polity, name: nameOf(polity.name) }))) : NONE), [past, nameOf]);
   useFrame(({ camera, size }, delta) => placeGroundLabels(camera as PerspectiveCamera, size.width, size.height, delta));
   if (landing) return null;
@@ -147,6 +150,7 @@ export function GroundLabels() {
     <>
       <LabelSheet labels={places} order={5} />
       <LabelSheet labels={realms} order={6} side={comparing ? 1 : 0} />
+      <LabelSheet labels={regions} order={6} />
       <LabelSheet labels={former} order={6} side={-1} />
       <LabelSheet labels={comparing ? NONE : zones} order={7} />
     </>

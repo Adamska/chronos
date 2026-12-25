@@ -1,6 +1,6 @@
 import { CanvasTexture, LinearFilter, LinearMipmapLinearFilter, SRGBColorSpace } from "three";
 
-export type GroundStyle = "sea" | "land" | "river" | "realm";
+export type GroundStyle = "sea" | "land" | "river" | "realm" | "region";
 
 export interface AtlasEntry {
   readonly text: string;
@@ -22,6 +22,7 @@ const STYLES: Record<GroundStyle, { readonly font: string; readonly spacing: num
   sea: { font: "italic 500", spacing: 5, upper: false, fill: "#d8cba8", halo: "rgba(9, 16, 19, 0.6)" },
   land: { font: "italic 500", spacing: 6, upper: false, fill: "#3a2815", halo: "rgba(222, 196, 148, 0.8)" },
   river: { font: "italic 500", spacing: 4, upper: false, fill: "#173c46", halo: "rgba(222, 200, 156, 0.5)" },
+  region: { font: "600", spacing: 2, upper: false, fill: "#24170b", halo: "rgba(226, 203, 160, 0.86)" },
   realm: { font: "600", spacing: 9, upper: true, fill: "#24170b", halo: "rgba(226, 203, 160, 0.86)" },
 };
 
