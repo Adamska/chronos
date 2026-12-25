@@ -11,6 +11,7 @@ const DEGREES = 180 / Math.PI;
 const MIN_RADIUS = 6;
 const MAX_RADIUS = 42;
 const BACKDROP_LIMIT = 15;
+const WIDE_RADIUS = 28;
 
 function meanPoint(points: readonly LonLat[]): LonLat {
   let x = 0;
@@ -45,6 +46,8 @@ export function stepExtent(campaign: ChronicleCampaign, step: StoryStep): Extent
   const core = extentOf([...events, ...arcs]);
   const whole = extentOf([...events, ...arcs, ...zones]);
   if (!core || !whole) return core ?? whole;
+  const heart = extentOf(events);
+  if (heart && core.radius > WIDE_RADIUS && heart.radius < WIDE_RADIUS) return { center: meanPoint([heart.center, heart.center, core.center]), radius: WIDE_RADIUS };
   return whole.radius <= Math.max(BACKDROP_LIMIT, core.radius * 1.5) ? whole : { center: core.center, radius: Math.max(core.radius, BACKDROP_LIMIT * 0.8) };
 }
 
