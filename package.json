@@ -35,7 +35,8 @@
     "data:globe-lines": "tsx scripts/build-globe-lines.mts",
     "data:illustrations": "tsx scripts/build-illustrations.mts",
     "data:plates": "tsx scripts/build-plates.mts",
-    "data:models": "blender -b --factory-startup -P scripts/models/build.py -- \"$PWD/public/models\" && tsx scripts/models/lods.mts"
+    "data:models": "blender -b --factory-startup -P scripts/models/build.py -- \"$PWD/public/models\" && tsx scripts/models/lods.mts",
+    "check:budget": "tsx scripts/check-budget.mts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -64,6 +65,7 @@
     "@types/topojson-server": "^3.0.4",
     "@types/topojson-simplify": "^3.0.3",
     "@types/topojson-specification": "^1.0.5",
+    "axe-core": "4.14.1",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.6",
     "meshoptimizer": "^1.1.1",

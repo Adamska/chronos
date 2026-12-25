@@ -6,12 +6,13 @@ export interface QualitySettings {
   readonly dpr: readonly [number, number];
   readonly stars: number;
   readonly life: number;
+  readonly detail: number;
 }
 
 export const QUALITY_SETTINGS: Record<QualityTier, QualitySettings> = {
-  high: { dpr: [1, 2], stars: 2600, life: 1 },
-  balanced: { dpr: [1, 2], stars: 1500, life: 0.75 },
-  low: { dpr: [0.85, 1.25], stars: 700, life: 0.4 },
+  high: { dpr: [1, 2], stars: 2600, life: 1, detail: 1 },
+  balanced: { dpr: [1, 2], stars: 1500, life: 0.75, detail: 0.6 },
+  low: { dpr: [0.85, 1.25], stars: 700, life: 0.4, detail: 0.35 },
 };
 
 function detectInitialTier(): QualityTier {

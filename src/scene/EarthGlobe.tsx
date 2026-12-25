@@ -64,8 +64,8 @@ const createAtmosphereMaterial = () =>
 
 export function EarthGlobe() {
   const textures = useEarthTextures();
-  const earthGeometry = useMemo(() => new SphereGeometry(1, 192, 128), []);
-  const shellGeometry = useMemo(() => new SphereGeometry(SHELL_RADIUS, 96, 64), []);
+  const earthGeometry = useMemo(() => new SphereGeometry(1, 144, 96), []);
+  const shellGeometry = useMemo(() => new SphereGeometry(SHELL_RADIUS, 72, 48), []);
   const pickGeometry = useMemo(() => new SphereGeometry(1.002, 48, 32), []);
   const earthMaterial = useMemo(() => createEarthMaterial(), []);
   const atmosphereMaterial = useMemo(() => createAtmosphereMaterial(), []);

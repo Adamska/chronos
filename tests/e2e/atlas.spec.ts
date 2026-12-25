@@ -65,7 +65,7 @@ test.describe("atlas", () => {
     await openApp(page, "/en?m=atlas&y=1200");
     await expect(page.getByRole("region", { name: "Map layers" })).toBeVisible();
     await page.getByRole("radio", { name: /Dominant religions/ }).click();
-    await expect(page.getByText(/Majority religion of each modern country/)).toBeVisible();
+    await expect(page.getByText(/Majority religion by historical region/)).toBeVisible();
     await page.getByRole("radio", { name: /Population density/ }).click();
     await expect(page.getByText(/People per km²/)).toBeVisible();
   });
@@ -113,7 +113,7 @@ test("goes from the welcome page to the title screen and into a story", async ({
   await openApp(page);
   const welcome = page.getByRole("dialog", { name: "Welcome to Chronos" });
   await expect(welcome.getByRole("heading", { level: 1 })).toHaveText("History happened somewhere");
-  await welcome.getByRole("button", { name: /Egypt of the Pharaohs/ }).first().click();
+  await welcome.getByRole("main").getByRole("button", { name: /Egypt of the Pharaohs/ }).first().click();
   await expect(welcome).toBeHidden();
   await page.getByRole("button", { name: "Begin the story" }).click();
   await expect(page.getByText(/^Step 1 of \d+/)).toBeVisible();

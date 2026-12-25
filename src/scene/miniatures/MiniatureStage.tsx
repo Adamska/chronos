@@ -62,6 +62,7 @@ export function MiniatureStage() {
   const models = useMemo(() => [...new Set(actors.flatMap((actor) => actor.puppets.map((puppet) => puppet.model)))].sort(), [actors]);
   const materials = useMemo(() => createMiniatureMaterials(), []);
   const wakes = useMemo(() => createWakes(materials.clock), [materials]);
+  const { detail } = useQuality();
   const batches = useMemo(() => new Map<ModelId, Batch>(), []);
   const shown = useMemo(() => new Map<string, number>(), []);
   const raised = useMemo(() => new Map<string, number>(), []);
@@ -125,7 +126,7 @@ export function MiniatureStage() {
       raised.set(actor.id, lifted);
       const pixels = reach * grown * (MODEL_SCALE[puppet.model] ?? 1) * (1 + lifted * 0.14);
       compose(actor, pose, camera as PerspectiveCamera, pixels, size.height, time, age, still ? 1 : etched, matrix);
-      addToBatch(batch, matrix, pixels);
+      addToBatch(batch, matrix, pixels * detail);
       if (actor.track && !still) wakes.add(matrix, pose.water, grown * etched);
     }
     batches.forEach(flushBatch);
