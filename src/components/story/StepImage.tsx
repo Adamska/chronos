@@ -7,7 +7,7 @@ import { useT } from "@/i18n/I18nProvider";
 import type { ChronicleCampaign } from "@/types/chronicle";
 import type { StoryStep } from "@/types/story";
 
-const DIAGRAM = /(?:map|carte|locat|plan_|flag|coat_of|\.svg|\.gif|\.png$)/i;
+const DIAGRAM = /(?:map|carte|locat|plan_|flag|coat_of|route|road_system|red_line|_front_|satrap|empire_(?:at|\d)|sultanate_|caliphate_\d|387_BC|Xe_si|_1274|\.svg|\.gif|\.png|\.pdf|\.tiff?)/i;
 
 const pictorial = (state: WikipediaState): boolean => state.status === "ready" && state.summary.image !== undefined && !DIAGRAM.test(state.summary.image.source);
 

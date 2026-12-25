@@ -30,7 +30,7 @@ function LoadingGlobe() {
 function GlobeUnavailable() {
   const t = useT();
   return (
-    <div role="status" className="absolute inset-x-5 top-24 mx-auto max-w-sm text-center md:left-[29rem]">
+    <div role="status" className="absolute inset-x-5 top-52 mx-auto max-w-sm text-center md:left-[29rem]">
       <p className="font-display text-[20px] text-ink">{t("webgl.title")}</p>
       <p className="mt-2 text-[15px] text-ink-muted">{t("webgl.body")}</p>
     </div>

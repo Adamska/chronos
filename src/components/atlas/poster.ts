@@ -60,11 +60,11 @@ export async function composePoster(globe: string, title: string, year: number, 
   context.fillStyle = "#e9e4d8";
   context.font = `400 104px ${serif}`;
   const titleLines = wrap(context, title, WIDTH - left * 2);
-  titleLines.slice(0, 2).forEach((line, index) => context.fillText(line, left, HEIGHT - 320 + index * 112 - (titleLines.length > 1 ? 112 : 0)));
+  titleLines.slice(0, 2).forEach((line, index) => context.fillText(line, left, HEIGHT - 316 + index * 112 - (titleLines.length > 1 ? 112 : 0)));
   if (caption) {
-    context.font = `italic 400 44px ${serif}`;
+    context.font = `italic 400 40px ${serif}`;
     context.fillStyle = "rgba(233, 228, 216, 0.82)";
-    wrap(context, caption, WIDTH * 0.62).slice(0, 2).forEach((line, index) => context.fillText(line, left, HEIGHT - 190 + index * 56));
+    wrap(context, caption, WIDTH * 0.74).slice(0, 3).forEach((line, index) => context.fillText(line, left, HEIGHT - 226 + index * 50));
   }
   context.font = `400 22px ${sans}`;
   context.fillStyle = "rgba(233, 228, 216, 0.72)";
