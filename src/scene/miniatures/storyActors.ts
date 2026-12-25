@@ -1,3 +1,4 @@
+import { isSolemn } from "@/data/solemn";
 import { storyOf } from "@/data/story";
 import { lonLatToVector3 } from "@/geo/sphericalMath";
 import type { Actor, Puppet } from "@/scene/miniatures/actor";
@@ -53,6 +54,7 @@ function puppetsFor(campaign: ChronicleCampaign, arc: GeoArc): readonly Puppet[]
 
 export function storyActors(campaign: ChronicleCampaign, stepIndex: number, mask: Uint8Array): readonly Actor[] {
   const steps = storyOf(campaign).steps.slice(Math.max(0, stepIndex - 1), stepIndex + 2);
+  const hushed = new Set(steps.filter((step) => step.events.some(isSolemn)).flatMap((step) => step.arcs));
   const eventIds = new Set(steps.flatMap((step) => step.events));
   const arcIds = new Set(steps.flatMap((step) => step.arcs));
   const places = campaign.events
@@ -70,7 +72,7 @@ export function storyActors(campaign: ChronicleCampaign, stepIndex: number, mask
       };
     });
   const units = campaign.arcs
-    .filter((arc) => arcIds.has(arc.id) && arc.path.length > 1)
+    .filter((arc) => arcIds.has(arc.id) && !hushed.has(arc.id) && arc.path.length > 1)
     .flatMap((arc): Actor[] => {
       const track = buildTrack(arc.path, mask);
       const puppets = puppetsFor(campaign, arc);

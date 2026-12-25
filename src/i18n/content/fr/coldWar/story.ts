@@ -38,7 +38,7 @@ export const story: StoryTranslation = {
       act: "Du gouffre au bourbier",
       title: "À 150 kilomètres de la Floride",
       narration:
-        "En octobre 1962, un avion américain photographie des missiles soviétiques parmi les palmiers de l’ouest de Cuba. Kennedy encercle l’île de navires de guerre. En mer, un sous-marin soviétique traqué manque de tirer une torpille nucléaire. Au bout de treize jours, Khrouchtchev remporte ses missiles, et Washington promet discrètement de retirer les siens de Turquie.",
+        "En octobre 1962, un avion américain photographie des missiles soviétiques parmi les palmiers de l’ouest de Cuba. Kennedy encercle l’île de navires de guerre. En mer, un sous-marin soviétique traqué porte une torpille nucléaire ; les témoins ne s'accordent pas sur ce qui a failli arriver. Au bout de treize jours, Khrouchtchev remporte ses missiles, et Washington promet discrètement de retirer les siens de Turquie.",
     },
     "cold-war-step-vietnam": {
       title: "Une plage à Da Nang",

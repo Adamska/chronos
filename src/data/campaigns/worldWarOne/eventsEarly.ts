@@ -99,7 +99,7 @@ export const earlyEvents: readonly HistoricalEvent[] = [
     keyFigures: ["Blaise Diagne", "Khudadad Khan"],
     primarySource: {
       excerpt: "Do not think that this is war. This is not war. It is the ending of the world.",
-      attribution: "A wounded Indian soldier writing home from hospital in England, 29 January 1915",
+      attribution: "A wounded Punjabi Rajput soldier to a relative, England, 29 January 1915 (D. Omissi, Indian Voices of the Great War)",
     },
     schematic: {
       kind: "exchange",

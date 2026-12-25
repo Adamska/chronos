@@ -81,7 +81,7 @@ const steps: readonly StoryStep[] = [
     year: 1962,
     act: "The Brink and the Quagmire",
     title: "Ninety Miles from Florida",
-    narration: "In October 1962 an American plane photographed Soviet missiles among the palms of western Cuba. Kennedy ringed the island with warships. Out at sea, a hunted Soviet submarine nearly fired a nuclear torpedo. After thirteen days, Khrushchev took his missiles home, and Washington quietly promised to remove its own from Turkey.",
+    narration: "In October 1962 an American plane photographed Soviet missiles among the palms of western Cuba. Kennedy ringed the island with warships. Out at sea, a hunted Soviet submarine carried a nuclear torpedo; how close its captain came to using it is still argued over. After thirteen days, Khrushchev took his missiles home, and Washington quietly promised to remove its own from Turkey.",
     target: [-70, 30],
     altitude: 1.7, tilt: 15,
     events: ["cold-war-cuba"],

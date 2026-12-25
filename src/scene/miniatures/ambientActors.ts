@@ -1,4 +1,5 @@
 import { CITIES } from "@/data/cities";
+import { solemnStep } from "@/data/solemnStep";
 import { routePresence } from "@/data/worldLayer";
 import { lonLatToVector3 } from "@/geo/sphericalMath";
 import { populationAt } from "@/scene/cityMetrics";
@@ -15,6 +16,7 @@ const CITY_LIMIT = 48;
 const CREATURES: readonly LonLat[] = [[-38, 34], [-28, -22], [72, -16], [-150, 24], [150, 8], [-110, -26], [4, -36], [-14, 58], [62, 12], [128, -34]];
 
 function lively(overlay: "cities" | "trade"): number {
+  if (overlay === "trade" && solemnStep()) return 0;
   const { landingOpen, overlays, baseMap } = useAtlasStore.getState();
   return landingOpen || useChronosStore.getState().mode === "story" || overlays[overlay] || baseMap === "none" ? 1 : 0;
 }

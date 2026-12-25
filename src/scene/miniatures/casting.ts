@@ -1,3 +1,4 @@
+import { isSolemn } from "@/data/solemn";
 import { eventGlyph } from "@/data/glyphs";
 import { landmarkFor } from "@/scene/miniatures/landmarks";
 import type { ModelId } from "@/scene/miniatures/models";
@@ -98,6 +99,7 @@ export function travellerFor(kind: ArcKind, point: LonLat, year: number, text = 
 export function sceneFor(event: HistoricalEvent): ModelId {
   const text = `${event.wikipediaSlug} ${event.id}`.toLowerCase();
   const { coordinates: at, year } = event;
+  if (isSolemn(event.id)) return "memorial";
   const placed = landmarkFor(event.id);
   if (placed) return placed;
   if (/holocaust|auschwitz|genocide|hiroshima|nagasaki|massacre|slave/.test(text)) return "tomb";

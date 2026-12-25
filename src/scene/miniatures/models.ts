@@ -6,7 +6,7 @@ export const MODEL_IDS = [
   "elephants", "factory", "farmers", "forbidden", "friars", "frigate", "furnace", "galley", "grenadiers", "hagiasophia", "hanging", "harbour",
   "harvest", "horsemen", "huts", "impi", "incas", "infantry", "ironbridge", "ishtar", "jaguars", "janissaries", "junk", "kaaba", "keep", "knights",
   "kremlin", "ksour", "ksourb", "lancers", "legion", "library", "lighthouse", "llacta", "llactab", "lock", "locomotive", "longhouse", "longship",
-  "loom", "mandekalu", "marae", "market", "medina", "medinab", "metropolis", "metropolisb", "millcity", "millcityb", "miners", "moai", "modern",
+  "loom", "mandekalu", "marae", "market", "medina", "medinab", "memorial", "metropolis", "metropolisb", "millcity", "millcityb", "miners", "moai", "modern",
   "monastery", "monks", "mosque", "mound", "mudmosque", "musketeers", "nagara", "nagarab", "obelisk", "oracle", "pagoda", "palace", "pantheon",
   "parliament", "partisans", "phalanx", "poilus", "polis", "polisb", "porters", "powder", "press", "pueblo", "pyramids", "radiodish", "redcoats",
   "rifles", "rocket", "samurai", "sarissas", "scribes", "scroll", "serpent", "siege", "spearmen", "steamer", "stele", "steppe", "steppyramid",
@@ -17,7 +17,7 @@ export const MODEL_IDS = [
 export type ModelId = (typeof MODEL_IDS)[number];
 
 const SCALE_CLASSES: readonly (readonly [scale: number, models: readonly ModelId[]])[] = [
-  [0.62, ["cannon", "crown", "scroll", "stele", "canoe", "press", "tablet", "codex", "chart", "coins", "loom", "bell", "harvest"]],
+  [0.62, ["cannon", "crown", "scroll", "stele", "memorial", "canoe", "press", "tablet", "codex", "chart", "coins", "loom", "bell", "harvest"]],
   [0.68, ["armillary", "huts", "yurts", "telegraph", "library", "tank", "market"]],
   [0.78, ["village", "walkers", "porters", "wagon", "tomb", "chariot", "caravan", "serpent", "monks", "friars", "scribes", "miners", "artisans", "farmers", "assembly", "builders", "partisans", "rifles", "grenadiers", "continentals"]],
   [0.92, ["infantry", "musketeers", "redcoats", "samurai", "legion", "phalanx", "warband", "eagles", "battle", "bronzebattle", "powder", "town", "dhow", "junk", "bazaar", "waterwheel", "furnace"]],

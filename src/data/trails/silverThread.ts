@@ -155,7 +155,7 @@ export const silverThreadTrail: Trail = {
       keyFigures: ["Francisco de Toledo"],
       primarySource: {
         excerpt: "The quicksilver mines of Huancavelica are where the poor Indians are so harshly punished, where they are tortured and so many Indians die.",
-        attribution: "Felipe Guaman Poma de Ayala, The First New Chronicle and Good Government (c. 1615)",
+        attribution: "Felipe Guaman Poma de Ayala, The First New Chronicle and Good Government (c. 1615), trans. David Frye",
       },
     },
     {

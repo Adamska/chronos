@@ -169,6 +169,17 @@ def stele():
     return k
 
 
+def memorial():
+    k = Kit(building=True)
+    k.box((1.15, 0.8, 0.09), (0, 0, 0.045), STONE)
+    k.box((0.82, 0.52, 0.09), (0, 0, 0.135), STONE)
+    k.prism([(-0.26, 0), (0.26, 0), (0.26, 1.3), (-0.26, 1.42)], 0.17, (0, -0.04, 0.18), "#2c2926")
+    for i in range(14):
+        a = math.tau * i / 14
+        k.ball((0.055, 0.035, 0.028), (math.cos(a) * 0.17, 0.3 + math.sin(a) * 0.05, 0.24 + math.sin(a) * 0.05), "#4d5a3c", 1)
+    return k
+
+
 def whale():
     k = Kit(building=True)
     k.sculpt([[((0, 0.75, 0.05), 0.2), ((0, 0.35, 0.18), 0.3), ((0, -0.2, 0.12), 0.25), ((0, -0.7, -0.05), 0.12)]], "#4a5150", 0.045, 520, 0.2)
@@ -208,4 +219,5 @@ MODELS = {
     "telegraph": telegraph,
     "moai": moai,
     "stele": stele,
+    "memorial": memorial,
 }

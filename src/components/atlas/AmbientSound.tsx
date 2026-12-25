@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { Ambience, type AmbienceMix } from "@/audio/ambience";
 import { listeningPoint } from "@/components/atlas/listening";
+import { solemnStep } from "@/data/solemnStep";
 import { loadLandMask } from "@/geo/landMask";
 import type { Region } from "@/scene/miniatures/regions";
 import { isWater } from "@/scene/miniatures/route";
@@ -25,7 +26,10 @@ function waterShare(mask: Uint8Array, [lon, lat]: LonLat): number {
   return wet / (RINGS.length * BEARINGS);
 }
 
+const SILENCE: AmbienceMix = { wind: 0.05, sea: 0, bells: 0, birds: 0 };
+
 function currentMix(mask: Uint8Array | null): AmbienceMix {
+  if (solemnStep()) return SILENCE;
   const atlas = useAtlasStore.getState();
   const chronos = useChronosStore.getState();
   const physical = chronos.mode === "atlas" && atlas.overlays.physical;
@@ -64,6 +68,7 @@ export function AmbientSound() {
     });
     const unsubscribeChronos = useChronosStore.subscribe((state, previous) => {
       if (state.mode !== previous.mode || state.isPlaying !== previous.isPlaying || state.campaign !== previous.campaign || state.stepIndex !== previous.stepIndex) update();
+      if (solemnStep()) return;
       if (state.stepIndex !== previous.stepIndex) ambience.cue("step");
       else if (state.selection && state.selection !== previous.selection) ambience.cue("select");
     });
