@@ -19,8 +19,10 @@ import { useHotkeys } from "@/components/hud/useHotkeys";
 import { usePlayback } from "@/components/hud/usePlayback";
 import { ActCard } from "@/components/story/ActCard";
 import { FigureCard } from "@/components/story/FigureCard";
+import { Presentation } from "@/components/story/Presentation";
 import { StoryPanel } from "@/components/story/StoryPanel";
 import { StoryTimeline } from "@/components/story/StoryTimeline";
+import { usePreloadNext } from "@/components/story/usePreloadNext";
 import { useStoryNarration } from "@/components/story/useStoryNarration";
 import { Icon } from "@/components/ui/Icon";
 import { useCompact } from "@/components/ui/useMediaQuery";
@@ -96,13 +98,16 @@ export function HudOverlay({ search }: { readonly search?: ReactNode }) {
   usePlayback();
   useHotkeys();
   useStoryNarration();
+  usePreloadNext();
   const staged = useAtlasStore((state) => state.landingOpen || state.introOpen);
   const landingOpen = useAtlasStore((state) => state.landingOpen);
   const mode = useChronosStore((state) => state.mode);
   const recording = useAtlasStore((state) => state.recording);
+  const presenting = useAtlasStore((state) => state.presenting);
   const embedded = useAtlasStore((state) => state.embedded);
   if (landingOpen) return null;
   if (recording) return <RecordingNotice />;
+  if (presenting && mode === "story") return <Presentation />;
 
   return (
     <div className={`pointer-events-none absolute inset-0 ${staged ? "z-[35]" : "z-10"}`}>

@@ -15,6 +15,7 @@ varying float vLength;
 varying float vLane;
 varying float vWidth;
 varying float vSolid;
+varying float vMeasured;
 varying float vPresence;
 varying float vSelected;
 varying float vFacing;
@@ -28,7 +29,8 @@ void main() {
   vLength = aAlong.y;
   vWidth = aStyle.y * uScale * (1.0 + vSelected * 0.3);
   vLane = aAlong.z * vWidth * SPREAD;
-  vSolid = aStyle.z;
+  vSolid = min(aStyle.z, 1.0);
+  vMeasured = max(aStyle.z - 1.0, 0.0);
   vColor = aColor;
   vec3 normal = normalize(position);
   float horizon = 1.0 / length(cameraPosition);

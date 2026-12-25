@@ -9,6 +9,9 @@ export const ARC_SURFACE_RADIUS = 1.0022;
 
 const PICK_RADIUS = 0.011;
 const LANES = 2;
+const MEASURED = 2;
+const MEASURED_WIDTH = 0.0105;
+const MEASURED_MIN = 0.0007;
 const ARROW_KINDS: ReadonlySet<ArcKind> = new Set(["military", "migration"]);
 
 export interface ArcBundle {
@@ -35,17 +38,27 @@ function appendRibbon(data: RibbonData, curve: SurfaceCurve, arc: GeoArc, arcInd
   const color = new Color(ARC_KIND_COLORS[arc.kind]);
   const solid = ARROW_KINDS.has(arc.kind) ? 1 : 0;
   const width = (solid ? 0.0033 : 0.0015) * (0.55 + arc.intensity * 0.75);
+  const force = arc.strength;
+  const style = force ? MEASURED : solid;
+  const widthAt = (share: number): number => {
+    if (!force) return width;
+    const place = curve.getUtoTmapping(share, share * length) * (force.length - 1);
+    const from = force[Math.floor(place)] ?? 0;
+    const to = force[Math.ceil(place)] ?? from;
+    return MEASURED_MIN + MEASURED_WIDTH * (from + (to - from) * (place % 1));
+  };
   const base = data.position.length / 3;
   for (let i = 0; i <= segments; i += 1) {
     curve.getPointAt(i / segments, point);
     curve.getPointAt(Math.min(1, (i + 0.5) / segments), ahead);
     if (i === segments) ahead.copy(point).multiplyScalar(2).sub(curve.getPointAt(1 - 0.5 / segments, lateral));
     lateral.crossVectors(ahead.sub(point), point).normalize();
+    const breadth = widthAt(i / segments);
     for (const lane of [-1, 1]) {
       data.position.push(point.x, point.y, point.z);
       data.side.push(lateral.x * lane, lateral.y * lane, lateral.z * lane);
       data.along.push((i / segments) * length, length, lane);
-      data.style.push(arcIndex, width, solid);
+      data.style.push(arcIndex, breadth, style);
       data.color.push(color.r, color.g, color.b);
     }
     if (i === segments) continue;

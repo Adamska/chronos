@@ -90,7 +90,7 @@ export const story: StoryLayer = {
       tilt: 20,
       events: ["napo-russia"],
       arcs: ["napo-arc-russia-advance", "napo-arc-russia-retreat"],
-      territories: ["napo-terr-empire"],
+      territories: [],
       figures: ["napo-fig-napoleon", "napo-fig-kutuzov"],
     },
     {

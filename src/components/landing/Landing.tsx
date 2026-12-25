@@ -21,6 +21,8 @@ import { ERAS } from "@/types/story";
 const ERA_KEYS = { antiquity: "era.antiquity", "middle-ages": "era.middleAges", "early-modern": "era.earlyModern", modern: "era.modern" } as const;
 const HOME: LonLat = [28, 30];
 const PREVIEW_DELAY_MS = 140;
+const DAY_MS = 86_400_000;
+const PICKS = 3;
 
 function look(at: LonLat, id: string): void {
   useChronosStore.getState().requestCamera({ id, year: 0, title: "", caption: "", target: at, altitude: 2.75, tilt: 0 });
@@ -43,12 +45,15 @@ function LandingPage() {
   const root = useRef<HTMLDivElement>(null);
   const stories = useRef<HTMLElement>(null);
   const timer = useRef(0);
+  const [today] = useState(() => Math.floor(Date.now() / DAY_MS));
   const [progress] = useState(readProgress);
   const paletteOpen = useChronosStore((state) => state.paletteOpen);
   const loaded = useChronosStore((state) => state.campaignNonce > 0);
   const catalog = useMemo(() => CATALOG.map((entry) => localizedEntry(entry, locale)), [locale]);
   const featured = FEATURED_STORIES.flatMap((id) => catalog.filter((entry) => entry.id === id));
   const started = catalog.filter((entry) => unfinished(progress, entry.id) > 0).slice(0, 3);
+  const others = catalog.filter((entry) => !featured.includes(entry));
+  const daily = Array.from({ length: PICKS }, (_, pick) => others[(today * PICKS + pick) % others.length]).filter((entry) => entry !== undefined);
   useFocusTrap(root, !paletteOpen);
 
   useEffect(() => {
@@ -112,6 +117,10 @@ function LandingPage() {
           <section>
             <h2 className="mb-4 font-display text-[24px] text-ink">{t("landing.featured")}</h2>
             <div className="grid gap-4 lg:grid-cols-3">{featured.map((entry) => card(entry, true))}</div>
+          </section>
+          <section>
+            <h2 className="mb-4 font-display text-[24px] text-ink">{t("landing.daily")}</h2>
+            <div className="grid gap-4 lg:grid-cols-3">{daily.map((entry) => card(entry, true))}</div>
           </section>
           {ERAS.map((era) => (
             <section key={era} aria-label={t(ERA_KEYS[era])}>

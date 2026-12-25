@@ -63,6 +63,7 @@ export interface GeoArc {
   readonly startYear: number;
   readonly endYear: number;
   readonly intensity: number;
+  readonly strength?: readonly number[];
   readonly cargo?: readonly string[];
   readonly eventId?: string;
 }

@@ -7,6 +7,7 @@ export const landing: Record<keyof typeof en, string> = {
   "landing.cta.stories": "Choisir un récit",
   "landing.cta.atlas": "Explorer l’atlas",
   "landing.featured": "Pour commencer",
+  "landing.daily": "Les récits du jour",
   "landing.resume": "Continuer",
   "landing.meta": "{steps} étapes · {minutes} min",
   "landing.progress": "Étape {step} sur {total}",

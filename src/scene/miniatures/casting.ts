@@ -8,6 +8,7 @@ type Rule = readonly [pattern: RegExp, model: ModelId, from?: number, to?: numbe
 const LANDMARKS: readonly Rule[] = [
   [/destroyed|destruction|sack[_ -]of|great[_ -]fire/, "burning", undefined, 1914],
   [/hannibal|zama/, "elephants"],
+  [/romulus[_ -]augustulus|brumaire/, "crown"],
   [/columb(?:us|ian)|guanahani/, "carrack"],
   [/long[_ -]march|trail[_ -]of[_ -]tears|exodus|great[_ -]trek/, "walkers"],
   [/pyramids?[_ -](?:of[_ -])?(?:giza|egypt)|giza|imhotep|djoser|sphinx/, "pyramids"],
@@ -51,6 +52,7 @@ export function armyFor(point: LonLat, year: number, text = ""): ModelId {
   if (/plague|smallpox|epidemic|influenza/.test(text)) return "walkers";
   if (AIR.test(text) && year > 1910) return "aircraft";
   if (/mongol|hun\b|huns|xiongnu|genghis|timur|scyth|batu|hulagu|golden horde/.test(text)) return "steppe";
+  if (/inca[_ -]civil/.test(text)) return "eagles";
   if (year >= 1935) return "tank";
   if (year >= 1900) return "infantry";
   if ((region === "americas" || region === "northAmerica" || region === "pacific") && year < 1519) return "eagles";
@@ -90,10 +92,10 @@ export function sceneFor(event: HistoricalEvent): ModelId {
   if (NAVAL.test(text)) return shipFor(at, year, true, text);
   const glyph = eventGlyph(event);
   if (glyph === "battle") return year >= 1900 || AIR.test(text) ? armyFor(at, year, text) : year >= 1500 ? "cannon" : "battle";
-  if (glyph === "siege") return year >= 1900 ? "tank" : year >= 1450 ? "cannon" : /sack|fall|burn/.test(text) ? "burning" : "siege";
+  if (glyph === "siege") return year >= 1900 ? "tank" : year >= 1450 ? "cannon" : /sack|burn/.test(text) ? "burning" : "siege";
   if (glyph === "disaster") return /fire|burn|eruption/.test(text) ? "burning" : "tomb";
   if (glyph === "death") return "tomb";
-  if (glyph === "revolt") return year < 1900 ? (year < 1500 ? "warband" : "burning") : "infantry";
+  if (glyph === "revolt") return /bastille|saint-domingue|haitian/.test(text) ? "burning" : armyFor(at, year, text);
   if (glyph === "treaty") return year < -500 ? "stele" : "scroll";
   if (glyph === "crown") return "crown";
   if (glyph === "faith") return sanctuaryModel(at, year, text);

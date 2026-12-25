@@ -4,6 +4,8 @@ export const story = {
   "mode.atlas": "Atlas",
   "story.previous": "Previous step",
   "story.next": "Next step",
+  "story.present": "Present full screen",
+  "story.present.stop": "Leave presentation",
   "story.play": "Play",
   "story.pause": "Pause",
   "story.change": "Other stories",

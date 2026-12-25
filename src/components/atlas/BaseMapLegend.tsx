@@ -8,6 +8,8 @@ import type { BaseMap } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 import type { CategoryStyle } from "@/types/world";
 
+const WASH_STRENGTH = "58%";
+
 function styleFor(kind: RegionKind, id: string): CategoryStyle | undefined {
   return kind === "religion" ? RELIGION_STYLES[id as keyof typeof RELIGION_STYLES] : LANGUAGE_STYLES[id as keyof typeof LANGUAGE_STYLES];
 }
@@ -37,7 +39,7 @@ function CategoryLegend({ kind }: { readonly kind: RegionKind }) {
           if (!style) return null;
           return (
             <li key={id} className="flex items-center gap-2 text-[13px] text-ink/85">
-              <span className="size-2.5 shrink-0 rounded-sm" style={{ background: style.color }} />
+              <span className="size-2.5 shrink-0 rounded-sm" style={{ background: `color-mix(in oklab, ${style.color} ${WASH_STRENGTH}, #d9c396)` }} />
               {locale === "fr" ? style.fr : style.en}
             </li>
           );

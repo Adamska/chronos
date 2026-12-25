@@ -6,6 +6,8 @@ export const story: Record<keyof typeof english, string> = {
   "mode.atlas": "Atlas",
   "story.previous": "Étape précédente",
   "story.next": "Étape suivante",
+  "story.present": "Présenter en plein écran",
+  "story.present.stop": "Quitter la présentation",
   "story.play": "Lecture",
   "story.pause": "Pause",
   "story.change": "Autres récits",

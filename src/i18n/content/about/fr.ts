@@ -33,6 +33,17 @@ export const aboutFr: AboutContent = {
         "Les dates anciennes peuvent être fausses de quelques années ou de quelques décennies. Quand les sources divergent, le récit retient la date la plus souvent donnée.",
       ],
     },
+    {
+      title: "Figurines, musique et voix",
+      paragraphs: [
+        "Les petits navires, les armées et les bâtiments ont été modélisés pour Chronos. Ils montrent le genre de chose qui se passe, pas son portrait : une galère vaut pour une flotte, un bourg fortifié pour toute ville de sa région et de son temps.",
+        "La musique est improvisée par la page dans un mode qui évoque la région. Ce n’est pas une reconstitution. Les voix enregistrées sont des voix de synthèse.",
+      ],
+    },
+    {
+      title: "Vie privée",
+      paragraphs: ["Chronos n’a ni compte, ni publicité, ni suivi des visites. Votre progression reste dans votre navigateur. Quand la page rencontre une erreur, elle envoie au site le message, la trace technique et l’adresse de la page, rien d’autre. Les images et les résumés viennent directement de Wikipédia, qui reçoit votre requête."],
+    },
   ],
   sourcesTitle: "Données et images",
   sources: [
@@ -42,6 +53,11 @@ export const aboutFr: AboutContent = {
     { name: "HYDE 3.2, Klein Goldewijk et collègues", use: "Densité de population", license: "CC BY 3.0", url: "https://doi.org/10.5194/essd-9-927-2017" },
     { name: "Wikipédia", use: "Images et résumés des récits et des notices", license: "CC BY-SA 4.0 pour le texte ; variable selon l’image", url: "https://fr.wikipedia.org/" },
     { name: "Lucide", use: "Pictogrammes de la carte", license: "ISC", url: "https://lucide.dev/" },
+    { name: "d3-celestial, Olaf Frohn", use: "Étoiles et figures des constellations", license: "BSD 3-Clause", url: "https://github.com/ofrohn/d3-celestial" },
+    { name: "Wikipédia en français", use: "Noms français de la plupart des États", license: "CC BY-SA 4.0", url: "https://fr.wikipedia.org/" },
+    { name: "Kokoro 82M", use: "Voix de synthèse des narrations enregistrées", license: "Apache 2.0", url: "https://huggingface.co/hexgrad/Kokoro-82M" },
+    { name: "SIWIS French Speech Synthesis Database", use: "Enregistrements à l’origine de la voix française", license: "CC BY 4.0", url: "https://datashare.ed.ac.uk/handle/10283/2353" },
+    { name: "Cormorant Garamond, EB Garamond, Instrument Sans", use: "Caractères typographiques", license: "SIL Open Font License 1.1", url: "https://fonts.google.com/" },
   ],
   coversTitle: "Couvertures des récits",
   coversNote: "Les couvertures sont recadrées. Chaque titre mène au fichier d’origine.",

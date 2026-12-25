@@ -22,6 +22,7 @@ import { useChronosStore } from "@/store/useChronosStore";
 const YEAR_BUCKET = 20;
 const LANDING_YEAR = 1400;
 const AMBIENT_REACH = 4;
+const LANDING_REACH = 9;
 const MAX_STAGED = 64;
 const matrix = new Matrix4();
 const pose = createPose();
@@ -56,7 +57,7 @@ function useCast(): readonly Actor[] {
 export function MiniatureStage() {
   const actors = useCast();
   const models = useMemo(() => [...new Set(actors.flatMap((actor) => actor.puppets.map((puppet) => puppet.model)))].sort(), [actors]);
-  const materials = useMemo(createMiniatureMaterials, []);
+  const materials = useMemo(() => createMiniatureMaterials(), []);
   const batches = useMemo(() => new Map<ModelId, Batch>(), []);
   const shown = useMemo(() => new Map<string, number>(), []);
   const occupied = useMemo(() => new Float32Array(MAX_STAGED * 4), []);
@@ -70,7 +71,7 @@ export function MiniatureStage() {
   );
 
   useFrame(({ camera, size }, delta) => {
-    const still = useAtlasStore.getState().reducedMotion;
+    const { reducedMotion: still, landingOpen } = useAtlasStore.getState();
     if (!still) materials.clock.value += Math.min(delta, 0.1);
     const time = materials.clock.value;
     const distance = camera.position.length();
@@ -82,7 +83,7 @@ export function MiniatureStage() {
       locate(actor, camera as PerspectiveCamera, still ? 11 : time, size.width, size.height, pose);
       const reach = actor.reach * compact;
       let wanted = pose.facing > 0.02 ? actor.presence() : 0;
-      if (actor.ambient && distance > AMBIENT_REACH) wanted = 0;
+      if (actor.ambient && distance > (landingOpen ? LANDING_REACH : AMBIENT_REACH)) wanted = 0;
       const called = wanted > 0;
       if (called) {
         for (let slot = 0; slot < taken; slot += 1) {

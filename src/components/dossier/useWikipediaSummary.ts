@@ -57,6 +57,17 @@ async function fetchSummary(slug: string, signal: AbortSignal): Promise<Wikipedi
   return { title, extract, description, thumbnail, image: largerImage(thumbnail, originalimage), pageUrl: urls?.desktop.page ?? wikipediaArticleUrl(slug) };
 }
 
+export async function preloadSummary(slug: string, signal: AbortSignal): Promise<void> {
+  const known = cache.get(slug);
+  const summary = known === undefined ? await fetchSummary(slug, signal) : known;
+  if (known === undefined) cache.set(slug, summary);
+  if (summary?.image && !signal.aborted) {
+    const picture = new Image();
+    picture.referrerPolicy = "no-referrer";
+    picture.src = summary.image.source;
+  }
+}
+
 export function useWikipediaSummary(slug: string | undefined): WikipediaState {
   const [resolved, setResolved] = useState<{ readonly slug: string; readonly state: WikipediaState } | null>(null);
 

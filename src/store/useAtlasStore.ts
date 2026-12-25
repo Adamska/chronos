@@ -51,6 +51,7 @@ interface AtlasState {
   compareYear: number | null;
   posterNonce: number;
   recording: boolean;
+  presenting: boolean;
   embedded: boolean;
   ambientSound: boolean;
   music: boolean;
@@ -77,6 +78,7 @@ interface AtlasState {
   setAmbientSound: (value: boolean) => void;
   setMusic: (value: boolean) => void;
   setRecording: (value: boolean) => void;
+  setPresenting: (presenting: boolean) => void;
 }
 
 let placeNonce = 0;
@@ -102,6 +104,7 @@ export const useAtlasStore = create<AtlasState>()((set, get) => ({
   compareYear: null,
   posterNonce: 0,
   recording: false,
+  presenting: false,
   embedded: false,
   ambientSound: false,
   music: false,
@@ -136,6 +139,7 @@ export const useAtlasStore = create<AtlasState>()((set, get) => ({
   requestPoster: () => set({ posterNonce: get().posterNonce + 1 }),
   setAmbientSound: (ambientSound) => set({ ambientSound }),
   setMusic: (music) => set({ music }),
+  setPresenting: (presenting) => set({ presenting, panel: "none" }),
   setRecording: (recording) => set({ recording, panel: "none" }),
 }));
 

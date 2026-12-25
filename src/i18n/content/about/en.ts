@@ -33,6 +33,17 @@ export const aboutEn: AboutContent = {
         "Early dates can be off by years or decades. When sources disagree, the story uses the date most often given.",
       ],
     },
+    {
+      title: "Figures, music and voice",
+      paragraphs: [
+        "The small ships, armies and buildings were modelled for Chronos. They show the kind of thing that happened, not a portrait of it: a galley stands for a fleet, a walled town for any city of its region and time.",
+        "The music is improvised by the page in a mode that evokes the region. It is not a reconstruction. The recorded voices are synthetic.",
+      ],
+    },
+    {
+      title: "Privacy",
+      paragraphs: ["Chronos has no account, no advertising and no visitor tracking. Your progress stays in your browser. When the page meets an error, it sends the message, the technical trace and the page address to the site, and nothing else. Pictures and summaries come directly from Wikipedia, which receives your request."],
+    },
   ],
   sourcesTitle: "Data and artwork",
   sources: [
@@ -42,6 +53,11 @@ export const aboutEn: AboutContent = {
     { name: "HYDE 3.2, Klein Goldewijk and colleagues", use: "Population density", license: "CC BY 3.0", url: "https://doi.org/10.5194/essd-9-927-2017" },
     { name: "Wikipedia", use: "Pictures and summaries shown in the stories and event notes", license: "CC BY-SA 4.0 for text; see each picture", url: "https://en.wikipedia.org/" },
     { name: "Lucide", use: "Symbols on the map", license: "ISC", url: "https://lucide.dev/" },
+    { name: "d3-celestial, Olaf Frohn", use: "Stars and constellation figures", license: "BSD 3-Clause", url: "https://github.com/ofrohn/d3-celestial" },
+    { name: "French Wikipedia", use: "French names of most states", license: "CC BY-SA 4.0", url: "https://fr.wikipedia.org/" },
+    { name: "Kokoro 82M", use: "Synthetic voice of the recorded narrations", license: "Apache 2.0", url: "https://huggingface.co/hexgrad/Kokoro-82M" },
+    { name: "SIWIS French Speech Synthesis Database", use: "Recordings behind the French synthetic voice", license: "CC BY 4.0", url: "https://datashare.ed.ac.uk/handle/10283/2353" },
+    { name: "Cormorant Garamond, EB Garamond, Instrument Sans", use: "Typefaces", license: "SIL Open Font License 1.1", url: "https://fonts.google.com/" },
   ],
   coversTitle: "Story covers",
   coversNote: "Covers are cropped. Each title links to the original file.",

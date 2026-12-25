@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { present, stopPresenting } from "@/components/story/Presentation";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 
@@ -19,6 +20,7 @@ export function useHotkeys(): void {
       if (event.key === "Escape") {
         const atlas = useAtlasStore.getState();
         if (store.paletteOpen) store.setPaletteOpen(false);
+        else if (atlas.presenting) stopPresenting();
         else if (atlas.landingOpen || atlas.introOpen) return;
         else if (store.figureId) store.showFigure(null);
         else if (atlas.place || atlas.worldEventId) atlas.queryPlace(null);
@@ -31,6 +33,11 @@ export function useHotkeys(): void {
       if (event.key === " " && !(event.target instanceof HTMLButtonElement)) {
         event.preventDefault();
         store.togglePlaying();
+        return;
+      }
+      if (event.key.toLowerCase() === "p" && store.mode === "story" && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        if (useAtlasStore.getState().presenting) stopPresenting();
+        else present();
         return;
       }
       if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;

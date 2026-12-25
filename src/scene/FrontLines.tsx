@@ -67,7 +67,7 @@ function trace(geometry: BufferGeometry, line: Float32Array, advance: number): v
 
 function Front({ front }: { readonly front: FrontLine }) {
   const frames = useMemo(() => sampled(front), [front]);
-  const geometry = useMemo(ribbon, []);
+  const geometry = useMemo(() => ribbon(), []);
   const line = useMemo(() => new Float32Array(SAMPLES * 3), []);
   const material = useMemo(
     () =>

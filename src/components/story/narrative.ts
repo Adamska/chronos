@@ -17,8 +17,9 @@ export function splitHook(narration: string): readonly [hook: string, rest: stri
 
 export interface LinkTerm {
   readonly text: string;
-  readonly kind: "event" | "figure";
+  readonly kind: "event" | "figure" | "word";
   readonly id: string;
+  readonly note?: string;
 }
 
 export interface TextPart {
