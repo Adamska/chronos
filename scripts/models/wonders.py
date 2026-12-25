@@ -21,19 +21,17 @@ def plume(k, x, y, z, size, count=5, color="#5f574c", seed=0.0):
 
 def battle():
     k = Kit()
-    for x, y, lean, yaw in ((-0.55, 0.1, 0.3, 0.4), (-0.1, -0.4, -0.22, 1.2), (0.5, -0.15, 0.36, 2.4), (0.2, 0.45, -0.3, 3.6), (-0.4, 0.55, 0.4, 5.0), (0.72, 0.38, 0.25, 0.9)):
-        with k.at(x, y, 0, yaw=yaw, pitch=lean):
-            k.tube([(0, 0, -0.03), (0, 0, 1.05)], 0.014, WOOD, 5)
-            k.cone(0.03, 0.002, 0.14, (0, 0, 1.05), IRON, 4, metal=0.9)
-    for x, y, yaw, color in ((-0.05, 0.1, 0.3, RED), (0.55, 0.62, 1.4, OCHRE), (-0.75, -0.35, 2.2, BLUE)):
-        with k.at(x, y, 0.05, yaw=yaw, pitch=0.35):
-            k.lathe([(0.21, 0), (0.16, 0.04), (0.04, 0.09), (0.01, 0.1)], (0, 0, 0), color, 14, 0.4)
-    k.tube([(0.02, -0.1, 0), (0.16, -0.14, 1.65)], 0.02, WOOD, 6)
-    with k.move(CLOTH, (0.15, -0.14, 1.55), 0, 0.3):
-        k.sheet(lambda u, v: (0.16 + u * 0.72, -0.14, 1.6 - v * 0.44 - u * 0.06), 8, 3, RED, 0.014)
-    blaze(k, -0.35, -0.65, 0, 0.27)
-    blaze(k, 0.75, -0.5, 0, 0.2, 0.4)
-    plume(k, -0.35, -0.65, 0.4, 0.17)
+    ours = person(RED, "conical", IRON, "kite", "spear", shield_color=RED, stride=0.5)
+    ours_sword = person("#5c4a34", "conical", IRON, "kite", "sword", shield_color=OCHRE, stride=0.5)
+    theirs = person(BLUE, "conical", BRONZE, "round", "sword", shield_color=BLUE, stride=0.5)
+    theirs_spear = person(LINEN, "conical", BRONZE, "round", "spear", shield_color=BRONZE, stride=0.5)
+    for i, x in enumerate((-0.66, -0.22, 0.24, 0.68)):
+        k.stamp(ours if i % 2 else ours_sword, x, -0.36 - 0.08 * (i % 2), 0, yaw=0.12 * (i - 1.5), phase=i * 0.23)
+        k.stamp(theirs if i % 2 else theirs_spear, x + 0.08, 0.36 + 0.09 * (i % 2), 0, yaw=math.pi + 0.1 * (i - 1.5), phase=i * 0.31 + 0.12)
+    for x, y, color in ((-0.45, -0.95, RED), (0.42, 0.95, BLUE)):
+        k.tube([(x, y, 0), (x, y, 1.75)], 0.022, WOOD, 6)
+        with k.move(CLOTH, (x, y, 1.6), 0, 0.3):
+            k.sheet(lambda u, v, x=x, y=y: (x + 0.02 + u * 0.62, y, 1.72 - v * 0.4 - u * 0.05), 8, 3, color, 0.014)
     return k
 
 

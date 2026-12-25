@@ -2,6 +2,7 @@ import math
 
 from beings import BLUE, BRONZE, DARK, GOLD, GREEN, IRON, LEATHER, LINEN, OCHRE, RED, WOOD, camel, elephant, horse, ox, person, rider
 from kit import CLOTH, PROPELLER, SMOKE, WHEEL, Kit
+from places import rampart
 
 STEEL, OLIVE, BRICK = "#5c5d58", "#55563c", "#7e4a35"
 
@@ -166,6 +167,11 @@ def siege():
     k.stamp(person(LEATHER, "conical", IRON, "kite", "spear", stride=0), 0, 0, 1.75, scale=0.6)
     k.stamp(person(LEATHER, "conical", IRON, "kite", "sword"), 0.75, 0.3)
     k.stamp(person(LEATHER, "conical", IRON, weapon="bow"), -0.75, 0.1, phase=0.5)
+    for a, b in (((-1.35, 1.2), (0, 1.02)), ((0, 1.02), (1.35, 1.2))):
+        rampart(k, a, b, 1.1, "#8d7f68", 0.3)
+    for x, y in ((-1.35, 1.2), (1.35, 1.2)):
+        k.box((0.52, 0.52, 1.6), (x, y, 0.8), "#8d7f68", 0.92)
+        k.box((0.58, 0.58, 0.12), (x, y, 1.62), "#8d7f68")
     return k
 
 
