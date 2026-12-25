@@ -118,6 +118,7 @@ export const story: Record<keyof typeof english, string> = {
   "hint.turn": "Faites glisser pour tourner le globe",
   "hint.wheel": "Molette pour vous approcher",
   "hint.pinch": "Pincez pour vous approcher",
+  "hint.dive": "Double-cliquez pour descendre au ras du sol",
   "hint.press": "Cliquez sur une figurine pour en savoir plus",
   "hint.atlas": "Cliquez sur un lieu pour voir son passé",
   "webgl.title": "Le globe ne peut pas s’afficher ici",

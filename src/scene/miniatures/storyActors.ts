@@ -14,6 +14,7 @@ import type { ChronicleCampaign, GeoArc, HistoricalEvent } from "@/types/chronic
 const PLACE_REACH = 60;
 const UNIT_REACH = 46;
 const RUIN_REACH = 34;
+const EMBERS = 3;
 const QUICK_RISE = 1.5;
 const BUILD_RISE = 7;
 const HELD_SIEGE = -1;
@@ -25,8 +26,9 @@ function ruinsBefore(campaign: ChronicleCampaign, stepIndex: number): readonly A
   const { steps } = storyOf(campaign);
   const past = new Set(steps.slice(Math.max(0, stepIndex - 3), stepIndex).flatMap((step) => step.events));
   const now = new Set(steps[stepIndex]?.events);
+  const year = steps[stepIndex]?.year ?? 0;
   return campaign.events
-    .filter((event) => past.has(event.id) && !now.has(event.id) && sceneFor(event) === "burning")
+    .filter((event) => past.has(event.id) && !now.has(event.id) && year - event.year <= EMBERS && sceneFor(event) === "burning")
     .map((event): Actor => ({
       id: `ruin-${event.id}`,
       puppets: [{ model: "burning", medium: "any" }],

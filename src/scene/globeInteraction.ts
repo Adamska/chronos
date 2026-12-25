@@ -5,6 +5,10 @@ import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 import type { LonLat } from "@/types/chronicle";
 
+const DIVE = "dive";
+const DIORAMA = { altitude: 0.36, tilt: 58, extent: 2.6 } as const;
+const SURFACED = { altitude: 1.5, tilt: 0 } as const;
+
 let lastHover = 0;
 
 export function formatCoordinates([lon, lat]: LonLat): string {
@@ -27,6 +31,19 @@ export function handleGlobeClick(event: ThreeEvent<MouseEvent>): void {
     return;
   }
   atlas.queryPlace(point);
+}
+
+export function handleGlobeDive(event: ThreeEvent<MouseEvent>): void {
+  event.stopPropagation();
+  if (useAtlasStore.getState().landingOpen) return;
+  const { mode, year, stepIndex, cameraMode, cameraRequest, goToStep, requestCamera } = useChronosStore.getState();
+  const low = cameraMode === "directed" && cameraRequest?.keyframe.id === DIVE;
+  if (low && mode === "story") {
+    goToStep(stepIndex);
+    return;
+  }
+  const target = vector3ToLonLat(event.point);
+  requestCamera({ id: low ? "surface" : DIVE, year, title: "", caption: "", target, ...(low ? SURFACED : DIORAMA) });
 }
 
 export function handleGlobeHover(event: ThreeEvent<PointerEvent>): void {

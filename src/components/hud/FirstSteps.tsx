@@ -11,7 +11,7 @@ import { useChronosStore } from "@/store/useChronosStore";
 const KEY = "chronos.hint.seen";
 const START_MS = 3600;
 const EACH_MS = 5200;
-const SEQUENCE: readonly GestureKind[] = ["turn", "zoom", "press"];
+const SEQUENCE: readonly GestureKind[] = ["turn", "zoom", "dive", "press"];
 
 function wasSeen(): boolean {
   try {
@@ -64,6 +64,7 @@ export function FirstSteps() {
   const captions: Readonly<Record<GestureKind, MessageKey>> = {
     turn: "hint.turn",
     zoom: compact ? "hint.pinch" : "hint.wheel",
+    dive: "hint.dive",
     press: mode === "atlas" ? "hint.atlas" : "hint.press",
   };
   return (

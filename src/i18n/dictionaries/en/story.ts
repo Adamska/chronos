@@ -116,6 +116,7 @@ export const story = {
   "hint.turn": "Drag to turn the globe",
   "hint.wheel": "Scroll to move closer",
   "hint.pinch": "Pinch to move closer",
+  "hint.dive": "Double-click to swoop down to the ground",
   "hint.press": "Click a figure to read its story",
   "hint.atlas": "Click a place to see what was there",
   "webgl.title": "The globe cannot be drawn here",

@@ -56,6 +56,8 @@ export const aboutEn: AboutContent = {
     { name: "Wikipedia", use: "Pictures and summaries shown in the stories and event notes", license: "CC BY-SA 4.0 for text; see each picture", url: "https://en.wikipedia.org/" },
     { name: "Meredith Reba, Femke Reitsma, Karen Seto, 2016", use: "Population of historical cities, from Chandler and Modelski", license: "CC BY 4.0", url: "https://doi.org/10.1038/sdata.2016.34" },
     { name: "Wikimedia Commons and its museums", use: "Paintings, engravings and objects shown at each step, old maps", license: "Public domain, CC0 or CC BY only", url: "https://commons.wikimedia.org/" },
+    { name: "Wellcome Collection", use: "Museum pieces and prints shown at some steps", license: "Public domain, CC0 or CC BY 4.0", url: "https://wellcomecollection.org/" },
+    { name: "Cleveland Museum of Art", use: "Museum pieces and prints shown at some steps", license: "CC0", url: "https://www.clevelandart.org/open-access" },
     { name: "Lucide", use: "Symbols on the map", license: "ISC", url: "https://lucide.dev/" },
     { name: "d3-celestial, Olaf Frohn", use: "Stars and constellation figures", license: "BSD 3-Clause", url: "https://github.com/ofrohn/d3-celestial" },
     { name: "French Wikipedia", use: "French names of most states", license: "CC BY-SA 4.0", url: "https://fr.wikipedia.org/" },

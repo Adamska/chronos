@@ -4,7 +4,7 @@ import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
 import { AdditiveBlending, BackSide, Color, ShaderMaterial, SphereGeometry, Vector3 } from "three";
 import { type EraUniforms, applyEraTone } from "@/scene/eraTone";
-import { handleGlobeClick, handleGlobeHover, handleGlobeLeave } from "@/scene/globeInteraction";
+import { handleGlobeClick, handleGlobeDive, handleGlobeHover, handleGlobeLeave } from "@/scene/globeInteraction";
 import { advanceReveal } from "@/scene/reveal";
 import { advanceRipple, rippleUniform } from "@/scene/ripple";
 import { coastUniform } from "@/scene/sharedTextures";
@@ -108,7 +108,7 @@ export function EarthGlobe() {
     <group>
       <mesh geometry={earthGeometry} material={earthMaterial} renderOrder={0} />
       <mesh geometry={shellGeometry} material={atmosphereMaterial} renderOrder={10} />
-      <mesh geometry={pickGeometry} onClick={handleGlobeClick} onPointerMove={handleGlobeHover} onPointerOut={handleGlobeLeave}>
+      <mesh geometry={pickGeometry} onClick={handleGlobeClick} onDoubleClick={handleGlobeDive} onPointerMove={handleGlobeHover} onPointerOut={handleGlobeLeave}>
         <meshBasicMaterial colorWrite={false} depthWrite={false} />
       </mesh>
     </group>

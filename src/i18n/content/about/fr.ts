@@ -56,6 +56,8 @@ export const aboutFr: AboutContent = {
     { name: "Wikipédia", use: "Images et résumés des récits et des notices", license: "CC BY-SA 4.0 pour le texte ; variable selon l’image", url: "https://fr.wikipedia.org/" },
     { name: "Meredith Reba, Femke Reitsma, Karen Seto, 2016", use: "Population des villes anciennes, d’après Chandler et Modelski", license: "CC BY 4.0", url: "https://doi.org/10.1038/sdata.2016.34" },
     { name: "Wikimedia Commons et ses musées", use: "Tableaux, gravures et objets montrés à chaque étape, cartes anciennes", license: "Domaine public, CC0 ou CC BY uniquement", url: "https://commons.wikimedia.org/" },
+    { name: "Wellcome Collection", use: "Pièces de musée et estampes montrées à certaines étapes", license: "Domaine public, CC0 ou CC BY 4.0", url: "https://wellcomecollection.org/" },
+    { name: "Cleveland Museum of Art", use: "Pièces de musée et estampes montrées à certaines étapes", license: "CC0", url: "https://www.clevelandart.org/open-access" },
     { name: "Lucide", use: "Pictogrammes de la carte", license: "ISC", url: "https://lucide.dev/" },
     { name: "d3-celestial, Olaf Frohn", use: "Étoiles et figures des constellations", license: "BSD 3-Clause", url: "https://github.com/ofrohn/d3-celestial" },
     { name: "Wikipédia en français", use: "Noms français de la plupart des États", license: "CC BY-SA 4.0", url: "https://fr.wikipedia.org/" },

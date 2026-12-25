@@ -34,6 +34,7 @@ import { Sky } from "@/scene/Sky";
 import { SmartLabels } from "@/scene/SmartLabels";
 import { TerritoryLayer } from "@/scene/TerritoryLayer";
 import { SpreadLayer } from "@/scene/SpreadLayer";
+import { WeatherLayer } from "@/scene/WeatherLayer";
 import { WorldLayers } from "@/scene/WorldLayers";
 
 const LAYERS: readonly (readonly [name: string, layer: ComponentType])[] = [
@@ -55,6 +56,7 @@ const LAYERS: readonly (readonly [name: string, layer: ComponentType])[] = [
   ["SpreadLayer", SpreadLayer],
   ["FigurePath", FigurePath],
   ["CloudLayer", CloudLayer],
+  ["WeatherLayer", WeatherLayer],
   ["FrontLines", FrontLines],
   ["GroundLabels", GroundLabels],
   ["SmartLabels", SmartLabels],
