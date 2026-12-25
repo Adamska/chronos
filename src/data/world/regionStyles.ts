@@ -22,7 +22,7 @@ export const LANGUAGE_STYLES: Readonly<Record<LanguageId, CategoryStyle>> = {
   germanic: { color: "#8a6d4c", en: "Germanic", fr: "Langues germaniques" },
   slavic: { color: "#86636f", en: "Slavic", fr: "Langues slaves" },
   celtic: { color: "#52592e", en: "Celtic", fr: "Langues celtiques" },
-  hellenic: { color: "#bf888d", en: "Greek", fr: "Grec" },
+  hellenic: { color: "#c79a3a", en: "Greek", fr: "Grec" },
   "indo-iranian": { color: "#aa7794", en: "Indo-Iranian", fr: "Langues indo-iraniennes" },
   semitic: { color: "#859e67", en: "Semitic", fr: "Langues sémitiques" },
   egyptian: { color: "#3f492e", en: "Egyptian and Coptic", fr: "Égyptien et copte" },

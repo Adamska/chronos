@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { LANGUAGE_STYLES, RELIGION_STYLES } from "@/data/world/regionStyles";
+import { LANGUAGE_SPREADS, RELIGION_SPREADS } from "@/data/world/spreads";
 import { type RegionKind, regionTally } from "@/geo/regionRaster";
 import { useLocale, useT } from "@/i18n/I18nProvider";
 import type { BaseMap } from "@/store/useAtlasStore";
@@ -20,6 +21,7 @@ function CategoryLegend({ kind }: { readonly kind: RegionKind }) {
   const year = useChronosStore((state) => Math.round(state.year / 10) * 10);
   const [tally, setTally] = useState<{ readonly key: string; readonly entries: readonly [string, number][] } | null>(null);
   const key = `${kind}:${year}`;
+  const moving = (kind === "religion" ? RELIGION_SPREADS : LANGUAGE_SPREADS).filter((spread) => year >= spread.startYear && year <= spread.endYear).slice(0, 3);
 
   useEffect(() => {
     let live = true;
@@ -34,7 +36,7 @@ function CategoryLegend({ kind }: { readonly kind: RegionKind }) {
   return (
     <div className="pb-1">
       <ul className="grid grid-cols-1 gap-y-1">
-        {(tally?.entries ?? []).slice(0, 9).map(([id]) => {
+        {(tally?.entries ?? []).slice(0, 8).map(([id]) => {
           const style = styleFor(kind, id);
           if (!style) return null;
           return (
@@ -45,6 +47,15 @@ function CategoryLegend({ kind }: { readonly kind: RegionKind }) {
           );
         })}
       </ul>
+      {moving.length > 0 ? (
+        <ul className="mt-2 border-t border-line pt-2">
+          {moving.map((spread) => (
+            <li key={spread.id} className="font-display text-[14px] italic leading-snug text-ink/90">
+              {spread.names[locale]}
+            </li>
+          ))}
+        </ul>
+      ) : null}
       <p className="mt-2 text-[12.5px] leading-snug text-ink-faint">{t(kind === "religion" ? "legend.religion.note" : "legend.language.note")}</p>
     </div>
   );
