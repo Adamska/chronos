@@ -44,10 +44,10 @@ export function AtlasShell({ arriving }: { readonly arriving: boolean }) {
         setGreeting(false);
         if (restored) return;
         const fallback = await loadChronicle(DEFAULT_CHRONICLE_ID);
-        const { campaign, cameraRequest, loadCampaign } = useChronosStore.getState();
+        const { campaign, cameraRequest, loadCampaign, mode, year, yearsPerSecond, isPlaying, selection, paletteOpen } = useChronosStore.getState();
         if (!fallback || campaign) return;
         loadCampaign(fallback);
-        useChronosStore.setState({ cameraRequest });
+        useChronosStore.setState(mode === "atlas" ? { cameraRequest, mode, year, yearsPerSecond, isPlaying, selection, paletteOpen } : { cameraRequest, paletteOpen });
       });
     }
     const releaseErrors = watchErrors();

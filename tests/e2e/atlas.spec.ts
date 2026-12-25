@@ -125,6 +125,23 @@ test("opens the atlas from the welcome page", async ({ page }) => {
   await expect(page.getByRole("tab", { name: "Atlas" })).toHaveAttribute("aria-selected", "true");
 });
 
+test("stays in the atlas when the default story arrives late", async ({ page }) => {
+  let delivered = false;
+  await page.route("**/_next/static/chunks/*.js", async (route) => {
+    const response = await route.fetch();
+    const late = (await response.text()).includes("Romulus founded the city");
+    if (late) await new Promise((resolve) => setTimeout(resolve, 4000));
+    await route.fulfill({ response });
+    delivered ||= late;
+  });
+  await openApp(page);
+  await page.getByRole("button", { name: "Explore the atlas" }).click();
+  await expect(page.getByRole("tab", { name: "Atlas" })).toHaveAttribute("aria-selected", "true");
+  await expect.poll(() => delivered).toBe(true);
+  await page.waitForTimeout(1500);
+  await expect(page.getByRole("tab", { name: "Atlas" })).toHaveAttribute("aria-selected", "true");
+});
+
 test("explains its sources", async ({ page }) => {
   await page.goto("/fr/about");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sources et méthode");
