@@ -5,6 +5,7 @@ import { formatYear } from "@/data/campaigns/registry";
 import { LANGUAGE_STYLES, RELIGION_STYLES } from "@/data/world/regionStyles";
 import { colorFor } from "@/geo/borderRaster";
 import { polityAt } from "@/geo/placeLookup";
+import { polityProfile } from "@/geo/polityProfile";
 import { minorValue, regionAt, regionValue } from "@/geo/regionRaster";
 import type { Locale } from "@/i18n/config";
 import { translate } from "@/i18n/dictionaries";
@@ -23,7 +24,9 @@ interface Answer {
 async function describe(map: BaseMap, point: LonLat, year: number, locale: Locale): Promise<Answer | null> {
   if (map === "countries") {
     const polity = await polityAt(year, point);
-    return polity ? { title: polity.name, detail: `${formatYear(polity.from)} – ${formatYear(polity.to)}`, color: colorFor(polity.name) } : null;
+    if (!polity) return null;
+    const life = await polityProfile(polity.name);
+    return { title: polity.name, detail: `${formatYear(life?.start ?? polity.from)} – ${formatYear(life?.end ?? polity.to)}`, color: colorFor(polity.name) };
   }
   if (map !== "religions" && map !== "languages") return null;
   const region = await regionAt(point);

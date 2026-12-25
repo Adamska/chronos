@@ -30,3 +30,12 @@ export function beginStory(options: { readonly step?: number; readonly play?: bo
   store.goToStep(options.step ?? 0);
   if (options.play) store.setPlaying(true);
 }
+
+export async function resumeStory(id: string, step: number): Promise<void> {
+  const campaign = await loadChronicle(id);
+  if (!campaign) return;
+  pushRecent(campaign.id);
+  useChronosStore.getState().loadCampaign(campaign);
+  useAtlasStore.setState({ landingOpen: false, introOpen: false, place: null, worldEventId: null });
+  useChronosStore.getState().goToStep(step);
+}

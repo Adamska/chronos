@@ -32,4 +32,28 @@ export const READING_PATHS: readonly ReadingPath[] = [
     pitch: { en: "Who paid for sugar, silver and cotton, and how they fought back.", fr: "Qui a payé le sucre, l’argent et le coton, et comment ces peuples ont résisté." },
     stories: ["columbian-exchange", "slave-trades", "industrial-revolution", "decolonization"],
   },
+  {
+    id: "faiths",
+    title: { en: "What people believed", fr: "Ce que les gens ont cru" },
+    pitch: { en: "Monks, merchants and kings who carried a faith far from where it began.", fr: "Des moines, des marchands et des rois qui ont porté une foi loin de son lieu de naissance." },
+    stories: ["buddhism", "ethiopia", "byzantium", "renaissance-reformations"],
+  },
+  {
+    id: "neighbours",
+    title: { en: "Living beside China", fr: "Vivre à côté de la Chine" },
+    pitch: { en: "Three thousand years of borrowing, resisting and trading around one great neighbour.", fr: "Trois mille ans d’emprunts, de résistances et d’échanges autour d’un très grand voisin." },
+    stories: ["imperial-china", "korea", "japan", "qing-china"],
+  },
+  {
+    id: "freedom",
+    title: { en: "Whose freedom?", fr: "La liberté de qui ?" },
+    pitch: { en: "Independence for some, land taken from others, on two sides of the same ocean.", fr: "L’indépendance pour les uns, la terre prise aux autres, des deux côtés d’un même océan." },
+    stories: ["american-independences", "american-west", "scramble-africa", "decolonization"],
+  },
+  {
+    id: "roads",
+    title: { en: "The long way round", fr: "Par le plus long chemin" },
+    pitch: { en: "Four journeys so long that the travellers came home as different people.", fr: "Quatre voyages si longs que ceux qui en revenaient n’étaient plus les mêmes." },
+    stories: ["silk-road", "journey-xuanzang", "journey-ibn-battuta", "journey-zheng-he"],
+  },
 ];

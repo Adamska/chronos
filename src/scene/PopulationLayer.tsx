@@ -39,7 +39,7 @@ export function PopulationLayer() {
         fragmentShader: populationFragment,
         transparent: true,
         depthWrite: false,
-        uniforms: { uFrom: { value: null }, uTo: { value: null }, uCoast: coastUniform, uWeight: { value: 0 }, uOpacity: { value: 0 }, uSunDirection: sunDirectionUniform },
+        uniforms: { uFrom: { value: null }, uTo: { value: null }, uCoast: coastUniform, uWeight: { value: 0 }, uOpacity: { value: 0 }, uRatio: { value: 1 }, uSunDirection: sunDirectionUniform },
       }),
     [],
   );
@@ -91,8 +91,9 @@ export function PopulationLayer() {
     [geometry, material],
   );
 
-  useFrame((_, delta) => {
-    const { uOpacity, uFrom } = material.uniforms;
+  useFrame(({ gl }, delta) => {
+    const { uOpacity, uFrom, uRatio } = material.uniforms;
+    if (uRatio) uRatio.value = gl.getPixelRatio();
     if (uOpacity) uOpacity.value = easeToward(uOpacity.value as number, visible && uFrom?.value ? 1 : 0, delta);
   });
 

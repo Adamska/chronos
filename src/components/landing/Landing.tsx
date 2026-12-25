@@ -7,7 +7,7 @@ import { Logo } from "@/components/hud/Logo";
 import { LandingPins } from "@/components/landing/LandingPins";
 import { ReadingPaths } from "@/components/landing/ReadingPaths";
 import { StoryCard } from "@/components/landing/StoryCard";
-import { openStory } from "@/components/landing/openStory";
+import { openStory, resumeStory } from "@/components/landing/openStory";
 import { readProgress } from "@/components/story/progress";
 import { Icon } from "@/components/ui/Icon";
 import { useFocusTrap } from "@/components/useFocusTrap";
@@ -110,7 +110,7 @@ function LandingPage() {
           <p className="mt-5 max-w-[31rem] text-pretty font-serif text-[18px] leading-[1.45] text-ink/90 md:mt-7 md:text-[21px]">{t("landing.lede")}</p>
           {opening ? (
             <div className="pointer-events-auto mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 md:mt-9">
-              <button type="button" className="button-primary" onClick={() => enter(opening)}>
+              <button type="button" className="button-primary" onClick={() => (resumeAt > 0 ? void resumeStory(opening.id, resumeAt) : enter(opening))}>
                 {t(resumeAt > 0 ? "landing.cta.resume" : "landing.cta.begin")}
                 <Icon name="next" className="size-4" />
               </button>

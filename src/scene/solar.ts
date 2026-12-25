@@ -9,6 +9,8 @@ export const sunDirectionUniform: SharedUniform<Vector3> = { value: new Vector3(
 
 const AXIAL_TILT = 23.44;
 const LEADING_OFFSET = -24;
+const FOLLOW_RATE = 2.4;
+const CLOSEST_LAG = 0.8;
 const target = new Vector3();
 
 export function solarDeclination(year: number): number {
@@ -25,7 +27,10 @@ export function advanceSun(cameraPosition: Vector3, year: number, delta: number)
   const subsolarLon = cameraLon + LEADING_OFFSET + eraDrift(year);
   const subsolarLat = solarDeclination(year) * 0.2 + cameraLat * 0.6 + 14;
   lonLatToVector3(subsolarLon, subsolarLat, 1, target);
-  const smoothing = 1 - Math.exp(-delta * 1.6);
-  return sunDirectionUniform.value.lerp(target, smoothing).normalize();
+  const sun = sunDirectionUniform.value;
+  sun.lerp(target, 1 - Math.exp(-delta * FOLLOW_RATE)).normalize();
+  const lag = sun.dot(target);
+  if (lag < CLOSEST_LAG) sun.lerp(target, (CLOSEST_LAG - lag) / (1 - lag)).normalize();
+  return sun;
 }
 

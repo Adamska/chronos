@@ -20,7 +20,7 @@ const GROWN_FROM = 1.1;
 const shrink = (altitude: number): number => Math.min(1, Math.max(altitude, 0.06) / GROWN_FROM) ** 0.86;
 
 export function CityLayer() {
-  const citiesOn = useAtlasStore((state) => state.overlays.cities);
+  const citiesOn = useAtlasStore((state) => state.overlays.cities || state.baseMap === "population");
   const atlasMode = useChronosStore((state) => state.mode === "atlas");
   const visible = citiesOn && atlasMode;
   const mesh = useRef<InstancedMesh>(null);

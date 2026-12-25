@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { FollowButton } from "@/components/atlas/FollowState";
 import { Fact } from "@/components/atlas/Fact";
+import { PolityLife } from "@/components/atlas/PolityLife";
 import { PlaceExtras } from "@/components/atlas/PlaceExtras";
 import { WorldEventCard } from "@/components/atlas/WorldEventCard";
 import { useOutsideClick } from "@/components/atlas/useOutsideClick";
@@ -50,9 +51,7 @@ function PlaceFacts({ point }: { readonly point: LonLat }) {
         ) : polity.polity ? (
           <>
             {nameOf(polity.polity.name)}
-            <span className="ml-1.5 tabular-nums text-[13px] text-ink-muted">
-              {formatYear(polity.polity.from)} – {formatYear(polity.polity.to)}
-            </span>
+            <PolityLife name={polity.polity.name} />
             <FollowButton name={polity.polity.name} />
           </>
         ) : (

@@ -28,6 +28,7 @@
     "data:years": "tsx scripts/build-year-thumbs.mts",
     "data:cities": "tsx scripts/build-cities.mts",
     "data:territories": "tsx scripts/build-territories.mts",
+    "data:polities": "tsx scripts/build-polities.mts",
     "data:regions": "tsx scripts/build-regions.mts",
     "data:routes": "tsx scripts/refine-routes.mts",
     "data:oldmaps": "tsx scripts/build-oldmaps.mts",

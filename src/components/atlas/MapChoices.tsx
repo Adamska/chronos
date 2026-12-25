@@ -13,6 +13,14 @@ const BASE_LABELS: Record<BaseMap, MessageKey> = {
   none: "atlas.base.none",
 };
 
+const BASE_HINTS: Record<BaseMap, MessageKey> = {
+  countries: "atlas.hint.countries",
+  religions: "atlas.hint.religions",
+  languages: "atlas.hint.languages",
+  population: "atlas.hint.population",
+  none: "atlas.hint.none",
+};
+
 const OVERLAY_LABELS: Record<Overlay, MessageKey> = {
   events: "atlas.overlay.events",
   trade: "atlas.overlay.trade",
@@ -37,6 +45,7 @@ export function MapChoices() {
               {APPROXIMATE.has(base) ? <span className="absolute left-1.5 top-1.5 rounded-[3px] bg-abyss/75 px-2 py-0.5 text-[13px] text-ink">{t("atlas.approximate")}</span> : null}
             </span>
             <span className={`mt-1.5 block text-[13.5px] leading-tight ${active ? "font-semibold text-ochre-soft" : "text-ink"}`}>{t(BASE_LABELS[base])}</span>
+            <span className="mt-0.5 block text-[13px] leading-snug text-ink-muted">{t(BASE_HINTS[base])}</span>
           </button>
         );
       })}
