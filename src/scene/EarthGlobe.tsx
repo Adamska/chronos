@@ -2,165 +2,92 @@
 
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
-import {
-  AdditiveBlending,
-  BackSide,
-  DoubleSide,
-  Color,
-  LineBasicMaterial,
-  ShaderMaterial,
-  SphereGeometry,
-} from "three";
-import { LAND_BASE, LAND_TOP } from "@/geo/landBuild";
-import { useLandLayers, useReliefTexture } from "@/scene/useGlobeAssets";
+import { AdditiveBlending, BackSide, Color, ShaderMaterial, SphereGeometry } from "three";
 import { handleGlobeClick, handleGlobeHover, handleGlobeLeave } from "@/scene/globeInteraction";
 import { advanceSun, sunDirectionUniform } from "@/scene/solar";
+import { easeToward } from "@/scene/temporal";
+import { useEarthTextures } from "@/scene/useEarthTextures";
 import atmosphereFragment from "@/shaders/atmosphere.frag";
 import atmosphereVertex from "@/shaders/atmosphere.vert";
-import globeFragment from "@/shaders/globe.frag";
+import earthFragment from "@/shaders/earth.frag";
 import globeVertex from "@/shaders/globe.vert";
-import landFragment from "@/shaders/land.frag";
-import landVertex from "@/shaders/land.vert";
-import noiseChunk from "@/shaders/noise.glsl";
 import { useChronosStore } from "@/store/useChronosStore";
 
-const BARRIER_TOP = LAND_TOP + 0.02;
-const SHELL_RADIUS = 1.16;
+const SHELL_RADIUS = 1.12;
 
-function createLandMaterial(base: string, highlight: string, top: number, opacity = 1): ShaderMaterial {
-  return new ShaderMaterial({
-    vertexShader: landVertex,
-    fragmentShader: `${noiseChunk}\n${landFragment}`,
-    transparent: opacity < 1,
-    side: DoubleSide,
-    polygonOffset: true,
-    polygonOffsetFactor: 1,
-    polygonOffsetUnits: 2,
+const createEarthMaterial = () =>
+  new ShaderMaterial({
+    vertexShader: globeVertex,
+    fragmentShader: earthFragment,
     uniforms: {
       uSunDirection: sunDirectionUniform,
-      uBaseColor: { value: new Color(base) },
-      uHighlightColor: { value: new Color(highlight) },
-      uRimColor: { value: new Color("#7fa6c9") },
-      uBaseRadius: { value: LAND_BASE },
-      uTopRadius: { value: top },
-      uOpacity: { value: opacity },
+      uSurface: { value: null },
+      uFields: { value: null },
       uRelief: { value: null },
-      uHasRelief: { value: 0 },
+      uReveal: { value: 0 },
+      uDeep: { value: new Color("#0c2233") },
+      uShelf: { value: new Color("#1f5066") },
+      uFoam: { value: new Color("#9cc7cf") },
+      uInk: { value: new Color("#1d2a30") },
+      uRiver: { value: new Color("#3f7f97") },
+      uHaze: { value: new Color("#86b4d8") },
     },
   });
-}
+
+const createAtmosphereMaterial = () =>
+  new ShaderMaterial({
+    vertexShader: atmosphereVertex,
+    fragmentShader: atmosphereFragment,
+    side: BackSide,
+    transparent: true,
+    depthWrite: false,
+    blending: AdditiveBlending,
+    uniforms: {
+      uSunDirection: sunDirectionUniform,
+      uRayleigh: { value: new Color("#5d9be0") },
+      uShellRadius: { value: SHELL_RADIUS },
+      uScaleHeight: { value: 0.021 },
+    },
+  });
 
 export function EarthGlobe() {
-  const layers = useLandLayers();
-  const relief = useReliefTexture();
-
-  const oceanGeometry = useMemo(() => new SphereGeometry(1, 160, 120), []);
-  const shellGeometry = useMemo(() => new SphereGeometry(SHELL_RADIUS, 128, 96), []);
-  const occluderGeometry = useMemo(() => new SphereGeometry(1.002, 48, 32), []);
-
-  const oceanMaterial = useMemo(
-    () =>
-      new ShaderMaterial({
-        vertexShader: globeVertex,
-        fragmentShader: `${noiseChunk}\n${globeFragment}`,
-        uniforms: {
-          uSunDirection: sunDirectionUniform,
-          uShelf: { value: null },
-          uRelief: { value: null },
-          uHasRelief: { value: 0 },
-          uOceanDeep: { value: new Color("#05090f") },
-          uOceanShallow: { value: new Color("#173040") },
-          uGraticule: { value: new Color("#b9c4cc") },
-          uRayleigh: { value: new Color("#4f86c6") },
-          uAccent: { value: new Color("#d9a441") },
-          uTime: { value: 0 },
-        },
-      }),
-    [],
-  );
-
-  const atmosphereMaterial = useMemo(
-    () =>
-      new ShaderMaterial({
-        vertexShader: atmosphereVertex,
-        fragmentShader: atmosphereFragment,
-        side: BackSide,
-        transparent: true,
-        depthWrite: false,
-        blending: AdditiveBlending,
-        uniforms: {
-          uSunDirection: sunDirectionUniform,
-          uRayleigh: { value: new Color("#5d9be0") },
-          uMie: { value: new Color("#f3d9b0") },
-          uIntensity: { value: 1.25 },
-          uShellRadius: { value: SHELL_RADIUS },
-          uScaleHeight: { value: 0.045 },
-        },
-      }),
-    [],
-  );
-
-  const landMaterial = useMemo(() => createLandMaterial("#14171a", "#383832", LAND_TOP), []);
-  const barrierMaterial = useMemo(() => createLandMaterial("#1e1d1a", "#5e5646", BARRIER_TOP), []);
-  const coastlineMaterial = useMemo(
-    () => new LineBasicMaterial({ color: "#d8d0bb", transparent: true, opacity: 0.32, depthWrite: false }),
-    [],
-  );
+  const textures = useEarthTextures();
+  const earthGeometry = useMemo(() => new SphereGeometry(1, 192, 128), []);
+  const shellGeometry = useMemo(() => new SphereGeometry(SHELL_RADIUS, 96, 64), []);
+  const pickGeometry = useMemo(() => new SphereGeometry(1.002, 48, 32), []);
+  const earthMaterial = useMemo(createEarthMaterial, []);
+  const atmosphereMaterial = useMemo(createAtmosphereMaterial, []);
+  const ready = textures.surface !== null && textures.fields !== null && textures.relief !== null;
 
   useEffect(() => {
-    for (const material of [oceanMaterial, landMaterial, barrierMaterial]) {
-      const { uRelief, uHasRelief } = material.uniforms;
-      if (uRelief) uRelief.value = relief;
-      if (uHasRelief) uHasRelief.value = relief ? 1 : 0;
-    }
-  }, [relief, oceanMaterial, landMaterial, barrierMaterial]);
-
-  useEffect(() => {
-    const shelf = oceanMaterial.uniforms.uShelf;
-    if (shelf) shelf.value = layers?.shelf ?? null;
-  }, [layers, oceanMaterial]);
+    const { uSurface, uFields, uRelief } = earthMaterial.uniforms;
+    if (uSurface) uSurface.value = textures.surface;
+    if (uFields) uFields.value = textures.fields;
+    if (uRelief) uRelief.value = textures.relief;
+  }, [textures, earthMaterial]);
 
   useEffect(
     () => () => {
-      oceanGeometry.dispose();
+      earthGeometry.dispose();
       shellGeometry.dispose();
-      occluderGeometry.dispose();
-      oceanMaterial.dispose();
+      pickGeometry.dispose();
+      earthMaterial.dispose();
       atmosphereMaterial.dispose();
-      landMaterial.dispose();
-      barrierMaterial.dispose();
-      coastlineMaterial.dispose();
     },
-    [oceanGeometry, shellGeometry, occluderGeometry, oceanMaterial, atmosphereMaterial, landMaterial, barrierMaterial, coastlineMaterial],
+    [earthGeometry, shellGeometry, pickGeometry, earthMaterial, atmosphereMaterial],
   );
 
   useFrame(({ camera }, delta) => {
     advanceSun(camera.position, useChronosStore.getState().year, delta);
-    const time = oceanMaterial.uniforms.uTime;
-    if (time) time.value += delta;
+    const reveal = earthMaterial.uniforms.uReveal;
+    if (reveal) reveal.value = easeToward(reveal.value as number, ready ? 1 : 0, delta, 3);
   });
 
   return (
     <group>
-      <mesh geometry={oceanGeometry} material={oceanMaterial} renderOrder={0} />
-      {layers ? (
-        <>
-          {layers.land.map((geometry) => (
-            <mesh key={geometry.uuid} geometry={geometry} material={landMaterial} renderOrder={1} />
-          ))}
-          {(relief ? [] : layers.barriers).map((geometry) => (
-            <mesh key={geometry.uuid} geometry={geometry} material={barrierMaterial} renderOrder={1} />
-          ))}
-          <lineSegments geometry={layers.coastline} material={coastlineMaterial} renderOrder={2} />
-        </>
-      ) : null}
+      <mesh geometry={earthGeometry} material={earthMaterial} renderOrder={0} />
       <mesh geometry={shellGeometry} material={atmosphereMaterial} renderOrder={10} />
-      <mesh
-        geometry={occluderGeometry}
-        onClick={handleGlobeClick}
-        onPointerMove={handleGlobeHover}
-        onPointerOut={handleGlobeLeave}
-      >
+      <mesh geometry={pickGeometry} onClick={handleGlobeClick} onPointerMove={handleGlobeHover} onPointerOut={handleGlobeLeave}>
         <meshBasicMaterial colorWrite={false} depthWrite={false} />
       </mesh>
     </group>
