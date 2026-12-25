@@ -55,7 +55,8 @@ export function ticksFor(width: number, view: TimelineView = WHOLE_VIEW, spacing
   for (const year of candidatesIn(view)) {
     const position = positionIn(view, year) * width;
     if (position < 0 || position > width || kept.includes(year)) continue;
-    if (kept.every((other) => Math.abs(positionIn(view, other) * width - position) >= spacing)) kept.push(year);
+    const flush = position < width * 0.02 ? spacing * 0.5 : 0;
+    if (kept.every((other) => Math.abs(positionIn(view, other) * width - position) >= spacing + Math.max(flush, positionIn(view, other) < 0.02 ? spacing * 0.5 : 0))) kept.push(year);
   }
   return kept.sort((a, b) => a - b);
 }
@@ -77,4 +78,41 @@ export function densityPath(density: readonly number[], height: number): string 
   if (density.length === 0) return "";
   const points = density.map((value, index) => `${index},${(height - value * height).toFixed(2)}`);
   return `M0,${height}L${points.join("L")}L${density.length - 1},${height}Z`;
+}
+
+export interface StoryDoor<T> {
+  readonly id: string;
+  readonly position: number;
+  readonly entries: readonly T[];
+}
+
+export function clusterDoors<T extends { readonly id: string; readonly startYear: number }>(stories: readonly T[], view: TimelineView, width: number, spacing = 24): readonly StoryDoor<T>[] {
+  const placed = stories.map((entry) => ({ entry, position: positionIn(view, entry.startYear) })).filter(({ position }) => position >= 0 && position <= 1);
+  placed.sort((a, b) => a.position - b.position);
+  const doors: { id: string; position: number; entries: T[] }[] = [];
+  for (const { entry, position } of placed) {
+    const last = doors.at(-1);
+    if (last && (position - last.position) * width < spacing) last.entries.push(entry);
+    else doors.push({ id: entry.id, position, entries: [entry] });
+  }
+  return doors;
+}
+
+const SNAP_PX = 6;
+
+export function snapYear(year: number, landmarks: readonly number[], view: TimelineView, width: number): number {
+  const at = positionIn(view, year) * width;
+  let nearest = year;
+  let gap = SNAP_PX;
+  for (const landmark of landmarks) {
+    const distance = Math.abs(positionIn(view, landmark) * width - at);
+    if (distance >= gap) continue;
+    gap = distance;
+    nearest = landmark;
+  }
+  return nearest;
+}
+
+export function crowding(density: readonly number[], year: number): number {
+  return density[Math.round(yearToFraction(year) * (density.length - 1))] ?? 0;
 }

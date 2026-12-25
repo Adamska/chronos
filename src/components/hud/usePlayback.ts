@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect } from "react";
+import { crowding, eventDensity } from "@/components/atlas/timelineModel";
 import { storyOf } from "@/data/story";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
+import { useWorldStore } from "@/store/useWorldStore";
 import { TIMELINE_MAX_YEAR } from "@/types/chronicle";
 
 const GLIDE_SECONDS = 1.4;
+const CROWD_BRAKE = 1.1;
 
 export function atlasYearsPerSecond(year: number): number {
   if (year < -500) return 90;
@@ -84,11 +87,12 @@ function useAtlasPlayback(): void {
     if (!isPlaying || mode !== "atlas") return;
     let frame = 0;
     let previous = performance.now();
+    const density = eventDensity(useWorldStore.getState().data?.events ?? []);
     const tick = (now: number) => {
       const delta = Math.min(0.1, (now - previous) / 1000);
       previous = now;
       const store = useChronosStore.getState();
-      const next = Math.min(TIMELINE_MAX_YEAR, store.year + atlasYearsPerSecond(store.year) * delta);
+      const next = Math.min(TIMELINE_MAX_YEAR, store.year + ((atlasYearsPerSecond(store.year) * 1.4 * useAtlasStore.getState().pace) / (1 + CROWD_BRAKE * crowding(density, store.year))) * delta);
       store.setYear(next);
       if (next >= TIMELINE_MAX_YEAR) {
         store.setPlaying(false);

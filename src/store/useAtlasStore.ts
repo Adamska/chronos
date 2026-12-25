@@ -56,6 +56,7 @@ interface AtlasState {
   oldMapTrace: boolean;
   embedded: boolean;
   ambientSound: boolean;
+  pace: Pace;
   music: boolean;
   setBaseMap: (baseMap: BaseMap) => void;
   toggleOverlay: (overlay: Overlay) => void;
@@ -77,11 +78,15 @@ interface AtlasState {
   setCompareYear: (year: number | null) => void;
   requestPoster: () => void;
   setAmbientSound: (value: boolean) => void;
+  cyclePace: () => void;
   setMusic: (value: boolean) => void;
   setRecording: (value: boolean) => void;
   setPresenting: (presenting: boolean) => void;
   showOldMap: (id: string | null) => void;
 }
+
+const PACES = [1, 2, 0.5] as const;
+export type Pace = (typeof PACES)[number];
 
 let placeNonce = 0;
 
@@ -111,6 +116,7 @@ export const useAtlasStore = create<AtlasState>()((set, get) => ({
   oldMapTrace: false,
   embedded: false,
   ambientSound: false,
+  pace: 1,
   music: false,
   setBaseMap: (baseMap) => set({ baseMap, oldMap: null }),
   showOldMap: (oldMap) => set({ oldMap, oldMapOpacity: 1 }),
@@ -142,6 +148,7 @@ export const useAtlasStore = create<AtlasState>()((set, get) => ({
   setCompareYear: (compareYear) => set({ compareYear }),
   requestPoster: () => set({ posterNonce: get().posterNonce + 1 }),
   setAmbientSound: (ambientSound) => set({ ambientSound }),
+  cyclePace: () => set({ pace: PACES[(PACES.indexOf(get().pace) + 1) % PACES.length] ?? 1 }),
   setMusic: (music) => set({ music }),
   setPresenting: (presenting) => set({ presenting, panel: "none" }),
   setRecording: (recording) => set({ recording, panel: "none" }),

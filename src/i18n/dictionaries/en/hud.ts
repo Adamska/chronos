@@ -17,6 +17,8 @@ export const hud = {
   "palette.section.events": "Events",
   "preview.in": "In {title}",
   "timeline.play": "Play chronology",
+  "timeline.stories": "Stories starting here: {titles}",
+  "timeline.pace": "Playback speed: {pace}",
   "timeline.pause": "Pause chronology",
   "layer.borders": "Borders & Empires",
   "layer.trade": "Trade & Diffusion",

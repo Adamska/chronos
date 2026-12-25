@@ -9,7 +9,8 @@ export interface LabelShape {
 type Ring = readonly (readonly number[])[];
 type Flat = readonly (readonly [number, number])[];
 
-const SLICES = 13;
+const SLICES = 21;
+const EDGE = 0.5;
 const RADIANS = Math.PI / 180;
 const ROUND_LIMIT = 1.45;
 const MAX_ANGLE = 0.85;
@@ -78,6 +79,48 @@ function sag(samples: readonly (readonly [number, number, number])[]): number {
   return Math.abs(determinant) < 1e-9 ? 0 : (w * x2y - x2 * y) / determinant;
 }
 
+type Slice = readonly [x: number, y: number, thickness: number];
+
+interface Fit {
+  readonly angle: number;
+  readonly run: readonly Slice[];
+  readonly score: number;
+}
+
+function bestRun(slices: readonly (Slice | null)[], step: number): { readonly run: readonly Slice[]; readonly score: number } {
+  let best: { run: readonly Slice[]; score: number } = { run: [], score: 0 };
+  slices.forEach((start, first) => {
+    if (!start) return;
+    const run: Slice[] = [];
+    let thinnest = Infinity;
+    for (let index = first; index < slices.length; index += 1) {
+      const slice = slices[index];
+      const previous = run.at(-1);
+      if (!slice || (previous && Math.abs(slice[1] - previous[1]) > step + 0.5 * Math.min(slice[2], previous[2]))) break;
+      run.push(slice);
+      thinnest = Math.min(thinnest, slice[2]);
+      const score = run.length * step * Math.sqrt(thinnest);
+      if (score > best.score) best = { run: [...run], score };
+    }
+  });
+  return best;
+}
+
+function fitAlong(points: Flat, x: number, y: number, angle: number): Fit {
+  const cos = Math.cos(angle);
+  const sin = Math.sin(angle);
+  const turned = points.map(([px, py]) => [(px - x) * cos + (py - y) * sin, (py - y) * cos - (px - x) * sin] as const);
+  const xs = turned.map(([px]) => px);
+  const left = Math.min(...xs);
+  const step = (Math.max(...xs) - left) / SLICES;
+  const slices = Array.from({ length: SLICES }, (_, index): Slice | null => {
+    const at = left + (index + EDGE) * step;
+    const gap = widestGap(turned, at);
+    return gap ? [at, gap[0], gap[1]] : null;
+  });
+  return { angle, ...bestRun(slices, step) };
+}
+
 export function labelShape(ring: Ring): LabelShape {
   const originLon = ring[0]?.[0] ?? 0;
   const lats = ring.map((point) => point[1] ?? 0);
@@ -85,28 +128,18 @@ export function labelShape(ring: Ring): LabelShape {
   const squeeze = Math.max(0.2, Math.cos(middleLat * RADIANS));
   const flat = ring.map(([lon = 0, lat = 0]) => [wrap(lon - originLon) * squeeze, lat - middleLat] as const);
   const shape = moments(flat);
-  const angle = shape.ratio < ROUND_LIMIT ? 0 : Math.min(MAX_ANGLE, Math.max(-MAX_ANGLE, shape.angle));
-  const cos = Math.cos(angle);
-  const sin = Math.sin(angle);
-  const turned = flat.map(([x, y]) => [(x - shape.x) * cos + (y - shape.y) * sin, (y - shape.y) * cos - (x - shape.x) * sin] as const);
-  const xs = turned.map(([x]) => x);
-  const left = Math.min(...xs);
-  const right = Math.max(...xs);
-  const samples = Array.from({ length: SLICES }, (_, index) => {
-    const x = left + ((index + 0.5) / SLICES) * (right - left);
-    const gap = widestGap(turned, x);
-    return gap ? ([x, gap[0], gap[1]] as const) : null;
-  }).filter((sample) => sample !== null);
-  const thickest = samples.reduce((best, sample) => Math.max(best, sample[2]), 0);
-  const roomy = samples.filter((sample) => sample[2] > thickest * 0.32);
-  const from = Math.min(...roomy.map(([x]) => x), 0);
-  const to = Math.max(...roomy.map(([x]) => x), 0);
+  const main = shape.ratio < ROUND_LIMIT ? 0 : Math.min(MAX_ANGLE, Math.max(-MAX_ANGLE, shape.angle));
+  const fits = [0, main * 0.5, main].map((angle) => fitAlong(flat, shape.x, shape.y, angle));
+  const best = fits.reduce((kept, fit) => (fit.score > kept.score * 1.06 ? fit : kept));
+  const { angle, run } = best;
+  const from = run[0]?.[0] ?? 0;
+  const to = run.at(-1)?.[0] ?? 0;
   const middle = (from + to) / 2;
-  const nearest = roomy.reduce((best, sample) => (Math.abs(sample[0] - middle) < Math.abs(best[0] - middle) ? sample : best), roomy[0] ?? ([0, 0, 1] as const));
-  const span = Math.max(1, (to - from) * 0.86);
+  const nearest = run.reduce<Slice>((kept, slice) => (Math.abs(slice[0] - middle) < Math.abs(kept[0] - middle) ? slice : kept), run[0] ?? [0, 0, 1]);
+  const span = Math.max(1, (to - from) * 0.9);
   const limit = (MAX_SAG * 4) / span;
-  const bend = angle === 0 && shape.ratio < ROUND_LIMIT ? 0 : Math.min(limit, Math.max(-limit, sag(roomy.map(([x, y, weight]) => [x - middle, y, weight] as const))));
-  const x = middle * cos - nearest[1] * sin + shape.x;
-  const y = middle * sin + nearest[1] * cos + shape.y;
+  const bend = Math.min(limit, Math.max(-limit, sag(run.map(([px, py, weight]) => [px - middle, py, weight] as const))));
+  const x = middle * Math.cos(angle) - nearest[1] * Math.sin(angle) + shape.x;
+  const y = middle * Math.sin(angle) + nearest[1] * Math.cos(angle) + shape.y;
   return { lon: wrap(originLon + x / squeeze), lat: Math.max(-88, Math.min(88, y + middleLat)), span, angle, bend };
 }

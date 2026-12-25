@@ -25,6 +25,8 @@
     "data:sky": "tsx scripts/build-sky.mts",
     "data:catalog": "tsx scripts/build-catalog.mts && tsx scripts/build-fr-catalog.mts",
     "data:thumbs": "tsx scripts/build-map-thumbs.mts",
+    "data:years": "tsx scripts/build-year-thumbs.mts",
+    "data:cities": "tsx scripts/build-cities.mts",
     "data:territories": "tsx scripts/build-territories.mts",
     "data:regions": "tsx scripts/build-regions.mts",
     "data:routes": "tsx scripts/refine-routes.mts",

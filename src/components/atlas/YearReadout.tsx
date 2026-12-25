@@ -1,13 +1,17 @@
 "use client";
 
 import { type FormEvent, useEffect, useRef, useState } from "react";
+import { useEraRegion } from "@/components/atlas/useEraRegion";
+import { eraNameAt } from "@/data/regionalEras";
 import { parseYear } from "@/components/hud/usePaletteResults";
-import { eraLabel, formatYear } from "@/data/campaigns/registry";
-import { useT } from "@/i18n/I18nProvider";
+import { formatYear } from "@/data/campaigns/registry";
+import { useLocale, useT } from "@/i18n/I18nProvider";
 import { useChronosStore } from "@/store/useChronosStore";
 
 export function YearReadout() {
   const t = useT();
+  const locale = useLocale();
+  const region = useEraRegion();
   const [editing, setEditing] = useState(false);
   const yearNode = useRef<HTMLSpanElement>(null);
   const eraNode = useRef<HTMLSpanElement>(null);
@@ -16,13 +20,13 @@ export function YearReadout() {
     if (editing) return;
     const render = (year: number) => {
       if (yearNode.current) yearNode.current.textContent = formatYear(year);
-      if (eraNode.current) eraNode.current.textContent = eraLabel(year);
+      if (eraNode.current) eraNode.current.textContent = eraNameAt(region, year, locale);
     };
     render(useChronosStore.getState().year);
     return useChronosStore.subscribe((state, previous) => {
       if (state.year !== previous.year) render(state.year);
     });
-  }, [editing]);
+  }, [editing, region, locale]);
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -41,7 +45,7 @@ export function YearReadout() {
   return (
     <button type="button" title={t("atlas.goToYear")} onClick={() => setEditing(true)} className="w-[8.5rem] shrink-0 rounded-lg text-left md:w-[10rem]">
       <span ref={yearNode} className="block whitespace-nowrap font-display text-[24px] font-medium leading-none text-ink md:text-[28px]" />
-      <span ref={eraNode} className="mt-1 block whitespace-nowrap text-[13px] text-ink-muted" />
+      <span ref={eraNode} className="mt-1 block truncate text-[13px] text-ink-muted" />
     </button>
   );
 }

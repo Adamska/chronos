@@ -19,6 +19,8 @@ export const hud: Record<keyof typeof en, string> = {
   "palette.section.events": "Événements",
   "preview.in": "Dans {title}",
   "timeline.play": "Lancer la chronologie",
+  "timeline.stories": "Récits qui commencent ici : {titles}",
+  "timeline.pace": "Vitesse de lecture : {pace}",
   "timeline.pause": "Mettre la chronologie en pause",
   "layer.borders": "Frontières et empires",
   "layer.trade": "Commerce et diffusion",

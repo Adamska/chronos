@@ -27,17 +27,3 @@ export function fractionToYear(fraction: number): number {
   }
   return TIMELINE_MAX_YEAR;
 }
-
-export interface EraBand {
-  readonly id: "antiquity" | "middle-ages" | "early-modern" | "modern";
-  readonly start: number;
-  readonly end: number;
-  readonly color: string;
-}
-
-export const ERA_BANDS: readonly EraBand[] = [
-  { id: "antiquity", start: TIMELINE_MIN_YEAR, end: 500, color: "#8f4232" },
-  { id: "middle-ages", start: 500, end: 1450, color: "#66798a" },
-  { id: "early-modern", start: 1450, end: 1789, color: "#6f8f82" },
-  { id: "modern", start: 1789, end: TIMELINE_MAX_YEAR, color: "#b88d4a" },
-];
