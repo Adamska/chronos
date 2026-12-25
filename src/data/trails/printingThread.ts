@@ -75,7 +75,7 @@ export const printingThreadTrail: Trail = {
       year: 1377,
       place: "Heungdeok Temple, Cheongju, Goryeo Korea",
       coordinates: [127.489, 36.6424],
-      via: [[119.0, 37.6], [122.6, 38.4], [125.6, 37.4]],
+      via: [[119, 37.6], [122.6, 38.4], [125.6, 37.4], [125.83, 37.42]],
       title: "Jikji and Korea's Metal Type",
       summary:
         "Monks at Heungdeok Temple printed the Buddhist anthology known as Jikji with movable metal type in 1377, the oldest surviving book printed this way. Its single extant volume is held in the National Library of France.",
@@ -91,6 +91,7 @@ export const printingThreadTrail: Trail = {
       year: 1455,
       place: "Mainz, Holy Roman Empire",
       coordinates: [8.2473, 49.9929],
+      via: [[126.59, 39.92], [121.23, 42.31], [92.01, 42.31], [81.28, 47.67], [30.01, 48.27], [25.24, 50.06]],
       title: "Gutenberg's Press in Mainz",
       summary:
         "By about 1455 Johannes Gutenberg's workshop had completed its great Latin Bible, set with cast metal type and printed on a screw press with oil-based ink. No link to East Asian printing has been shown, and the process appears to have been developed independently.",
@@ -186,7 +187,7 @@ export const printingThreadTrail: Trail = {
       year: 1476,
       place: "Westminster, England",
       coordinates: [-0.1273, 51.4993],
-      via: [[11.1, 49.45], [7.0, 50.9], [3.2, 51.2], [1.6, 51.4]],
+      via: [[11.1, 49.45], [7, 50.9], [3.2, 51.2], [1.6, 51.4], [0.2, 51.32]],
       title: "Caxton Sets Up Shop at Westminster",
       summary:
         "After learning to print in Cologne and producing the first book in English at Bruges, William Caxton opened a press in the precincts of Westminster Abbey in 1476. He printed Chaucer's Canterbury Tales and helped standardise written English.",

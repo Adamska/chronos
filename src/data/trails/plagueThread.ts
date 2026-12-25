@@ -87,7 +87,7 @@ export const plagueThreadTrail: Trail = {
       year: 1347,
       place: "Messina, Sicily",
       coordinates: [15.5542, 38.1938],
-      via: [[27.6, 40.7], [26.0, 39.9], [25.0, 38.4], [23.6, 36.2], [21.6, 36.4], [17.4, 37.6]],
+      via: [[27.6, 40.7], [27.07, 40.48], [26.27, 40.48], [26, 39.9], [25, 38.4], [23.6, 36.2], [21.6, 36.4], [17.4, 37.6], [16.33, 37.63], [15.73, 37.88]],
       title: "Twelve Galleys Reach Messina",
       summary:
         "In early October 1347 a squadron of Genoese galleys put into Messina carrying the sickness. The townspeople drove the ships out, but the plague had already landed and fled with refugees to Catania and across Sicily.",
@@ -199,7 +199,7 @@ export const plagueThreadTrail: Trail = {
       year: 1353,
       place: "Moscow, Grand Principality of Moscow",
       coordinates: [37.6173, 55.7558],
-      via: [[4.6, 58.6], [7.6, 57.7], [10.8, 57.4], [11.4, 55.6], [14.6, 55.0], [19.4, 57.0], [24.0, 57.2], [31.3, 58.5]],
+      via: [[4.6, 58.6], [7.6, 57.7], [10.27, 57.73], [10.8, 57.4], [11.4, 55.6], [11.27, 55.83], [11.48, 55.98], [12.38, 56.17], [12.67, 55.88], [12.73, 55.38], [12.92, 55.27], [14.13, 55.27], [14.6, 55], [19.4, 57], [20.54, 57.49], [21.29, 57.49], [22.5, 57.84], [24, 57.2], [31.3, 58.5]],
       title: "The Circle Closes at Moscow",
       summary:
         "Having crossed the Baltic to Pskov and Novgorod in 1352, the plague reached Moscow, where in 1353 it killed Grand Prince Simeon the Proud, his young sons and Metropolitan Theognostus. The pandemic had looped around the steppe it first crossed.",

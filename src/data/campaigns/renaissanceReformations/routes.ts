@@ -139,7 +139,7 @@ export const arcs: readonly GeoArc[] = [
     label: "John Knox sails home to Scotland",
     kind: "knowledge",
     layer: "science",
-    path: [[6.15, 46.2], [2.35, 48.86], [1.08, 49.95], [1.5, 51.05], [2.6, 52.9], [-2.85, 56.1]],
+    path: [[6.15, 46.2], [2.35, 48.86], [1.08, 49.95], [1.5, 51.05], [2.6, 52.9], [0.58, 53.98], [-0.77, 55.33], [-2.17, 56.03], [-2.85, 56.1]],
     startYear: 1559,
     endYear: 1559,
     intensity: 0.6,

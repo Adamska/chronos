@@ -39,7 +39,7 @@ export const ibnBattutaJourneyTrail: Trail = {
       year: 1326,
       place: "Cairo, Mamluk Sultanate",
       coordinates: [31.24, 30.04],
-      via: [[-1.3, 34.9], [3.06, 36.6], [10.2, 36.7], [11.0, 33.9], [15.1, 32.3], [20.1, 31.9], [25.3, 31.5], [29.9, 31.1]],
+      via: [[-1.3, 34.9], [3, 36.2], [6.6, 36.3], [9.9, 36.5], [9.9, 35.3], [10, 33.8], [13.2, 32.55], [15, 32], [17.2, 30.9], [20.2, 30.6], [23, 31.4], [26.5, 31.2], [29.4, 30.7]],
       title: "In the Mamluk Metropolis",
       summary:
         "Cairo, capital of the Mamluk sultan al-Nasir Muhammad, was one of the greatest cities of the age. He travelled up the Nile to the Red Sea port of Aydhab, but a local revolt stopped the crossing and he turned back.",
@@ -85,7 +85,7 @@ export const ibnBattutaJourneyTrail: Trail = {
       year: 1331,
       place: "Kilwa Kisiwani, Swahili coast",
       coordinates: [39.51, -8.96],
-      via: [[39.1, 21.4], [40.6, 17.2], [42.9, 13.0], [44.6, 12.2], [51.6, 12.4], [51.6, 10.0], [46.0, 2.4], [40.4, -3.8]],
+      via: [[39.1, 21.4], [40.6, 17.2], [42.9, 13], [44.6, 12.2], [51.6, 12.4], [51.6, 10], [51.39, 10.4], [51.14, 10.6], [50.94, 10.55], [49, 8.6], [45.94, 2.5], [46, 2.4], [40.4, -3.8]],
       title: "Down the Swahili Coast to Kilwa",
       summary:
         "Sailing from Aden past Mogadishu and Mombasa, he reached Kilwa, whose sultan he praised for his generosity and piety. He found a prosperous Muslim city of stone mosques and palaces.",
@@ -100,7 +100,7 @@ export const ibnBattutaJourneyTrail: Trail = {
       year: 1332,
       place: "Constantinople, Byzantine Empire",
       coordinates: [28.98, 41.01],
-      via: [[43.2, -1.2], [52.2, 10.6], [52.2, 14.6], [43.4, 12.0], [39.0, 19.4], [36.0, 25.9], [35.8, 35.3], [31.9, 36.4], [35.1, 42.3], [35.6, 45.0], [47.6, 47.2], [33.0, 46.9], [28.0, 43.4]],
+      via: [[43.2, -1.2], [47.36, 2.96], [48.13, 4.49], [50.19, 6.56], [52.2, 10.6], [52.2, 14.6], [43.4, 12], [43.56, 12.05], [43.56, 12.36], [43.36, 12.76], [41.86, 14.26], [40.36, 17.26], [39.81, 17.8], [39, 19.4], [36, 25.9], [36.61, 26.15], [36.61, 33.95], [35.95, 35.25], [35.8, 35.3], [34.63, 35.77], [32.93, 35.77], [31.9, 36.4], [35.1, 42.3], [35.6, 45], [36.47, 45.39], [36.77, 45.39], [37.13, 45.15], [43.55, 45.15], [47.6, 47.2], [33, 46.9], [31.52, 46.23], [28.77, 43.48], [28.48, 43.32], [28, 43.4]],
       title: "A Disputed Visit to Constantinople",
       summary:
         "By his account he travelled from the Golden Horde with a Byzantine princess married to Khan Ozbeg and was received at the imperial court. Historians question the dating and details of this episode, which is hard to fit into his itinerary.",
@@ -116,7 +116,7 @@ export const ibnBattutaJourneyTrail: Trail = {
       year: 1334,
       place: "Delhi, Delhi Sultanate",
       coordinates: [77.21, 28.61],
-      via: [[28.4, 43.6], [33.0, 46.9], [47.6, 47.2], [54.5, 45.0], [60.6, 42.3], [66.9, 39.6], [67.4, 35.9], [69.2, 34.5], [70.6, 30.8]],
+      via: [[28.4, 43.6], [33, 46.9], [47.6, 47.2], [52.58, 47.23], [53.18, 46.93], [53.83, 46.28], [54.5, 45], [60.6, 42.3], [66.9, 39.6], [67.4, 35.9], [69.2, 34.5], [70.6, 30.8]],
       title: "Judge for Muhammad bin Tughluq",
       summary:
         "After crossing the Hindu Kush, he served the brilliant but volatile sultan Muhammad bin Tughluq as a qadi for about eight years. In 1342 the sultan sent him as envoy to the Yuan emperor of China.",
@@ -147,7 +147,7 @@ export const ibnBattutaJourneyTrail: Trail = {
       year: 1345,
       place: "Quanzhou (Zaitun), Yuan China",
       coordinates: [118.59, 24.91],
-      via: [[79.9, 4.9], [89.0, 6.4], [95.2, 6.0], [98.6, 4.4], [103.6, 1.1], [107.0, 6.0], [111.8, 14.6], [116.6, 21.6]],
+      via: [[79.9, 4.9], [89, 6.4], [95.2, 6], [95.42, 6.03], [96.63, 5.43], [97.27, 5.43], [97.77, 5.18], [98.6, 4.4], [103.6, 1.1], [107, 6], [111.8, 14.6], [116.6, 21.6]],
       title: "The Great Harbour of Zaitun",
       summary:
         "He describes Zaitun as one of the largest ports in the world, crowded with junks, and its Muslim merchant quarter. Scholars debate how far he travelled in China, as his account of the north is thin and partly confused.",
@@ -162,7 +162,7 @@ export const ibnBattutaJourneyTrail: Trail = {
       year: 1349,
       place: "Fez, Marinid Morocco",
       coordinates: [-4.98, 34.06],
-      via: [[116.6, 21.6], [107.0, 6.0], [98.6, 4.4], [80.0, 5.0], [75.5, 11.2], [59.2, 22.4], [56.6, 26.6], [48.6, 30.0], [44.4, 33.3], [36.3, 33.5], [31.2, 30.1], [26.0, 32.6], [16.0, 34.4], [9.4, 38.0], [-1.2, 35.0]],
+      via: [[116.6, 21.6], [107, 6], [106.61, 5.31], [106.11, 4.81], [104.4, 1.41], [103.86, 1.11], [103.4, 1.26], [101.21, 2.76], [100.51, 3.46], [98.6, 4.4], [97.9, 5.19], [96.69, 5.47], [95.21, 6.12], [93.44, 5.28], [80.51, 5.28], [80, 5], [76.47, 8.77], [76.07, 10.12], [75.5, 11.2], [59.2, 22.4], [59.42, 22.63], [59.32, 23.07], [57.72, 24.72], [57.02, 26.13], [56.6, 26.6], [56.08, 26.97], [55.63, 27.52], [50.02, 30.32], [48.98, 30.32], [48.6, 30], [44.4, 33.3], [36.3, 33.5], [35.67, 32.57], [34.32, 31.22], [32.82, 30.92], [31.2, 30.1], [30.61, 30.71], [30.21, 31.41], [28.41, 31.41], [26, 32.6], [16, 34.4], [9.4, 38], [9.59, 37.25], [8.53, 36.78], [5.98, 36.78], [5.35, 36.51], [4.18, 36.51], [1.11, 34.97], [-1.2, 35]],
       title: "Home to the Marinid Court",
       summary:
         "Returning through a Middle East ravaged by the Black Death, he learned that his mother had died of plague. In Fez he entered the service of Sultan Abu Inan Faris.",

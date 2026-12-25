@@ -171,7 +171,7 @@ export const xuanzangJourneyTrail: Trail = {
       year: 643,
       place: "Kanyakubja (Kannauj), on the Ganges",
       coordinates: [79.92, 27.06],
-      via: [[88.3, 22.3], [83.0, 17.5], [79.8, 12.8], [74.0, 20.0]],
+      via: [[88.3, 22.3], [87.06, 21.61], [83.16, 17.81], [83, 17.5], [82.29, 16.09], [81.74, 15.54], [80.29, 12.64], [79.8, 12.8], [74, 20]],
       title: "Harsha's Great Assembly at Kanauj",
       summary:
         "Emperor Harsha summoned a great religious assembly at his capital at which Xuanzang defended Mahayana doctrine before kings and scholars. Harsha then sent him homeward laden with gifts and a large escort.",

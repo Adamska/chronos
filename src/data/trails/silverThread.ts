@@ -53,7 +53,7 @@ export const silverThreadTrail: Trail = {
       year: 1554,
       place: "Pachuca, New Spain (Mexico)",
       coordinates: [-98.7591, 20.1011],
-      via: [[-70.4, -18.6], [-77.6, -12.2], [-81.6, -4.4], [-85.0, 3.0], [-92.0, 12.6], [-99.6, 16.6]],
+      via: [[-70.4, -18.6], [-73.34, -17.09], [-74.64, -15.79], [-75.24, -15.44], [-76.64, -14.09], [-77.6, -12.2], [-78.37, -10.81], [-79.22, -9.96], [-81.22, -5.96], [-81.22, -5.41], [-81.6, -4.4], [-85, 3], [-92, 12.6], [-99.6, 16.6]],
       title: "The Patio Process Is Born",
       summary:
         "At Pachuca, the merchant Bartolomé de Medina perfected a way to extract silver by mixing crushed ore with mercury, salt and copper sulfate in open courtyards. The amalgamation method spread across Mexico and later made Andean ores profitable at an unprecedented scale.",
@@ -69,7 +69,7 @@ export const silverThreadTrail: Trail = {
       year: 1563,
       place: "Huancavelica, Peru",
       coordinates: [-74.9764, -12.7861],
-      via: [[-99.6, 16.6], [-92.0, 12.6], [-85.0, 3.0], [-81.6, -4.4], [-77.4, -12.0]],
+      via: [[-99.6, 16.6], [-92, 12.6], [-85, 3], [-81.6, -4.4], [-81.45, -5.6], [-80.56, -7.4], [-78.86, -9.11], [-77.4, -12]],
       title: "Mercury From Huancavelica",
       summary:
         "Amador de Cabrera, guided by an Indigenous informant, registered the cinnabar deposits of Huancavelica in the early 1560s. Once Viceroy Francisco de Toledo brought amalgamation to Potosí in the early 1570s, Huancavelica mercury became the reagent that kept Andean silver flowing.",
@@ -91,7 +91,7 @@ export const silverThreadTrail: Trail = {
       year: 1565,
       place: "Acapulco, New Spain (Mexico)",
       coordinates: [-99.8901, 16.8531],
-      via: [[-77.4, -12.0], [-81.6, -4.4], [-85.0, 3.0], [-92.0, 12.6]],
+      via: [[-77.4, -12], [-78.96, -9.11], [-80.46, -7.6], [-81.26, -6], [-81.31, -5], [-81.6, -4.4], [-85, 3], [-92, 12.6]],
       title: "Urdaneta Finds the Way Back",
       summary:
         "In October 1565 the friar-navigator Andrés de Urdaneta brought the San Pedro into Acapulco after sailing from the Philippines, proving a reliable eastbound route across the Pacific. Acapulco became the American terminus of the Manila galleons, which carried silver west and Asian goods east for 250 years.",
@@ -107,7 +107,7 @@ export const silverThreadTrail: Trail = {
       year: 1567,
       place: "Yuegang (Haicheng), Fujian, China",
       coordinates: [117.82, 24.45],
-      via: [[-130.0, 12.6], [-170.0, 12.8], [144.6, 13.2], [126.0, 12.6], [121.6, 12.8], [119.4, 15.0], [118.6, 22.6]],
+      via: [[-130, 12.6], [-170, 12.8], [144.6, 13.2], [126, 12.6], [124.23, 12.68], [123.98, 12.47], [123.33, 12.88], [121.6, 12.8], [121.67, 13.13], [121.42, 13.43], [120.58, 13.83], [119.4, 15], [118.6, 22.6]],
       title: "The Ming Open Yuegang",
       summary:
         "In 1567 the Ming court relaxed its ban on private maritime trade and licensed Fujian merchants to sail abroad from Yuegang, the Moon Harbour near Zhangzhou, newly made the seat of Haicheng county. Its junks soon dominated the run to Manila, where they sold silk and porcelain for silver.",
@@ -122,7 +122,7 @@ export const silverThreadTrail: Trail = {
       year: 1571,
       place: "Manila, Philippines",
       coordinates: [120.9747, 14.5906],
-      via: [[118.8, 22.8], [119.2, 17.0]],
+      via: [[118.8, 22.8], [119.2, 17], [120.73, 15.32]],
       title: "Manila, Where Two Worlds Met",
       summary:
         "Miguel López de Legazpi seized the Muslim port of Maynila in 1571 and made it the Spanish capital of the Philippines. Chinese junks arrived each spring with silk and porcelain, and Spanish merchants paid with American silver shipped out from Acapulco on the galleons.",
@@ -143,7 +143,7 @@ export const silverThreadTrail: Trail = {
       year: 1572,
       place: "Arica, Peru (Chile)",
       coordinates: [-70.3126, -18.4783],
-      via: [[119.8, 14.0], [124.6, 12.8], [142.0, 30.0], [178.0, 37.6], [-140.0, 38.0], [-122.0, 33.6], [-108.0, 20.0], [-92.0, 11.6], [-83.6, -2.0], [-78.0, -12.4]],
+      via: [[119.8, 14], [120.29, 13.99], [122.59, 12.79], [123.18, 12.74], [123.49, 12.84], [124.04, 12.54], [124.6, 12.8], [142, 30], [178, 37.6], [-140, 38], [-122, 33.6], [-108, 20], [-92, 11.6], [-83.6, -2], [-78, -12.4], [-77.3, -13.08], [-77, -13.68], [-74.1, -16.58]],
       title: "Down From the Altiplano to Arica",
       summary:
         "Toledo's reforms of the early 1570s, amalgamation with Huancavelica mercury and the forced-labour draft known as the mita, multiplied Potosí's output. Silver bars and coins descended by llama and mule to Arica, then went by sea to Callao, Lima's port, for shipment north.",
@@ -163,7 +163,7 @@ export const silverThreadTrail: Trail = {
       year: 1581,
       place: "Beijing, Ming China",
       coordinates: [116.3975, 39.9087],
-      via: [[-81.6, -6.0], [-92.0, 8.0], [-130.0, 12.6], [-170.0, 12.8], [144.6, 13.2], [124.6, 12.8], [119.4, 15.0], [119.0, 23.0], [123.0, 29.0], [122.8, 36.8], [119.4, 38.6]],
+      via: [[-70.4, -18.14], [-77.33, -11.21], [-78.7, -8.46], [-79.95, -6.59], [-81.01, -6.03], [-81.6, -6], [-92, 8], [-130, 12.6], [-170, 12.8], [144.6, 13.2], [124.6, 12.8], [124.01, 12.56], [123.56, 12.71], [122.81, 12.71], [120.56, 13.86], [119.4, 15], [119, 23], [123, 29], [122.8, 36.8], [122.78, 37.22], [122.58, 37.47], [122.13, 37.63], [121.58, 37.63], [119.4, 38.6], [119.02, 39.33], [117.62, 39.33]],
       title: "The Single Whip Makes Silver Law",
       summary:
         "Under the grand secretary Zhang Juzheng, the Single Whip reform was extended across the empire in 1581, consolidating land taxes and labour service into payments in silver. Ming fiscal life now depended on a metal China produced in only small quantities.",

@@ -53,7 +53,7 @@ export const equianoJourneyTrail: Trail = {
       year: 1756,
       place: "Bridgetown, Barbados",
       coordinates: [-59.62, 13.1],
-      via: [[7.0, 3.6], [-4.0, 2.0], [-24.0, 4.0], [-44.0, 9.6]],
+      via: [[6.98, 5.43], [6.67, 4.83], [6.67, 4.58], [7, 3.6], [-4, 2], [-24, 4], [-44, 9.6]],
       title: "The Middle Passage to Barbados",
       summary:
         "Equiano describes the terror of the slave ship, the stench and crowding below deck, and captives who chose to leap into the sea rather than live in bondage. At Bridgetown the survivors were sold in a scramble that separated families and friends.",
@@ -121,7 +121,7 @@ export const equianoJourneyTrail: Trail = {
       year: 1766,
       place: "Plymouth, Montserrat",
       coordinates: [-62.22, 16.71],
-      via: [[1.4, 51.4], [-4.4, 49.4], [-16.0, 38.0], [-32.0, 24.0], [-52.0, 18.0]],
+      via: [[1.4, 51.4], [1.54, 51.09], [1.24, 50.94], [0.39, 50.69], [-0.31, 50.69], [-2.01, 49.84], [-3.06, 49.84], [-4.4, 49.4], [-16, 38], [-32, 24], [-52, 18]],
       title: "Buying Freedom in Montserrat",
       summary:
         "Bought by the Quaker merchant Robert King, Equiano worked as a clerk and sailor on trading voyages and saved profits from small ventures of his own. In 1766 he paid King forty pounds for his freedom, while witnessing the brutality inflicted on enslaved people across the islands.",
@@ -137,7 +137,7 @@ export const equianoJourneyTrail: Trail = {
       year: 1773,
       place: "Ice edge north of Svalbard",
       coordinates: [20.5, 80.6],
-      via: [[-52.0, 24.0], [-30.0, 40.0], [-7.0, 49.0], [1.6, 51.6], [3.0, 58.0], [6.0, 68.0], [8.0, 76.0]],
+      via: [[-52, 24], [-30, 40], [-7, 49], [-4.5, 49.09], [-2.61, 50.04], [-0.61, 50.04], [1.5, 51.09], [1.6, 51.6], [3, 58], [6, 68], [8, 76], [10.72, 79.91], [15.78, 80.03], [16.16, 80.22], [17.72, 80.22], [18.22, 80.47], [19.16, 80.47], [19.53, 80.66]],
       title: "Toward the North Pole with Phipps",
       summary:
         "As a free man, Equiano sailed with the physician Charles Irving aboard HMS Racehorse on Constantine Phipps's expedition to find a passage over the North Pole. The ships were trapped in the ice and nearly abandoned before winds opened a way out.",
@@ -153,7 +153,7 @@ export const equianoJourneyTrail: Trail = {
       year: 1783,
       place: "London",
       coordinates: [-0.09, 51.52],
-      via: [[8.0, 76.0], [6.0, 68.0], [3.0, 58.0], [1.6, 51.8]],
+      via: [[17.03, 80.66], [16.53, 80.41], [11.72, 80.41], [9.28, 78.53], [8, 76], [6, 68], [3, 58], [1.6, 51.8]],
       title: "Raising the Alarm over the Zong",
       summary:
         "Equiano brought news of the Zong massacre, in which the crew of a slave ship had thrown more than 130 Africans overboard and then claimed for them as lost cargo, to the abolitionist Granville Sharp. The case became a rallying point for the campaign against the slave trade.",

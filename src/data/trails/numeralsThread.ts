@@ -83,7 +83,7 @@ export const numeralsThreadTrail: Trail = {
       year: 825,
       place: "Baghdad, Abbasid Caliphate",
       coordinates: [44.3661, 33.3152],
-      via: [[40.9, 34.8]],
+      via: [[40.9, 34.8], [43.23, 33.64], [43.77, 33.64]],
       title: "Al-Khwarizmi Teaches Indian Reckoning",
       summary:
         "Under the caliph al-Ma'mun, Muhammad ibn Musa al-Khwarizmi wrote a treatise on calculating with Indian numerals that later survived in Latin as Algoritmi de numero Indorum. His name became the word algorithm, and his methods spread through the caliphate's offices and markets.",
@@ -120,7 +120,7 @@ export const numeralsThreadTrail: Trail = {
       year: 950,
       place: "Córdoba, al-Andalus",
       coordinates: [-4.7794, 37.8882],
-      via: [[68.4, 27.6], [51.4, 32.8], [44.4, 33.3], [36.3, 33.5], [31.2, 30.0], [20.1, 31.6], [10.1, 35.6], [-1.0, 34.9], [-5.3, 35.9]],
+      via: [[68.4, 27.6], [51.4, 32.8], [44.4, 33.3], [36.3, 33.5], [35.67, 32.57], [34.32, 31.22], [33.67, 31.02], [33.22, 31.02], [31.2, 30], [20.1, 31.6], [17.92, 32.68], [17.23, 32.68], [10.83, 35.88], [10.58, 35.88], [10.1, 35.6], [-1, 34.9], [-1.38, 35.42], [-4.47, 35.52], [-5.3, 35.9], [-5.48, 36.07], [-5.48, 36.42]],
       title: "Dust Numerals in al-Andalus",
       summary:
         "In the western Islamic world, Indian digits took distinctive ghubar or dust forms, named for the sand-covered boards on which calculations were traced. By the tenth century they were in use from Kairouan to Córdoba, and they are the ancestors of the digits Europe adopted.",
@@ -183,7 +183,7 @@ export const numeralsThreadTrail: Trail = {
       year: 1202,
       place: "Pisa, Italy",
       coordinates: [10.4017, 43.7228],
-      via: [[6.6, 38.0], [8.6, 40.6], [9.6, 42.9]],
+      via: [[6.6, 38], [8.6, 40.6], [9.17, 41.13], [9.23, 42.33], [9.6, 42.9]],
       title: "Liber Abaci Brings Zero to Italian Merchants",
       summary:
         "Back in Pisa, Leonardo published the Liber Abaci, presenting the nine Indian figures and the sign 0 with worked problems on prices, currency exchange, partnerships and interest. Latin translations made in Toledo had already described the new figures in the twelfth century; his practical method fed the abacus schools of Italian cities, though Roman numerals lingered in accounts for centuries.",

@@ -28,7 +28,7 @@ export const arcs: readonly GeoArc[] = [
   arc("rome-arc-africa", "Roman invasions of Africa", "military", "conflict",
     [[12.44, 37.8], [11.4, 37.4], [10.32, 36.85]], -204, -146, 0.7, undefined, "rome-carthage-destroyed"),
   arc("rome-arc-greece", "Legions into Greece", "military", "conflict",
-    [[17.94, 40.64], [19.47, 40.72], [21.4, 39.6], [22.55, 38.8], [22.88, 37.91]],
+    [[17.94, 40.64], [18.22, 40.27], [18.51, 40.16], [19.47, 40.27], [19.47, 40.72], [21.4, 39.6], [22.55, 38.8], [22.88, 37.91]],
     -200, -146, 0.7, undefined, "rome-corinth"),
   arc("rome-arc-egnatia", "Via Egnatia: Dyrrachium to Byzantium", "communication", "trade",
     [[19.45, 41.32], [22.94, 40.68], [25, 41.05], [26.3, 40.95], [28, 41.2], [28.98, 41.01]],
@@ -42,7 +42,7 @@ export const arcs: readonly GeoArc[] = [
   arc("rome-arc-actium", "Flight from Actium to Alexandria", "military", "conflict",
     [[20.75, 38.95], [20.9, 37.6], [22.4, 36.2], [26.0, 33.5], [29.92, 31.2]], -31, -30, 0.7, undefined, "rome-actium"),
   arc("rome-arc-grain", "The grain fleet: Alexandria to Portus", "trade", "trade",
-    [[29.92, 31.2], [24.5, 34.4], [18.5, 36.6], [15.62, 38.2], [14.08, 40.82], [12.26, 41.78]],
+    [[29.92, 31.2], [24.5, 34.4], [18.5, 36.6], [15.62, 38.2], [14.08, 40.82], [13.84, 41.3], [12.69, 41.74], [12.26, 41.78]],
     -30, 476, 1, ["wheat", "papyrus", "linen", "glass"], "rome-portus"),
   arc("rome-arc-baetica", "Olive oil from Baetica", "trade", "trade",
     [[-5.99, 37.39], [-6.2, 36], [-2.2, 36.4], [0, 37.8], [9, 38.6], [12.26, 41.78]],
@@ -55,11 +55,11 @@ export const arcs: readonly GeoArc[] = [
   arc("rome-arc-parthia", "Trajan marches to the Persian Gulf", "military", "conflict",
     [[36.16, 36.2], [37.88, 37.06], [41.2, 37.07], [44.58, 33.09], [47.8, 30.5]], 114, 117, 0.7, undefined, "rome-trajan-dacia"),
   arc("rome-arc-plague", "The Antonine Plague spreads west", "military", "science",
-    [[44.52, 33.1], [36.16, 36.2], [27.34, 37.94], [17.94, 40.64], [12.49, 41.89]], 165, 180, 0.8, ["smallpox"], "rome-antonine-plague"),
+    [[44.52, 33.1], [36.16, 36.2], [36.31, 36.62], [36.16, 36.97], [35.31, 37.02], [33.51, 37.92], [27.34, 37.94], [26.3, 37.9], [24.3, 36.85], [23.85, 36.7], [23.25, 36.7], [22.3, 36.35], [21.6, 36.7], [19.05, 39.25], [18.45, 40.45], [18.05, 40.7], [17.94, 40.64], [12.49, 41.89]], 165, 180, 0.8, ["smallpox"], "rome-antonine-plague"),
   arc("rome-arc-christianity", "Christianity spreads from Jerusalem to Rome", "knowledge", "science",
-    [[35.23, 31.78], [36.16, 36.2], [27.34, 37.94], [22.88, 37.91], [12.49, 41.89]], 40, 380, 0.7, ["gospels", "letters", "missionaries"], "rome-thessalonica"),
+    [[35.23, 31.78], [35.31, 33.01], [36.15, 34.95], [36.16, 36.2], [36.31, 36.62], [36.16, 36.97], [35.31, 37.02], [33.51, 37.92], [27.34, 37.94], [22.88, 37.91], [21.87, 38.2], [20.57, 39.7], [19.63, 40.27], [18.39, 40.12], [14.75, 41.88], [12.49, 41.89]], 40, 380, 0.7, ["gospels", "letters", "missionaries"], "rome-thessalonica"),
   arc("rome-arc-alaric", "Alaric's march on Rome", "military", "conflict",
-    [[20.85, 39.67], [18.2, 43.7], [13.6, 45.95], [11.6, 44.7], [12.7, 43.3], [12.49, 41.89]], 408, 410, 0.8, undefined, "rome-sack-410"),
+    [[20.85, 39.67], [18.2, 43.7], [13.6, 45.95], [13.08, 45.98], [12.17, 45.53], [11.6, 44.7], [12.7, 43.3], [12.49, 41.89]], 408, 410, 0.8, undefined, "rome-sack-410"),
 ];
 
 export const territories: readonly TerritoryZone[] = [

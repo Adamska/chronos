@@ -135,7 +135,7 @@ export const paperThreadTrail: Trail = {
       year: 1100,
       place: "Fez, Morocco",
       coordinates: [-4.9736, 34.0645],
-      via: [[25.0, 31.4], [20.1, 31.6], [13.2, 32.6], [10.1, 35.6], [3.0, 36.2]],
+      via: [[29.4, 30.7], [26.5, 31.2], [23, 31.4], [20.2, 30.6], [17.2, 30.9], [15, 32], [13.2, 32.55], [10, 33.8], [9.9, 35.3], [9.9, 36.5], [6.6, 36.3], [3, 36.2], [-1.3, 34.9]],
       title: "Mills in the Valley of Fez",
       summary:
         "By the twelfth century Fez had become a major papermaking centre of the Maghreb, supplying the scholars of its mosques and the chanceries of the Almoravid and Almohad dynasties.",

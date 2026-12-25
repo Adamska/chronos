@@ -122,7 +122,7 @@ export const arcs: readonly GeoArc[] = [
     label: "Sea Peoples along the eastern Mediterranean",
     kind: "migration",
     layer: "conflict",
-    path: [[24.5, 37.2], [28.8, 36.0], [32.2, 35.8], [35.6, 35.4], [34.3, 32.4], [32.0, 31.6]],
+    path: [[24.5, 37.2], [24.73, 37.17], [25.02, 36.88], [25.42, 36.83], [26.38, 36.38], [26.67, 36.38], [27.77, 35.83], [28.38, 35.83], [28.8, 36], [32.2, 35.8], [35.6, 35.4], [34.3, 32.4], [32, 31.6]],
     startYear: -1200,
     endYear: -1177,
     intensity: 0.7,
