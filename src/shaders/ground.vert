@@ -12,11 +12,13 @@ varying float vAlpha;
 void main() {
   vec3 east = normalize(cross(vec3(0.0, 1.0, 0.0), aCenter));
   vec3 north = cross(aCenter, east);
-  vec2 local = position.xy * aSize;
-  vec3 direction = normalize(aCenter + east * tan(local.x) + north * tan(local.y));
   vUv = aRect.xy + uv * aRect.zw;
   float span = distance(cameraPosition, aCenter);
   float pixels = aSize.y * projectionMatrix[1][1] * 0.5 * uHeight / span;
+  float boost = clamp(aStyle.x * 1.35 / pixels, 1.0, 1.75);
+  pixels *= boost;
+  vec2 local = position.xy * aSize * boost;
+  vec3 direction = normalize(aCenter + east * tan(local.x) + north * tan(local.y));
   float readable = smoothstep(aStyle.x, aStyle.x * 1.35, pixels) * (1.0 - smoothstep(aStyle.y, aStyle.y * 1.5, pixels));
   float facing = dot(aCenter, normalize(cameraPosition));
   vAlpha = readable * smoothstep(0.3, 0.55, facing) * smoothstep(0.0, 1.0, uTime) * aStyle.z;

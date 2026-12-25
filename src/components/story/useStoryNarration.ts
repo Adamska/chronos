@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { clearSpokenWord, markSpokenWord } from "@/components/story/spokenWord";
 import { storyOf } from "@/data/story";
 import { getActiveLocale } from "@/i18n/config";
 import { useAtlasStore } from "@/store/useAtlasStore";
@@ -23,7 +24,12 @@ export function useStoryNarration(): void {
     const utterance = new SpeechSynthesisUtterance(`${step.title}. ${step.narration}`);
     utterance.lang = getActiveLocale() === "fr" ? "fr-FR" : "en-GB";
     utterance.rate = 0.98;
+    const lead = step.title.length + 2;
+    utterance.onboundary = (event) => {
+      if (event.name === "word" && event.charIndex >= lead) markSpokenWord(step.narration, event.charIndex - lead);
+    };
     utterance.onend = () => {
+      clearSpokenWord();
       timer = window.setTimeout(() => {
         const store = useChronosStore.getState();
         if (!store.isPlaying || store.stepIndex !== stepIndex) return;
@@ -36,6 +42,7 @@ export function useStoryNarration(): void {
     return () => {
       window.clearTimeout(timer);
       window.speechSynthesis.cancel();
+      clearSpokenWord();
     };
   }, [enabled, mode, stepIndex, campaign]);
 }

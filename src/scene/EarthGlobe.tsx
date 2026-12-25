@@ -6,15 +6,16 @@ import { AdditiveBlending, BackSide, Color, ShaderMaterial, SphereGeometry } fro
 import { handleGlobeClick, handleGlobeHover, handleGlobeLeave } from "@/scene/globeInteraction";
 import { coastUniform } from "@/scene/sharedTextures";
 import { advanceSun, sunDirectionUniform } from "@/scene/solar";
-import { easeToward } from "@/scene/temporal";
 import { useEarthTextures } from "@/scene/useEarthTextures";
 import atmosphereFragment from "@/shaders/atmosphere.frag";
 import atmosphereVertex from "@/shaders/atmosphere.vert";
 import earthFragment from "@/shaders/earth.frag";
 import globeVertex from "@/shaders/globe.vert";
+import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 
 const SHELL_RADIUS = 1.12;
+const REVEAL_SECONDS = 2.6;
 
 const createEarthMaterial = () =>
   new ShaderMaterial({
@@ -56,8 +57,8 @@ export function EarthGlobe() {
   const earthGeometry = useMemo(() => new SphereGeometry(1, 192, 128), []);
   const shellGeometry = useMemo(() => new SphereGeometry(SHELL_RADIUS, 96, 64), []);
   const pickGeometry = useMemo(() => new SphereGeometry(1.002, 48, 32), []);
-  const earthMaterial = useMemo(createEarthMaterial, []);
-  const atmosphereMaterial = useMemo(createAtmosphereMaterial, []);
+  const earthMaterial = useMemo(() => createEarthMaterial(), []);
+  const atmosphereMaterial = useMemo(() => createAtmosphereMaterial(), []);
   const ready = textures.surface !== null && textures.fields !== null && textures.relief !== null;
 
   useEffect(() => {
@@ -82,7 +83,7 @@ export function EarthGlobe() {
   useFrame(({ camera }, delta) => {
     advanceSun(camera.position, useChronosStore.getState().year, delta);
     const reveal = earthMaterial.uniforms.uReveal;
-    if (reveal) reveal.value = easeToward(reveal.value as number, ready ? 1 : 0, delta, 3);
+    if (reveal && ready) reveal.value = useAtlasStore.getState().reducedMotion ? 1 : Math.min(1, (reveal.value as number) + Math.min(delta, 0.05) / REVEAL_SECONDS);
   });
 
   return (

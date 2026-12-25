@@ -51,7 +51,7 @@ export function ArcField({ arcs: source, target, selectedIndex, onSelect }: ArcF
         fragmentShader: arcFragment,
         transparent: true,
         depthWrite: false,
-        uniforms: { uPresence: { value: presence }, uSelected: { value: -1 }, uTime: { value: 0 } },
+        uniforms: { uPresence: { value: presence }, uSelected: { value: -1 }, uTime: { value: 0 }, uScale: { value: 1 } },
       }),
     [presence],
   );
@@ -96,7 +96,8 @@ export function ArcField({ arcs: source, target, selectedIndex, onSelect }: ArcF
     if (uniforms.uSelected) uniforms.uSelected.value = selectedIndex();
 
     const time = uniforms.uTime?.value as number;
-    const zoom = Math.min(1.3, Math.max(0.5, camera.position.length() / 2.8));
+    const zoom = Math.min(1.15, Math.max(0.2, (camera.position.length() - 1) / 1.35));
+    if (uniforms.uScale) uniforms.uScale.value = zoom;
     const matrices = mesh.instanceMatrix.array;
     for (let i = 0; i < particles.count; i += 1) {
       const arc = particles.arcIndex[i] ?? 0;

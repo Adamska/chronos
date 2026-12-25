@@ -29,11 +29,11 @@ export function TimelineSchematic({ campaign, event }: { readonly campaign: Chro
         <rect x={markerX} y="40" width={Math.max(2, x(event.endYear) - markerX)} height="8" rx="4" fill="rgb(217 164 65 / 0.35)" />
       ) : null}
       <circle cx={markerX} cy="44" r="5.5" fill="#d9a441" stroke="#05070a" strokeWidth="2" />
-      <text x={Math.min(300, Math.max(40, markerX))} y="26" textAnchor="middle" fontSize="11" fill="#e8c47a" fontFamily="var(--font-plex-mono)">
+      <text x={Math.min(300, Math.max(40, markerX))} y="26" textAnchor="middle" fontSize="11" fill="#e8c47a" fontFamily="var(--font-instrument)">
         {formatYear(event.year)}
       </text>
-      <text x="16" y="62" fontSize="8.5" fill={MUTED} fontFamily="var(--font-plex-mono)">{formatYear(campaign.startYear)}</text>
-      <text x="344" y="62" textAnchor="end" fontSize="8.5" fill={MUTED} fontFamily="var(--font-plex-mono)">{formatYear(campaign.endYear)}</text>
+      <text x="16" y="62" fontSize="10.5" fill={MUTED} fontFamily="var(--font-instrument)">{formatYear(campaign.startYear)}</text>
+      <text x="344" y="62" textAnchor="end" fontSize="10.5" fill={MUTED} fontFamily="var(--font-instrument)">{formatYear(campaign.endYear)}</text>
       {previous ? (
         <text x="16" y="86" fontSize="10" fill={INK} fontFamily="var(--font-inter)">← {clip(previous.title, 24)}</text>
       ) : null}
@@ -66,7 +66,7 @@ export function RouteSchematic({ arc }: { readonly arc: GeoArc }) {
           <g key={`${point[0]}-${point[1]}-${index}`}>
             <circle cx={px} cy="46" r={endpoint ? 5 : 3.5} fill={endpoint ? "#d9a441" : "#0b1016"} stroke="#d9a441" strokeWidth="1.5" />
             {endpoint ? (
-              <text x={px} y="70" textAnchor={index === 0 ? "start" : "end"} dx={index === 0 ? -6 : 6} fontSize="8.5" fill={MUTED} fontFamily="var(--font-plex-mono)">
+              <text x={px} y="70" textAnchor={index === 0 ? "start" : "end"} dx={index === 0 ? -6 : 6} fontSize="10.5" fill={MUTED} fontFamily="var(--font-instrument)">
                 {formatPoint(point, t)}
               </text>
             ) : null}
@@ -76,11 +76,11 @@ export function RouteSchematic({ arc }: { readonly arc: GeoArc }) {
       {legs.map((leg, index) => {
         const mid = ((positions[index] ?? 0) + (positions[index + 1] ?? 0)) / 2;
         return leg / total > 0.12 ? (
-          <text key={index} x={mid} y="34" textAnchor="middle" fontSize="9.5" fill={INK} fontFamily="var(--font-plex-mono)">{formatKm(leg)}</text>
+          <text key={index} x={mid} y="34" textAnchor="middle" fontSize="9.5" fill={INK} fontFamily="var(--font-instrument)">{formatKm(leg)}</text>
         ) : null;
       })}
-      <text x="24" y="14" fontSize="8.5" letterSpacing="1.4" fill={MUTED} fontFamily="var(--font-plex-mono)">{t("schematic.greatCircle")}</text>
-      <text x="336" y="14" textAnchor="end" fontSize="11" fill="#e8c47a" fontFamily="var(--font-plex-mono)">{formatKm(total)}</text>
+      <text x="24" y="14" fontSize="10.5" fill={MUTED} fontFamily="var(--font-instrument)">{t("schematic.greatCircle")}</text>
+      <text x="336" y="14" textAnchor="end" fontSize="11" fill="#e8c47a" fontFamily="var(--font-instrument)">{formatKm(total)}</text>
     </svg>
   );
 }

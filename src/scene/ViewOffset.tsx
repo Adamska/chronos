@@ -1,24 +1,28 @@
 "use client";
 
 import { useFrame } from "@react-three/fiber";
+import { useMemo } from "react";
 import type { PerspectiveCamera } from "three";
+import { freeArea } from "@/scene/framing";
 import { easeToward } from "@/scene/temporal";
-import { useChronosStore } from "@/store/useChronosStore";
 
-const DESKTOP_MIN_WIDTH = 768;
-const STORY_PANEL_PX = 400;
-const ATLAS_PANEL_PX = 300;
-const offset = { current: 0 };
+const EPSILON = 0.05;
 
 export function ViewOffset() {
+  const offset = useMemo(() => ({ x: 0, y: 0, width: 0, height: 0 }), []);
+
   useFrame(({ camera, size }, delta) => {
-    const perspective = camera as PerspectiveCamera;
-    const mode = useChronosStore.getState().mode;
-    const target = size.width < DESKTOP_MIN_WIDTH ? 0 : -(mode === "story" ? STORY_PANEL_PX : ATLAS_PANEL_PX) / 2;
-    const next = easeToward(offset.current, target, delta, 4);
-    if (Math.abs(next - offset.current) < 0.05 && perspective.view?.offsetX === Math.round(next * 10) / 10) return;
-    offset.current = Math.abs(next - target) < 0.05 ? target : next;
-    perspective.setViewOffset(size.width, size.height, Math.round(offset.current * 10) / 10, 0, size.width, size.height);
+    const area = freeArea(size.width);
+    const goalX = -(area.left - area.right) / 2;
+    const goalY = (area.bottom - area.top) / 2;
+    const settled = Math.abs(goalX - offset.x) < EPSILON && Math.abs(goalY - offset.y) < EPSILON;
+    if (settled && offset.width === size.width && offset.height === size.height) return;
+    offset.x = settled ? goalX : easeToward(offset.x, goalX, delta, 3.2);
+    offset.y = settled ? goalY : easeToward(offset.y, goalY, delta, 3.2);
+    offset.width = size.width;
+    offset.height = size.height;
+    (camera as PerspectiveCamera).setViewOffset(size.width, size.height, offset.x, offset.y, size.width, size.height);
   });
+
   return null;
 }

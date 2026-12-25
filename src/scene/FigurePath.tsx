@@ -13,6 +13,7 @@ import type { KeyFigure } from "@/types/story";
 
 const SURFACE = 1.0035;
 const DRAW_SECONDS = 3.2;
+const NUMERALS = ["n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8"] as const;
 const TRAIL_COLOR = "#7a3fa0";
 
 function trailCurve(figure: KeyFigure): CatmullRomCurve3 | null {
@@ -45,7 +46,7 @@ function FigureTrail({ figure }: { readonly figure: KeyFigure }) {
     [],
   );
   const items = useMemo<MarkerItem[]>(
-    () => figure.places.map((place, index) => ({ id: `${figure.id}-${index}`, coordinates: place.coordinates, significance: 2, color: TRAIL_COLOR, glyph: "people" })),
+    () => figure.places.map((place, index) => ({ id: `${figure.id}-${index}`, coordinates: place.coordinates, significance: 2, color: TRAIL_COLOR, glyph: NUMERALS[Math.min(index, NUMERALS.length - 1)] ?? "people" })),
     [figure],
   );
 

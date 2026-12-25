@@ -101,9 +101,12 @@ export function RasterOverlay({ visible, produce, radius = 1.0008, onFrame, onHi
       live = false;
       window.clearTimeout(timer);
       unsubscribe();
-      onHide?.();
     };
-  }, [visible, tier, material, textures, produce, onFrame, onHide]);
+  }, [visible, tier, material, textures, produce, onFrame]);
+
+  useEffect(() => {
+    if (visible) return () => onHide?.();
+  }, [visible, onHide]);
 
   useEffect(
     () => () => {

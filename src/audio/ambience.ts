@@ -1,5 +1,9 @@
 const PENTATONIC = [392, 440, 523.25, 587.33, 659.25, 783.99];
 
+export type Cue = "step" | "select" | "layer";
+
+const CUES: Readonly<Record<Cue, readonly number[]>> = { step: [392, 587.33], select: [659.25], layer: [523.25, 440] };
+
 export interface AmbienceMix {
   readonly wind: number;
   readonly sea: number;
@@ -90,6 +94,27 @@ export class Ambience {
     this.wind.gain.setTargetAtTime(mix.wind, now, 1.2);
     this.sea.gain.setTargetAtTime(mix.sea, now, 1.2);
     this.bells = mix.bells;
+  }
+
+  cue(kind: Cue): void {
+    const now = this.context.currentTime;
+    CUES[kind].forEach((frequency, index) => {
+      const oscillator = this.context.createOscillator();
+      const envelope = this.context.createGain();
+      const start = now + index * 0.07;
+      oscillator.type = "triangle";
+      oscillator.frequency.value = frequency;
+      envelope.gain.setValueAtTime(0, start);
+      envelope.gain.linearRampToValueAtTime(0.16, start + 0.008);
+      envelope.gain.exponentialRampToValueAtTime(0.0001, start + 0.32);
+      oscillator.connect(envelope).connect(this.master);
+      oscillator.start(start);
+      oscillator.stop(start + 0.35);
+    });
+  }
+
+  duck(quiet: boolean): void {
+    this.master.gain.setTargetAtTime(quiet ? 0.09 : 0.32, this.context.currentTime, 0.6);
   }
 
   resume(): Promise<void> {

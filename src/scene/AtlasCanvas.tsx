@@ -2,8 +2,10 @@
 
 import { Stars } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
-import { Suspense, lazy, useState } from "react";
-import { ACESFilmicToneMapping, SRGBColorSpace } from "three";
+import { type ComponentType, useState } from "react";
+import { SRGBColorSpace } from "three";
+import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
+import { AdaptiveResolution } from "@/scene/AdaptiveResolution";
 import { CameraDirector } from "@/scene/CameraDirector";
 import { ChronicleArcs } from "@/scene/ChronicleArcs";
 import { CompareLayer } from "@/scene/CompareLayer";
@@ -28,7 +30,23 @@ import { SmartLabels } from "@/scene/SmartLabels";
 import { TerritoryLayer } from "@/scene/TerritoryLayer";
 import { WorldLayers } from "@/scene/WorldLayers";
 
-const Effects = lazy(() => import("@/scene/Effects"));
+const LAYERS: readonly (readonly [name: string, layer: ComponentType])[] = [
+  ["PoliticalLayer", PoliticalLayer],
+  ["RegionLayer", RegionLayer],
+  ["PopulationLayer", PopulationLayer],
+  ["CompareLayer", CompareLayer],
+  ["TerritoryLayer", TerritoryLayer],
+  ["LensOverlay", LensOverlay],
+  ["EnvironmentLayer", EnvironmentLayer],
+  ["CityLayer", CityLayer],
+  ["NightLights", NightLights],
+  ["ChronicleArcs", ChronicleArcs],
+  ["EventBeacons", EventBeacons],
+  ["WorldLayers", WorldLayers],
+  ["FigurePath", FigurePath],
+  ["GroundLabels", GroundLabels],
+  ["SmartLabels", SmartLabels],
+];
 
 function watchContext(canvas: HTMLCanvasElement): void {
   canvas.addEventListener("webglcontextlost", (event) => {
@@ -44,41 +62,30 @@ export default function AtlasCanvas() {
 
   return (
     <Canvas
+      flat
       className="!absolute inset-0"
       dpr={[quality.dpr[0], quality.dpr[1]]}
-      camera={{ position: [0.4, 1.1, 3.4], fov: 36, near: 0.01, far: 200 }}
-      gl={{ antialias: true, toneMapping: ACESFilmicToneMapping, outputColorSpace: SRGBColorSpace, powerPreference: "high-performance" }}
+      camera={{ position: [0.4, 1.1, 3.4], fov: 34, near: 0.01, far: 200 }}
+      gl={{ antialias: true, outputColorSpace: SRGBColorSpace, powerPreference: "high-performance" }}
       onCreated={({ gl }) => {
         gl.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
         watchContext(gl.domElement);
       }}
     >
-      <color attach="background" args={["#05070a"]} />
-      <Stars radius={60} depth={40} count={starCount} factor={2.4} saturation={0} fade speed={0.25} />
+      <color attach="background" args={["#04070b"]} />
+      <Stars radius={60} depth={40} count={starCount} factor={2.1} saturation={0} fade speed={0.25} />
       <EarthGlobe />
-      <PoliticalLayer />
-      <RegionLayer />
-      <PopulationLayer />
-      <CompareLayer />
-      <TerritoryLayer />
-      <LensOverlay />
-      <EnvironmentLayer />
-      <CityLayer />
-      <NightLights />
-      <ChronicleArcs />
-      <EventBeacons />
-      <WorldLayers />
-      <FigurePath />
-      <GroundLabels />
-      <SmartLabels />
+      {LAYERS.map(([name, Layer]) => (
+        <ErrorBoundary key={name} name={name}>
+          <Layer />
+        </ErrorBoundary>
+      ))}
       <CameraDirector />
       <DepthRange />
       <ViewOffset />
       <IdleThrottle />
       <PosterCapture />
-      <Suspense fallback={null}>
-        <Effects />
-      </Suspense>
+      <AdaptiveResolution />
     </Canvas>
   );
 }

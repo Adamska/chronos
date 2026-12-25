@@ -31,7 +31,7 @@ type Context2D = OffscreenCanvasRenderingContext2D | CanvasRenderingContext2D;
 const PALETTE = ["#b5532f", "#2f7f78", "#8c3b4a", "#3b64a0", "#8b8a2c", "#74508c", "#3f7d4a", "#c08a2e", "#2e84a6", "#a34f7d", "#5c7f2f", "#c4663f", "#4d5fae", "#93692f", "#2c8f63", "#a03f3f"];
 const LABEL_COUNT = 90;
 
-function colorFor(name: string): string {
+export function colorFor(name: string): string {
   let hash = 0;
   for (let i = 0; i < name.length; i += 1) hash = (hash * 31 + name.charCodeAt(i)) | 0;
   return PALETTE[Math.abs(hash) % PALETTE.length] ?? "#a07d55";
@@ -59,7 +59,8 @@ function mainland(polity: PolityFeature): PolityFeature | Polygon {
 
 export type BorderStyle = "fill" | "outline";
 
-export function rasterizeBorders(polities: readonly PolityFeature[], context: Context2D, width: number, height: number, style: BorderStyle = "fill"): BorderRaster {
+export function rasterizeBorders(polities: readonly PolityFeature[], context: Context2D, width: number, height: number, style: BorderStyle = "fill", followed = ""): BorderRaster {
+  const following = polities.some((polity) => polity.properties.name === followed);
   const projection = geoEquirectangular()
     .scale(width / (2 * Math.PI))
     .translate([width / 2, height / 2]);
@@ -79,19 +80,20 @@ export function rasterizeBorders(polities: readonly PolityFeature[], context: Co
       continue;
     }
     const color = colorFor(polity.properties.name);
+    const weight = following && polity.properties.name !== followed ? 0.22 : 1;
     context.save();
     context.clip();
     context.fillStyle = color;
     context.strokeStyle = color;
-    context.globalAlpha = 0.4;
+    context.globalAlpha = (following && weight === 1 ? 0.6 : 0.4) * weight;
     context.fill();
-    context.globalAlpha = 0.17;
+    context.globalAlpha = 0.17 * weight;
     for (const spread of [16, 10, 5]) {
       context.lineWidth = unit * spread;
       context.stroke();
     }
     context.restore();
-    context.globalAlpha = 0.85;
+    context.globalAlpha = 0.85 * Math.sqrt(weight);
     context.lineWidth = unit * 0.9;
     context.strokeStyle = "#2b1d12";
     context.stroke();

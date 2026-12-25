@@ -1,4 +1,5 @@
 uniform sampler2D uGlyphs;
+uniform float uRows;
 uniform vec3 uPaper;
 uniform vec3 uInk;
 
@@ -19,9 +20,10 @@ void main() {
   float halo = (1.0 - smoothstep(vRadius, vRadius + 1.4 + aa, d)) * 0.75;
   float shadow = exp(-max(length(vPoint + vec2(0.0, 1.5)) - vRadius, 0.0) * 0.36) * 0.42 * focus;
 
-  vec2 cell = vec2(mod(vGlyph, 4.0), floor(vGlyph / 4.0));
+  float glyphIndex = floor(vGlyph + 0.5);
+  vec2 cell = vec2(mod(glyphIndex, 4.0), floor(glyphIndex / 4.0));
   vec2 local = vPoint / max(vRadius * 0.8, 0.01);
-  vec2 uv = (cell + vec2(local.x, -local.y) * 0.5 + 0.5) / 4.0;
+  vec2 uv = (cell + vec2(local.x, -local.y) * 0.5 + 0.5) / vec2(4.0, uRows);
   float field = texture2D(uGlyphs, vec2(uv.x, 1.0 - uv.y)).r - 0.5;
   float inside = step(max(abs(local.x), abs(local.y)), 0.98);
   float glyph = smoothstep(-0.5, 0.5, field / max(fwidth(field), 1e-4)) * inside * focus;

@@ -1,38 +1,25 @@
 "use client";
 
-import { formatSpan, formatYear } from "@/data/campaigns/registry";
+import { LinkedNarration } from "@/components/story/LinkedNarration";
+import { Portrait } from "@/components/story/Portrait";
+import { StepImage } from "@/components/story/StepImage";
+import { StoryControls } from "@/components/story/StoryControls";
+import { StoryEnding } from "@/components/story/StoryEnding";
+import { Sheet } from "@/components/ui/Sheet";
+import { formatYear } from "@/data/campaigns/registry";
 import { storyOf } from "@/data/story";
+import { pluralForm } from "@/i18n/dictionaries";
 import { useT } from "@/i18n/I18nProvider";
+import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
+import type { StoryStep } from "@/types/story";
 
-const ARROW = "flex size-9 items-center justify-center rounded-full border border-hairline text-ink-muted transition hover:border-ochre/40 hover:text-ink disabled:opacity-30";
-
-function StoryControls({ index, total }: { readonly index: number; readonly total: number }) {
-  const t = useT();
-  const isPlaying = useChronosStore((state) => state.isPlaying);
-  const togglePlaying = useChronosStore((state) => state.togglePlaying);
-  const stepStory = useChronosStore((state) => state.stepStory);
+function Segments({ steps, index }: { readonly steps: readonly StoryStep[]; readonly index: number }) {
   return (
-    <div className="flex items-center gap-2">
-      <button type="button" className={ARROW} disabled={index <= 0} onClick={() => stepStory(-1)} aria-label={t("story.previous")}>
-        <svg viewBox="0 0 16 16" className="size-3" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M10 3 5 8l5 5" /></svg>
-      </button>
-      <button
-        type="button"
-        onClick={togglePlaying}
-        aria-label={isPlaying ? t("story.pause") : t("story.play")}
-        className="flex h-9 items-center gap-2 rounded-full border border-ochre/40 bg-ochre/10 px-4 text-[12.5px] text-ochre-soft transition hover:bg-ochre/20"
-      >
-        {isPlaying ? (
-          <svg viewBox="0 0 16 16" className="size-3" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" rx="1" /><rect x="9.5" y="2" width="3.5" height="12" rx="1" /></svg>
-        ) : (
-          <svg viewBox="0 0 16 16" className="size-3" fill="currentColor"><path d="M4 2.5v11a.6.6 0 0 0 .9.5l9-5.5a.6.6 0 0 0 0-1l-9-5.5a.6.6 0 0 0-.9.5Z" /></svg>
-        )}
-        {isPlaying ? t("story.pause") : t("story.play")}
-      </button>
-      <button type="button" className={ARROW} disabled={index >= total - 1} onClick={() => stepStory(1)} aria-label={t("story.next")}>
-        <svg viewBox="0 0 16 16" className="size-3" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m6 3 5 5-5 5" /></svg>
-      </button>
+    <div className="flex gap-1 px-4 md:hidden" aria-hidden>
+      {steps.map((step, position) => (
+        <span key={step.id} className={`h-[3px] flex-1 rounded-full transition-colors duration-500 ${position <= index ? "bg-ochre" : "bg-ink/20"}`} />
+      ))}
     </div>
   );
 }
@@ -44,8 +31,7 @@ export function StoryPanel() {
   const figureId = useChronosStore((state) => state.figureId);
   const showFigure = useChronosStore((state) => state.showFigure);
   const select = useChronosStore((state) => state.select);
-  const setMode = useChronosStore((state) => state.setMode);
-  const setPaletteOpen = useChronosStore((state) => state.setPaletteOpen);
+  const stepStory = useChronosStore((state) => state.stepStory);
   if (!campaign) return null;
   const story = storyOf(campaign);
   const step = story.steps[stepIndex];
@@ -53,56 +39,72 @@ export function StoryPanel() {
   const figures = story.figures.filter((figure) => step.figures.includes(figure.id));
   const lead = step.events[0];
   const last = stepIndex >= story.steps.length - 1;
+  const elapsed = step.year - (story.steps[stepIndex - 1]?.year ?? step.year);
 
   return (
-    <section data-hud-zone aria-live="polite" className="glass-panel pointer-events-auto flex min-h-0 max-h-full w-full flex-col rounded-2xl">
-      <header className="flex items-start justify-between gap-3 border-b border-hairline px-5 pb-3 pt-4">
-        <div className="min-w-0">
-          <p className="eyebrow">{formatSpan(campaign.startYear, campaign.endYear)}</p>
-          <h1 className="mt-1 truncate font-serif text-[17px] text-ink">{campaign.title}</h1>
+    <Sheet
+      label={campaign.title}
+      live
+      peek={186}
+      onSwipe={stepStory}
+      header={
+        <>
+          <Segments steps={story.steps} index={stepIndex} />
+          <header className="flex items-center gap-3 px-5 pb-2 pt-2.5 md:border-b md:border-hairline md:py-3.5">
+            <div className="min-w-0 flex-1">
+              <h1 className="font-display text-[15px] font-medium leading-tight text-ink md:text-[16.5px]">{campaign.title}</h1>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">{t("story.stepOf", { index: stepIndex + 1, total: story.steps.length })}</p>
+            </div>
+            <button type="button" onClick={() => useAtlasStore.getState().setLandingOpen(true)} className="min-h-11 shrink-0 rounded-full px-3 text-[13px] text-ink-muted transition hover:bg-ink/10 hover:text-ink">
+              {t("story.change")}
+            </button>
+          </header>
+        </>
+      }
+      footer={<StoryControls steps={story.steps} index={stepIndex} />}
+    >
+      <article key={step.id}>
+        <div className="max-md:hidden">
+          <StepImage campaign={campaign} step={step} />
         </div>
-        <button type="button" onClick={() => setPaletteOpen(true)} className="shrink-0 rounded-full border border-hairline px-2.5 py-1 text-[11px] text-ink-muted hover:text-ink">
-          {t("story.change")}
-        </button>
-      </header>
-      <div key={step.id} className="fade-rise scrollbar-quiet min-h-0 flex-1 overflow-y-auto px-5 py-4">
-        <p className="font-mono text-[11px] text-ochre-soft">
-          {t("story.stepOf", { index: stepIndex + 1, total: story.steps.length })} · {formatYear(step.year)}
-        </p>
-        <h2 className="mt-1.5 font-serif text-[24px] leading-[1.15] text-ink sm:text-[27px]">{step.title}</h2>
-        <p className="mt-3 font-serif text-[15.5px] leading-[1.6] text-ink/90">{step.narration}</p>
-        {figures.length > 0 ? (
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            {figures.map((figure) => (
-              <button
-                key={figure.id}
-                type="button"
-                aria-pressed={figureId === figure.id}
-                onClick={() => showFigure(figure.id)}
-                className={`flex items-center gap-2 rounded-full border py-1 pl-1 pr-3 text-[12px] transition ${figureId === figure.id ? "border-ochre/50 bg-ochre/10 text-ochre-soft" : "border-hairline text-ink/85 hover:text-ink"}`}
-              >
-                <span className="grid size-6 place-items-center rounded-full bg-white/[0.06] font-serif text-[12px]">{figure.name.charAt(0)}</span>
-                {figure.name}
-              </button>
-            ))}
+        <div className="cascade relative space-y-3.5 px-5 pb-6 pt-1 md:-mt-7">
+          <div>
+            <p className="text-[14px] font-semibold tabular-nums text-ochre-soft">
+              {formatYear(step.year)}
+              {elapsed > 0 ? <span className="font-normal text-ink-muted"> · {t(`story.later.${pluralForm(elapsed)}`, { count: elapsed })}</span> : null}
+            </p>
+            <h2 className="mt-1 text-balance font-display text-[27px] font-medium leading-[1.08] text-ink md:text-[32px]">{step.title}</h2>
           </div>
-        ) : null}
-        <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[12px]">
+          <LinkedNarration campaign={campaign} story={story} step={step} />
+          {figures.length > 0 ? (
+            <div className="flex flex-wrap gap-2 pt-1">
+              {figures.map((figure) => (
+                <button
+                  key={figure.id}
+                  type="button"
+                  aria-pressed={figureId === figure.id}
+                  onClick={() => showFigure(figure.id)}
+                  className={`flex min-h-11 items-center gap-2.5 rounded-full border py-1 pl-1 pr-4 text-[14px] transition ${figureId === figure.id ? "border-ochre-soft bg-ochre/15 text-ochre-soft" : "border-hairline bg-raised text-ink hover:border-ochre/50"}`}
+                >
+                  <Portrait figure={figure} className="size-9 rounded-full text-[16px]" />
+                  {figure.name}
+                </button>
+              ))}
+            </div>
+          ) : null}
+          <div className="md:hidden">
+            <div className="overflow-hidden rounded-2xl">
+              <StepImage campaign={campaign} step={step} />
+            </div>
+          </div>
           {lead ? (
-            <button type="button" onClick={() => select({ kind: "event", id: lead })} className="text-teal-chart hover:underline">
+            <button type="button" onClick={() => select({ kind: "event", id: lead })} className="min-h-11 text-[14px] text-teal-chart underline-offset-4 hover:underline">
               {t("story.more")}
             </button>
           ) : null}
-          {last ? (
-            <button type="button" onClick={() => setMode("atlas")} className="text-ochre-soft hover:underline">
-              {t("story.exploreEra")}
-            </button>
-          ) : null}
+          {last ? <StoryEnding id={campaign.id} /> : null}
         </div>
-      </div>
-      <footer className="flex items-center justify-between gap-3 border-t border-hairline px-5 py-3">
-        <StoryControls index={stepIndex} total={story.steps.length} />
-      </footer>
-    </section>
+      </article>
+    </Sheet>
   );
 }

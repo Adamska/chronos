@@ -1,48 +1,52 @@
 import { ImageResponse } from "next/og";
-import { findCatalogEntry } from "@/data/catalog";
+import sharp from "sharp";
+import { findCatalogEntry, loadChronicle, localizedEntry } from "@/data/catalog";
 import { formatSpan, formatYear } from "@/data/campaigns/registry";
+import { coverUrl } from "@/data/covers";
+import { storyOf } from "@/data/story";
+import { DEFAULT_LOCALE, isLocale } from "@/i18n/config";
+import { translate } from "@/i18n/dictionaries";
 
 export const runtime = "nodejs";
 
-export function GET(request: Request): ImageResponse {
-  const params = new URL(request.url).searchParams;
-  const entry = findCatalogEntry(params.get("c") ?? "");
-  const year = Number(params.get("y"));
-  const accent = entry?.accent ?? "#d9a441";
-  const meridians = [-60, -30, 0, 30, 60];
+const SIZE = { width: 1200, height: 630 } as const;
+
+async function backdrop(url: URL): Promise<string | null> {
+  try {
+    const response = await fetch(url);
+    if (!response.ok) return null;
+    const jpeg = await sharp(Buffer.from(await response.arrayBuffer())).resize(SIZE.width, SIZE.height, { fit: "cover" }).jpeg({ quality: 82 }).toBuffer();
+    return `data:image/jpeg;base64,${jpeg.toString("base64")}`;
+  } catch {
+    return null;
+  }
+}
+
+export async function GET(request: Request): Promise<ImageResponse> {
+  const { origin, searchParams } = new URL(request.url);
+  const lang = searchParams.get("l") ?? "";
+  const locale = isLocale(lang) ? lang : DEFAULT_LOCALE;
+  const found = findCatalogEntry(searchParams.get("c") ?? "");
+  const entry = found ? localizedEntry(found, locale) : null;
+  const position = Number(searchParams.get("s"));
+  const campaign = entry && position > 0 ? await loadChronicle(entry.id, locale) : null;
+  const step = campaign ? storyOf(campaign).steps[position - 1] : undefined;
+  const year = Number(searchParams.get("y"));
+  const image = await backdrop(new URL(entry ? coverUrl(entry.id) : "/maps/countries.webp", origin));
+  const date = step ? formatYear(step.year) : entry ? formatSpan(entry.startYear, entry.endYear) : searchParams.has("y") && Number.isFinite(year) ? formatYear(year) : "Chronos";
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: "#05070a", color: "#e9e4d8", fontFamily: "serif", position: "relative" }}>
-        <svg width="760" height="760" viewBox="0 0 760 760" style={{ position: "absolute", right: -120, top: -65 }}>
-          <defs>
-            <radialGradient id="ocean" cx="40%" cy="35%" r="70%">
-              <stop offset="0%" stopColor="#1d3442" />
-              <stop offset="100%" stopColor="#05090f" />
-            </radialGradient>
-          </defs>
-          <circle cx="380" cy="380" r="330" fill="url(#ocean)" stroke="#4f86c6" strokeOpacity="0.55" strokeWidth="10" />
-          {meridians.map((offset) => (
-            <ellipse key={offset} cx="380" cy="380" rx={Math.abs(Math.cos((offset * Math.PI) / 180)) * 330} ry="330" fill="none" stroke="#b9c4cc" strokeOpacity="0.12" />
-          ))}
-          {[-50, -25, 0, 25, 50].map((lat) => (
-            <line key={lat} x1="60" x2="700" y1={380 + lat * 5.5} y2={380 + lat * 5.5} stroke="#b9c4cc" strokeOpacity="0.1" />
-          ))}
-          <path d="M210 300 C 300 200, 470 220, 560 330" fill="none" stroke={accent} strokeWidth="6" strokeLinecap="round" />
-          <circle cx="210" cy="300" r="12" fill={accent} />
-          <circle cx="560" cy="330" r="12" fill={accent} />
-        </svg>
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "70px 80px", width: "100%", background: "linear-gradient(90deg, #05070a 45%, rgba(5,7,10,0.2))" }}>
-          <div style={{ display: "flex", fontSize: 22, letterSpacing: 8, color: accent, fontFamily: "monospace" }}>
-            {`CHRONOS${Number.isFinite(year) && params.has("y") ? ` · ${formatYear(year).toUpperCase()}` : ""}`}
-          </div>
-          <div style={{ display: "flex", fontSize: 66, lineHeight: 1.05, marginTop: 18, maxWidth: 720 }}>{entry?.title ?? "A temporal and geopolitical atlas"}</div>
-          <div style={{ display: "flex", fontSize: 28, color: "rgba(233,228,216,0.75)", marginTop: 18, maxWidth: 680 }}>
-            {entry ? `${entry.subtitle} · ${formatSpan(entry.startYear, entry.endYear)}` : "Why history happened where it did."}
-          </div>
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "#04070b", color: "#f7f0e0", fontFamily: "serif", position: "relative" }}>
+        {image ? <img src={image} alt="" width={SIZE.width} height={SIZE.height} style={{ position: "absolute", left: 0, top: 0 }} /> : null}
+        <div style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%", display: "flex", background: "linear-gradient(180deg, rgba(4,7,11,0.1) 20%, rgba(4,7,11,0.94) 82%)" }} />
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "0 72px 60px", width: "100%" }}>
+          <div style={{ display: "flex", fontSize: 32, color: "#f3cf8c" }}>{date}</div>
+          <div style={{ display: "flex", fontSize: 76, lineHeight: 1.02, marginTop: 12, maxWidth: 1020 }}>{step?.title ?? entry?.title ?? translate("landing.headline", undefined, locale)}</div>
+          <div style={{ display: "flex", fontSize: 30, color: "rgba(247,240,224,0.84)", marginTop: 20 }}>{step && entry ? `${entry.title} · Chronos` : (entry?.subtitle ?? "Chronos")}</div>
         </div>
       </div>
     ),
-    { width: 1200, height: 630 },
+    SIZE,
   );
 }

@@ -41,5 +41,3 @@ export const ERA_BANDS: readonly EraBand[] = [
   { id: "early-modern", start: 1450, end: 1789, color: "#5fb3a8" },
   { id: "modern", start: 1789, end: TIMELINE_MAX_YEAR, color: "#d9a441" },
 ];
-
-export const ATLAS_TICKS: readonly number[] = [-3500, -1000, 1, 500, 1000, 1500, 1800, 1900, 2000];

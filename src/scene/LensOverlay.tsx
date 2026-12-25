@@ -5,8 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { DataTexture, LinearFilter, RedFormat, RepeatWrapping, ShaderMaterial, SphereGeometry, UnsignedByteType } from "three";
 import { perspectiveFor, snapshotFor } from "@/data/knownWorld";
 import { KNOWN_HEIGHT, KNOWN_WIDTH, rasterizeKnownWorld } from "@/geo/knownWorld";
-import { MASK_HEIGHT, MASK_WIDTH } from "@/geo/landBuild";
-import { onLandMask } from "@/geo/landClient";
+import { MASK_HEIGHT, MASK_WIDTH, loadLandMask } from "@/geo/landMask";
 import { solveTravelTimes } from "@/geo/travelClient";
 import { travelModelFor } from "@/geo/travelModels";
 import { encodeTravelField, publishTravel } from "@/scene/lensField";
@@ -24,9 +23,18 @@ function makeTexture(data: Uint8Array, width: number, height: number): DataTextu
   return texture;
 }
 
-function useLandMask(): Uint8Array | null {
+function useLandMask(wanted: boolean): Uint8Array | null {
   const [mask, setMask] = useState<Uint8Array | null>(null);
-  useEffect(() => onLandMask(setMask), []);
+  useEffect(() => {
+    if (!wanted) return;
+    let live = true;
+    void loadLandMask().then((loaded) => {
+      if (live) setMask(loaded);
+    });
+    return () => {
+      live = false;
+    };
+  }, [wanted]);
   return mask;
 }
 
@@ -37,7 +45,7 @@ export function LensOverlay() {
   const modelId = useChronosStore((state) => travelModelFor(state.year).id);
   const perspective = perspectiveFor(perspectiveId);
   const snapshotYear = useChronosStore((state) => snapshotFor(perspective, state.year)?.year ?? 0);
-  const mask = useLandMask();
+  const mask = useLandMask(lens === "travel");
   const geometry = useMemo(() => new SphereGeometry(1.026, 128, 96), []);
   const material = useMemo(
     () =>

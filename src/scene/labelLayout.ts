@@ -1,5 +1,9 @@
+import { eachVisibleMarker } from "@/scene/markerRegistry";
+
 const MAX_VISIBLE = 14;
 const MAX_ZONES = 12;
+const MAX_MARKERS = 24;
+const MARKER_RADIUS = 13;
 const ZONE_REFRESH_FRAMES = 15;
 const EDGE = 10;
 
@@ -18,11 +22,17 @@ export function createLabelLayout(count: number): LabelLayout {
   const side = new Int8Array(count).fill(-1);
   const shown = new Uint8Array(count);
   const next = new Uint8Array(count);
-  const rects = new Float32Array((MAX_VISIBLE + MAX_ZONES) * 4);
+  const rects = new Float32Array((MAX_VISIBLE + MAX_ZONES + MAX_MARKERS) * 4);
   const queue: number[] = [];
   let zones = 0;
   let frame = 0;
   let used = 0;
+  let blocked = 0;
+  const block = (x: number, y: number) => {
+    if (blocked >= zones + MAX_MARKERS) return;
+    rects.set([x - MARKER_RADIUS, y - MARKER_RADIUS, x + MARKER_RADIUS, y + MARKER_RADIUS], blocked * 4);
+    blocked += 1;
+  };
 
   const refreshZones = () => {
     zones = 0;
@@ -45,7 +55,9 @@ export function createLabelLayout(count: number): LabelLayout {
   return {
     begin: () => {
       if (frame++ % ZONE_REFRESH_FRAMES === 0) refreshZones();
-      used = zones;
+      blocked = zones;
+      eachVisibleMarker(block);
+      used = blocked;
       queue.length = 0;
       next.fill(0);
     },
@@ -55,7 +67,7 @@ export function createLabelLayout(count: number): LabelLayout {
     },
     ranked: () => queue.sort((a, b) => (priority[b] ?? 0) - (priority[a] ?? 0)).slice(0, MAX_VISIBLE * 2),
     place: (index, node, x, y, gap, size) => {
-      if (used >= MAX_VISIBLE + zones) return;
+      if (used >= MAX_VISIBLE + blocked) return;
       if (!widths[index]) {
         widths[index] = node.offsetWidth;
         heights[index] = node.offsetHeight;

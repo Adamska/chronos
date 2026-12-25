@@ -1,13 +1,16 @@
 "use client";
 
-import { type ReactNode, useRef } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import { AtlasPanel } from "@/components/atlas/AtlasPanel";
 import { AtlasTimeline } from "@/components/atlas/AtlasTimeline";
+import { FollowedState } from "@/components/atlas/FollowState";
+import { GlobeHover } from "@/components/atlas/GlobeHover";
 import { PlaceCard } from "@/components/atlas/PlaceCard";
 import { SettingsPanel } from "@/components/atlas/SettingsPanel";
 import { TravelReadout } from "@/components/atlas/TravelReadout";
 import { useOutsideClick } from "@/components/atlas/useOutsideClick";
 import { EventDossier } from "@/components/dossier/EventDossier";
+import { FirstSteps } from "@/components/hud/FirstSteps";
 import { TopBar } from "@/components/hud/TopBar";
 import { useHotkeys } from "@/components/hud/useHotkeys";
 import { usePlayback } from "@/components/hud/usePlayback";
@@ -15,6 +18,9 @@ import { FigureCard } from "@/components/story/FigureCard";
 import { StoryPanel } from "@/components/story/StoryPanel";
 import { StoryTimeline } from "@/components/story/StoryTimeline";
 import { useStoryNarration } from "@/components/story/useStoryNarration";
+import { Icon } from "@/components/ui/Icon";
+import { useCompact } from "@/components/ui/useMediaQuery";
+import { useT } from "@/i18n/I18nProvider";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 
@@ -26,7 +32,7 @@ function Settings() {
   useOutsideClick(root, closePanel, open);
   if (!open) return null;
   return (
-    <div ref={root} data-hud-zone className="pointer-events-auto absolute right-3 top-14 z-30 w-[min(20rem,calc(100vw-1.5rem))] sm:right-4">
+    <div ref={root} data-hud-zone className="pointer-events-auto absolute right-3 top-[68px] z-30 w-[min(21rem,calc(100vw-1.5rem))] md:right-5 md:top-[76px]">
       <SettingsPanel />
     </div>
   );
@@ -35,36 +41,48 @@ function Settings() {
 function StoryLayout() {
   return (
     <>
-      <div className="absolute inset-x-3 bottom-[6.25rem] flex max-h-[44vh] flex-col md:inset-x-auto md:bottom-24 md:left-4 md:top-16 md:max-h-none md:w-[24rem]">
+      <div className="absolute inset-x-0 bottom-0 flex flex-col md:inset-x-auto md:bottom-24 md:left-5 md:top-[76px] md:w-[27rem]">
         <StoryPanel />
       </div>
-      <div className="absolute right-3 top-16 hidden max-h-[calc(100%-11rem)] w-[20rem] flex-col md:flex">
+      <div className="absolute inset-x-0 bottom-0 z-20 flex flex-col md:inset-x-auto md:right-5 md:top-[76px] md:max-h-[calc(100%-11rem)] md:w-[22rem]">
         <FigureCard />
       </div>
-      <div className="absolute inset-x-3 bottom-3 flex justify-center sm:inset-x-4 sm:bottom-4">
-        <div className="w-full max-w-[1180px]">
-          <StoryTimeline />
-        </div>
+      <div className="absolute inset-x-5 bottom-5 max-md:hidden">
+        <StoryTimeline />
       </div>
     </>
   );
 }
 
 function AtlasLayout() {
+  const t = useT();
+  const compact = useCompact();
+  const [open, setOpen] = useState(false);
   return (
     <>
-      <div className="absolute inset-x-3 bottom-[6.25rem] flex max-h-[40vh] flex-col md:inset-x-auto md:bottom-28 md:left-4 md:top-16 md:max-h-none md:w-[18.5rem]">
-        <AtlasPanel />
+      {compact ? null : (
+        <div className="absolute bottom-[118px] left-5 top-[76px] flex w-[21rem] flex-col">
+          <AtlasPanel />
+        </div>
+      )}
+      <div className="absolute inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] md:inset-x-5 md:bottom-5">
+        <button type="button" onClick={() => setOpen(true)} className="panel-light pointer-events-auto mb-2.5 flex min-h-11 items-center gap-2 rounded-full px-4 text-[14px] font-medium text-ink md:hidden">
+          <Icon name="layers" className="size-[18px]" />
+          {t("atlas.open")}
+        </button>
+        <FollowedState />
+        <AtlasTimeline />
       </div>
-      <div className="absolute right-3 top-16 flex max-h-[calc(100%-12rem)] w-[min(21rem,calc(100vw-1.5rem))] flex-col sm:right-4">
+      {compact && open ? (
+        <div className="fade-rise absolute inset-x-0 bottom-0 z-20">
+          <AtlasPanel onDismiss={() => setOpen(false)} />
+        </div>
+      ) : null}
+      <div className="absolute inset-x-0 bottom-0 z-20 flex flex-col md:inset-x-auto md:bottom-auto md:right-5 md:top-[76px] md:max-h-[calc(100%-13rem)] md:w-[22rem]">
         <PlaceCard />
       </div>
-      <div className="absolute inset-x-3 bottom-3 flex justify-center sm:inset-x-4 sm:bottom-4">
-        <div className="w-full max-w-[1180px]">
-          <AtlasTimeline />
-        </div>
-      </div>
       <TravelReadout />
+      <GlobeHover />
     </>
   );
 }
@@ -73,16 +91,18 @@ export function HudOverlay({ search }: { readonly search?: ReactNode }) {
   usePlayback();
   useHotkeys();
   useStoryNarration();
+  const staged = useAtlasStore((state) => state.landingOpen || state.introOpen);
   const landingOpen = useAtlasStore((state) => state.landingOpen);
   const mode = useChronosStore((state) => state.mode);
   if (landingOpen) return null;
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-10">
+    <div className={`pointer-events-none absolute inset-0 ${staged ? "z-[35]" : "z-10"}`}>
       <TopBar search={search} />
-      {mode === "story" ? <StoryLayout /> : <AtlasLayout />}
       <Settings />
-      <EventDossier />
+      {staged ? null : mode === "story" ? <StoryLayout /> : <AtlasLayout />}
+      {staged ? null : <FirstSteps />}
+      {staged ? null : <EventDossier />}
     </div>
   );
 }

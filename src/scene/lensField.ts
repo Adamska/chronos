@@ -1,4 +1,4 @@
-import { MASK_HEIGHT, MASK_WIDTH } from "@/geo/landBuild";
+import { MASK_HEIGHT, MASK_WIDTH } from "@/geo/landMask";
 import { MAX_DAYS, cellIndexFor } from "@/geo/travelModels";
 import type { LonLat } from "@/types/chronicle";
 
@@ -16,19 +16,11 @@ export function publishTravel(snapshot: TravelSnapshot | null): void {
   listeners.forEach((listener) => listener(snapshot));
 }
 
-export function subscribeTravel(listener: (snapshot: TravelSnapshot | null) => void): () => void {
-  listener(current);
-  listeners.add(listener);
-  return () => listeners.delete(listener);
-}
-
 export function travelDaysAt(point: LonLat): number | null {
   if (!current) return null;
   const value = current.days[cellIndexFor(point)];
   return value !== undefined && Number.isFinite(value) ? value : null;
 }
-
-export const TRAVEL_GRID_WIDTH = MASK_WIDTH;
 
 export function travelReady(origin: LonLat): boolean {
   return current !== null && current.origin[0] === origin[0] && current.origin[1] === origin[1];

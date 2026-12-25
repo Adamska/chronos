@@ -1,0 +1,90 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { beginStory } from "@/components/landing/openStory";
+import { readProgress } from "@/components/story/progress";
+import { Icon, PlayIcon } from "@/components/ui/Icon";
+import { useFocusTrap } from "@/components/useFocusTrap";
+import { formatSpan } from "@/data/campaigns/registry";
+import { COVERS, coverUrl } from "@/data/covers";
+import { storyOf } from "@/data/story";
+import { STORY_META } from "@/data/storyMeta";
+import { useLocale, useT } from "@/i18n/I18nProvider";
+import { useAtlasStore } from "@/store/useAtlasStore";
+import { useChronosStore } from "@/store/useChronosStore";
+
+export function StoryIntro() {
+  const t = useT();
+  const locale = useLocale();
+  const open = useAtlasStore((state) => state.introOpen);
+  const landing = useAtlasStore((state) => state.landingOpen);
+  const palette = useChronosStore((state) => state.paletteOpen);
+  const campaign = useChronosStore((state) => state.campaign);
+  const root = useRef<HTMLDivElement>(null);
+  const visible = open && !landing && campaign !== null;
+  useFocusTrap(root, visible && !palette);
+
+  useEffect(() => {
+    if (!visible) return;
+    const handle = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !useChronosStore.getState().paletteOpen) beginStory();
+    };
+    window.addEventListener("keydown", handle);
+    return () => window.removeEventListener("keydown", handle);
+  }, [visible]);
+
+  if (!visible) return null;
+  const steps = storyOf(campaign).steps;
+  const cover = COVERS[campaign.id];
+  const saved = readProgress()[campaign.id] ?? 0;
+  const resumable = saved > 0 && saved < steps.length - 1;
+  const question = STORY_META[campaign.id]?.question[locale];
+
+  return (
+    <div ref={root} role="dialog" aria-label={campaign.title} className="pointer-events-auto absolute inset-0 z-30 overflow-hidden">
+      <div aria-hidden className="absolute inset-0 md:w-[58%] [mask-image:linear-gradient(180deg,#000_30%,transparent_68%)] md:[mask-image:linear-gradient(90deg,#000_46%,transparent)]">
+        <img key={campaign.id} src={coverUrl(campaign.id)} alt="" className="image-settle size-full object-cover" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(4_7_11/0.35),rgb(4_7_11/0.55)_40%,rgb(4_7_11/0.92))]" />
+      </div>
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-abyss via-abyss/85 to-transparent md:hidden" />
+      <div className="cascade absolute inset-x-0 bottom-0 max-h-full overflow-y-auto px-6 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-24 md:inset-y-0 md:right-auto md:flex md:w-[46%] md:max-w-[680px] md:flex-col md:justify-end md:pb-16 md:pl-14">
+        <p className="text-[15px] font-medium tabular-nums text-ochre-soft">{formatSpan(campaign.startYear, campaign.endYear)}</p>
+        <h1 className="mt-2 text-balance font-display text-[42px] font-medium leading-[0.98] tracking-[-0.015em] text-ink md:text-[66px]">{campaign.title}</h1>
+        {question ? <p className="mt-5 text-pretty font-display text-[20px] italic leading-snug text-ink md:text-[25px]">{question}</p> : null}
+        <p className="mt-4 text-[14.5px] text-ink-muted">
+          {t("intro.meta", { steps: steps.length, minutes: cover?.minutes ?? Math.round(steps.length * 0.5) })}
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          {resumable ? (
+            <>
+              <button type="button" autoFocus className="button-primary" onClick={() => beginStory({ step: saved })}>
+                {t("intro.resume", { step: saved + 1 })}
+                <Icon name="arrow" className="size-[18px]" />
+              </button>
+              <button type="button" className="button-quiet" onClick={() => beginStory()}>
+                {t("intro.restart")}
+              </button>
+            </>
+          ) : (
+            <>
+              <button type="button" autoFocus className="button-primary" onClick={() => beginStory()}>
+                {t("intro.begin")}
+                <Icon name="arrow" className="size-[18px]" />
+              </button>
+              <button type="button" className="button-quiet" onClick={() => beginStory({ play: true })}>
+                <PlayIcon playing={false} className="size-3.5" />
+                {t("intro.watch")}
+              </button>
+            </>
+          )}
+        </div>
+        {cover ? (
+          <p className="mt-6 text-[12px] leading-snug text-ink-faint">
+            {cover.title[locale]}
+            {cover.author ? ` · ${cover.author}` : ""}
+          </p>
+        ) : null}
+      </div>
+    </div>
+  );
+}

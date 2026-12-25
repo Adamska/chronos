@@ -3,7 +3,7 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
 import { Color, DynamicDrawUsage, InstancedBufferAttribute, InstancedBufferGeometry, NoColorSpace, PlaneGeometry, ShaderMaterial, TextureLoader, Vector2, Vector3 } from "three";
-import { type GlyphId, glyphIndex } from "@/data/glyphs";
+import { GLYPHS, GLYPH_COLUMNS, type GlyphId, glyphIndex } from "@/data/glyphs";
 import { lonLatToVector3 } from "@/geo/sphericalMath";
 import { facingAmount, hoveredMarker, registerMarkers } from "@/scene/markerRegistry";
 import { easeToward } from "@/scene/temporal";
@@ -67,6 +67,7 @@ export function MarkerField({ items, presence, rank, onSelect }: MarkerFieldProp
         depthWrite: false,
         uniforms: {
           uGlyphs: { value: null },
+          uRows: { value: Math.ceil(GLYPHS.length / GLYPH_COLUMNS) },
           uPaper: { value: new Color("#fbf3df") },
           uInk: { value: new Color("#101820") },
           uViewport: { value: new Vector2(1, 1) },

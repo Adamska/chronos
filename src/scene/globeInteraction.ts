@@ -35,7 +35,8 @@ export function handleGlobeHover(event: ThreeEvent<PointerEvent>): void {
   setHoveredMarker(marker?.id ?? null);
   document.body.style.cursor = marker ? "pointer" : "";
   const atlas = useAtlasStore.getState();
-  if (atlas.lens !== "travel") {
+  const inspecting = useChronosStore.getState().mode === "atlas" && !atlas.landingOpen && event.pointerType !== "touch" && event.nativeEvent.buttons === 0 && !marker;
+  if (!inspecting) {
     if (atlas.hover) atlas.setHover(null);
     return;
   }

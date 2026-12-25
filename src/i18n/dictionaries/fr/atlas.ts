@@ -1,7 +1,7 @@
 import type { atlas as en } from "@/i18n/dictionaries/en/atlas";
 
 export const atlas: Record<keyof typeof en, string> = {
-  "shell.loading": "Triangulation du monde en cours",
+  "shell.loading": "La carte se déroule",
   "graphics.title": "Affichage suspendu",
   "graphics.body": "Votre navigateur a repris la main sur la carte graphique, ce qui arrive quand la mémoire vient à manquer ou que l’appareil se met en veille.",
   "graphics.reload": "Recharger le globe",

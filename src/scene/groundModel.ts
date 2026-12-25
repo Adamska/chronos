@@ -23,9 +23,9 @@ export function realmLabels(polities: readonly PolityLabel[]): GroundLabel[] {
   const kept: { readonly label: GroundLabel; readonly halfWidth: number; readonly halfHeight: number }[] = [];
   for (const polity of polities) {
     const extent = Math.sqrt(Math.max(polity.area, 2_000)) / DEGREE_KM;
-    const span = Math.min(34, Math.max(1.1, extent * 0.8));
+    const span = Math.min(34, Math.max(1.1, extent * 0.95));
     const squeeze = Math.max(0.25, Math.cos((polity.lat * Math.PI) / 180));
-    const halfWidth = span / 2 / squeeze;
+    const halfWidth = (span * 0.85) / squeeze;
     const halfHeight = Math.max(0.35, (span / Math.max(5, polity.name.length)) * 0.8);
     const clash = kept.some(({ label, halfWidth: w, halfHeight: h }) => Math.abs(label.at[0] - polity.lon) < w + halfWidth && Math.abs(label.at[1] - polity.lat) < h + halfHeight);
     if (!clash) kept.push({ label: { text: polity.name, style: "realm", at: [polity.lon, polity.lat], span }, halfWidth, halfHeight });

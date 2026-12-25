@@ -1,17 +1,17 @@
 import { type Page, expect, test } from "@playwright/test";
 
 async function openApp(page: Page, path = "/en") {
-  await page.addInitScript(() => window.localStorage.setItem("chronos.landing.seen", "1"));
+  await page.addInitScript(() => window.localStorage.setItem("chronos.hint.seen", "1"));
   await page.goto(path);
 }
 
-async function openStory(page: Page, path = "/en") {
+async function openStory(page: Page, path = "/en?c=roman-empire&s=1") {
   await openApp(page, path);
   await expect(page.getByRole("heading", { level: 1 })).not.toBeEmpty();
 }
 
 test.describe("stories", () => {
-  test("opens the default story on its first step", async ({ page }) => {
+  test("opens a shared story on its first step", async ({ page }) => {
     await openStory(page);
     await expect(page.locator("canvas")).toBeVisible();
     await expect(page.getByRole("tab", { name: "Stories" })).toHaveAttribute("aria-selected", "true");
@@ -80,6 +80,14 @@ test.describe("atlas", () => {
     await expect(page.getByText("What was here?")).toBeVisible();
   });
 
+  test("follows a state through time", async ({ page }) => {
+    await openApp(page, "/en?m=atlas&y=117");
+    await page.getByRole("button", { name: /Roman Empire/ }).first().click();
+    await expect(page.getByText("Following Roman Empire")).toBeVisible();
+    await page.getByRole("button", { name: "Stop following" }).click();
+    await expect(page.getByText("Following Roman Empire")).toBeHidden();
+  });
+
   test("moves the year with the keyboard", async ({ page }) => {
     await openApp(page, "/en?m=atlas&y=1000");
     const slider = page.getByRole("slider", { name: "Year" });
@@ -90,7 +98,7 @@ test.describe("atlas", () => {
 });
 
 test("renders the app in French", async ({ page }) => {
-  await openStory(page, "/fr");
+  await openStory(page, "/fr?c=roman-empire&s=1");
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
   await expect(page.getByRole("tab", { name: "Récits" })).toHaveAttribute("aria-selected", "true");
   await expect(page.getByText(/^Étape 1 sur \d+/)).toBeVisible();
@@ -101,16 +109,29 @@ test("redirects bare paths to a locale", async ({ page }) => {
   await expect(page).toHaveURL(/\/(en|fr)$/);
 });
 
-test("offers stories and the atlas on a first visit", async ({ page }) => {
-  await page.goto("/en");
-  await expect(page.getByRole("dialog", { name: "Welcome to Chronos" })).toBeVisible();
-  await page.getByRole("button", { name: /Explore the atlas/ }).click();
-  await expect(page.getByRole("dialog", { name: "Welcome to Chronos" })).toBeHidden();
+test("goes from the welcome page to the title screen and into a story", async ({ page }) => {
+  await openApp(page);
+  const welcome = page.getByRole("dialog", { name: "Welcome to Chronos" });
+  await expect(welcome.getByRole("heading", { level: 1 })).toHaveText("History happened somewhere");
+  await welcome.getByRole("button", { name: /Ancient Egypt/ }).first().click();
+  await expect(welcome).toBeHidden();
+  await page.getByRole("button", { name: "Begin the story" }).click();
+  await expect(page.getByText(/^Step 1 of \d+/)).toBeVisible();
+});
+
+test("opens the atlas from the welcome page", async ({ page }) => {
+  await openApp(page);
+  await page.getByRole("button", { name: "Explore the atlas" }).click();
   await expect(page.getByRole("tab", { name: "Atlas" })).toHaveAttribute("aria-selected", "true");
 });
 
+test("explains its sources", async ({ page }) => {
+  await page.goto("/fr/about");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sources et méthode");
+});
+
 test("renders an open graph image for a story", async ({ request }) => {
-  const response = await request.get("/api/og?c=silk-road&y=-128");
+  const response = await request.get("/api/og?c=silk-road&s=3&l=fr");
   expect(response.ok()).toBe(true);
   expect(response.headers()["content-type"]).toContain("image/png");
 });

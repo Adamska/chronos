@@ -1,24 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Inter, Newsreader } from "next/font/google";
+import { Fraunces, Instrument_Sans, Newsreader } from "next/font/google";
 import type { ReactNode } from "react";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import { DEFAULT_LOCALE, LOCALES, isLocale } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionaries";
 import "../globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  variable: "--font-newsreader",
-  style: ["normal", "italic"],
-  display: "swap",
-});
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
-  display: "swap",
-});
+const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
+const display = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", axes: ["opsz"], style: ["normal", "italic"], display: "swap" });
+const reading = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", style: ["normal", "italic"], display: "swap" });
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -31,8 +21,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 }
 
 export const viewport: Viewport = {
-  themeColor: "#05070a",
+  themeColor: "#04070b",
   colorScheme: "dark",
+  viewportFit: "cover",
 };
 
 export function generateStaticParams() {
@@ -43,7 +34,7 @@ export default async function RootLayout({ children, params }: { children: React
   const { lang } = await params;
   const locale = isLocale(lang) ? lang : DEFAULT_LOCALE;
   return (
-    <html lang={locale} className={`${inter.variable} ${newsreader.variable} ${plexMono.variable}`}>
+    <html lang={locale} className={`${sans.variable} ${display.variable} ${reading.variable}`}>
       <body className="font-sans">
         <I18nProvider locale={locale}>{children}</I18nProvider>
       </body>

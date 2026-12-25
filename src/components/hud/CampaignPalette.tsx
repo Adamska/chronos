@@ -4,25 +4,22 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { PalettePreview } from "@/components/hud/PalettePreview";
 import { pushRecent } from "@/components/hud/recent";
 import { type PaletteItem, usePaletteResults } from "@/components/hud/usePaletteResults";
+import { Icon } from "@/components/ui/Icon";
 import { useFocusTrap } from "@/components/useFocusTrap";
+import { presentStory } from "@/components/landing/openStory";
 import { loadChronicle } from "@/data/catalog";
 import { formatSpan, formatYear } from "@/data/campaigns/registry";
 import { useT } from "@/i18n/I18nProvider";
+import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 
 export function SearchPill() {
   const setPaletteOpen = useChronosStore((state) => state.setPaletteOpen);
   const t = useT();
   return (
-    <button
-      type="button"
-      onClick={() => setPaletteOpen(true)}
-      data-hud-zone
-      className="glass-panel pointer-events-auto flex w-[22rem] items-center gap-3 rounded-full px-4 py-2 text-left text-[12.5px] text-ink-muted transition hover:text-ink"
-    >
-      <svg viewBox="0 0 16 16" className="size-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3 3" /></svg>
-      <span className="flex-1 truncate">{t("palette.pill.idle")}</span>
-      <kbd className="rounded border border-white/10 px-1.5 py-0.5 font-mono text-[10px] text-ink-faint">⌘K</kbd>
+    <button type="button" onClick={() => setPaletteOpen(true)} data-hud-zone aria-label={t("palette.pill.idle")} title={t("palette.pill.idle")} className="panel-light pointer-events-auto flex min-h-11 items-center gap-2.5 rounded-full px-3 text-[15px] text-ink-muted transition hover:border-ochre/50 hover:text-ink xl:px-4">
+      <Icon name="search" className="size-[18px]" />
+      <span className="max-xl:hidden">{t("palette.pill.idle")}</span>
     </button>
   );
 }
@@ -33,20 +30,20 @@ function ItemRow({ item, active }: { readonly item: PaletteItem; readonly active
     return (
       <>
         <span className="size-2.5 shrink-0 rounded-full border border-ochre" />
-        <span className="min-w-0 flex-1 truncate text-[13.5px] text-ink/90">{t("palette.year", { year: formatYear(item.year) })}</span>
-        <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-ochre/80">{t("mode.atlas")}</span>
+        <span className="min-w-0 flex-1 truncate text-[15px] text-ink/90">{t("palette.year", { year: formatYear(item.year) })}</span>
+        <span className="shrink-0 tabular-nums text-[12px] text-ochre/80">{t("mode.atlas")}</span>
       </>
     );
   }
   if (item.kind === "figure") {
     return (
       <>
-        <span className="grid size-5 shrink-0 place-items-center rounded-full bg-white/[0.06] font-serif text-[11px] text-ink">{item.figure.name.charAt(0)}</span>
+        <span className="grid size-5 shrink-0 place-items-center rounded-full bg-white/[0.06] font-serif text-[12.5px] text-ink">{item.figure.name.charAt(0)}</span>
         <span className="min-w-0 flex-1">
-          <span className={`block truncate text-[13.5px] ${active ? "text-ink" : "text-ink/90"}`}>{item.figure.name}</span>
-          <span className="block truncate text-[11.5px] text-ink-muted">{item.figure.role}</span>
+          <span className={`block truncate text-[15px] ${active ? "text-ink" : "text-ink/90"}`}>{item.figure.name}</span>
+          <span className="block truncate text-[13px] text-ink-muted">{item.figure.role}</span>
         </span>
-        <span className="shrink-0 font-mono text-[10px] text-ink-faint">{formatSpan(item.figure.born, item.figure.died)}</span>
+        <span className="shrink-0 tabular-nums text-[12px] text-ink-faint">{formatSpan(item.figure.born, item.figure.died)}</span>
       </>
     );
   }
@@ -57,10 +54,10 @@ function ItemRow({ item, active }: { readonly item: PaletteItem; readonly active
     <>
       <span className={`size-2.5 shrink-0 ${item.kind === "event" ? "rotate-45 rounded-[2px]" : "rounded-full"}`} style={{ background: item.entry.accent }} />
       <span className="min-w-0 flex-1">
-        <span className={`block truncate text-[13.5px] ${active ? "text-ink" : "text-ink/90"}`}>{title}</span>
-        <span className="block truncate text-[11.5px] text-ink-muted">{subtitle}</span>
+        <span className={`block truncate text-[15px] ${active ? "text-ink" : "text-ink/90"}`}>{title}</span>
+        <span className="block truncate text-[13px] text-ink-muted">{subtitle}</span>
       </span>
-      <span className="shrink-0 font-mono text-[10px] text-ink-faint">{date}</span>
+      <span className="shrink-0 tabular-nums text-[12px] text-ink-faint">{date}</span>
     </>
   );
 }
@@ -87,6 +84,7 @@ export function CampaignPalette() {
     if (!item) return;
     const store = useChronosStore.getState();
     if (item.kind === "year") {
+      useAtlasStore.setState({ landingOpen: false, introOpen: false });
       store.setMode("atlas");
       store.setYear(item.year);
       store.setPaletteOpen(false);
@@ -95,6 +93,12 @@ export function CampaignPalette() {
     void loadChronicle(item.entry.id).then((campaign) => {
       if (!campaign) return;
       pushRecent(campaign.id);
+      if (item.kind === "chronicle") {
+        presentStory(campaign);
+        store.setPaletteOpen(false);
+        return;
+      }
+      useAtlasStore.setState({ landingOpen: false, introOpen: false });
       store.loadCampaign(campaign);
       if (item.kind === "event") {
         const steps = campaign.story?.steps ?? [];
@@ -112,7 +116,7 @@ export function CampaignPalette() {
 
   const offsets = sections.map((_, sectionIndex) => sections.slice(0, sectionIndex).reduce((total, section) => total + section.items.length, 0));
   return (
-    <div className="pointer-events-auto fixed inset-0 z-40 flex items-start justify-center bg-abyss/55 px-4 pt-[10vh] backdrop-blur-[3px]" onMouseDown={() => setPaletteOpen(false)}>
+    <div className="pointer-events-auto fixed inset-0 z-50 flex items-start justify-center bg-abyss/55 px-4 pt-[10vh] backdrop-blur-[3px]" onMouseDown={() => setPaletteOpen(false)}>
       <div ref={dialog} role="dialog" aria-modal="true" aria-label={t("palette.dialog")} className="glass-panel flex w-full max-w-[860px] overflow-hidden rounded-2xl" onMouseDown={(event) => event.stopPropagation()}>
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="flex items-center gap-3 border-b border-hairline px-5 py-4">
@@ -133,7 +137,7 @@ export function CampaignPalette() {
                 event.preventDefault();
               }}
               placeholder={t("palette.placeholder")}
-              className="flex-1 bg-transparent font-serif text-[18px] text-ink outline-none placeholder:text-ink-faint"
+              className="flex-1 bg-transparent font-display text-[18px] text-ink outline-none placeholder:text-ink-faint"
             />
           </div>
           <div className="scrollbar-quiet max-h-[56vh] overflow-y-auto p-2">
@@ -162,7 +166,7 @@ export function CampaignPalette() {
               </section>
             ))}
           </div>
-          <div className="flex items-center justify-between border-t border-hairline px-5 py-2.5 font-mono text-[10px] text-ink-faint">
+          <div className="flex items-center justify-between border-t border-hairline px-5 py-2.5 tabular-nums text-[12px] text-ink-faint">
             <span>{t("palette.footer.keys")}</span>
             <span>{t("palette.footer.note")}</span>
           </div>

@@ -1,0 +1,49 @@
+import type { AboutContent } from "@/i18n/content/about/types";
+
+export const aboutEn: AboutContent = {
+  title: "Sources and method",
+  lede: "Chronos draws history on a globe. A map always looks more certain than the evidence behind it, so this page says where each layer comes from and how far to trust it.",
+  sections: [
+    {
+      title: "What the borders mean",
+      paragraphs: [
+        "State borders come from Cliopatria, a research dataset covering 3400 BCE to today. Before the modern era a border was rarely a line: power faded with distance, and two rulers often claimed the same valley. Read an ancient outline as an area of influence.",
+        "Land without a colour was not empty. It means that the dataset records no state there at that date, which is common for nomadic, village and island societies.",
+        "The territories shown in stories are simplified drawings made for the story. They show the order of size and direction of a change, not a surveyed frontier.",
+      ],
+    },
+    {
+      title: "Religions and languages",
+      paragraphs: [
+        "These two maps are approximations. Each modern country takes the colour of the religion or language family of most of its people at the chosen date. Minorities, mixed regions and older boundaries do not appear.",
+      ],
+    },
+    {
+      title: "Population",
+      paragraphs: ["Density comes from HYDE 3.2, a model that spreads population estimates over the land. Figures before 1700 are reconstructions, and specialists disagree on some of them by a factor of two or more."],
+    },
+    {
+      title: "Routes and journeys",
+      paragraphs: ["Trade routes, campaigns and lives are drawn between documented places. The line between two places is an illustration: the exact road or sea lane is usually unknown."],
+    },
+    {
+      title: "The stories",
+      paragraphs: [
+        "The narration, event notes and dates were written for Chronos from standard references, and each event links to a Wikipedia article so that you can check it and read further. No historian has reviewed the texts yet.",
+        "Early dates can be off by years or decades. When sources disagree, the story uses the date most often given.",
+      ],
+    },
+  ],
+  sourcesTitle: "Data and artwork",
+  sources: [
+    { name: "Natural Earth", use: "Painted relief, coastlines, rivers, lakes and country outlines", license: "Public domain", url: "https://www.naturalearthdata.com/" },
+    { name: "NOAA ETOPO 2022", use: "Ocean depth and elevation", license: "Public domain", url: "https://www.ncei.noaa.gov/products/etopo-global-relief-model" },
+    { name: "Cliopatria, Seshat Global History Databank", use: "Historical state borders", license: "CC BY 4.0", url: "https://doi.org/10.1038/s41597-025-04516-9" },
+    { name: "HYDE 3.2, Klein Goldewijk and colleagues", use: "Population density", license: "CC BY 3.0", url: "https://doi.org/10.5194/essd-9-927-2017" },
+    { name: "Wikipedia", use: "Pictures and summaries shown in the stories and event notes", license: "CC BY-SA 4.0 for text; see each picture", url: "https://en.wikipedia.org/" },
+    { name: "Lucide", use: "Symbols on the map", license: "ISC", url: "https://lucide.dev/" },
+  ],
+  coversTitle: "Story covers",
+  coversNote: "Covers are cropped. Each title links to the original file.",
+  back: "Back to Chronos",
+};

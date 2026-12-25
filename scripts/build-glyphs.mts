@@ -15,6 +15,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const cache = path.join(root, "node_modules", ".cache", "chronos", "lucide");
 
 async function icon(name: string): Promise<string> {
+  const digit = /^digit-(\d)$/.exec(name)?.[1];
+  if (digit) return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><text x="12" y="19.2" font-family="Georgia, serif" font-weight="700" font-size="21" text-anchor="middle" fill="#fff">${digit}</text></svg>`;
   const file = path.join(cache, `${name}.svg`);
   if (existsSync(file)) return readFile(file, "utf8");
   const response = await fetch(`${LUCIDE}/${name}.svg`);

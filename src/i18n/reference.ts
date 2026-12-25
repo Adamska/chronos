@@ -1,6 +1,6 @@
 import { type Locale, getActiveLocale } from "@/i18n/config";
 import { cityNames } from "@/i18n/reference/fr/cities";
-import { climatePeriods, flowKindLabels, flowNames } from "@/i18n/reference/fr/environment";
+import { climatePeriods, flowKindLabels } from "@/i18n/reference/fr/environment";
 import { barrierNames, chokepoints } from "@/i18n/reference/fr/geography";
 import { perspectives, snapshotNotes } from "@/i18n/reference/fr/knownWorld";
 import { travelModelLabels } from "@/i18n/reference/fr/travel";
@@ -10,7 +10,6 @@ const pick = (table: Readonly<Record<string, string>>, id: string, fallback: str
 
 export const localCityName = (id: string, fallback: string, locale: Locale = getActiveLocale()) => pick(cityNames, id, fallback, locale);
 export const localBarrierName = (id: string, fallback: string, locale: Locale = getActiveLocale()) => pick(barrierNames, id, fallback, locale);
-export const localFlowName = (id: string, fallback: string, locale: Locale = getActiveLocale()) => pick(flowNames, id, fallback, locale);
 export const localFlowKind = (kind: string, fallback: string, locale: Locale = getActiveLocale()) => pick(flowKindLabels, kind, fallback, locale);
 export const localTravelModel = (id: string, fallback: string, locale: Locale = getActiveLocale()) => pick(travelModelLabels, id, fallback, locale);
 export const localUncertainty = (eventId: string, fallback: string, locale: Locale = getActiveLocale()) => pick(uncertaintyNotes, eventId, fallback, locale);

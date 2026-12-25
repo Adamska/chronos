@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { storyOf } from "@/data/story";
-import type { CameraKeyframe, ChronicleCampaign, LayerKind } from "@/types/chronicle";
+import { figureExtent, stepExtent } from "@/data/storyExtent";
+import type { CameraKeyframe, ChronicleCampaign } from "@/types/chronicle";
 import { TIMELINE_MAX_YEAR, TIMELINE_MIN_YEAR } from "@/types/chronicle";
 
 export type Selection =
@@ -24,9 +25,7 @@ interface ChronosState {
   year: number;
   isPlaying: boolean;
   yearsPerSecond: number;
-  layers: Record<LayerKind, boolean>;
   selection: Selection | null;
-  activeChapterId: string | null;
   cameraRequest: CameraRequest | null;
   cameraMode: CameraMode;
   paletteOpen: boolean;
@@ -37,12 +36,8 @@ interface ChronosActions {
   setYear: (year: number) => void;
   setPlaying: (playing: boolean) => void;
   togglePlaying: () => void;
-  toggleLayer: (layer: LayerKind) => void;
   select: (selection: Selection | null) => void;
-  goToChapter: (chapterId: string, options?: ChapterOptions) => void;
-  markChapter: (chapterId: string) => void;
   focusEvent: (eventId: string) => void;
-  stepChapter: (direction: 1 | -1) => void;
   requestCamera: (keyframe: CameraKeyframe) => void;
   yieldCamera: () => void;
   setPaletteOpen: (open: boolean) => void;
@@ -50,11 +45,6 @@ interface ChronosActions {
   goToStep: (index: number) => void;
   stepStory: (direction: 1 | -1) => void;
   showFigure: (figureId: string | null) => void;
-}
-
-export interface ChapterOptions {
-  readonly moveYear?: boolean;
-  readonly openDossier?: boolean;
 }
 
 export type ChronosStore = ChronosState & ChronosActions;
@@ -69,7 +59,8 @@ let cameraNonce = 0;
 function stepKeyframe(campaign: ChronicleCampaign, index: number): CameraKeyframe | null {
   const step = storyOf(campaign).steps[index];
   if (!step) return null;
-  return { id: step.id, year: step.year, title: step.title, caption: step.narration, target: step.target, altitude: step.altitude, tilt: step.tilt };
+  const extent = stepExtent(campaign, step);
+  return { id: step.id, year: step.year, title: step.title, caption: step.narration, target: extent?.center ?? step.target, altitude: step.altitude, tilt: Math.min(16, step.tilt), extent: extent?.radius };
 }
 
 export const useChronosStore = create<ChronosStore>()((set, get) => ({
@@ -81,9 +72,7 @@ export const useChronosStore = create<ChronosStore>()((set, get) => ({
   year: 1000,
   isPlaying: false,
   yearsPerSecond: 12,
-  layers: { borders: true, trade: true, conflict: true, science: true },
   selection: null,
-  activeChapterId: null,
   cameraRequest: null,
   cameraMode: "directed",
   paletteOpen: false,
@@ -101,7 +90,6 @@ export const useChronosStore = create<ChronosStore>()((set, get) => ({
       isPlaying: false,
       yearsPerSecond: playbackSpeedFor(campaign),
       selection: null,
-      activeChapterId: opening?.id ?? null,
       cameraMode: "directed",
       cameraRequest: opening ? { keyframe: opening, nonce: cameraNonce } : null,
       paletteOpen: false,
@@ -119,22 +107,7 @@ export const useChronosStore = create<ChronosStore>()((set, get) => ({
 
   togglePlaying: () => get().setPlaying(!get().isPlaying),
 
-  toggleLayer: (layer) => set((state) => ({ layers: { ...state.layers, [layer]: !state.layers[layer] } })),
-
   select: (selection) => set({ selection }),
-
-  goToChapter: (chapterId, options) => {
-    const chapter = get().campaign?.chapters.find((entry) => entry.id === chapterId);
-    if (!chapter) return;
-    cameraNonce += 1;
-    set((state) => ({
-      activeChapterId: chapter.id,
-      year: options?.moveYear === false ? state.year : chapter.year,
-      cameraMode: "directed",
-      cameraRequest: { keyframe: chapter, nonce: cameraNonce },
-      selection: chapter.eventId && options?.openDossier !== false ? { kind: "event", id: chapter.eventId } : state.selection,
-    }));
-  },
 
   focusEvent: (eventId) => {
     const event = get().campaign?.events.find((entry) => entry.id === eventId);
@@ -153,18 +126,6 @@ export const useChronosStore = create<ChronosStore>()((set, get) => ({
     set({ year: event.year, selection: { kind: "event", id: event.id }, cameraMode: "directed", cameraRequest: { keyframe, nonce: cameraNonce } });
   },
 
-  markChapter: (chapterId) => {
-    if (get().activeChapterId !== chapterId) set({ activeChapterId: chapterId });
-  },
-
-  stepChapter: (direction) => {
-    const { campaign, activeChapterId } = get();
-    if (!campaign || campaign.chapters.length === 0) return;
-    const index = campaign.chapters.findIndex((chapter) => chapter.id === activeChapterId);
-    const next = campaign.chapters[Math.min(campaign.chapters.length - 1, Math.max(0, index + direction))];
-    if (next) get().goToChapter(next.id);
-  },
-
   requestCamera: (keyframe) => {
     cameraNonce += 1;
     set({ cameraMode: "directed", cameraRequest: { keyframe, nonce: cameraNonce } });
@@ -179,7 +140,13 @@ export const useChronosStore = create<ChronosStore>()((set, get) => ({
   setMode: (mode) => {
     if (get().mode === mode) return;
     set({ mode, isPlaying: false, selection: null, figureId: null, yearsPerSecond: mode === "atlas" ? 40 : get().yearsPerSecond });
-    if (mode === "story") get().goToStep(get().stepIndex);
+    if (mode === "story") {
+      get().goToStep(get().stepIndex);
+      return;
+    }
+    const { campaign, stepIndex, year } = get();
+    const view = campaign ? stepKeyframe(campaign, stepIndex) : null;
+    if (view) get().requestCamera({ id: "atlas", year, title: "", caption: "", target: view.target, altitude: 1.75, tilt: 0 });
   },
 
   goToStep: (index) => {
@@ -200,5 +167,17 @@ export const useChronosStore = create<ChronosStore>()((set, get) => ({
 
   stepStory: (direction) => get().goToStep(get().stepIndex + direction),
 
-  showFigure: (figureId) => set({ figureId: get().figureId === figureId ? null : figureId }),
+  showFigure: (figureId) => {
+    const { campaign, figureId: previous, stepIndex, cameraMode } = get();
+    const next = previous === figureId ? null : figureId;
+    set({ figureId: next });
+    const figure = campaign && next ? storyOf(campaign).figures.find((entry) => entry.id === next) : undefined;
+    const extent = figure ? figureExtent(figure) : null;
+    if (figure && extent) {
+      get().requestCamera({ id: `life-${figure.id}`, year: get().year, title: figure.name, caption: figure.role, target: extent.center, altitude: 1.4, tilt: 6, extent: extent.radius });
+    } else if (previous && !next && cameraMode === "directed") {
+      const keyframe = campaign ? stepKeyframe(campaign, stepIndex) : null;
+      if (keyframe) get().requestCamera(keyframe);
+    }
+  },
 }));

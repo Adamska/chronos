@@ -8,14 +8,22 @@ const SummarySchema = z.object({
   extract: z.string().default(""),
   description: z.string().optional(),
   thumbnail: z.object({ source: z.string().url(), width: z.number(), height: z.number() }).optional(),
+  originalimage: z.object({ source: z.string().url(), width: z.number(), height: z.number() }).optional(),
   content_urls: z.object({ desktop: z.object({ page: z.string().url() }) }).optional(),
 });
+
+interface WikipediaImage {
+  readonly source: string;
+  readonly width: number;
+  readonly height: number;
+}
 
 export interface WikipediaSummary {
   readonly title: string;
   readonly extract: string;
   readonly description?: string;
-  readonly thumbnail?: { readonly source: string; readonly width: number; readonly height: number };
+  readonly thumbnail?: WikipediaImage;
+  readonly image?: WikipediaImage;
   readonly pageUrl: string;
 }
 
@@ -31,13 +39,22 @@ export function wikipediaArticleUrl(slug: string): string {
   return `https://en.wikipedia.org/wiki/${encodeURIComponent(slug)}`;
 }
 
+const RENDITIONS = [960, 500] as const;
+
+function largerImage(thumbnail: WikipediaImage | undefined, original: WikipediaImage | undefined): WikipediaImage | undefined {
+  if (!thumbnail || !original || !/\/\d+px-[^/]+$/.test(thumbnail.source)) return thumbnail;
+  const width = RENDITIONS.find((size) => size < original.width);
+  if (!width) return thumbnail;
+  return { source: thumbnail.source.replace(/\/\d+px-([^/]+)$/, `/${width}px-$1`), width, height: Math.round((width * original.height) / original.width) };
+}
+
 async function fetchSummary(slug: string, signal: AbortSignal): Promise<WikipediaSummary | null> {
   const response = await fetch(`${ENDPOINT}${encodeURIComponent(slug)}`, { signal, headers: { Accept: "application/json" } });
   if (!response.ok) return null;
   const parsed = SummarySchema.safeParse(await response.json());
   if (!parsed.success) return null;
-  const { title, extract, description, thumbnail, content_urls: urls } = parsed.data;
-  return { title, extract, description, thumbnail, pageUrl: urls?.desktop.page ?? wikipediaArticleUrl(slug) };
+  const { title, extract, description, thumbnail, originalimage, content_urls: urls } = parsed.data;
+  return { title, extract, description, thumbnail, image: largerImage(thumbnail, originalimage), pageUrl: urls?.desktop.page ?? wikipediaArticleUrl(slug) };
 }
 
 export function useWikipediaSummary(slug: string | undefined): WikipediaState {

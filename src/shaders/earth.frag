@@ -34,7 +34,7 @@ void main() {
   if (abs(dFdy(seam)) < abs(dy.x)) dy.x = dFdy(seam);
 
   vec3 surface = textureGrad(uSurface, uv, dx, dy).rgb;
-  vec2 fields = textureGrad(uFields, uv, dx, dy).rg;
+  vec2 fields = textureGrad(uFields, uv, dx * 0.45, dy * 0.45).rg;
   float texel = max(length(vec2(length(dx), length(dy))) * 8192.0, 1e-4);
   float coast = (fields.r - 0.5) * 80.0;
   float river = (fields.g - 0.5) * 28.0;
@@ -72,7 +72,13 @@ void main() {
   float limb = 1.0 - facing;
   color = mix(color, uHaze * (0.35 + 0.65 * smoothstep(-0.3, 0.5, light)), limb * limb * limb * 0.72);
 
-  color *= uReveal;
+  if (uReveal < 0.999) {
+    float reach = acos(clamp(dot(worldNormal, normalize(cameraPosition)), -1.0, 1.0)) / PI;
+    float front = uReveal * 1.45 - reach;
+    float trace = 1.0 - smoothstep(0.35, 1.2, abs(coast) / texel);
+    vec3 sketch = uDeep * 0.35 + uFoam * trace * 0.75;
+    color = mix(sketch * smoothstep(0.0, 0.2, front), color, smoothstep(0.32, 0.75, front));
+  }
   gl_FragColor = vec4(color, 1.0);
   #include <colorspace_fragment>
   gl_FragColor = any(isnan(gl_FragColor)) || any(isinf(gl_FragColor)) ? vec4(0.0, 0.0, 0.0, 1.0) : gl_FragColor;

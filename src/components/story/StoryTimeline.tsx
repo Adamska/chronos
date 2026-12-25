@@ -1,10 +1,14 @@
 "use client";
 
+import { useMemo } from "react";
+import { stepPositions } from "@/components/story/stepScale";
 import { formatYear } from "@/data/campaigns/registry";
 import { storyOf } from "@/data/story";
 import { useT } from "@/i18n/I18nProvider";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
+
+const tooltipSide = (position: number): string => (position < 0.15 ? "left-0" : position > 0.85 ? "right-0" : "left-1/2 -translate-x-1/2");
 
 export function StoryTimeline() {
   const t = useT();
@@ -13,45 +17,50 @@ export function StoryTimeline() {
   const goToStep = useChronosStore((state) => state.goToStep);
   const borders = useAtlasStore((state) => state.storyBorders);
   const toggleBorders = useAtlasStore((state) => state.toggleStoryBorders);
-  if (!campaign) return null;
-  const steps = storyOf(campaign).steps;
-  const progress = steps.length > 1 ? stepIndex / (steps.length - 1) : 0;
+  const steps = campaign ? storyOf(campaign).steps : undefined;
+  const positions = useMemo(() => stepPositions((steps ?? []).map((step) => step.year)), [steps]);
+  const first = steps?.[0];
+  const last = steps?.[steps.length - 1];
+  if (!steps || !first || !last) return null;
 
   return (
-    <div data-hud-zone className="glass-panel pointer-events-auto flex items-center gap-4 rounded-2xl px-4 py-3 sm:px-5">
-      <div className="relative min-w-0 flex-1 py-3">
-        <div className="absolute inset-x-2 top-1/2 h-px -translate-y-1/2 bg-white/10" />
-        <div className="absolute left-2 top-1/2 h-px -translate-y-1/2 bg-ochre/70 transition-[width] duration-700" style={{ width: `calc((100% - 1rem) * ${progress})` }} />
-        <ol className="relative flex items-center justify-between" aria-label={t("story.steps")}>
+    <div data-hud-zone data-hud-fade className="panel-light pointer-events-auto flex items-center gap-5 rounded-full py-1.5 pl-6 pr-2">
+      <span className="shrink-0 text-[13px] tabular-nums text-ink-muted">{formatYear(first.year)}</span>
+      <div className="relative h-11 min-w-0 flex-1">
+        <div className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-ink/15" />
+        <div className="absolute left-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-ochre transition-[width] duration-[600ms]" style={{ width: `${(positions[stepIndex] ?? 0) * 100}%` }} />
+        <ol aria-label={t("story.steps")}>
           {steps.map((step, index) => {
             const current = index === stepIndex;
-            const done = index < stepIndex;
+            const position = positions[index] ?? 0;
             return (
-              <li key={step.id} className="group relative flex justify-center">
+              <li key={step.id} className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ left: `${position * 100}%` }}>
                 <button
                   type="button"
                   onClick={() => goToStep(index)}
                   aria-current={current ? "step" : undefined}
                   aria-label={`${index + 1}. ${step.title} (${formatYear(step.year)})`}
-                  className="grid size-5 place-items-center"
+                  className="group relative grid h-11 w-7 place-items-center"
                 >
-                  <span className={`block rounded-full transition-all duration-300 ${current ? "size-3 bg-ochre shadow-[0_0_12px_2px_rgb(217_164_65/0.55)]" : done ? "size-2 bg-ochre/70" : "size-2 bg-white/25 group-hover:bg-white/60"}`} />
+                  <span
+                    className={`block rounded-full transition-all duration-300 ${current ? "size-[18px] border-[4px] border-panel bg-ochre-soft ring-2 ring-ochre-soft" : index < stepIndex ? "size-2.5 bg-ochre group-hover:scale-150" : "size-2.5 bg-[#8d8a7f] group-hover:scale-150 group-hover:bg-ink"}`}
+                  />
+                  <span className={`panel pointer-events-none absolute bottom-full mb-1.5 w-max max-w-64 rounded-xl px-3.5 py-2 text-left opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 ${tooltipSide(position)}`}>
+                    <span className="block text-[12px] tabular-nums text-ochre-soft">{formatYear(step.year)}</span>
+                    <span className="block font-display text-[15px] leading-snug text-ink">{step.title}</span>
+                  </span>
                 </button>
-                <span
-                  className={`pointer-events-none absolute top-6 whitespace-nowrap font-mono text-[10px] tabular-nums transition-opacity ${current ? "text-ochre-soft opacity-100" : "text-ink-muted opacity-0 group-hover:opacity-100"}`}
-                >
-                  {formatYear(step.year)}
-                </span>
               </li>
             );
           })}
         </ol>
       </div>
+      <span className="shrink-0 text-[13px] tabular-nums text-ink-muted">{formatYear(last.year)}</span>
       <button
         type="button"
         aria-pressed={borders}
         onClick={toggleBorders}
-        className={`hidden shrink-0 rounded-full border px-3 py-1 text-[11.5px] transition sm:block ${borders ? "border-ochre/50 bg-ochre/10 text-ochre-soft" : "border-hairline text-ink-muted hover:text-ink"}`}
+        className={`min-h-10 shrink-0 rounded-full px-4 text-[13px] font-medium transition ${borders ? "bg-ochre-soft text-[#20160a]" : "bg-raised text-ink-muted hover:text-ink"}`}
       >
         {t("story.borders")}
       </button>

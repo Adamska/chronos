@@ -1,5 +1,5 @@
 import { TERRAIN_BARRIERS } from "@/data/geography";
-import { MASK_HEIGHT, MASK_WIDTH } from "@/geo/landBuild";
+import { MASK_HEIGHT, MASK_WIDTH } from "@/geo/landMask";
 import { type SolverGrid, solveTravelGrid } from "@/geo/travelSolver";
 import type { TravelModel } from "@/geo/travelModels";
 import type { LonLat } from "@/types/chronicle";

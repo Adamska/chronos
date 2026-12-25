@@ -1,4 +1,5 @@
 import { DEFAULT_CHRONICLE_ID, findCatalogEntry, loadChronicle } from "@/data/catalog";
+import { presentStory } from "@/components/landing/openStory";
 import { vector3ToLonLat } from "@/geo/sphericalMath";
 import { currentCamera } from "@/scene/cameraRef";
 import { BASE_MAPS, type BaseMap, type Lens, OVERLAYS, type Overlay, useAtlasStore } from "@/store/useAtlasStore";
@@ -76,6 +77,10 @@ export async function restoreSharedView(): Promise<boolean> {
   if (params.get("m") === "atlas") restoreAtlas(params);
   else if (campaign) {
     const step = Number(params.get("s"));
+    if (!params.has("s")) {
+      presentStory(campaign);
+      return true;
+    }
     if (Number.isFinite(step) && step > 1) store.goToStep(step - 1);
     if (params.get("f")) store.showFigure(params.get("f"));
     if (params.get("e")) store.select({ kind: "event", id: params.get("e") ?? "" });

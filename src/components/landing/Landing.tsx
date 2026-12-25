@@ -1,148 +1,136 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { LanguageSwitch } from "@/components/hud/LanguageSwitch";
+import { Logo } from "@/components/hud/Logo";
+import { StoryCard } from "@/components/landing/StoryCard";
+import { openStory } from "@/components/landing/openStory";
+import { readProgress } from "@/components/story/progress";
+import { Icon } from "@/components/ui/Icon";
 import { useFocusTrap } from "@/components/useFocusTrap";
-import { CATALOG, type CatalogEntry, loadChronicle, localizedEntry } from "@/data/catalog";
-import { formatSpan } from "@/data/campaigns/registry";
+import { CATALOG, type CatalogEntry, localizedEntry } from "@/data/catalog";
+import { COVERS } from "@/data/covers";
+import { FEATURED_STORIES, STORY_META, eraOfStory } from "@/data/storyMeta";
 import { useLocale, useT } from "@/i18n/I18nProvider";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
+import type { LonLat } from "@/types/chronicle";
+import { ERAS } from "@/types/story";
 
-const SEEN_KEY = "chronos.landing.seen";
+const ERA_KEYS = { antiquity: "era.antiquity", "middle-ages": "era.middleAges", "early-modern": "era.earlyModern", modern: "era.modern" } as const;
+const HOME: LonLat = [28, 30];
+const PREVIEW_DELAY_MS = 140;
 
-export function hasSeenLanding(): boolean {
-  try {
-    return window.localStorage.getItem(SEEN_KEY) === "1";
-  } catch {
-    return false;
-  }
+function look(at: LonLat, id: string): void {
+  useChronosStore.getState().requestCamera({ id, year: 0, title: "", caption: "", target: at, altitude: 2.75, tilt: 0 });
 }
 
-function rememberLanding(): void {
-  try {
-    window.localStorage.setItem(SEEN_KEY, "1");
-  } catch {
-    return;
-  }
-}
-
-const FILTERS = ["all", "antiquity", "middle-ages", "early-modern", "modern"] as const;
-type Filter = (typeof FILTERS)[number];
-const FILTER_KEYS = { all: "landing.filter.all", antiquity: "era.antiquity", "middle-ages": "era.middleAges", "early-modern": "era.earlyModern", modern: "era.modern" } as const;
-
-function eraOfEntry(entry: CatalogEntry): Exclude<Filter, "all"> {
-  const middle = (entry.startYear + entry.endYear) / 2;
-  if (middle < 500) return "antiquity";
-  if (middle < 1450) return "middle-ages";
-  if (middle < 1789) return "early-modern";
-  return "modern";
-}
-
-function ChronicleCard({ entry, onOpen }: { readonly entry: CatalogEntry; readonly onOpen: (entry: CatalogEntry) => void }) {
-  const t = useT();
-  const era = eraOfEntry(entry);
-  return (
-    <button
-      type="button"
-      onClick={() => onOpen(entry)}
-      className="group flex flex-col gap-2 rounded-xl border border-hairline bg-white/[0.03] p-3.5 text-left transition hover:border-white/20 hover:bg-white/[0.06]"
-    >
-      <span className="flex items-center justify-between gap-2">
-        <span className="h-1 w-8 rounded-full" style={{ background: entry.accent }} />
-        <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-ink-faint">{t(FILTER_KEYS[era])}</span>
-      </span>
-      <span className="font-serif text-[16px] leading-snug text-ink group-hover:text-ochre-soft">{entry.title}</span>
-      <span className="line-clamp-2 text-[12px] leading-snug text-ink-muted">{entry.subtitle}</span>
-      <span className="mt-auto font-mono text-[10px] text-ink-faint">{formatSpan(entry.startYear, entry.endYear)}</span>
-    </button>
-  );
+function unfinished(progress: Readonly<Record<string, number>>, id: string): number {
+  const step = progress[id] ?? 0;
+  return step > 0 && step < (COVERS[id]?.steps ?? 0) - 1 ? step : 0;
 }
 
 export function Landing() {
   const open = useAtlasStore((state) => state.landingOpen);
-  const setLandingOpen = useAtlasStore((state) => state.setLandingOpen);
-  const [filter, setFilter] = useState<Filter>("all");
-  const dialog = useRef<HTMLDivElement>(null);
+  if (!open) return null;
+  return <LandingPage />;
+}
+
+function LandingPage() {
   const t = useT();
   const locale = useLocale();
+  const root = useRef<HTMLDivElement>(null);
+  const stories = useRef<HTMLElement>(null);
+  const timer = useRef(0);
+  const [progress] = useState(readProgress);
+  const paletteOpen = useChronosStore((state) => state.paletteOpen);
+  const loaded = useChronosStore((state) => state.campaignNonce > 0);
   const catalog = useMemo(() => CATALOG.map((entry) => localizedEntry(entry, locale)), [locale]);
-  useFocusTrap(dialog, open);
-  if (!open) return null;
+  const featured = FEATURED_STORIES.flatMap((id) => catalog.filter((entry) => entry.id === id));
+  const started = catalog.filter((entry) => unfinished(progress, entry.id) > 0).slice(0, 3);
+  useFocusTrap(root, !paletteOpen);
 
-  const close = () => {
-    rememberLanding();
-    setLandingOpen(false);
+  useEffect(() => {
+    if (!loaded) return;
+    look(HOME, "landing");
+    return () => window.clearTimeout(timer.current);
+  }, [loaded]);
+
+  const preview = (entry: CatalogEntry) => {
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => look(STORY_META[entry.id]?.at ?? HOME, `preview-${entry.id}`), PREVIEW_DELAY_MS);
   };
-  const openEntry = (entry: CatalogEntry) => {
-    void loadChronicle(entry.id).then((campaign) => {
-      if (campaign) useChronosStore.getState().loadCampaign(campaign);
-      close();
-    });
+  const enter = (entry: CatalogEntry) => {
+    window.clearTimeout(timer.current);
+    void openStory(entry.id);
   };
-  const doors = [
-    { title: t("landing.story.title"), body: t("landing.story.body"), act: () => document.getElementById("landing-stories")?.scrollIntoView({ behavior: "smooth" }) },
-    {
-      title: t("landing.atlas.title"),
-      body: t("landing.atlas.body"),
-      act: () => {
-        useChronosStore.getState().setMode("atlas");
-        close();
-      },
-    },
-  ];
-  const entries = catalog.filter((entry) => filter === "all" || eraOfEntry(entry) === filter).sort((a, b) => a.startYear - b.startYear);
+  const enterAtlas = () => {
+    const store = useChronosStore.getState();
+    useAtlasStore.setState({ landingOpen: false, introOpen: false });
+    store.setMode("atlas");
+    look(HOME, "atlas-home");
+  };
+  const card = (entry: CatalogEntry, large = false) => <StoryCard key={entry.id} entry={entry} large={large} saved={unfinished(progress, entry.id)} onOpen={enter} onPreview={preview} />;
 
   return (
-    <div ref={dialog} role="dialog" aria-modal="true" aria-label={t("landing.aria")} className="pointer-events-auto absolute inset-0 z-40 overflow-y-auto bg-gradient-to-b from-abyss/70 via-abyss/85 to-abyss">
-      <div className="mx-auto flex min-h-full max-w-6xl flex-col px-5 py-10 sm:px-8 sm:py-14">
-        <div className="flex items-center justify-between gap-3">
-          <p className="eyebrow">{t("landing.eyebrow")}</p>
+    <div ref={root} role="dialog" aria-modal="true" aria-label={t("landing.aria")} className="pointer-events-auto absolute inset-0 z-40 overflow-y-auto overscroll-contain">
+      <div aria-hidden className="pointer-events-none fixed inset-0 bg-gradient-to-t from-abyss via-abyss/60 via-35% to-transparent md:bg-[linear-gradient(90deg,rgb(4_7_11/0.9),rgb(4_7_11/0.5)_38%,transparent_58%)]" />
+      <header className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-5 py-4 md:px-12 md:py-7">
+        <Logo />
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={() => useChronosStore.getState().setPaletteOpen(true)} className="icon-button" aria-label={t("palette.dialog")} title={t("palette.dialog")}>
+            <Icon name="search" />
+          </button>
           <LanguageSwitch />
         </div>
-        <h1 className="mt-3 font-serif text-[52px] leading-none text-ink sm:text-[76px]">Chronos</h1>
-        <p className="mt-4 max-w-2xl font-serif text-[19px] leading-snug text-ink/85 sm:text-[22px]">
-          {t("landing.lede")}
-        </p>
-        <div className="mt-8 grid gap-3 sm:grid-cols-2">
-          {doors.map((door, index) => (
-            <button
-              key={door.title}
-              type="button"
-              onClick={door.act}
-              autoFocus={index === 0}
-              className="glass-panel rounded-2xl px-6 py-5 text-left transition hover:border-ochre/40"
-            >
-              <span className="block font-serif text-[22px] text-ink">{door.title}</span>
-              <span className="mt-1.5 block text-[13px] leading-snug text-ink-muted">{door.body}</span>
+      </header>
+
+      <section className="relative flex min-h-[86dvh] flex-col justify-end px-5 pb-10 md:min-h-[78dvh] md:justify-center md:px-12 md:pb-0">
+        <div className="cascade max-w-[620px]">
+          <h1 className="text-balance font-display text-[46px] font-medium leading-[0.98] tracking-[-0.02em] text-ink md:text-[80px]">{t("landing.headline")}</h1>
+          <p className="mt-5 max-w-[34rem] text-pretty font-serif text-[18.5px] leading-[1.5] text-ink/90 md:text-[21px]">{t("landing.lede")}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <button type="button" autoFocus className="button-primary" onClick={() => stories.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+              {t("landing.cta.stories")}
             </button>
-          ))}
-        </div>
-        <div id="landing-stories" className="mt-10 flex scroll-mt-6 flex-wrap items-center justify-between gap-3">
-          <h2 className="eyebrow">{t("landing.chronicles")}</h2>
-          <div className="flex gap-1 rounded-full bg-white/[0.04] p-0.5 text-[11.5px]" role="group" aria-label={t("landing.filter")}>
-            {FILTERS.map((value) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={filter === value}
-                onClick={() => setFilter(value)}
-                className={`rounded-full px-3 py-1 transition ${filter === value ? "bg-white/10 text-ink" : "text-ink-muted hover:text-ink"}`}
-              >
-                {t(FILTER_KEYS[value])}
-              </button>
-            ))}
+            <button type="button" className="button-quiet" onClick={enterAtlas}>
+              {t("landing.cta.atlas")}
+            </button>
           </div>
         </div>
-        <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-          {entries.map((entry) => (
-            <ChronicleCard key={entry.id} entry={entry} onOpen={openEntry} />
+      </section>
+
+      <main ref={stories} className="relative scroll-mt-0 bg-gradient-to-b from-transparent to-abyss/80 to-[260px] px-5 pb-[max(4rem,env(safe-area-inset-bottom))] md:px-12">
+        <div className="mx-auto max-w-[1400px] space-y-14 pt-2">
+          {started.length > 0 ? (
+            <section>
+              <h2 className="mb-4 font-display text-[24px] text-ink">{t("landing.resume")}</h2>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{started.map((entry) => card(entry, true))}</div>
+            </section>
+          ) : null}
+          <section>
+            <h2 className="mb-4 font-display text-[24px] text-ink">{t("landing.featured")}</h2>
+            <div className="grid gap-4 lg:grid-cols-3">{featured.map((entry) => card(entry, true))}</div>
+          </section>
+          {ERAS.map((era) => (
+            <section key={era} aria-label={t(ERA_KEYS[era])}>
+              <h2 className="mb-4 font-display text-[24px] text-ink">{t(ERA_KEYS[era])}</h2>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {catalog
+                  .filter((entry) => eraOfStory(entry.id, entry.startYear, entry.endYear) === era)
+                  .sort((a, b) => a.startYear - b.startYear)
+                  .map((entry) => card(entry))}
+              </div>
+            </section>
           ))}
+          <footer className="border-t border-hairline pt-6 text-[14px] text-ink-muted">
+            <Link href={`/${locale}/about`} className="underline-offset-4 hover:text-ink hover:underline">
+              {t("about.open")}
+            </Link>
+          </footer>
         </div>
-        <button type="button" onClick={close} className="mx-auto mt-10 text-[12px] text-ink-muted underline-offset-4 hover:text-ink hover:underline">
-          {t("landing.skip")}
-        </button>
-      </div>
+      </main>
     </div>
   );
 }

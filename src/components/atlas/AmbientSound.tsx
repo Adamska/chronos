@@ -26,9 +26,18 @@ export function AmbientSound() {
     void ambience.resume();
     ambience.setMix(currentMix());
     const update = () => ambience.setMix(currentMix());
-    const unsubscribeAtlas = useAtlasStore.subscribe(update);
+    ambience.duck(useAtlasStore.getState().narration);
+    const unsubscribeAtlas = useAtlasStore.subscribe((state, previous) => {
+      if (state.narration !== previous.narration) ambience.duck(state.narration);
+      if (state.baseMap !== previous.baseMap || state.overlays !== previous.overlays) {
+        update();
+        ambience.cue("layer");
+      }
+    });
     const unsubscribeChronos = useChronosStore.subscribe((state, previous) => {
       if (state.mode !== previous.mode || state.isPlaying !== previous.isPlaying || state.campaign !== previous.campaign) update();
+      if (state.stepIndex !== previous.stepIndex) ambience.cue("step");
+      else if (state.selection && state.selection !== previous.selection) ambience.cue("select");
     });
     return () => {
       unsubscribeAtlas();

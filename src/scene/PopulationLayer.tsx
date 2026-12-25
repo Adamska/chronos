@@ -4,6 +4,7 @@ import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useState } from "react";
 import { DataTexture, LinearFilter, RedFormat, RepeatWrapping, ShaderMaterial, SphereGeometry, UnsignedByteType } from "three";
 import { POPULATION_HEIGHT, POPULATION_WIDTH, type PopulationIndex, loadPopulationIndex, loadPopulationSlice, populationBracket } from "@/geo/population";
+import { coastUniform } from "@/scene/sharedTextures";
 import { sunDirectionUniform } from "@/scene/solar";
 import { easeToward } from "@/scene/temporal";
 import globeVertex from "@/shaders/globe.vert";
@@ -38,7 +39,7 @@ export function PopulationLayer() {
         fragmentShader: populationFragment,
         transparent: true,
         depthWrite: false,
-        uniforms: { uFrom: { value: null }, uTo: { value: null }, uWeight: { value: 0 }, uOpacity: { value: 0 }, uSunDirection: sunDirectionUniform },
+        uniforms: { uFrom: { value: null }, uTo: { value: null }, uCoast: coastUniform, uWeight: { value: 0 }, uOpacity: { value: 0 }, uSunDirection: sunDirectionUniform },
       }),
     [],
   );

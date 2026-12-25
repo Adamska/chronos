@@ -1,124 +1,140 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { ATLAS_TICKS, ERA_BANDS, fractionToYear, yearToFraction } from "@/components/atlas/atlasScale";
-import { eraLabel, formatYear } from "@/data/campaigns/registry";
-import { useT } from "@/i18n/I18nProvider";
+import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
+import { YearReadout } from "@/components/atlas/YearReadout";
+import { ERA_BANDS, yearToFraction } from "@/components/atlas/atlasScale";
+import { WHOLE_VIEW, densityPath, eventDensity, followView, panView, positionIn, ticksFor, yearIn, zoomView } from "@/components/atlas/timelineModel";
+import { Icon, PlayIcon } from "@/components/ui/Icon";
+import { formatYear } from "@/data/campaigns/registry";
+import { useLocale, useT } from "@/i18n/I18nProvider";
 import { useChronosStore } from "@/store/useChronosStore";
+import { useWorldStore } from "@/store/useWorldStore";
 import { TIMELINE_MAX_YEAR, TIMELINE_MIN_YEAR } from "@/types/chronicle";
 
 const ERA_KEYS = { antiquity: "era.antiquity", "middle-ages": "era.middleAges", "early-modern": "era.earlyModern", modern: "era.modern" } as const;
+const HEIGHT = 20;
 
-function PlayButton() {
-  const t = useT();
-  const isPlaying = useChronosStore((state) => state.isPlaying);
-  const togglePlaying = useChronosStore((state) => state.togglePlaying);
-  return (
-    <button
-      type="button"
-      onClick={togglePlaying}
-      aria-label={isPlaying ? t("timeline.pause") : t("timeline.play")}
-      className="flex size-10 shrink-0 items-center justify-center rounded-full border border-ochre/40 bg-ochre/10 text-ochre-soft transition hover:bg-ochre/20"
-    >
-      {isPlaying ? (
-        <svg viewBox="0 0 16 16" className="size-3.5" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" rx="1" /><rect x="9.5" y="2" width="3.5" height="12" rx="1" /></svg>
-      ) : (
-        <svg viewBox="0 0 16 16" className="ml-0.5 size-3.5" fill="currentColor"><path d="M4 2.5v11a.6.6 0 0 0 .9.5l9-5.5a.6.6 0 0 0 0-1l-9-5.5a.6.6 0 0 0-.9.5Z" /></svg>
-      )}
-    </button>
-  );
+function handleKeys(event: KeyboardEvent): void {
+  const store = useChronosStore.getState();
+  const year = Math.round(store.year);
+  const step = event.altKey ? 100 : event.shiftKey ? 1 : 10;
+  const targets: Readonly<Record<string, number>> = { ArrowRight: year + step, ArrowUp: year + step, ArrowLeft: year - step, ArrowDown: year - step, Home: TIMELINE_MIN_YEAR, End: TIMELINE_MAX_YEAR };
+  const next = targets[event.key];
+  if (next === undefined) return;
+  store.setYear(next);
+  event.preventDefault();
+  event.stopPropagation();
 }
 
 export function AtlasTimeline() {
   const t = useT();
-  const track = useRef<HTMLDivElement>(null);
-  const marker = useRef<HTMLDivElement>(null);
-  const yearNode = useRef<HTMLSpanElement>(null);
-  const eraNode = useRef<HTMLSpanElement>(null);
+  const locale = useLocale();
   const slider = useRef<HTMLDivElement>(null);
+  const marker = useRef<HTMLDivElement>(null);
+  const ghost = useRef<HTMLSpanElement>(null);
+  const [width, setWidth] = useState(0);
+  const [view, setView] = useState(WHOLE_VIEW);
+  const zoomed = view !== WHOLE_VIEW;
+  const isPlaying = useChronosStore((state) => state.isPlaying);
+  const togglePlaying = useChronosStore((state) => state.togglePlaying);
+  const events = useWorldStore((state) => state.data?.events);
+  const ensure = useWorldStore((state) => state.ensure);
+  useEffect(() => ensure(locale), [ensure, locale]);
+  const density = useMemo(() => eventDensity(events ?? []), [events]);
+  const path = useMemo(() => densityPath(density, HEIGHT), [density]);
+  const ticks = useMemo(() => (width > 0 ? ticksFor(width, view) : []), [width, view]);
+
+  useEffect(() => {
+    const node = slider.current;
+    if (!node) return;
+    const observer = new ResizeObserver(([entry]) => entry && setWidth(entry.contentRect.width));
+    observer.observe(node);
+    const zoom = (event: WheelEvent) => {
+      event.preventDefault();
+      const bounds = node.getBoundingClientRect();
+      const sideways = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+      setView((current) => (sideways ? panView(current, event.deltaX / bounds.width) : zoomView(current, (event.clientX - bounds.left) / bounds.width, Math.exp(event.deltaY * 0.004))));
+    };
+    node.addEventListener("wheel", zoom, { passive: false });
+    return () => {
+      observer.disconnect();
+      node.removeEventListener("wheel", zoom);
+    };
+  }, []);
 
   useEffect(() => {
     const render = (year: number) => {
-      const fraction = yearToFraction(year);
-      if (marker.current) marker.current.style.left = `${fraction * 100}%`;
-      if (yearNode.current) yearNode.current.textContent = formatYear(year);
-      if (eraNode.current) eraNode.current.textContent = eraLabel(year);
-      if (slider.current) {
-        slider.current.setAttribute("aria-valuenow", String(Math.round(year)));
-        slider.current.setAttribute("aria-valuetext", formatYear(year));
-      }
+      if (marker.current) marker.current.style.left = `${positionIn(view, year) * 100}%`;
+      slider.current?.setAttribute("aria-valuenow", String(Math.round(year)));
+      slider.current?.setAttribute("aria-valuetext", formatYear(year));
     };
     render(useChronosStore.getState().year);
     return useChronosStore.subscribe((state, previous) => {
-      if (state.year !== previous.year) render(state.year);
+      if (state.year === previous.year) return;
+      setView((current) => followView(current, state.year));
+      render(state.year);
     });
-  }, []);
+  }, [view]);
 
-  const scrubTo = (clientX: number) => {
-    const bounds = track.current?.getBoundingClientRect();
-    if (!bounds) return;
-    useChronosStore.getState().setYear(Math.round(fractionToYear((clientX - bounds.left) / bounds.width)));
+  const yearAt = (clientX: number): number => {
+    const bounds = slider.current?.getBoundingClientRect();
+    return bounds ? Math.round(yearIn(view, (clientX - bounds.left) / bounds.width)) : 0;
+  };
+  const point = (clientX: number) => {
+    const node = ghost.current;
+    if (!node) return;
+    const year = yearAt(clientX);
+    node.textContent = formatYear(year);
+    node.style.left = `${positionIn(view, year) * 100}%`;
   };
 
   return (
-    <div data-hud-zone className="glass-panel pointer-events-auto flex items-center gap-4 rounded-2xl px-4 py-3 sm:px-5">
-      <PlayButton />
-      <div className="flex min-w-[6.5rem] flex-col leading-none sm:min-w-[8rem]">
-        <span ref={yearNode} className="font-mono text-[19px] font-medium tabular-nums tracking-tight text-ink sm:text-[22px]" />
-        <span ref={eraNode} className="eyebrow mt-1.5" />
-      </div>
-      <div className="min-w-0 flex-1 pb-4">
-        <div
-          ref={slider}
-          role="slider"
-          tabIndex={0}
-          aria-label={t("timeline.slider")}
-          aria-valuemin={TIMELINE_MIN_YEAR}
-          aria-valuemax={TIMELINE_MAX_YEAR}
-          aria-valuenow={0}
-          className="relative h-8 cursor-pointer touch-none select-none"
-          onPointerDown={(event) => {
-            event.currentTarget.setPointerCapture(event.pointerId);
-            useChronosStore.getState().setPlaying(false);
-            scrubTo(event.clientX);
-          }}
-          onPointerMove={(event) => {
-            if (event.currentTarget.hasPointerCapture(event.pointerId)) scrubTo(event.clientX);
-          }}
-          onKeyDown={(event) => {
-            const store = useChronosStore.getState();
-            const step = event.altKey ? 100 : 10;
-            if (event.key === "ArrowRight" || event.key === "ArrowUp") store.setYear(Math.round(store.year) + step);
-            else if (event.key === "ArrowLeft" || event.key === "ArrowDown") store.setYear(Math.round(store.year) - step);
-            else if (event.key === "Home") store.setYear(TIMELINE_MIN_YEAR);
-            else if (event.key === "End") store.setYear(TIMELINE_MAX_YEAR);
-            else return;
-            event.preventDefault();
-            event.stopPropagation();
-          }}
-        >
-          <div ref={track} className="absolute inset-x-0 top-1/2 flex h-1.5 -translate-y-1/2 overflow-hidden rounded-full">
-            {ERA_BANDS.map((band) => (
-              <div
-                key={band.id}
-                title={t(ERA_KEYS[band.id])}
-                className="h-full opacity-50"
-                style={{ width: `${(yearToFraction(band.end) - yearToFraction(band.start)) * 100}%`, background: band.color }}
-              />
-            ))}
-          </div>
-          <div ref={marker} className="pointer-events-none absolute top-1/2 h-6 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink shadow-[0_0_10px_2px_rgb(233_228_216/0.45)]" />
-          {ATLAS_TICKS.map((year, index) => (
-            <span
-              key={year}
-              className={`pointer-events-none absolute top-full hidden whitespace-nowrap font-mono text-[9.5px] text-ink-faint sm:block ${index === 0 ? "" : index === ATLAS_TICKS.length - 1 ? "-translate-x-full" : "-translate-x-1/2"}`}
-              style={{ left: `${yearToFraction(year) * 100}%` }}
-            >
-              {formatYear(year)}
-            </span>
+    <div data-hud-zone data-hud-fade className="panel pointer-events-auto flex items-center gap-3 rounded-[20px] py-3 pl-3 pr-5 md:gap-5 md:pr-7">
+      <button type="button" onClick={togglePlaying} aria-label={isPlaying ? t("timeline.pause") : t("timeline.play")} className="grid size-12 shrink-0 place-items-center rounded-full bg-ochre-soft text-[#20160a] transition hover:bg-[#ffe2ac] active:scale-95">
+        <PlayIcon playing={isPlaying} />
+      </button>
+      <YearReadout />
+      <div
+        ref={slider}
+        role="slider"
+        tabIndex={0}
+        aria-label={t("timeline.slider")}
+        aria-valuemin={TIMELINE_MIN_YEAR}
+        aria-valuemax={TIMELINE_MAX_YEAR}
+        aria-valuenow={0}
+        className="group relative h-[52px] min-w-0 flex-1 cursor-pointer touch-none select-none"
+        onPointerDown={(event) => {
+          event.currentTarget.setPointerCapture(event.pointerId);
+          useChronosStore.getState().setPlaying(false);
+          useChronosStore.getState().setYear(yearAt(event.clientX));
+        }}
+        onPointerMove={(event) => {
+          point(event.clientX);
+          if (event.currentTarget.hasPointerCapture(event.pointerId)) useChronosStore.getState().setYear(yearAt(event.clientX));
+        }}
+        onKeyDown={handleKeys}
+      >
+        <svg viewBox={`${view.start * (density.length - 1)} 0 ${(view.end - view.start) * (density.length - 1)} ${HEIGHT}`} preserveAspectRatio="none" className="absolute inset-x-0 top-0 h-5 w-full fill-ochre-soft/45" aria-hidden>
+          <path d={path} />
+        </svg>
+        <div className="absolute inset-x-0 top-5 h-2 overflow-hidden rounded-full">
+          {ERA_BANDS.map((band) => (
+            <div key={band.id} title={t(ERA_KEYS[band.id])} className="absolute inset-y-0 border-r border-panel" style={{ left: `${positionIn(view, band.start) * 100}%`, width: `${((yearToFraction(band.end) - yearToFraction(band.start)) / (view.end - view.start)) * 100}%`, background: band.color }} />
           ))}
         </div>
+        {ticks.map((year) => (
+          <span key={year} className={`pointer-events-none absolute top-[33px] whitespace-nowrap text-[12px] tabular-nums text-ink-muted ${positionIn(view, year) < 0.02 ? "" : positionIn(view, year) > 0.97 ? "-translate-x-full" : "-translate-x-1/2"}`} style={{ left: `${positionIn(view, year) * 100}%` }}>
+            {formatYear(year)}
+          </span>
+        ))}
+        <span ref={ghost} aria-hidden className="panel pointer-events-none absolute bottom-full mb-1 -translate-x-1/2 whitespace-nowrap rounded-lg px-2.5 py-1 text-[13px] tabular-nums text-ink opacity-0 transition-opacity group-hover:opacity-100 max-md:hidden" />
+        <div ref={marker} className="pointer-events-none absolute -top-0.5 h-8 w-[3px] -translate-x-1/2 rounded-full bg-ink ring-2 ring-panel" />
       </div>
+      {zoomed ? (
+        <button type="button" onClick={() => setView(WHOLE_VIEW)} title={t("timeline.whole")} aria-label={t("timeline.whole")} className="icon-button fade-rise max-md:hidden">
+          <Icon name="shrink" />
+        </button>
+      ) : null}
     </div>
   );
 }

@@ -42,6 +42,3 @@ export function storyOf(campaign: ChronicleCampaign): StoryLayer {
   return story;
 }
 
-export function eraOf(campaign: ChronicleCampaign): Era {
-  return campaign.story?.era ?? eraFor((campaign.startYear + campaign.endYear) / 2);
-}

@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { FollowButton } from "@/components/atlas/FollowState";
 import { Fact } from "@/components/atlas/Fact";
 import { PlaceExtras } from "@/components/atlas/PlaceExtras";
 import { WorldEventCard } from "@/components/atlas/WorldEventCard";
 import { useOutsideClick } from "@/components/atlas/useOutsideClick";
+import { Icon } from "@/components/ui/Icon";
+import { Sheet } from "@/components/ui/Sheet";
 import { formatKm } from "@/components/dossier/geoInsights";
 import { formatYear } from "@/data/campaigns/registry";
 import type { PolityProperties } from "@/geo/borderRaster";
@@ -45,9 +48,10 @@ function PlaceFacts({ point }: { readonly point: LonLat }) {
         ) : polity.polity ? (
           <>
             {polity.polity.name}
-            <span className="ml-1.5 font-mono text-[10.5px] text-ink-muted">
+            <span className="ml-1.5 tabular-nums text-[12.5px] text-ink-muted">
               {formatYear(polity.polity.from)} – {formatYear(polity.polity.to)}
             </span>
+            <FollowButton name={polity.polity.name} />
           </>
         ) : (
           <span className="text-ink-muted">{t("place.noState")}</span>
@@ -57,7 +61,7 @@ function PlaceFacts({ point }: { readonly point: LonLat }) {
       {city ? (
         <Fact label={t("place.city")}>
           {localCityName(city.city.id, city.city.name)}
-          <span className="ml-1.5 font-mono text-[10.5px] text-ink-muted">
+          <span className="ml-1.5 tabular-nums text-[12.5px] text-ink-muted">
             ~{formatPopulation(city.population)} · {formatKm(city.distanceKm)}
           </span>
         </Fact>
@@ -72,25 +76,37 @@ export function PlaceCard() {
   const worldEventId = useAtlasStore((state) => state.worldEventId);
   const queryPlace = useAtlasStore((state) => state.queryPlace);
   const year = useChronosStore((state) => Math.round(state.year));
-  const root = useRef<HTMLElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   const open = Boolean(place || worldEventId);
   useOutsideClick(root, () => queryPlace(null), open);
   if (!open) return null;
 
+  const close = () => queryPlace(null);
   return (
-    <section ref={root} data-hud-zone aria-live="polite" className="glass-panel fade-rise pointer-events-auto flex min-h-0 max-h-full flex-col rounded-2xl">
-      <header className="flex items-start justify-between gap-3 px-4 pb-2 pt-3.5">
-        <div>
-          <p className="eyebrow">{worldEventId ? t("place.event") : t("place.title")}</p>
-          {place ? <p className="mt-1 font-mono text-[11px] text-ink-muted">{formatCoordinates(place.coordinates)} · {formatYear(year)}</p> : null}
-        </div>
-        <button type="button" onClick={() => queryPlace(null)} aria-label={t("dossier.close")} className="grid size-7 place-items-center rounded-full text-ink-muted hover:bg-white/10 hover:text-ink">
-          ×
-        </button>
-      </header>
-      <div className="scrollbar-quiet min-h-0 flex-1 overflow-y-auto px-4 pb-3">
-        {worldEventId ? <WorldEventCard id={worldEventId} /> : place ? <PlaceFacts key={place.nonce} point={place.coordinates} /> : null}
-      </div>
-    </section>
+    <div ref={root} className="fade-rise flex min-h-0 max-h-full flex-col">
+      <Sheet
+        label={worldEventId ? t("place.event") : t("place.title")}
+        live
+        peek={170}
+        onDismiss={close}
+        header={
+          <header className="flex items-start justify-between gap-3 px-5 pb-2 pt-1 md:pt-4">
+            <div>
+              <h2 className="font-display text-[19px] font-medium text-ink">{worldEventId ? t("place.event") : t("place.title")}</h2>
+              {place ? (
+                <p className="mt-0.5 text-[13px] tabular-nums text-ink-muted">
+                  {formatYear(year)} · {formatCoordinates(place.coordinates)}
+                </p>
+              ) : null}
+            </div>
+            <button type="button" onClick={close} aria-label={t("dossier.close")} className="icon-button -mr-3 -mt-1.5">
+              <Icon name="close" />
+            </button>
+          </header>
+        }
+      >
+        <div className="px-5 pb-5">{worldEventId ? <WorldEventCard id={worldEventId} /> : place ? <PlaceFacts key={place.nonce} point={place.coordinates} /> : null}</div>
+      </Sheet>
+    </div>
   );
 }

@@ -27,7 +27,6 @@ function EventBody({ event, campaign }: { readonly event: HistoricalEvent; reado
   const barrier = nearestBarrier(event.coordinates);
   const routes = campaign.arcs.filter((arc) => arc.eventId === event.id);
   const uncertainty = uncertaintyFor(event.id);
-  const [lon, lat] = event.coordinates;
 
   return (
     <>
@@ -39,22 +38,22 @@ function EventBody({ event, campaign }: { readonly event: HistoricalEvent; reado
           <Badge color={LAYER_COLORS[event.layer]}>{t(`layer.${event.layer}`)}</Badge>
           {uncertainty ? <Badge color={uncertainty.level === "debated" ? "#e0624a" : "#9a9789"}>{t(`uncertainty.${uncertainty.level}`)}</Badge> : null}
         </div>
-        <h2 tabIndex={-1} className="mt-3 font-serif text-[29px] leading-[1.05] text-ink outline-none [text-shadow:0_2px_18px_rgb(0_0_0/0.85)]">{event.title}</h2>
-        <p className="mt-2 font-mono text-[11px] text-ink-muted">
-          {event.place} · {Math.abs(lat).toFixed(2)}°{t(lat >= 0 ? "compass.n" : "compass.s")} {Math.abs(lon).toFixed(2)}°{t(lon >= 0 ? "compass.e" : "compass.w")}
+        <h2 tabIndex={-1} className="mt-3 font-display text-[29px] leading-[1.05] text-ink outline-none [text-shadow:0_2px_18px_rgb(0_0_0/0.85)]">{event.title}</h2>
+        <p className="mt-2 tabular-nums text-[12.5px] text-ink-muted">
+          {event.place}
         </p>
-        <p className="mt-4 text-[14px] leading-relaxed text-ink/85 first-letter:float-left first-letter:mr-2 first-letter:mt-1 first-letter:font-serif first-letter:text-[46px] first-letter:leading-[0.78] first-letter:text-ochre-soft">
+        <p className="mt-4 font-serif text-[17.5px] leading-[1.6] text-ink/90 first-letter:float-left first-letter:mr-2 first-letter:mt-1 first-letter:font-serif first-letter:text-[46px] first-letter:leading-[0.78] first-letter:text-ochre-soft">
           {event.summary}
         </p>
       </header>
 
       <Section label={t("dossier.context")}>
-        <p className="text-[13px] leading-relaxed text-ink/80">{event.context}</p>
+        <p className="font-serif text-[17px] leading-[1.6] text-ink/85">{event.context}</p>
       </Section>
 
       {uncertainty ? (
         <Section label={uncertainty.level === "debated" ? t("dossier.debated") : t("dossier.precision")}>
-          <p className="text-[12.5px] leading-relaxed text-ink/75">{localUncertainty(event.id, uncertainty.note)}</p>
+          <p className="text-[14px] leading-relaxed text-ink/75">{localUncertainty(event.id, uncertainty.note)}</p>
         </Section>
       ) : null}
 
@@ -66,15 +65,15 @@ function EventBody({ event, campaign }: { readonly event: HistoricalEvent; reado
           {chokepoint ? (
             <div className="rounded-lg border border-hairline px-3 py-2">
               <dt className="eyebrow">{t("dossier.chokepoint")}</dt>
-              <dd className="mt-1 text-[12px] text-ink">{chokepoint.name}</dd>
-              <dd className="font-mono text-[10.5px] text-ink-muted">{formatKm(chokepoint.distanceKm)}</dd>
+              <dd className="mt-1 text-[13.5px] text-ink">{chokepoint.name}</dd>
+              <dd className="tabular-nums text-[12.5px] text-ink-muted">{formatKm(chokepoint.distanceKm)}</dd>
             </div>
           ) : null}
           {barrier ? (
             <div className="rounded-lg border border-hairline px-3 py-2">
               <dt className="eyebrow">{t("dossier.barrier")}</dt>
-              <dd className="mt-1 text-[12px] text-ink">{barrier.name}</dd>
-              <dd className="font-mono text-[10.5px] text-ink-muted">{formatKm(barrier.distanceKm)}</dd>
+              <dd className="mt-1 text-[13.5px] text-ink">{barrier.name}</dd>
+              <dd className="tabular-nums text-[12.5px] text-ink-muted">{formatKm(barrier.distanceKm)}</dd>
             </div>
           ) : null}
         </dl>
@@ -83,7 +82,7 @@ function EventBody({ event, campaign }: { readonly event: HistoricalEvent; reado
       <Section label={t("dossier.figures")}>
         <ul className="flex flex-wrap gap-1.5">
           {event.keyFigures.map((figure) => (
-            <li key={figure} className="rounded-md border border-hairline bg-white/[0.03] px-2 py-1 text-[12px] text-ink/85">
+            <li key={figure} className="rounded-md border border-hairline bg-white/[0.03] px-2 py-1 text-[13.5px] text-ink/85">
               {figure}
             </li>
           ))}
@@ -93,8 +92,8 @@ function EventBody({ event, campaign }: { readonly event: HistoricalEvent; reado
       {event.primarySource ? (
         <figure className="border-t border-hairline px-5 py-6">
           <span aria-hidden className="block font-serif text-[64px] leading-[0.5] text-ochre/60">“</span>
-          <blockquote className="mt-2 font-serif text-[19px] italic leading-snug text-ink">{event.primarySource.excerpt}</blockquote>
-          <figcaption className="mt-3 font-mono text-[10.5px] uppercase tracking-[0.12em] text-ink-muted">{event.primarySource.attribution}</figcaption>
+          <blockquote className="mt-2 font-display text-[19px] italic leading-snug text-ink">{event.primarySource.excerpt}</blockquote>
+          <figcaption className="mt-3 tabular-nums text-[12.5px] text-ink-muted">{event.primarySource.attribution}</figcaption>
         </figure>
       ) : null}
 
@@ -116,7 +115,7 @@ function EventBody({ event, campaign }: { readonly event: HistoricalEvent; reado
                 key={arc.id}
                 type="button"
                 onClick={() => select({ kind: "arc", id: arc.id })}
-                className="flex items-center gap-2 rounded-lg border border-hairline px-3 py-2 text-left text-[12.5px] text-ink/85 transition hover:border-white/20"
+                className="flex items-center gap-2 rounded-lg border border-hairline px-3 py-2 text-left text-[14px] text-ink/85 transition hover:border-white/20"
               >
                 <span className="size-2 rounded-full" style={{ background: ARC_KIND_COLORS[arc.kind] }} />
                 {arc.label}
@@ -169,7 +168,7 @@ export function EventDossier() {
       aria-label={t("dossier.aria")}
       data-hud-zone
       style={{ "--sheet-height": SHEET_HEIGHTS[sheet] } as CSSProperties}
-      className={`pointer-events-auto absolute inset-x-0 bottom-0 z-20 h-[var(--sheet-height)] transition-[transform,opacity,height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:inset-x-auto md:right-4 md:top-16 md:bottom-28 md:h-auto md:w-[min(420px,calc(100vw-24px))] ${
+      className={`pointer-events-auto absolute inset-x-0 bottom-0 z-20 h-[var(--sheet-height)] transition-[transform,opacity,height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:inset-x-auto md:right-5 md:top-[76px] md:bottom-28 md:h-auto md:w-[min(420px,calc(100vw-24px))] ${
         open ? "translate-y-0 opacity-100 md:translate-x-0" : "pointer-events-none translate-y-full opacity-0 md:translate-x-[calc(100%+2rem)] md:translate-y-0"
       }`}
     >
@@ -192,7 +191,7 @@ export function EventDossier() {
             type="button"
             onClick={() => select(null)}
             aria-label={t("dossier.close")}
-            className="absolute right-3 top-3 flex size-8 items-center justify-center rounded-full border border-hairline bg-abyss/70 text-ink-muted backdrop-blur transition hover:text-ink"
+            className="absolute right-3 top-3 flex size-10 items-center justify-center rounded-full border border-hairline bg-abyss/70 text-ink-muted backdrop-blur transition hover:text-ink"
           >
             <svg viewBox="0 0 16 16" className="size-3" stroke="currentColor" strokeWidth="1.8"><path d="m3 3 10 10M13 3 3 13" /></svg>
           </button>

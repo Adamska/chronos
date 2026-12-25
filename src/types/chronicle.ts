@@ -85,6 +85,7 @@ export interface CameraKeyframe {
   readonly target: LonLat;
   readonly altitude: number;
   readonly tilt: number;
+  readonly extent?: number;
   readonly eventId?: string;
 }
 
@@ -104,15 +105,6 @@ export interface ChronicleCampaign {
   readonly territories: readonly TerritoryZone[];
   readonly story?: StoryLayer;
 }
-
-export const LAYER_KINDS: readonly LayerKind[] = ["borders", "trade", "conflict", "science"];
-
-export const LAYER_LABELS: Record<LayerKind, string> = {
-  borders: "Borders & Empires",
-  trade: "Trade & Diffusion",
-  conflict: "Conflicts & Turning Points",
-  science: "Science & Ideas",
-};
 
 export const TIMELINE_MIN_YEAR = -3500;
 export const TIMELINE_MAX_YEAR = 2026;

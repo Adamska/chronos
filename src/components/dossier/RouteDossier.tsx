@@ -42,7 +42,7 @@ export function RouteDossier({ arc, campaign }: { readonly arc: GeoArc; readonly
           <Badge>{t(`layer.${arc.layer}`)}</Badge>
         </div>
         <h2 className="mt-3 font-serif text-[26px] leading-[1.1] text-ink">{arc.label}</h2>
-        <p className="mt-2 font-mono text-[11px] text-ink-muted">
+        <p className="mt-2 tabular-nums text-[12.5px] text-ink-muted">
           {t("route.waypoints", { count: arc.path.length, distance: formatKm(totalKm) })}
         </p>
       </header>
@@ -53,7 +53,7 @@ export function RouteDossier({ arc, campaign }: { readonly arc: GeoArc; readonly
         <Section label={t("route.cargo")}>
           <div className="flex flex-wrap gap-1.5">
             {arc.cargo.map((item) => (
-              <span key={item} className="rounded-md border border-hairline bg-white/[0.03] px-2 py-1 text-[12px] text-ink/85">
+              <span key={item} className="rounded-md border border-hairline bg-white/[0.03] px-2 py-1 text-[13.5px] text-ink/85">
                 {item}
               </span>
             ))}

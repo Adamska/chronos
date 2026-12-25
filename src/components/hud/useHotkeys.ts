@@ -19,13 +19,16 @@ export function useHotkeys(): void {
       if (event.key === "Escape") {
         const atlas = useAtlasStore.getState();
         if (store.paletteOpen) store.setPaletteOpen(false);
+        else if (atlas.landingOpen || atlas.introOpen) return;
         else if (store.figureId) store.showFigure(null);
         else if (atlas.place || atlas.worldEventId) atlas.queryPlace(null);
         else if (store.selection) store.select(null);
         return;
       }
       if (isTypingTarget(event.target) || store.paletteOpen || event.shiftKey) return;
-      if (event.key === " ") {
+      const { landingOpen, introOpen } = useAtlasStore.getState();
+      if (landingOpen || introOpen) return;
+      if (event.key === " " && !(event.target instanceof HTMLButtonElement)) {
         event.preventDefault();
         store.togglePlaying();
         return;

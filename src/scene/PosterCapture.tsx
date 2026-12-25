@@ -2,7 +2,10 @@
 
 import { useThree } from "@react-three/fiber";
 import { useEffect } from "react";
+import { splitHook } from "@/components/story/narrative";
 import { composePoster, downloadBlob } from "@/components/atlas/poster";
+import { storyOf } from "@/data/story";
+import { translate } from "@/i18n/dictionaries";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 
@@ -16,9 +19,11 @@ export function PosterCapture() {
     if (nonce === 0) return;
     gl.render(scene, camera);
     const snapshot = gl.domElement.toDataURL("image/png");
-    const { campaign, year, activeChapterId } = useChronosStore.getState();
-    const caption = campaign?.chapters.find((chapter) => chapter.id === activeChapterId)?.caption ?? campaign?.subtitle ?? null;
-    void composePoster(snapshot, campaign, year, caption).then((blob) => {
+    const { campaign, year, mode, stepIndex } = useChronosStore.getState();
+    const step = campaign && mode === "story" ? storyOf(campaign).steps[stepIndex] : undefined;
+    const title = step?.title ?? translate("mode.atlas");
+    const caption = step ? splitHook(step.narration)[0] : null;
+    void composePoster(snapshot, title, year, caption).then((blob) => {
       if (blob) downloadBlob(blob, `chronos-${campaign?.id ?? "atlas"}-${Math.round(year)}.png`);
     });
   }, [nonce, gl, scene, camera]);

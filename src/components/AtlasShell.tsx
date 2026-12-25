@@ -8,7 +8,10 @@ import { restoreSharedView, syncUrl } from "@/components/atlas/shareState";
 import { CampaignPalette, SearchPill } from "@/components/hud/CampaignPalette";
 import { HudOverlay } from "@/components/hud/HudOverlay";
 import { LabelOverlay } from "@/components/hud/LabelOverlay";
-import { Landing, hasSeenLanding } from "@/components/landing/Landing";
+import { Landing } from "@/components/landing/Landing";
+import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
+import { StoryIntro } from "@/components/story/StoryIntro";
+import { saveProgress } from "@/components/story/progress";
 import { pushRecent } from "@/components/hud/recent";
 import { DEFAULT_CHRONICLE_ID, findCatalogEntry, loadChronicle } from "@/data/catalog";
 import { useT } from "@/i18n/I18nProvider";
@@ -24,6 +27,16 @@ function LoadingGlobe() {
   );
 }
 
+function GlobeUnavailable() {
+  const t = useT();
+  return (
+    <div role="status" className="absolute inset-x-5 top-24 mx-auto max-w-sm text-center md:left-[29rem]">
+      <p className="font-display text-[20px] text-ink">{t("webgl.title")}</p>
+      <p className="mt-2 text-[15px] text-ink-muted">{t("webgl.body")}</p>
+    </div>
+  );
+}
+
 const AtlasCanvas = dynamic(() => import("@/scene/AtlasCanvas"), { ssr: false, loading: () => <LoadingGlobe /> });
 
 export function AtlasShell() {
@@ -31,7 +44,7 @@ export function AtlasShell() {
     if (!useChronosStore.getState().campaign) {
       void restoreSharedView().then(async (restored) => {
         if (restored) return;
-        if (!hasSeenLanding()) useAtlasStore.getState().setLandingOpen(true);
+        useAtlasStore.getState().setLandingOpen(true);
         const fallback = await loadChronicle(DEFAULT_CHRONICLE_ID);
         if (fallback && !useChronosStore.getState().campaign) useChronosStore.getState().loadCampaign(fallback);
       });
@@ -39,10 +52,15 @@ export function AtlasShell() {
     let timer = 0;
     const schedule = () => {
       window.clearTimeout(timer);
-      timer = window.setTimeout(syncUrl, 600);
+      const { landingOpen, introOpen } = useAtlasStore.getState();
+      if (!landingOpen && !introOpen) timer = window.setTimeout(syncUrl, 600);
     };
     const unsubscribeChronos = useChronosStore.subscribe((state, previous) => {
       if (state.campaign && state.campaign !== previous.campaign && findCatalogEntry(state.campaign.id)) pushRecent(state.campaign.id);
+      if (state.campaign && state.stepIndex !== previous.stepIndex) {
+        saveProgress(state.campaign.id, state.stepIndex);
+        if (navigator.userActivation?.hasBeenActive && window.matchMedia("(pointer: coarse)").matches) navigator.vibrate?.(8);
+      }
       schedule();
     });
     const unsubscribeAtlas = useAtlasStore.subscribe(schedule);
@@ -55,12 +73,14 @@ export function AtlasShell() {
 
   return (
     <main className="relative h-dvh w-full overflow-hidden bg-abyss">
-      <AtlasCanvas />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgb(0_0_0/0.55)_100%)]" />
+      <ErrorBoundary name="AtlasCanvas" fallback={<GlobeUnavailable />}>
+        <AtlasCanvas />
+      </ErrorBoundary>
       <LabelOverlay />
       <HudOverlay search={<SearchPill />} />
-      <CampaignPalette />
+      <StoryIntro />
       <Landing />
+      <CampaignPalette />
       <GraphicsNotice />
       <AmbientSound />
     </main>

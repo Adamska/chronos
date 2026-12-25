@@ -20,6 +20,14 @@ export const GLYPHS = [
   { id: "book", icon: "book-open" },
   { id: "space", icon: "rocket" },
   { id: "people", icon: "footprints" },
+  { id: "n1", icon: "digit-1" },
+  { id: "n2", icon: "digit-2" },
+  { id: "n3", icon: "digit-3" },
+  { id: "n4", icon: "digit-4" },
+  { id: "n5", icon: "digit-5" },
+  { id: "n6", icon: "digit-6" },
+  { id: "n7", icon: "digit-7" },
+  { id: "n8", icon: "digit-8" },
 ] as const;
 
 export type GlyphId = (typeof GLYPHS)[number]["id"];

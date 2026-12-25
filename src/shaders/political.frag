@@ -29,5 +29,7 @@ void main() {
   if (alpha < 0.004) discard;
   gl_FragColor = vec4(polity.rgb, alpha);
   gl_FragColor.rgb = pow(max(gl_FragColor.rgb, vec3(0.0)), vec3(2.2));
+  float tone = dot(gl_FragColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+  gl_FragColor.rgb = mix(vec3(tone), gl_FragColor.rgb, 0.86) * vec3(0.94, 0.87, 0.78);
   #include <colorspace_fragment>
 }

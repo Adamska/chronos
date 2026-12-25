@@ -42,10 +42,12 @@ interface AtlasState {
   knownPerspective: string;
   season: Season;
   hover: HoverPoint | null;
+  followed: string | null;
   reducedMotion: boolean;
   narration: boolean;
   contextLost: boolean;
   landingOpen: boolean;
+  introOpen: boolean;
   compareYear: number | null;
   posterNonce: number;
   ambientSound: boolean;
@@ -60,10 +62,12 @@ interface AtlasState {
   setKnownPerspective: (id: string) => void;
   setSeason: (season: Season) => void;
   setHover: (hover: HoverPoint | null) => void;
+  follow: (name: string | null) => void;
   setReducedMotion: (value: boolean) => void;
   setNarration: (value: boolean) => void;
   setContextLost: (value: boolean) => void;
   setLandingOpen: (value: boolean) => void;
+  setIntroOpen: (value: boolean) => void;
   toggleCompare: () => void;
   setCompareYear: (year: number | null) => void;
   requestPoster: () => void;
@@ -84,10 +88,12 @@ export const useAtlasStore = create<AtlasState>()((set, get) => ({
   knownPerspective: "latin-europe",
   season: "summer",
   hover: null,
+  followed: null,
   reducedMotion: prefersReducedMotion(),
   narration: false,
   contextLost: false,
   landingOpen: false,
+  introOpen: false,
   compareYear: null,
   posterNonce: 0,
   ambientSound: false,
@@ -105,10 +111,12 @@ export const useAtlasStore = create<AtlasState>()((set, get) => ({
   setKnownPerspective: (knownPerspective) => set({ knownPerspective }),
   setSeason: (season) => set({ season }),
   setHover: (hover) => set({ hover }),
+  follow: (name) => set({ followed: name === get().followed ? null : name, ...(name ? { baseMap: "countries" as const } : {}) }),
   setReducedMotion: (reducedMotion) => set({ reducedMotion }),
   setNarration: (narration) => set({ narration }),
   setContextLost: (contextLost) => set({ contextLost }),
   setLandingOpen: (landingOpen) => set({ landingOpen }),
+  setIntroOpen: (introOpen) => set({ introOpen }),
   toggleCompare: () => {
     if (get().compareYear !== null) {
       set({ compareYear: null });

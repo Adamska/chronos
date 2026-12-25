@@ -132,6 +132,3 @@ export function cameraPositionFor(
     .addScaledVector(north, -altitude * Math.sin(tilt));
 }
 
-export function wrapLongitude(lon: number): number {
-  return ((((lon + 180) % 360) + 360) % 360) - 180;
-}

@@ -30,7 +30,7 @@ export function NearbyEvents({ point, year }: { readonly point: LonLat; readonly
         {nearby.map((event) => (
           <li key={event.id}>
             <button type="button" onClick={() => useAtlasStore.getState().showWorldEvent(event.id)} className="text-left hover:text-ochre-soft">
-              <span className="mr-2 font-mono text-[10.5px] text-ink-muted">{formatYear(event.year)}</span>
+              <span className="mr-2 tabular-nums text-[12.5px] text-ink-muted">{formatYear(event.year)}</span>
               {event.title}
             </button>
           </li>

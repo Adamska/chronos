@@ -1,5 +1,6 @@
 uniform sampler2D uFrom;
 uniform sampler2D uTo;
+uniform sampler2D uCoast;
 uniform float uWeight;
 uniform float uOpacity;
 uniform vec3 uSunDirection;
@@ -26,7 +27,8 @@ void main() {
   float code = mix(from, to, uWeight) * 255.0;
   if (code < 0.5) discard;
   float t = clamp((code - 1.0) / 254.0, 0.0, 1.0);
-  float visible = smoothstep(0.12, 0.45, t);
+  float coast = (textureLod(uCoast, vec2(uv.x, 1.0 - uv.y), 0.0).r - 0.5) * 80.0;
+  float visible = smoothstep(0.12, 0.45, t) * smoothstep(-1.0, 1.0, coast);
   vec3 viewDirection = normalize(cameraPosition - vWorldPosition);
   float facing = smoothstep(0.0, 0.2, dot(normalize(vWorldNormal), viewDirection));
   float daylight = smoothstep(-0.25, 0.3, dot(n, uSunDirection));

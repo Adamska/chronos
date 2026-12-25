@@ -14,7 +14,7 @@ import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 import { usePolityStore } from "@/store/usePolityStore";
 
-const RANGE: Record<GroundLabel["style"], readonly [number, number, number]> = { sea: [15, 90, 0.75], land: [17, 90, 0.62], realm: [15, 130, 0.95] };
+const RANGE: Record<GroundLabel["style"], readonly [number, number, number]> = { sea: [17, 76, 0.72], land: [16, 40, 0.6], realm: [17, 120, 0.96] };
 
 interface Sheet {
   readonly texture: CanvasTexture;
@@ -97,7 +97,10 @@ export function GroundLabels() {
   const story = useChronosStore((state) => state.mode === "story");
   const polities = usePolityStore((state) => state.labels);
   const landing = useAtlasStore((state) => state.landingOpen);
-  const places = useMemo(() => placeLabels(), []);
+  const plain = useAtlasStore((state) => state.baseMap === "none" || state.baseMap === "population");
+  const bordersOff = useAtlasStore((state) => !state.storyBorders);
+  const physical = story ? bordersOff : plain;
+  const places = useMemo(() => placeLabels().filter((label) => physical || label.style === "sea"), [physical]);
   const zones = useMemo(() => {
     if (!campaign || !story) return NONE;
     const active = new Set(storyOf(campaign).steps[stepIndex]?.territories ?? []);

@@ -63,7 +63,7 @@ export function SmartLabels() {
       const node = label ? labelNodes.get(label.id) : undefined;
       if (!label || !node) continue;
       projected.copy(label.anchor).project(camera);
-      layout.place(index, node, ((projected.x + 1) / 2) * size.width, ((1 - projected.y) / 2) * size.height, label.event || label.world ? 21 : 7, size);
+      layout.place(index, node, ((projected.x + 1) / 2) * size.width, ((1 - projected.y) / 2) * size.height, label.event || label.world ? 21 : 18, size);
     }
     layout.commit((index) => {
       const label = labels[index];

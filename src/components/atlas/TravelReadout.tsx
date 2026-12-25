@@ -16,14 +16,15 @@ function describe(days: number, t: ReturnType<typeof useT>): string {
 export function TravelReadout() {
   const hover = useAtlasStore((state) => state.hover);
   const origin = useAtlasStore((state) => state.travelOrigin);
+  const travelling = useAtlasStore((state) => state.lens === "travel");
   const t = useT();
-  if (!hover || !origin) return null;
+  if (!travelling || !hover || !origin) return null;
   const ready = travelReady(origin.coordinates);
   const days = ready ? travelDaysAt(hover.coordinates) : null;
   return (
     <div
       role="status"
-      className="glass-panel pointer-events-none fixed z-30 rounded-lg px-2.5 py-1.5 text-[11.5px] text-ink"
+      className="glass-panel pointer-events-none fixed z-30 rounded-lg px-2.5 py-1.5 text-[13px] text-ink"
       style={{ left: hover.clientX + 14, top: hover.clientY + 14 }}
     >
       {!ready ? t("travel.calculating") : days === null ? t("travel.unreachable") : t("travel.from", { duration: describe(days, t), origin: origin.label })}

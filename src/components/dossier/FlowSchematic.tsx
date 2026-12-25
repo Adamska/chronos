@@ -29,14 +29,14 @@ function ExchangeDiagram({ schematic }: { readonly schematic: ExchangeSchematic 
       <path d={`M 272 ${middle + 10} C 210 ${height - 14}, 150 ${height - 14}, 88 ${middle + 10}`} fill="none" stroke={TEAL} strokeWidth="1.4" className="flow-dash" />
       <path d={`M 266 ${middle - 16} l 6 6 l -8 2`} fill="none" stroke={OCHRE} strokeWidth="1.4" />
       <path d={`M 94 ${middle + 16} l -6 -6 l 8 -2`} fill="none" stroke={TEAL} strokeWidth="1.4" />
-      <text x="180" y={top - 12} textAnchor="middle" fontSize="8.5" letterSpacing="1.6" fill={OCHRE} fontFamily="var(--font-plex-mono)">{t("schematic.eastbound")}</text>
+      <text x="180" y={top - 12} textAnchor="middle" fontSize="10.5" fill={OCHRE} fontFamily="var(--font-instrument)">{t("schematic.eastbound")}</text>
       {east.map((item, index) => (
         <text key={item} x="180" y={top + 6 + index * laneHeight} textAnchor="middle" fontSize="10.5" fill={INK} fontFamily="var(--font-inter)">{item}</text>
       ))}
       {west.map((item, index) => (
         <text key={item} x="180" y={middle + 26 + index * laneHeight} textAnchor="middle" fontSize="10.5" fill={INK} fontFamily="var(--font-inter)">{item}</text>
       ))}
-      <text x="180" y={height - 4} textAnchor="middle" fontSize="8.5" letterSpacing="1.6" fill={TEAL} fontFamily="var(--font-plex-mono)">{t("schematic.westbound")}</text>
+      <text x="180" y={height - 4} textAnchor="middle" fontSize="10.5" fill={TEAL} fontFamily="var(--font-instrument)">{t("schematic.westbound")}</text>
     </svg>
   );
 }
@@ -55,7 +55,7 @@ function CausalChain({ schematic }: { readonly schematic: CausalSchematic }) {
           <g key={step}>
             <rect x="36" y={y} width="316" height="32" rx="7" fill={last ? "rgb(217 164 65 / 0.12)" : "#0b1016"} stroke={last ? "rgb(217 164 65 / 0.5)" : "rgb(233 228 216 / 0.14)"} />
             <circle cx="16" cy={y + 16} r="10" fill="none" stroke={last ? OCHRE : MUTED} />
-            <text x="16" y={y + 19.5} textAnchor="middle" fontSize="10" fill={last ? OCHRE : MUTED} fontFamily="var(--font-plex-mono)">{index + 1}</text>
+            <text x="16" y={y + 19.5} textAnchor="middle" fontSize="10" fill={last ? OCHRE : MUTED} fontFamily="var(--font-instrument)">{index + 1}</text>
             <text x="48" y={y + 20} fontSize="11" fill={INK} fontFamily="var(--font-inter)">{step.length > 52 ? `${step.slice(0, 51)}…` : step}</text>
             {last ? null : <path d={`M 16 ${y + 27} v 16 M 12 ${y + 39} l 4 4 l 4 -4`} fill="none" stroke={MUTED} className="flow-dash" />}
           </g>

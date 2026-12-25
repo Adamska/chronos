@@ -4,6 +4,7 @@ const shaderGlobs = ["*.vert", "*.frag", "*.glsl"] as const;
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  devIndicators: false,
   transpilePackages: ["three"],
   turbopack: {
     rules: Object.fromEntries(shaderGlobs.map((glob) => [glob, { type: "raw" as const }])),

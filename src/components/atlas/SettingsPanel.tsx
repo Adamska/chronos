@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useShareLink } from "@/components/atlas/useShareLink";
-import { useT } from "@/i18n/I18nProvider";
+import { LanguageSwitch } from "@/components/hud/LanguageSwitch";
+import { useLocale, useT } from "@/i18n/I18nProvider";
 import { type QualityTier, useQualityStore } from "@/scene/quality";
 import { useAtlasStore } from "@/store/useAtlasStore";
 
@@ -11,10 +13,10 @@ function Toggle({ label, hint, checked, onChange }: { label: string; hint: strin
   return (
     <label className="flex cursor-pointer items-start justify-between gap-4 py-2">
       <span>
-        <span className="block text-[12.5px] text-ink">{label}</span>
-        <span className="block text-[11px] text-ink-muted">{hint}</span>
+        <span className="block text-[14px] text-ink">{label}</span>
+        <span className="block text-[12.5px] text-ink-muted">{hint}</span>
       </span>
-      <input type="checkbox" className="mt-1 size-4 accent-[#d9a441]" checked={checked} onChange={(event) => onChange(event.target.checked)} />
+      <input type="checkbox" className="mt-1 size-5 accent-[#e2ad54]" checked={checked} onChange={(event) => onChange(event.target.checked)} />
     </label>
   );
 }
@@ -33,12 +35,13 @@ export function SettingsPanel() {
   const requestPoster = useAtlasStore((state) => state.requestPoster);
   const share = useShareLink();
   const t = useT();
+  const locale = useLocale();
 
   return (
-    <section aria-label={t("rail.settings.label")} className="glass-panel pointer-events-auto rounded-2xl px-4 py-3">
-      <h2 className="eyebrow mb-2">{t("rail.settings.label")}</h2>
-      <p className="text-[12.5px] text-ink">{t("settings.quality")}</p>
-      <div className="mt-1.5 grid grid-cols-4 gap-1 rounded-full bg-white/[0.04] p-0.5 text-[11px]">
+    <section aria-label={t("rail.settings.label")} className="glass-panel pointer-events-auto rounded-2xl p-5">
+      <h2 className="mb-3 font-display text-[19px] font-medium text-ink">{t("rail.settings.label")}</h2>
+      <p className="text-[14px] text-ink">{t("settings.quality")}</p>
+      <div className="mt-1.5 grid grid-cols-4 gap-1 rounded-full bg-white/[0.04] p-0.5 text-[12.5px]">
         {TIERS.map((option) => {
           const active = option === "auto" ? !pinned : pinned && tier === option;
           return (
@@ -47,14 +50,14 @@ export function SettingsPanel() {
               type="button"
               aria-pressed={active}
               onClick={() => pin(option === "auto" ? null : option)}
-              className={`rounded-full px-2 py-1 transition ${active ? "bg-white/10 text-ink" : "text-ink-muted hover:text-ink"}`}
+              className={`min-h-9 rounded-full px-2 transition ${active ? "bg-white/10 text-ink" : "text-ink-muted hover:text-ink"}`}
             >
               {t(`settings.tier.${option}`)}
             </button>
           );
         })}
       </div>
-      <p className="mt-1.5 text-[11px] text-ink-muted">
+      <p className="mt-1.5 text-[12.5px] text-ink-muted">
         {t(`settings.current.${tier}`)}
         {pinned ? "" : t("settings.adaptive")}.
       </p>
@@ -65,13 +68,19 @@ export function SettingsPanel() {
           <Toggle label={t("settings.narration.label")} hint={t("settings.narration.hint")} checked={narration} onChange={setNarration} />
         ) : null}
       </div>
-      <div className="mt-2 flex flex-wrap gap-2 border-t border-hairline pt-3 text-[11.5px]">
-        <button type="button" onClick={share.copy} className="rounded-full border border-hairline px-3 py-1 text-ink-muted hover:text-ink">
+      <div className="flex justify-center border-t border-hairline pt-3 md:hidden">
+        <LanguageSwitch />
+      </div>
+      <div className="mt-2 flex flex-wrap gap-2 border-t border-hairline pt-3 text-[13px]">
+        <button type="button" onClick={share.copy} className="min-h-10 rounded-full border border-hairline px-4 text-ink-muted hover:text-ink">
           {share.copied ? t("rail.share.copied") : t("rail.share.label")}
         </button>
-        <button type="button" onClick={requestPoster} className="rounded-full border border-hairline px-3 py-1 text-ink-muted hover:text-ink">
+        <button type="button" onClick={requestPoster} className="min-h-10 rounded-full border border-hairline px-4 text-ink-muted hover:text-ink">
           {t("rail.poster.label")}
         </button>
+        <Link href={`/${locale}/about`} className="grid min-h-10 place-items-center rounded-full border border-hairline px-4 text-ink-muted hover:text-ink">
+          {t("about.open")}
+        </Link>
       </div>
     </section>
   );

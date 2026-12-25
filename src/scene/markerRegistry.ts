@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react";
 import type { Vector3 } from "three";
 
 export interface MarkerSource {
@@ -35,11 +36,30 @@ export function markerAt(x: number, y: number): { readonly id: string; readonly 
   return found;
 }
 
+const listeners = new Set<() => void>();
+
+export function eachVisibleMarker(visit: (x: number, y: number) => void): void {
+  sources.forEach(({ ids, screen }) => {
+    for (let index = 0; index < ids.length; index += 1) {
+      if ((screen[index * 3 + 2] ?? 0) >= 0.3) visit(screen[index * 3] ?? 0, screen[index * 3 + 1] ?? 0);
+    }
+  });
+}
+
 export function setHoveredMarker(id: string | null): void {
+  if (hovered === id) return;
   hovered = id;
+  listeners.forEach((listener) => listener());
 }
 
 export const hoveredMarker = (): string | null => hovered;
+
+function subscribe(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+export const useHoveredMarker = (): string | null => useSyncExternalStore(subscribe, hoveredMarker, () => null);
 
 export function facingAmount(anchor: Vector3, camera: Vector3): number {
   const distance = camera.length() || 1;

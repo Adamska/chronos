@@ -1,4 +1,4 @@
-import { CELL_DEGREES, MASK_HEIGHT, MASK_WIDTH } from "@/geo/landBuild";
+import { CELL_DEGREES, MASK_HEIGHT, MASK_WIDTH } from "@/geo/landMask";
 import type { LonLat } from "@/types/chronicle";
 
 export const MAX_DAYS = 730;

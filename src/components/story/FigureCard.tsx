@@ -1,24 +1,44 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useOutsideClick } from "@/components/atlas/useOutsideClick";
-import { useWikipediaSummary } from "@/components/dossier/useWikipediaSummary";
+import { Portrait } from "@/components/story/Portrait";
+import { Icon } from "@/components/ui/Icon";
+import { Sheet } from "@/components/ui/Sheet";
 import { formatSpan, formatYear } from "@/data/campaigns/registry";
 import { storyOf } from "@/data/story";
 import { useT } from "@/i18n/I18nProvider";
 import { useChronosStore } from "@/store/useChronosStore";
 import type { KeyFigure } from "@/types/story";
 
-function Portrait({ figure }: { readonly figure: KeyFigure }) {
-  const summary = useWikipediaSummary(figure.wikipediaSlug);
-  const thumbnail = summary.status === "ready" ? summary.summary.thumbnail : undefined;
-  if (thumbnail) {
-    return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img src={thumbnail.source} alt="" className="size-16 shrink-0 rounded-xl object-cover object-top ring-1 ring-hairline" />
-    );
-  }
-  return <span className="grid size-16 shrink-0 place-items-center rounded-xl bg-white/[0.05] font-serif text-[28px] text-ochre-soft ring-1 ring-hairline">{figure.name.charAt(0)}</span>;
+function LifeStops({ figure }: { readonly figure: KeyFigure }) {
+  const requestCamera = useChronosStore((state) => state.requestCamera);
+  const [active, setActive] = useState<number | null>(null);
+  return (
+    <ol className="relative px-3 pb-5">
+      <span aria-hidden className="absolute bottom-10 left-[33px] top-6 w-px bg-[#b08adf]/50" />
+      {figure.places.map((place, index) => (
+        <li key={`${place.year}-${index}`}>
+          <button
+            type="button"
+            onClick={() => {
+              setActive(index);
+              requestCamera({ id: `${figure.id}-${index}`, year: place.year, title: place.place, caption: place.note, target: place.coordinates, altitude: 0.95, tilt: 18 });
+            }}
+            className={`relative flex w-full gap-3.5 rounded-xl px-2 py-2.5 text-left transition ${active === index ? "bg-ink/10" : "hover:bg-ink/5"}`}
+          >
+            <span className="z-[1] grid size-7 shrink-0 place-items-center rounded-full bg-[#6a4a9c] text-[13px] font-semibold tabular-nums text-ink">{index + 1}</span>
+            <span className="min-w-0 pt-0.5">
+              <span className="block text-[14.5px] font-medium text-ink">
+                {place.place} <span className="ml-1 text-[13px] font-normal tabular-nums text-ochre-soft">{formatYear(place.year)}</span>
+              </span>
+              <span className="mt-0.5 block text-[13.5px] leading-snug text-ink-muted">{place.note}</span>
+            </span>
+          </button>
+        </li>
+      ))}
+    </ol>
+  );
 }
 
 export function FigureCard() {
@@ -26,47 +46,35 @@ export function FigureCard() {
   const campaign = useChronosStore((state) => state.campaign);
   const figureId = useChronosStore((state) => state.figureId);
   const showFigure = useChronosStore((state) => state.showFigure);
-  const requestCamera = useChronosStore((state) => state.requestCamera);
-  const root = useRef<HTMLElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   const figure = campaign && figureId ? storyOf(campaign).figures.find((entry) => entry.id === figureId) : undefined;
   useOutsideClick(root, () => showFigure(null), Boolean(figure));
   if (!figure) return null;
+  const close = () => showFigure(null);
 
   return (
-    <section ref={root} data-hud-zone aria-label={figure.name} className="glass-panel fade-rise pointer-events-auto flex min-h-0 max-h-full w-full flex-col rounded-2xl">
-      <header className="flex gap-3 px-4 pb-3 pt-4">
-        <Portrait figure={figure} />
-        <div className="min-w-0 flex-1">
-          <h2 className="font-serif text-[19px] leading-tight text-ink">{figure.name}</h2>
-          <p className="mt-0.5 font-mono text-[10.5px] text-ink-muted">
-            {formatSpan(figure.born, figure.died)}
-          </p>
-          <p className="mt-1 text-[12px] leading-snug text-ink/80">{figure.role}</p>
-        </div>
-        <button type="button" onClick={() => showFigure(null)} aria-label={t("dossier.close")} className="grid size-7 shrink-0 place-items-center rounded-full text-ink-muted hover:bg-white/10 hover:text-ink">
-          ×
-        </button>
-      </header>
-      <p className="eyebrow border-t border-hairline px-4 pt-3">{t("figure.life")}</p>
-      <ol className="scrollbar-quiet min-h-0 flex-1 overflow-y-auto px-2 pb-3 pt-1">
-        {figure.places.map((place, index) => (
-          <li key={`${place.year}-${index}`}>
-            <button
-              type="button"
-              onClick={() =>
-                requestCamera({ id: `${figure.id}-${index}`, year: place.year, title: place.place, caption: place.note, target: place.coordinates, altitude: 0.95, tilt: 18 })
-              }
-              className="flex w-full gap-3 rounded-xl px-2 py-2 text-left transition hover:bg-white/[0.05]"
-            >
-              <span className="mt-0.5 w-[5.5rem] shrink-0 whitespace-nowrap font-mono text-[10.5px] tabular-nums text-ochre-soft">{formatYear(place.year)}</span>
-              <span className="min-w-0">
-                <span className="block text-[12.5px] text-ink">{place.place}</span>
-                <span className="block text-[11.5px] leading-snug text-ink-muted">{place.note}</span>
-              </span>
+    <div ref={root} className="fade-rise flex min-h-0 max-h-full w-full flex-col">
+      <Sheet
+        label={figure.name}
+        peek={150}
+        onDismiss={close}
+        header={
+          <header className="flex items-center gap-4 px-5 pb-3 pt-1 md:pt-4">
+            <Portrait figure={figure} className="h-[92px] w-[76px] rounded-2xl text-[34px]" />
+            <div className="min-w-0 flex-1">
+              <h2 className="font-display text-[22px] font-medium leading-tight text-ink">{figure.name}</h2>
+              <p className="mt-0.5 text-[13px] tabular-nums text-ochre-soft">{formatSpan(figure.born, figure.died)}</p>
+              <p className="mt-1 text-[13.5px] leading-snug text-ink-muted">{figure.role}</p>
+            </div>
+            <button type="button" onClick={close} aria-label={t("dossier.close")} className="icon-button -mr-2 self-start">
+              <Icon name="close" />
             </button>
-          </li>
-        ))}
-      </ol>
-    </section>
+          </header>
+        }
+      >
+        <p className="eyebrow border-t border-hairline px-5 pb-1 pt-3.5">{t("figure.life")}</p>
+        <LifeStops key={figure.id} figure={figure} />
+      </Sheet>
+    </div>
   );
 }

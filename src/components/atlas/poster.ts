@@ -1,6 +1,5 @@
 import { formatYear } from "@/data/campaigns/registry";
 import { translate } from "@/i18n/dictionaries";
-import type { ChronicleCampaign } from "@/types/chronicle";
 
 const WIDTH = 2400;
 const HEIGHT = 1500;
@@ -33,14 +32,14 @@ function wrap(context: CanvasRenderingContext2D, text: string, maxWidth: number)
   return lines;
 }
 
-export async function composePoster(globe: string, campaign: ChronicleCampaign | null, year: number, caption: string | null): Promise<Blob | null> {
+export async function composePoster(globe: string, title: string, year: number, caption: string | null): Promise<Blob | null> {
   const canvas = document.createElement("canvas");
   canvas.width = WIDTH;
   canvas.height = HEIGHT;
   const context = canvas.getContext("2d");
   if (!context) return null;
-  const serif = fontFamily("--font-newsreader", "Georgia, serif");
-  const mono = fontFamily("--font-plex-mono", "monospace");
+  const serif = fontFamily("--font-fraunces", "Georgia, serif");
+  const sans = fontFamily("--font-instrument", "sans-serif");
 
   context.fillStyle = "#05070a";
   context.fillRect(0, 0, WIDTH, HEIGHT);
@@ -55,20 +54,20 @@ export async function composePoster(globe: string, campaign: ChronicleCampaign |
   context.fillRect(0, 0, WIDTH, HEIGHT);
 
   const left = 120;
-  context.fillStyle = "#d9a441";
-  context.font = `500 30px ${mono}`;
-  context.fillText(`CHRONOS  ·  ${formatYear(year).toUpperCase()}`, left, HEIGHT - 430);
+  context.fillStyle = "#f3cf8c";
+  context.font = `600 34px ${sans}`;
+  context.fillText(`Chronos · ${formatYear(year)}`, left, HEIGHT - 430);
   context.fillStyle = "#e9e4d8";
   context.font = `400 104px ${serif}`;
-  const titleLines = wrap(context, campaign?.title ?? "Chronos", WIDTH - left * 2);
+  const titleLines = wrap(context, title, WIDTH - left * 2);
   titleLines.slice(0, 2).forEach((line, index) => context.fillText(line, left, HEIGHT - 320 + index * 112 - (titleLines.length > 1 ? 112 : 0)));
   if (caption) {
     context.font = `italic 400 44px ${serif}`;
     context.fillStyle = "rgba(233, 228, 216, 0.82)";
     wrap(context, caption, WIDTH * 0.62).slice(0, 2).forEach((line, index) => context.fillText(line, left, HEIGHT - 190 + index * 56));
   }
-  context.font = `400 22px ${mono}`;
-  context.fillStyle = "rgba(233, 228, 216, 0.45)";
+  context.font = `400 22px ${sans}`;
+  context.fillStyle = "rgba(233, 228, 216, 0.72)";
   context.fillText(translate("poster.credit"), left, HEIGHT - 70);
 
   return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));

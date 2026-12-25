@@ -1,4 +1,5 @@
 import { storyOf } from "@/data/story";
+import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 
 export interface StoryFocus {
@@ -11,20 +12,23 @@ export interface StoryFocus {
 }
 
 const PAST_WEIGHT = 0.28;
+const PAST_STEPS = 3;
 let cached: StoryFocus = { key: "", events: new Map(), arcs: new Set(), territories: new Set(), figures: new Set(), lead: null };
 
 export function storyFocus(): StoryFocus {
   const { campaign, stepIndex, mode } = useChronosStore.getState();
-  const key = `${campaign?.id ?? ""}:${stepIndex}:${mode}`;
+  const { landingOpen, introOpen } = useAtlasStore.getState();
+  const staged = mode === "story" && !landingOpen && !introOpen;
+  const key = `${campaign?.id ?? ""}:${stepIndex}:${staged}`;
   if (cached.key === key) return cached;
   const events = new Map<string, number>();
   const arcs = new Set<string>();
   const territories = new Set<string>();
   const figures = new Set<string>();
   let lead: string | null = null;
-  if (campaign && mode === "story") {
+  if (campaign && staged) {
     const steps = storyOf(campaign).steps;
-    steps.slice(0, stepIndex).forEach((step) => step.events.forEach((id) => events.set(id, PAST_WEIGHT)));
+    steps.slice(Math.max(0, stepIndex - PAST_STEPS), stepIndex).forEach((step) => step.events.forEach((id) => events.set(id, PAST_WEIGHT)));
     const current = steps[stepIndex];
     if (current) {
       current.events.forEach((id) => events.set(id, 1));

@@ -14,9 +14,10 @@ export async function generateMetadata({ params, searchParams }: { params: Param
   const query = await searchParams;
   const id = typeof query.c === "string" ? query.c : "";
   const year = typeof query.y === "string" ? query.y : "";
+  const step = typeof query.s === "string" ? query.s : "";
   const found = findCatalogEntry(id);
   const entry = found ? localizedEntry(found, locale) : undefined;
-  const image = `/api/og?${new URLSearchParams({ ...(entry ? { c: entry.id } : {}), ...(year ? { y: year } : {}) }).toString()}`;
+  const image = `/api/og?${new URLSearchParams({ l: locale, ...(entry ? { c: entry.id } : {}), ...(entry && step ? { s: step } : {}), ...(year ? { y: year } : {}) }).toString()}`;
   const title = entry ? interpolate(dictionary, "meta.entryTitle", { title: entry.title }) : dictionary["meta.title"];
   const description = entry?.subtitle ?? dictionary["meta.description"];
   return {

@@ -25,10 +25,3 @@ export function createReliefTexture(grid: Uint8Array): DataTexture {
   return texture;
 }
 
-export function elevationAt(grid: Uint8Array, lon: number, lat: number): number {
-  const col = Math.min(RELIEF_WIDTH - 1, Math.max(0, Math.floor(((lon + 180) / 360) * RELIEF_WIDTH)));
-  const row = Math.min(RELIEF_HEIGHT - 1, Math.max(0, Math.floor(((90 - lat) / 180) * RELIEF_HEIGHT)));
-  const code = grid[row * RELIEF_WIDTH + col] ?? 128;
-  if (code >= 128) return ((code - 128) / 127) ** 2 * 6000;
-  return -(((127 - code) / 127) ** 2) * 8000;
-}
