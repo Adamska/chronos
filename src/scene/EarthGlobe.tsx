@@ -4,6 +4,7 @@ import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
 import { AdditiveBlending, BackSide, Color, ShaderMaterial, SphereGeometry } from "three";
 import { handleGlobeClick, handleGlobeHover, handleGlobeLeave } from "@/scene/globeInteraction";
+import { coastUniform } from "@/scene/sharedTextures";
 import { advanceSun, sunDirectionUniform } from "@/scene/solar";
 import { easeToward } from "@/scene/temporal";
 import { useEarthTextures } from "@/scene/useEarthTextures";
@@ -63,6 +64,7 @@ export function EarthGlobe() {
     const { uSurface, uFields, uRelief } = earthMaterial.uniforms;
     if (uSurface) uSurface.value = textures.surface;
     if (uFields) uFields.value = textures.fields;
+    coastUniform.value = textures.fields;
     if (uRelief) uRelief.value = textures.relief;
   }, [textures, earthMaterial]);
 

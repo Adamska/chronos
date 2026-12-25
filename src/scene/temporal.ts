@@ -44,10 +44,10 @@ export const ARC_KIND_COLORS: Record<GeoArc["kind"], string> = {
 };
 
 export const LAYER_COLORS: Record<LayerKind, string> = {
-  borders: "#c9b48a",
-  trade: "#e2b25a",
-  conflict: "#e0624a",
-  science: "#7cc7b8",
+  borders: "#b7791f",
+  trade: "#2f7f8f",
+  conflict: "#b8382b",
+  science: "#5b4fa0",
 };
 
 export function easeToward(current: number, target: number, delta: number, rate = 5): number {

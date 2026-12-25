@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
+import { CATEGORY_GLYPH } from "@/data/glyphs";
 import { routePresence, worldEventPresence } from "@/data/worldLayer";
 import { getActiveLocale } from "@/i18n/config";
 import { ArcField } from "@/scene/ArcField";
-import { type BeaconItem, BeaconField } from "@/scene/BeaconField";
+import { MarkerField, type MarkerItem, type MarkerRank } from "@/scene/MarkerField";
 import { overlayVisible, useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 import { useWorldStore } from "@/store/useWorldStore";
@@ -37,8 +38,8 @@ export function WorldLayers() {
   const data = useWorldData(atlasMode && (eventsOn || tradeOn));
   const events = useMemo(() => data?.events ?? [], [data]);
   const arcs = useMemo(() => data?.arcs ?? [], [data]);
-  const items = useMemo<BeaconItem[]>(
-    () => events.map((event) => ({ id: event.id, coordinates: event.coordinates, significance: event.significance, color: CATEGORY_COLORS[event.category] })),
+  const items = useMemo<MarkerItem[]>(
+    () => events.map((event) => ({ id: event.id, coordinates: event.coordinates, significance: event.significance, color: CATEGORY_COLORS[event.category], glyph: CATEGORY_GLYPH[event.category] })),
     [events],
   );
   const eventTarget = useMemo(
@@ -48,12 +49,13 @@ export function WorldLayers() {
     },
     [events],
   );
-  const emphasis = useMemo(
-    () => (index: number) => {
-      const event = events[index];
-      if (!event) return 0;
-      return useAtlasStore.getState().worldEventId === event.id ? 1.5 : 0.35 + (event.significance - 3) * 0.3;
-    },
+  const rank = useMemo(
+    () =>
+      (index: number): MarkerRank => {
+        const event = events[index];
+        if (!event) return 0;
+        return useAtlasStore.getState().worldEventId === event.id ? 2 : event.significance >= 4 ? 1 : 0;
+      },
     [events],
   );
   const routeTarget = useMemo(
@@ -67,7 +69,7 @@ export function WorldLayers() {
   if (!data) return null;
   return (
     <>
-      {items.length > 0 ? <BeaconField items={items} target={eventTarget} emphasis={emphasis} onSelect={showWorldEvent} /> : null}
+      {items.length > 0 ? <MarkerField items={items} presence={eventTarget} rank={rank} onSelect={showWorldEvent} /> : null}
       {arcs.length > 0 ? <ArcField arcs={arcs} target={routeTarget} selectedIndex={selectedRoute} onSelect={showWorldEvent} /> : null}
     </>
   );

@@ -1,0 +1,46 @@
+uniform sampler2D uGlyphs;
+uniform vec3 uPaper;
+uniform vec3 uInk;
+
+varying vec2 vPoint;
+varying vec3 vColor;
+varying float vGlyph;
+varying float vRadius;
+varying vec4 vState;
+varying float vFacing;
+
+void main() {
+  float d = length(vPoint);
+  float aa = fwidth(d);
+  float focus = vState.y;
+  float disc = 1.0 - smoothstep(vRadius - aa, vRadius, d);
+  float ring = mix(0.0, 1.7, focus);
+  float inner = 1.0 - smoothstep(vRadius - ring - aa, vRadius - ring, d);
+  float halo = (1.0 - smoothstep(vRadius, vRadius + 1.4 + aa, d)) * 0.75;
+  float shadow = exp(-max(length(vPoint + vec2(0.0, 1.5)) - vRadius, 0.0) * 0.36) * 0.42 * focus;
+
+  vec2 cell = vec2(mod(vGlyph, 4.0), floor(vGlyph / 4.0));
+  vec2 local = vPoint / max(vRadius * 1.36, 0.01);
+  vec2 uv = (cell + vec2(local.x, -local.y) * 0.5 + 0.5) / 4.0;
+  float field = texture2D(uGlyphs, vec2(uv.x, 1.0 - uv.y)).r - 0.5;
+  float inside = step(max(abs(local.x), abs(local.y)), 0.98);
+  float glyph = smoothstep(-0.5, 0.5, field / max(fwidth(field), 1e-4)) * inside * focus;
+
+  vec3 fill = mix(uPaper, vColor * 0.82, focus);
+  vec3 color = mix(uPaper, fill, inner);
+  color = mix(color, uPaper, glyph * inner);
+  float alpha = max(disc, max(halo, shadow));
+  color = mix(uInk, color, disc);
+
+  float wave = vState.w;
+  float waveRadius = mix(vRadius, vRadius * 2.5, wave);
+  float pulse = (1.0 - smoothstep(0.6, 0.6 + 2.0 * aa, abs(d - waveRadius))) * (1.0 - wave) * step(0.001, wave) * focus;
+  float select = (1.0 - smoothstep(0.7, 0.7 + 1.5 * aa, abs(d - vRadius - 4.5))) * vState.z;
+  float rings = max(pulse, select) * (1.0 - disc);
+  color = mix(color, uPaper, rings);
+  alpha = max(alpha, rings);
+
+  gl_FragColor = vec4(color, alpha * vFacing * min(1.0, vState.x * 1.5));
+  if (gl_FragColor.a < 0.004) discard;
+  #include <colorspace_fragment>
+}

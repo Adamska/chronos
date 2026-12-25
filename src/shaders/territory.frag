@@ -1,31 +1,41 @@
-uniform vec3 uSunDirection;
+uniform sampler2D uField;
+uniform sampler2D uCoast;
 uniform vec3 uColor;
+uniform vec3 uPaper;
 uniform float uOpacity;
-uniform float uBaseRadius;
-uniform float uTopRadius;
+uniform float uGrowth;
+uniform float uDepth;
+uniform float uPattern;
 
-varying vec3 vWorldNormal;
-varying vec3 vWorldPosition;
-varying float vElevation;
+varying vec2 vField;
+varying vec3 vNormalWorld;
+
+#define PI 3.141592653589793
 
 void main() {
-  vec3 normal = normalize(vWorldNormal);
-  vec3 radial = normalize(vWorldPosition);
-  float isWall = 1.0 - smoothstep(0.55, 0.95, abs(dot(normal, radial)));
-  float height = clamp((vElevation - uBaseRadius) / max(uTopRadius - uBaseRadius, 1e-5), 0.0, 1.0);
-  float daylight = smoothstep(-0.25, 0.3, dot(radial, uSunDirection));
+  vec3 n = normalize(vNormalWorld);
+  vec2 uv = vec2(atan(n.x, n.z) / (2.0 * PI) + 0.5, asin(clamp(n.y, -1.0, 1.0)) / PI + 0.5);
+  float coast = (textureLod(uCoast, uv, 0.0).r - 0.5) * 80.0 * 0.04395;
+  float raw = (texture2D(uField, vField).r - 0.25) * 12.0;
+  float front = mix(uDepth, 0.0, uGrowth);
+  float border = raw - front;
+  float edge = min(border, coast + 0.02);
+  float pixel = max(fwidth(raw), 1e-4);
+  float inside = smoothstep(-0.5 * pixel, 0.5 * pixel, edge);
+  if (inside * uOpacity < 0.004) discard;
 
-  float stripe = dot(vWorldPosition, vec3(0.57735)) * 260.0;
-  float stripeWidth = max(fwidth(stripe), 1e-4);
-  float hatch = 1.0 - smoothstep(0.0, stripeWidth * 1.5, abs(fract(stripe) - 0.5) - 0.32);
+  float line = 1.0 - smoothstep(1.1 * pixel, 2.1 * pixel, border);
+  float wash = exp(-max(border, 0.0) * 0.85);
+  float body = 0.24 + 0.4 * wash;
 
-  float capAlpha = 0.16 + hatch * 0.08;
-  float wallAlpha = 0.6 * (1.0 - height * 0.75);
-  float alpha = uOpacity * mix(capAlpha, wallAlpha, isWall);
+  float diagonal = (gl_FragCoord.x + gl_FragCoord.y) / 7.0;
+  float hatch = smoothstep(0.32, 0.18, abs(fract(diagonal) - 0.5)) * uPattern;
+  body = mix(body, body * 0.55 + hatch * 0.3, uPattern);
 
-  vec3 color = uColor * (0.5 + 0.6 * daylight) * (1.0 + isWall * 0.35);
-  gl_FragColor = vec4(color, alpha);
-  #include <tonemapping_fragment>
+  vec3 color = mix(uColor, uColor * 0.62, wash * 0.35);
+  color = mix(color, uPaper, line * 0.72);
+  float alpha = max(body, line * 0.95) * inside * uOpacity;
+  float facing = smoothstep(0.02, 0.2, dot(n, normalize(cameraPosition - n)));
+  gl_FragColor = vec4(color, alpha * facing);
   #include <colorspace_fragment>
-  gl_FragColor = any(isnan(gl_FragColor)) || any(isinf(gl_FragColor)) ? vec4(0.0) : gl_FragColor;
 }

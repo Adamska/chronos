@@ -1,5 +1,6 @@
 import type { ThreeEvent } from "@react-three/fiber";
 import { vector3ToLonLat } from "@/geo/sphericalMath";
+import { markerAt, setHoveredMarker } from "@/scene/markerRegistry";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 import type { LonLat } from "@/types/chronicle";
@@ -13,6 +14,11 @@ export function formatCoordinates([lon, lat]: LonLat): string {
 export function handleGlobeClick(event: ThreeEvent<MouseEvent>): void {
   event.stopPropagation();
   if (event.delta > 6) return;
+  const marker = markerAt(event.nativeEvent.offsetX, event.nativeEvent.offsetY);
+  if (marker) {
+    marker.select();
+    return;
+  }
   const point = vector3ToLonLat(event.point);
   const atlas = useAtlasStore.getState();
   if (useChronosStore.getState().mode !== "atlas") return;
@@ -25,6 +31,9 @@ export function handleGlobeClick(event: ThreeEvent<MouseEvent>): void {
 
 export function handleGlobeHover(event: ThreeEvent<PointerEvent>): void {
   event.stopPropagation();
+  const marker = event.nativeEvent.buttons === 0 ? markerAt(event.nativeEvent.offsetX, event.nativeEvent.offsetY) : null;
+  setHoveredMarker(marker?.id ?? null);
+  document.body.style.cursor = marker ? "pointer" : "";
   const atlas = useAtlasStore.getState();
   if (atlas.lens !== "travel") {
     if (atlas.hover) atlas.setHover(null);
@@ -37,5 +46,7 @@ export function handleGlobeHover(event: ThreeEvent<PointerEvent>): void {
 }
 
 export function handleGlobeLeave(): void {
+  setHoveredMarker(null);
+  document.body.style.cursor = "";
   if (useAtlasStore.getState().hover) useAtlasStore.getState().setHover(null);
 }
