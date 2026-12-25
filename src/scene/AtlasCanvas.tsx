@@ -26,10 +26,11 @@ import { NightLights } from "@/scene/NightLights";
 import { DepthRange } from "@/scene/DepthRange";
 import { ViewOffset } from "@/scene/ViewOffset";
 import { IdleThrottle } from "@/scene/IdleThrottle";
-import { useQuality } from "@/scene/quality";
+import { isSoftwareRenderer, useQuality, useQualityStore } from "@/scene/quality";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { CloudLayer } from "@/scene/CloudLayer";
 import { FrontLines } from "@/scene/FrontLines";
+import { SoftwarePacer } from "@/scene/SoftwarePacer";
 import { Sky } from "@/scene/Sky";
 import { SmartLabels } from "@/scene/SmartLabels";
 import { TerritoryLayer } from "@/scene/TerritoryLayer";
@@ -72,6 +73,7 @@ function watchContext(canvas: HTMLCanvasElement): void {
 
 export default function AtlasCanvas() {
   const quality = useQuality();
+  const software = useQualityStore((state) => state.software);
 
   return (
     <Canvas
@@ -83,6 +85,7 @@ export default function AtlasCanvas() {
       onCreated={({ gl }) => {
         gl.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
         watchContext(gl.domElement);
+        if (isSoftwareRenderer(gl.getContext())) useQualityStore.getState().emulate();
       }}
     >
       <color attach="background" args={["#0b0a08"]} />
@@ -95,7 +98,7 @@ export default function AtlasCanvas() {
       <CameraDirector />
       <DepthRange />
       <ViewOffset />
-      <IdleThrottle />
+      {software ? <SoftwarePacer /> : <IdleThrottle />}
       <PosterCapture />
       <ClipCapture />
       <AdaptiveResolution />

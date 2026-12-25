@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const port = Number(process.env.E2E_PORT ?? 3210);
+const software = process.env.E2E_SOFTWARE ? ["--use-angle=swiftshader"] : [];
 
 export default defineConfig({
   testDir: "tests/e2e",
@@ -13,7 +14,7 @@ export default defineConfig({
     baseURL: `http://localhost:${port}`,
     viewport: { width: 1440, height: 900 },
     trace: "retain-on-failure",
-    launchOptions: { headless: true, args: ["--mute-audio", "--use-gl=angle", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] },
+    launchOptions: { headless: true, args: ["--mute-audio", "--use-gl=angle", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", ...software] },
   },
   projects: [
     {

@@ -32,9 +32,11 @@ interface QualityState {
   tier: QualityTier;
   pinned: boolean;
   strained: boolean;
+  software: boolean;
   pin: (tier: QualityTier | null) => void;
   spare: (tier: QualityTier) => void;
   strain: () => void;
+  emulate: () => void;
   relax: () => void;
 }
 
@@ -42,10 +44,23 @@ export const useQualityStore = create<QualityState>()((set) => ({
   tier: detectInitialTier(),
   pinned: false,
   strained: false,
+  software: false,
+  emulate: () => set((state) => (state.pinned ? { software: true } : { software: true, tier: "low", strained: true })),
   strain: () => set((state) => (state.pinned || state.strained ? {} : { tier: "low", strained: true })),
   relax: () => set({ strained: false }),
   spare: (tier) => set((state) => (state.pinned || RANK[tier] >= RANK[state.tier] ? {} : { tier })),
-  pin: (tier) => set(tier ? { tier, pinned: true, strained: false } : { tier: detectInitialTier(), pinned: false, strained: false }),
+  pin: (tier) =>
+    set(({ software }) => {
+      if (tier) return { tier, pinned: true, strained: false };
+      return { tier: software ? "low" : detectInitialTier(), pinned: false, strained: software };
+    }),
 }));
 
 export const useQuality = (): QualitySettings => useQualityStore((state) => (state.strained ? STRAINED : QUALITY_SETTINGS[state.tier]));
+
+const SOFTWARE_RENDERER = /swiftshader|llvmpipe|softpipe|software|basic render/i;
+
+export function isSoftwareRenderer(gl: WebGLRenderingContext | WebGL2RenderingContext): boolean {
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  return SOFTWARE_RENDERER.test(String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)));
+}
