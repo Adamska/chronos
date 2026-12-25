@@ -13,18 +13,21 @@ import armies
 import cities
 import courts
 import folk
+import frontier
 import havoc
 import medieval
 import modernity
+import monuments
 import objects
 import places
 import sanctuaries
 import ships
 import shrines
+import strongholds
 import units
 import wonders
 
-MODELS = {name: make for module in (units, armies, folk, ships, places, cities, sanctuaries, antiquity, medieval, courts, modernity, objects, shrines, havoc, wonders) for name, make in module.MODELS.items()}
+MODELS = {name: make for module in (units, armies, folk, ships, places, cities, sanctuaries, antiquity, medieval, courts, modernity, objects, shrines, havoc, wonders, monuments, strongholds, frontier) for name, make in module.MODELS.items()}
 
 
 def main():
