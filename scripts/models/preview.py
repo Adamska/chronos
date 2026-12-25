@@ -8,14 +8,23 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
 
+import antiquity
+import armies
+import cities
+import courts
+import folk
 import havoc
+import medieval
+import modernity
+import objects
 import places
 import sanctuaries
 import ships
+import shrines
 import units
 import wonders
 
-MODELS = {**units.MODELS, **ships.MODELS, **places.MODELS, **sanctuaries.MODELS, **havoc.MODELS, **wonders.MODELS}
+MODELS = {name: make for module in (units, armies, folk, ships, places, cities, sanctuaries, antiquity, medieval, courts, modernity, objects, shrines, havoc, wonders) for name, make in module.MODELS.items()}
 
 
 def main():

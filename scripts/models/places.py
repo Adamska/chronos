@@ -1,7 +1,7 @@
 import math
 
 from beings import DARK, GOLD, LINEN, OCHRE, RED, WOOD
-from havoc import blaze
+from flames import blaze
 from kit import CLOTH, SMOKE, Kit
 
 MARBLE, STONE, SAND, TILE = "#cfc2a4", "#9a8b71", "#b89a68", "#8b4a2f"
@@ -51,7 +51,7 @@ def rampart(k, a, b, height, color=STONE, width=0.13):
 
 
 def castle():
-    k = Kit()
+    k = Kit(building=True)
     corners = [(-0.75, -0.62), (0.75, -0.62), (0.75, 0.62), (-0.75, 0.62)]
     for a, b in zip(corners, corners[1:] + corners[:1]):
         rampart(k, a, b, 0.5)
@@ -71,7 +71,7 @@ def castle():
 
 
 def village(wall=PLASTER, roof=TILE, flat=False, count=11, seed=1.0, tall=0.0):
-    k = Kit()
+    k = Kit(building=True)
     for i in range(count):
         radius = 0.08 + 0.23 * math.sqrt(i)
         a = i * 2.4 + seed
@@ -96,7 +96,7 @@ def town():
 
 
 def huts():
-    k = Kit()
+    k = Kit(building=True)
     for x, y, size in ((0, 0.1, 0.36), (-0.7, 0.35, 0.28), (0.66, 0.42, 0.3), (-0.5, -0.5, 0.31), (0.45, -0.55, 0.28)):
         k.lathe([(size, 0), (size * 0.97, size * 0.95)], (x, y, 0), MUD, 14)
         k.cone(size * 1.36, 0.02, size * 1.25, (x, y, size * 0.85), "#8b7142", 14)
@@ -108,7 +108,7 @@ def huts():
 
 
 def yurts():
-    k = Kit()
+    k = Kit(building=True)
     for x, y, size in ((0, 0, 0.46), (-0.95, 0.4, 0.33), (0.9, 0.35, 0.35), (0.5, -0.8, 0.3), (-0.65, -0.7, 0.32)):
         k.lathe([(size, 0), (size, size * 0.72), (size * 0.26, size * 1.18), (size * 0.2, size * 1.22)], (x, y, 0), LINEN, 16)
         for z in (0.2, 0.55):
@@ -121,7 +121,7 @@ def yurts():
 
 
 def palace():
-    k = Kit()
+    k = Kit(building=True)
     k.box((2.1, 1.7, 0.26), (0, 0, 0.13), SAND, 0.97)
     k.box((0.7, 0.3, 0.05), (0, 0.98, 0.13), SAND, 1, (-0.5, 0, 0))
     for x in range(5):
@@ -137,7 +137,7 @@ def palace():
 
 
 def wall():
-    k = Kit()
+    k = Kit(building=True)
     stops = [(-1.6, -0.35), (-0.55, 0.12), (0.5, -0.16), (1.6, 0.3)]
     for a, b in zip(stops, stops[1:]):
         rampart(k, a, b, 0.36, "#8d7f68", 0.22)
@@ -148,7 +148,7 @@ def wall():
 
 
 def factory():
-    k = Kit()
+    k = Kit(building=True)
     for i in range(3):
         k.box((0.46, 1.15, 0.46), (-0.46 + i * 0.46, 0, 0.23), "#74432f")
         k.prism([(-0.23, 0), (0.23, 0), (-0.23, 0.26)], 1.15, (-0.46 + i * 0.46, 0, 0.46), SLATE)
@@ -165,7 +165,7 @@ def factory():
 
 
 def modern():
-    k = Kit()
+    k = Kit(building=True)
     for i in range(17):
         radius = 0.27 * math.sqrt(i)
         a = i * 2.4
@@ -178,7 +178,7 @@ def modern():
 
 
 def lighthouse():
-    k = Kit()
+    k = Kit(building=True)
     k.box((1.0, 1.0, 0.24), (0, 0, 0.12), STONE, 0.93)
     k.box((0.56, 0.56, 0.92), (0, 0, 0.7), MARBLE, 0.82)
     k.lathe([(0.24, 0), (0.2, 0.42), (0.23, 0.44)], (0, 0, 1.16), MARBLE, 8)

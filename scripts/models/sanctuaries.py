@@ -2,13 +2,25 @@ import math
 
 from beings import DARK, GOLD, OCHRE, RED, WOOD
 from kit import Kit
-from places import MARBLE, MUD, PLASTER, SAND, SLATE, STONE, TILE, colonnade, gable, house, spire
+from places import (
+    MARBLE,
+    MUD,
+    PLASTER,
+    SAND,
+    SLATE,
+    STONE,
+    TILE,
+    colonnade,
+    gable,
+    house,
+    spire,
+)
 
 BLUE_BRICK = "#33505a"
 
 
 def temple():
-    k = Kit()
+    k = Kit(building=True)
     for i in range(3):
         k.box((1.62 - i * 0.12, 2.22 - i * 0.12, 0.07), (0, 0, 0.035 + i * 0.07), STONE)
     colonnade(k, 1.14, 1.76, 0.72, 6, 9, 0.21)
@@ -24,7 +36,7 @@ def temple():
 
 
 def pyramids():
-    k = Kit()
+    k = Kit(building=True)
     for x, y, size in ((0.1, 0.3, 1.5), (-0.95, -0.55, 1.1), (0.95, -0.75, 0.66)):
         for i in range(12):
             t = i / 12
@@ -34,7 +46,7 @@ def pyramids():
 
 
 def ziggurat():
-    k = Kit()
+    k = Kit(building=True)
     for index, (size, z, height, color) in enumerate(((2.1, 0, 0.42, MUD), (1.5, 0.42, 0.34, "#8e6138"), (1.0, 0.76, 0.28, MUD), (0.5, 1.04, 0.26, BLUE_BRICK))):
         k.box((size, size * 0.82, height), (0, 0, z + height / 2), color, 0.92)
         for i in range(7 - index * 2):
@@ -60,7 +72,7 @@ def minaret(k, x, y, height, color=PLASTER, cap=SLATE):
 
 
 def mosque():
-    k = Kit()
+    k = Kit(building=True)
     k.box((1.3, 1.2, 0.5), (0, -0.2, 0.25), PLASTER)
     k.box((1.0, 0.9, 0.2), (0, -0.2, 0.58), PLASTER)
     k.lathe([(0.42, 0), (0.42, 0.16)], (0, -0.2, 0.66), PLASTER, 16)
@@ -76,7 +88,7 @@ def mosque():
 
 
 def mudmosque():
-    k = Kit()
+    k = Kit(building=True)
     k.box((1.7, 0.95, 0.62), (0, 0, 0.31), MUD, 0.94)
     for x, height in ((-0.5, 1.05), (0, 1.35), (0.5, 1.05)):
         k.box((0.34, 0.3, height), (x, 0.44, height / 2), MUD, 0.62)
@@ -92,7 +104,7 @@ def mudmosque():
 
 
 def cathedral():
-    k = Kit()
+    k = Kit(building=True)
     k.box((0.5, 1.7, 0.72), (0, -0.2, 0.36), STONE)
     gable(k, 0.56, 1.72, 0.36, (0, -0.2, 0.72), SLATE)
     k.box((1.24, 0.42, 0.7), (0, -0.4, 0.35), STONE)
@@ -114,7 +126,7 @@ def cathedral():
 
 
 def pagoda():
-    k = Kit()
+    k = Kit(building=True)
     k.box((1.35, 1.35, 0.14), (0, 0, 0.07), STONE, 0.94)
     z, size = 0.14, 0.72
     for level in range(5):
@@ -131,7 +143,7 @@ def pagoda():
 
 
 def steppyramid():
-    k = Kit()
+    k = Kit(building=True)
     for i in range(6):
         size = 1.8 - i * 0.24
         k.box((size, size, 0.19), (0, 0, 0.095 + i * 0.19), "#94856a", 0.94)
@@ -146,7 +158,7 @@ def steppyramid():
 
 
 def stupa():
-    k = Kit()
+    k = Kit(building=True)
     k.box((1.7, 1.7, 0.16), (0, 0, 0.08), SAND, 0.96)
     k.lathe([(0.72, 0), (0.72, 0.16), (0.64, 0.18), (0.63, 0.42), (0.5, 0.72), (0.26, 0.9), (0.02, 0.96)], (0, 0, 0.16), PLASTER, 22, crease=60)
     k.box((0.26, 0.26, 0.16), (0, 0, 1.17), SAND)

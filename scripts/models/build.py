@@ -12,14 +12,23 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
 
+import antiquity
+import armies
+import cities
+import courts
+import folk
 import havoc
+import medieval
+import modernity
+import objects
 import places
 import sanctuaries
 import ships
+import shrines
 import units
 import wonders
 
-MODELS = {**units.MODELS, **ships.MODELS, **places.MODELS, **sanctuaries.MODELS, **havoc.MODELS, **wonders.MODELS}
+MODELS = {name: make for module in (units, armies, folk, ships, places, cities, sanctuaries, antiquity, medieval, courts, modernity, objects, shrines, havoc, wonders) for name, make in module.MODELS.items()}
 RAYS = 28
 
 
@@ -64,20 +73,40 @@ def occlusion(verts, faces, normals, size):
     return light
 
 
+def welded(verts, normals, size):
+    key = lambda vert: tuple(round(c / size * 4000) for c in vert)
+    sums = {}
+    for vert, normal in zip(verts, normals):
+        sums[key(vert)] = sums.get(key(vert), Vector()) + normal
+    return [sums[key(vert)].normalized() if sums[key(vert)].length > 1e-4 else normal for vert, normal in zip(verts, normals)]
+
+
+def octahedral(direction):
+    x, y, z = direction
+    total = abs(x) + abs(y) + abs(z) or 1
+    u, v = x / total, y / total
+    if z < 0:
+        u, v = (1 - abs(v)) * (1 if u >= 0 else -1), (1 - abs(u)) * (1 if v >= 0 else -1)
+    low = max(0, min(255, round((u + 1) * 127.5)))
+    high = max(0, min(255, round((v + 1) * 127.5)))
+    return low + high * 256 - 32768
+
+
 def export(name, kit, target):
     verts, faces, meta, normals = flatten(kit)
     size = max(max(abs(c) for c in vert) for vert in verts)
     light = occlusion(verts, faces, normals, size)
+    shell = welded(verts, normals, size)
     turn = lambda v: (-v.x, v.z, v.y)
     short = lambda value: max(-32767, min(32767, round(value / size * 32767)))
     position, normal, color, pivot, motion = (bytearray() for _ in range(5))
-    for vert, direction, part, shade in zip(verts, normals, meta, light):
-        position += struct.pack("<4h", *(short(value) for value in turn(vert)), 0)
-        normal += struct.pack("<4b", *(round(value * 127) for value in turn(direction)), 0)
-        color += struct.pack("<4B", *(min(255, round(((channel * shade) ** (1 / 2.2)) * 255)) for channel in part.color), round(part.metal * 255))
-        pivot += struct.pack("<4h", *(short(value) for value in turn(part.pivot)), 0)
+    for vert, direction, hull, part, shade in zip(verts, normals, shell, meta, light):
+        position += struct.pack("<4h", *(short(value) for value in turn(vert)), octahedral(turn(hull)))
+        normal += struct.pack("<4b", *(round(value * 127) for value in turn(direction)), part.stuff)
+        color += struct.pack("<4B", *(min(255, round((channel ** (1 / 2.2)) * 255)) for channel in part.color), round(part.metal * 255))
+        pivot += struct.pack("<4h", *(short(value) for value in turn(part.pivot)), part.role[0] * 1000 + round(part.role[1] * 999))
         kind, phase, amount = part.motion
-        motion += struct.pack("<4B", kind, round(phase * 255), min(255, round(amount * 255)), 0)
+        motion += struct.pack("<4B", kind, round(phase * 255), min(255, round(amount * 255)), round(shade * 255))
     index = b"".join(struct.pack("<3H", a, b, c) for a, b, c in faces)
     if len(verts) > 65535:
         raise ValueError(f"{name} has too many vertices")

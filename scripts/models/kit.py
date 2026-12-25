@@ -5,7 +5,11 @@ import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
-STILL, SWING, WHEEL, OAR, CLOTH, BOB, PROPELLER, FLAME, SMOKE = range(9)
+from pigments import CLOTH as FABRIC
+from pigments import nearest, stuff_for
+
+STILL, SWING, WHEEL, OAR, CLOTH, BOB, PROPELLER, FLAME, SMOKE, STRIKE = range(10)
+NOBODY, VICTOR, FALLS, FLEES, ADVANCE, BREACH, LEAVES, ARRIVES, SCAFFOLD, WORKS = range(10)
 TAU = math.tau
 
 
@@ -15,17 +19,19 @@ def rgb(value):
 
 
 class Part:
-    def __init__(self, verts, faces, color, metal, motion, pivot):
+    def __init__(self, verts, faces, color, metal, motion, pivot, stuff=0, role=(0, 0.0)):
         self.verts, self.faces, self.color = verts, faces, color
-        self.metal, self.motion, self.pivot = metal, motion, pivot
+        self.metal, self.motion, self.pivot, self.stuff, self.role = metal, motion, pivot, stuff, role
 
 
 class Kit:
-    def __init__(self):
+    def __init__(self, building=False):
         self.parts = []
+        self.building = building
         self.frame = Matrix.Identity(4)
         self.motion = (STILL, 0.0, 0.0)
         self.pivot = Vector((0, 0, 0))
+        self.role = (NOBODY, 0.0)
 
     @contextmanager
     def at(self, x=0, y=0, z=0, yaw=0, pitch=0, roll=0, scale=1):
@@ -43,7 +49,14 @@ class Kit:
         yield self
         self.motion, self.pivot = saved
 
-    def add(self, bm, color, metal=0.0, crease=38, thick=False):
+    @contextmanager
+    def act(self, role, delay=0.0):
+        saved = self.role
+        self.role = (role, delay % 1.0)
+        yield self
+        self.role = saved
+
+    def add(self, bm, color, metal=0.0, crease=38, thick=False, shape="solid"):
         bm.normal_update()
         if not thick:
             bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
@@ -56,7 +69,9 @@ class Kit:
         faces = [tuple(vert.index for vert in face.verts) for face in bm.faces]
         if self.frame.determinant() < 0:
             faces = [face[::-1] for face in faces]
-        self.parts.append(Part(verts, faces, rgb(color), metal, self.motion, self.pivot.copy()))
+        family, shade = nearest(color)
+        stuff = FABRIC if thick or self.motion[0] == CLOTH else stuff_for(family, shade, shape, self.building)
+        self.parts.append(Part(verts, faces, rgb(shade), metal, self.motion, self.pivot.copy() if self.motion[0] else self.frame @ Vector((0, 0, 0)), stuff, self.role))
         bm.free()
 
     def box(self, size, at, color, taper=1.0, rot=(0, 0, 0), metal=0.0, bevel=0.0):
@@ -68,14 +83,14 @@ class Kit:
         if bevel:
             bmesh.ops.bevel(bm, geom=bm.edges[:], offset=bevel, segments=1, affect="EDGES")
         self.place(bm, at, rot)
-        self.add(bm, color, metal)
+        self.add(bm, color, metal, shape="box")
 
     def cone(self, low, high, height, at, color, sides=12, rot=(0, 0, 0), metal=0.0):
         bm = bmesh.new()
         bmesh.ops.create_cone(bm, cap_ends=True, segments=sides, radius1=low, radius2=max(high, 1e-4), depth=height)
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-3)
         self.place(bm, (at[0], at[1], at[2] + height / 2), rot)
-        self.add(bm, color, metal)
+        self.add(bm, color, metal, shape="cone")
 
     def ball(self, radii, at, color, detail=2, rot=(0, 0, 0), metal=0.0, floor=None):
         bm = bmesh.new()
@@ -86,7 +101,7 @@ class Kit:
             cut = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, floor), plane_no=(0, 0, 1), clear_inner=True)
             del cut
         self.place(bm, at, rot)
-        self.add(bm, color, metal, crease=60)
+        self.add(bm, color, metal, crease=60, shape="ball")
 
     def lathe(self, profile, at, color, sides=20, metal=0.0, rot=(0, 0, 0), crease=38):
         bm = bmesh.new()
@@ -110,7 +125,7 @@ class Kit:
             j = (i + 1) % len(outline)
             bm.faces.new((front[j], front[i], back[i], back[j]))
         self.place(bm, at, rot)
-        self.add(bm, color, metal)
+        self.add(bm, color, metal, shape="prism")
 
     def tube(self, points, radii, color, sides=8, metal=0.0):
         points = [Vector(point) for point in points]
@@ -175,7 +190,7 @@ class Kit:
         with self.at(x, y, z, yaw=yaw, scale=scale):
             for part in other.parts:
                 kind, own, amount = part.motion
-                self.parts.append(Part([self.frame @ v for v in part.verts], part.faces, part.color, part.metal, (kind, (own + phase) % 1, amount), self.frame @ part.pivot))
+                self.parts.append(Part([self.frame @ v for v in part.verts], part.faces, part.color, part.metal, (kind, (own + phase) % 1, amount), self.frame @ part.pivot, part.stuff, self.role if self.role[0] else part.role))
 
     @staticmethod
     def place(bm, at, rot):

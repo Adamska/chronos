@@ -1,15 +1,15 @@
 import math
 
 from beings import BLUE, BRONZE, DARK, GOLD, LEATHER, LINEN, OCHRE, RED, WOOD, person
-from kit import BOB, CLOTH, FLAME, PROPELLER, SMOKE, SWING, Kit
 from havoc import plume
+from kit import BOB, CLOTH, FLAME, PROPELLER, SMOKE, SWING, Kit
 from places import MARBLE, SLATE, STONE
 
 PAPER = "#d8c79c"
 
 
 def armillary():
-    k = Kit()
+    k = Kit(building=True)
     k.lathe([(0.42, 0), (0.42, 0.05), (0.12, 0.12), (0.06, 0.35), (0.11, 0.42), (0.04, 0.55)], (0, 0, 0), WOOD, 16)
 
     def ring(radius, tilt, yaw, width, spin):
@@ -27,7 +27,7 @@ def armillary():
 
 
 def scroll():
-    k = Kit()
+    k = Kit(building=True)
     k.box((1.15, 0.78, 0.06), (0, 0, 0.62), WOOD)
     for x in (-0.48, 0.48):
         for y in (-0.3, 0.3):
@@ -45,7 +45,7 @@ def scroll():
 
 
 def crown():
-    k = Kit()
+    k = Kit(building=True)
     k.box((0.8, 0.8, 0.5), (0, 0, 0.25), STONE, 0.94)
     k.box((0.88, 0.88, 0.07), (0, 0, 0.53), STONE)
     k.ball((0.42, 0.42, 0.13), (0, 0, 0.66), RED, 2)
@@ -59,7 +59,7 @@ def crown():
 
 
 def tomb():
-    k = Kit()
+    k = Kit(building=True)
     k.box((0.95, 0.95, 0.12), (0, 0, 0.06), STONE)
     k.box((0.72, 0.72, 0.26), (0, 0, 0.25), MARBLE)
     k.lathe([(0.27, 0), (0.22, 0.06), (0.19, 0.85), (0.185, 0.9)], (0, 0, 0.38), MARBLE, 16)
@@ -70,7 +70,7 @@ def tomb():
 
 
 def library():
-    k = Kit()
+    k = Kit(building=True)
     for i, (size, color, yaw) in enumerate((((0.95, 0.7, 0.16), LEATHER, 0.0), ((0.85, 0.62, 0.13), RED, 0.25), ((0.75, 0.56, 0.12), BLUE, -0.15))):
         z = 0.08 + i * 0.15
         with k.at(0, 0, z, yaw=yaw):
@@ -86,7 +86,7 @@ def library():
 
 
 def press():
-    k = Kit()
+    k = Kit(building=True)
     for x in (-0.42, 0.42):
         k.box((0.14, 0.2, 1.5), (x, 0, 0.75), WOOD)
         k.box((0.24, 0.6, 0.12), (x, 0, 0.06), WOOD)
@@ -102,7 +102,7 @@ def press():
 
 
 def market():
-    k = Kit()
+    k = Kit(building=True)
     for x, color in ((-0.55, RED), (0.55, OCHRE)):
         for px in (-0.38, 0.38):
             for py, tall in ((-0.3, 0.95), (0.3, 0.78)):
@@ -119,7 +119,7 @@ def market():
 
 
 def rocket():
-    k = Kit()
+    k = Kit(building=True)
     k.box((0.95, 0.95, 0.12), (0, 0, 0.06), SLATE)
     k.lathe([(0.17, 0), (0.17, 0.95), (0.13, 1.05), (0.13, 1.55), (0.09, 1.62), (0.085, 1.85), (0.01, 2.15)], (0, 0, 0.22), LINEN, 18, 0.2)
     for z in (0.5, 1.12, 1.7):
@@ -137,7 +137,7 @@ def rocket():
 
 
 def telegraph():
-    k = Kit()
+    k = Kit(building=True)
     for y in (-0.95, 0, 0.95):
         k.tube([(0, y, 0), (0, y, 1.35)], [0.035, 0.024], WOOD, 6)
         for z in (1.1, 1.25):
@@ -151,7 +151,7 @@ def telegraph():
 
 
 def moai():
-    k = Kit()
+    k = Kit(building=True)
     k.box((2.0, 0.55, 0.16), (0, 0, 0.08), "#5d564c", 0.95)
     for x, size in ((-0.6, 0.92), (0, 1.08), (0.6, 0.97)):
         with k.at(x, 0, 0.16, scale=size):
@@ -160,7 +160,7 @@ def moai():
 
 
 def stele():
-    k = Kit()
+    k = Kit(building=True)
     k.box((0.75, 0.55, 0.14), (0, 0, 0.07), STONE)
     k.prism([(-0.25, 0), (0.25, 0), (0.22, 1.25), (0.14, 1.42), (0, 1.48), (-0.14, 1.42), (-0.22, 1.25)], 0.24, (0, 0, 0.14), "#36312b", metal=0.3)
     for i in range(11):
@@ -170,7 +170,7 @@ def stele():
 
 
 def whale():
-    k = Kit()
+    k = Kit(building=True)
     k.sculpt([[((0, 0.75, 0.05), 0.2), ((0, 0.35, 0.18), 0.3), ((0, -0.2, 0.12), 0.25), ((0, -0.7, -0.05), 0.12)]], "#4a5150", 0.045, 520, 0.2)
     with k.move(SWING, (0, -0.7, 0), 0, 0.3):
         k.sculpt([[((0, -0.7, -0.02), 0.11), ((0, -1.1, 0.22), 0.06)], [((0, -1.1, 0.22), 0.05), ((-0.32, -1.3, 0.36), 0.025)], [((0, -1.1, 0.22), 0.05), ((0.32, -1.3, 0.36), 0.025)]], "#4a5150", 0.03, 240, 0.2)
@@ -181,7 +181,7 @@ def whale():
 
 
 def serpent():
-    k = Kit()
+    k = Kit(building=True)
     for index, (y, radius) in enumerate(((0.35, 0.34), (-0.4, 0.27), (-0.98, 0.18))):
         with k.move(BOB, (0, y, 0), index * 0.2, 0.25):
             k.tube([(0, y + math.cos(a) * radius, math.sin(a) * radius * 1.15 - 0.08) for a in [math.pi * i / 10 for i in range(11)]], [0.09 - index * 0.022] * 11, "#46574a", 9, 0.25)
