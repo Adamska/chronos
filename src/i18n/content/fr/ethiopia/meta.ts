@@ -1,0 +1,95 @@
+import type { CampaignMetaTranslation } from "@/i18n/contentTypes";
+
+export const meta: CampaignMetaTranslation = {
+  title: "Éthiopie, le royaume d’en haut",
+  subtitle: "Des pierres d’Aksoum au retour de 1941",
+  summary:
+    "Sur un plateau qui domine la mer Rouge, des rois ont dressé des tours de pierre, frappé des monnaies d’or et adopté le christianisme au IVe siècle. Leurs successeurs ont taillé des églises dans le roc, bâti des châteaux à Gondar, vaincu une armée italienne à Adoua et perdu une seconde guerre quarante ans plus tard. Suivez deux mille ans d’un État que les montagnes ont protégé sans jamais l’isoler.",
+  keywords: [
+    "éthiopie",
+    "abyssinie",
+    "aksoum",
+    "axoum",
+    "obélisque",
+    "ezana",
+    "lalibela",
+    "églises rupestres",
+    "dynastie salomonide",
+    "zagoué",
+    "ahmad gragn",
+    "gondar",
+    "fasilidas",
+    "théodoros",
+    "ménélik",
+    "taytu",
+    "adoua",
+    "hailé sélassié",
+    "érythrée",
+    "mussolini",
+  ],
+  chapters: {
+    "ethio-ch-adulis": {
+      title: "Le port de l’ivoire",
+      caption: "Les défenses descendent du plateau vers un port brûlant où attendent des navires d’Égypte.",
+    },
+    "ethio-ch-ezana": {
+      title: "Un royaume chrétien",
+      caption: "À Aksoum, un roi dresse des tours de pierre, puis met la croix sur ses monnaies.",
+    },
+    "ethio-ch-refuge": {
+      title: "Un abri outre-mer",
+      caption: "Persécutés à La Mecque, des musulmans de la première heure trouvent protection auprès d’un roi chrétien.",
+    },
+    "ethio-ch-lalibela": {
+      title: "Lalibela",
+      caption: "Onze églises sont dégagées de la roche rouge du Lasta, en commençant par le toit.",
+    },
+    "ethio-ch-ahmad": {
+      title: "La guerre des deux fois",
+      caption: "Un imam de Harar envahit les hautes terres et en tient la plus grande partie pendant douze ans.",
+    },
+    "ethio-ch-gondar": {
+      title: "Les châteaux de Gondar",
+      caption: "Une cour qui a toujours vécu sous la tente s’installe derrière des murs de basalte.",
+    },
+    "ethio-ch-adwa": {
+      title: "Adoua",
+      caption: "Entre des pics abrupts, l’armée de Ménélik anéantit une force italienne et garde le pays indépendant.",
+    },
+    "ethio-ch-invasion": {
+      title: "La seconde invasion",
+      caption: "Le gaz, les chars et l’aviation ouvrent la route de l’Érythrée à Addis-Abeba.",
+    },
+    "ethio-ch-return": {
+      title: "Le retour par le Godjam",
+      caption: "L’empereur revient avec les Patriotes, qui n’ont jamais cessé de combattre.",
+    },
+  },
+  arcs: {
+    "ethio-arc-ivory": { label: "La route de l’ivoire vers Adoulis", cargo: ["ivoire", "or", "corne de rhinocéros"] },
+    "ethio-arc-red-sea": { label: "Les navires entre l’Égypte et Adoulis", cargo: ["verre", "vin", "tissus", "ivoire"] },
+    "ethio-arc-frumentius": { label: "Frumence part pour Alexandrie", cargo: ["lettres", "livres saints"] },
+    "ethio-arc-kaleb": { label: "Kaleb traverse la mer Rouge", cargo: ["soldats", "navires byzantins"] },
+    "ethio-arc-refuge": { label: "De La Mecque au roi d’Aksoum" },
+    "ethio-arc-pilgrims": { label: "Les pèlerins éthiopiens vers Jérusalem", cargo: ["bâtons de prière", "manuscrits"] },
+    "ethio-arc-zeila": { label: "Les caravanes du port de Zeila", cargo: ["or", "ivoire", "captifs", "cotonnades"] },
+    "ethio-arc-ahmad": { label: "Les campagnes de l’imam Ahmad", cargo: ["cavalerie", "canons", "arquebusiers"] },
+    "ethio-arc-portuguese": { label: "Les Portugais marchent vers l’intérieur", cargo: ["mousquets", "poudre"] },
+    "ethio-arc-massawa": { label: "La route de Gondar à Massaoua", cargo: ["musc", "or", "café", "étoffes"] },
+    "ethio-arc-napier": { label: "La marche de Napier sur Maqdala", cargo: ["13\u00a0000 soldats", "éléphants", "mulets"] },
+    "ethio-arc-menelik": { label: "L’empire marche sur Adoua", cargo: ["fusiliers", "mulets", "tentes"] },
+    "ethio-arc-italy": { label: "L’avance italienne vers Addis-Abeba", cargo: ["chars", "avions", "gaz toxiques"] },
+    "ethio-arc-exile": { label: "Le chemin d’exil de l’empereur" },
+    "ethio-arc-return": { label: "Par le Godjam avec les Patriotes", cargo: ["chameaux", "Patriotes", "fusils"] },
+  },
+  territories: {
+    "ethio-terr-aksum": { name: "Royaume d’Aksoum" },
+    "ethio-terr-himyar": { name: "Himyar sous domination aksoumite" },
+    "ethio-terr-zagwe": { name: "Royaume zagoué" },
+    "ethio-terr-solomonic": { name: "Éthiopie salomonide" },
+    "ethio-terr-adal": { name: "Sultanat d’Adal" },
+    "ethio-terr-gondar": { name: "Royaume de Gondar" },
+    "ethio-terr-menelik": { name: "Empire éthiopien" },
+    "ethio-terr-italian": { name: "Afrique orientale italienne" },
+  },
+};

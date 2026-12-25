@@ -1,0 +1,93 @@
+import type { CampaignMetaTranslation } from "@/i18n/contentTypes";
+
+export const meta: CampaignMetaTranslation = {
+  title: "Phéniciens et Carthage",
+  subtitle: "Mille ans de navires, de Byblos à la chute",
+  summary:
+    "D’une bande de côte au pied du mont Liban, les marins de Byblos, de Sidon et de Tyr portèrent le cèdre et la pourpre jusqu’à l’Atlantique et prêtèrent leur alphabet aux Grecs. L’une de leurs villes, Carthage, devint une puissance à part entière et affronta Rome dans trois guerres. Voici cette histoire racontée depuis leur rive.",
+  keywords: [
+    "phéniciens",
+    "phénicie",
+    "carthage",
+    "guerres puniques",
+    "tyr",
+    "sidon",
+    "byblos",
+    "alphabet",
+    "pourpre",
+    "murex",
+    "gadir",
+    "cadix",
+    "didon",
+    "élissa",
+    "hannon",
+    "hamilcar",
+    "hannibal",
+    "zama",
+    "melqart",
+    "tunisie",
+    "liban",
+  ],
+  chapters: {
+    "punic-ch-cedar": {
+      title: "Le cèdre et les livres de comptes",
+      caption: "Dans un petit port au pied du mont Liban, un prince fait payer un envoyé de l’Égypte avant de charger la moindre poutre.",
+    },
+    "punic-ch-carthage": {
+      title: "Une ville nouvelle en Afrique",
+      caption: "Des colons de Tyr choisissent une presqu’île à mi-chemin de la route maritime vers l’argent d’Espagne.",
+    },
+    "punic-ch-letters": {
+      title: "Des lettres dans la cargaison",
+      caption: "Vingt-deux signes traversent l’Égée avec les marchands, et des Grecs se mettent à graver leur nom sur des coupes.",
+    },
+    "punic-ch-hanno": {
+      title: "Au-delà des Colonnes",
+      caption: "Une flotte carthaginoise longe le Sahara vers le sud, avec des interprètes embarqués en chemin.",
+    },
+    "punic-ch-tyre": {
+      title: "L’île devient presqu’île",
+      caption: "Alexandre jette une route de gravats sur la mer, et la cité mère de Carthage tombe après sept mois.",
+    },
+    "punic-ch-aegates": {
+      title: "La Sicile perdue",
+      caption: "Un convoi chargé de blé rencontre la flotte romaine devant trois petites îles, et une guerre de vingt-trois ans s’achève.",
+    },
+    "punic-ch-cannae": {
+      title: "L’anneau de Cannes",
+      caption: "En un seul après-midi, une armée aux langues multiples détruit la plus grande force que Rome ait jamais alignée.",
+    },
+    "punic-ch-fall": {
+      title: "Six jours dans les rues",
+      caption: "Carthage brûle maison par maison, du port à la colline de Byrsa.",
+    },
+  },
+  arcs: {
+    "punic-arc-cedar": { label: "Le cèdre vers l’Égypte", cargo: ["cèdre", "résine", "vin"] },
+    "punic-arc-west": { label: "Tyr met le cap sur les Colonnes", cargo: ["huile d’olive", "vin", "étoffes de pourpre"] },
+    "punic-arc-silver": { label: "L’argent revient par l’Afrique", cargo: ["argent", "étain", "ivoire"] },
+    "punic-arc-elissa": { label: "Des colons vont de Tyr à Carthage", cargo: ["familles", "objets du temple", "semences"] },
+    "punic-arc-alphabet": { label: "L’alphabet traverse l’Égée", cargo: ["vingt-deux lettres", "papyrus", "coupes de bronze"] },
+    "punic-arc-etruria": { label: "Carthage commerce avec les Étrusques", cargo: ["parfums", "ivoire", "fer", "coupes de bucchero"] },
+    "punic-arc-alalia": { label: "Les flottes alliées convergent vers Alalia" },
+    "punic-arc-hanno": { label: "Le voyage d’Hannon le long de l’Afrique", cargo: ["colons", "jarres d’eau", "marchandises"] },
+    "punic-arc-himera": { label: "Hamilcar débarque en Sicile" },
+    "punic-arc-alexander": { label: "Alexandre longe la côte jusqu’à Tyr" },
+    "punic-arc-relief": { label: "La flotte de secours part pour la Sicile", cargo: ["blé", "recrues", "solde de l’armée"] },
+    "punic-arc-barcids": { label: "Hamilcar Barca part pour l’Espagne", cargo: ["soldats", "éléphants", "monnayeurs"] },
+    "punic-arc-alps": { label: "Hannibal marche de l’Espagne au Pô", cargo: ["fantassins", "cavaliers", "37 éléphants"] },
+    "punic-arc-italy": { label: "La route d’Hannibal en Italie" },
+    "punic-arc-return": { label: "Hannibal est rappelé" },
+    "punic-arc-siege": { label: "La flotte romaine débarque à Utique", cargo: ["légions", "machines de siège"] },
+  },
+  territories: {
+    "punic-terr-cities": { name: "Royaumes des cités phéniciennes" },
+    "punic-terr-africa": { name: "Carthage et ses terres d’Afrique" },
+    "punic-terr-islands": { name: "La Sardaigne et l’ouest sicilien de Carthage" },
+    "punic-terr-etruscans": { name: "Cités étrusques" },
+    "punic-terr-greeks": { name: "Sicile grecque et Grande-Grèce" },
+    "punic-terr-spain": { name: "Espagne des Barcides" },
+    "punic-terr-rome": { name: "Rome et ses alliés italiens" },
+    "punic-terr-numidia": { name: "Royaume de Numidie" },
+  },
+};

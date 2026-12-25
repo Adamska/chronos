@@ -1,0 +1,81 @@
+import type { EventTranslation } from "@/i18n/contentTypes";
+
+export const events: Readonly<Record<string, EventTranslation>> = {
+  "punic-byblos": {
+    title: "Un envoyé marchande du cèdre",
+    place: "Byblos, aujourd’hui Jbeil, Liban",
+    summary: "Un papyrus égyptien raconte comment Ounamon, prêtre d’Amon, vint à Byblos chercher du bois de navire, volé et presque sans le sou. Le prince Zakar-Baal le fit attendre des semaines, ouvrit les vieux livres de comptes et ne donna rien avant d’être payé.",
+    context: "Les savants se demandent encore si le texte est un rapport ou une fiction, mais le monde qu’il peint est réel. Vers 1200 av. J.-C., de grandes puissances étaient tombées, de l’Anatolie au Levant, et l’Égypte ne commandait plus au-dehors. Byblos, Sidon et Tyr étaient de petits royaumes qui vivaient de leurs navires.",
+    whyHere: "Le mont Liban s’élève à 3\u00a0000 mètres en vue de la plage, et ses cèdres donnaient de longues poutres droites que l’Égypte, pays de palmiers et d’acacias, ne pouvait pas produire. Les troncs étaient traînés jusqu’au rivage, puis remorqués ou embarqués vers le delta du Nil, à quelques jours de mer.",
+    schematic: {
+      westLabel: "Égypte",
+      eastLabel: "Byblos",
+      eastbound: ["or", "rouleaux de papyrus", "lin", "poisson séché"],
+      westbound: ["poutres de cèdre", "résine", "vin"],
+    },
+  },
+  "punic-purple": {
+    title: "Tyr teint la pourpre des rois",
+    place: "Tyr, Liban",
+    summary: "Dans des cuves au bord de l’eau, les teinturiers de Tyr et de Sidon tiraient d’un coquillage une pourpre qui ne passait pas. Des monceaux de murex broyés marquent encore leurs ateliers. Au Xe siècle av. J.-C., Tyr, alors une île, était le port le plus actif de la côte.",
+    context: "La Bible garde le souvenir du roi Hiram de Tyr envoyant du cèdre et des artisans à Salomon, à Jérusalem. Les Grecs appelèrent plus tard ces gens Phoinikes, un mot lié à la couleur rouge pourpre. Eux se disaient Tyriens, Sidoniens ou Giblites\u00a0: une langue et des dieux en commun, mais jamais un seul royaume.",
+    whyHere: "Le murex vit sur les hauts-fonds rocheux de cette côte, et l’odeur des coquillages en décomposition obligeait à tenir les cuves sous le vent des maisons. Sur son île, à quelques centaines de mètres du rivage, Tyr avait deux ports, l’un au nord, l’autre au sud, praticables par presque tous les vents.",
+    schematic: { steps: ["Murex pêchés dans des nasses", "Glandes prélevées et chauffées", "Laine plongée dans la cuve", "La pourpre naît à la lumière", "Une étoffe qui vaut une fortune"] },
+  },
+  "punic-gadir": {
+    title: "Gadir, au-delà des Colonnes",
+    place: "Gadir, aujourd’hui Cadix, Espagne",
+    summary: "Des Tyriens bâtirent une ville et un temple à leur dieu Melqart sur des îles de la côte atlantique de l’Espagne. Les auteurs anciens dataient Gadir d’environ 1100 av. J.-C.\u00a0; les plus vieilles maisons retrouvées sont de la fin du IXe siècle.",
+    context: "La céramique phénicienne atteignit peut-être un peu plus tôt Huelva, toute proche. Les nouveaux venus commerçaient avec les peuples du bas Guadalquivir, que les Grecs appelaient Tartessiens et qui extrayaient eux-mêmes l’argent. Le métal partait vers l’est au moment où les rois assyriens exigeaient de Tyr de lourds tributs.",
+    whyHere: "Gadir occupait des îles à l’entrée de la baie de Cadix, faciles à défendre et ouvertes sur l’océan. Derrière elle, des rivières menaient à l’argent et au cuivre des collines du Rio Tinto\u00a0; par la côte atlantique arrivait l’étain du nord.",
+    schematic: {
+      westLabel: "Sud de l’Espagne",
+      eastLabel: "Tyr",
+      eastbound: ["argent", "étain", "cuivre", "poisson salé"],
+      westbound: ["huile d’olive", "vin", "ivoires", "le tour de potier"],
+    },
+  },
+  "punic-carthage": {
+    title: "La fondation de la Ville nouvelle",
+    place: "Carthage, près de Tunis",
+    summary: "Des colons de Tyr fondèrent Qart Hadasht, la Ville nouvelle, sur le golfe de Tunis. Les historiens anciens donnaient la date de 814 av. J.-C.\u00a0; les datations au radiocarbone des couches les plus anciennes désignent les mêmes décennies.",
+    context: "La légende veut qu’Élissa, la Didon de Virgile, ait fui son frère le roi Pygmalion et acheté autant de terre qu’en couvrirait une peau de bœuf, avant de découper la peau en fines lanières. Les Libyens, ancêtres des Amazighs d’aujourd’hui et maîtres du sol, reçurent longtemps une rente de Carthage.",
+    whyHere: "La ville occupait une presqu’île entre une lagune et la mer, reliée au continent par un isthme. Elle se trouvait à mi-chemin de Tyr et de Gadir, sur le détroit qui sépare l’Afrique de la Sicile, avec derrière elle les plaines à blé de la Medjerda.",
+  },
+  "punic-alphabet": {
+    title: "Vingt-deux lettres gagnent la Grèce",
+    place: "Érétrie, Eubée, Grèce",
+    summary: "Vers 800 av. J.-C., des Grecs empruntèrent les vingt-deux signes de l’alphabet phénicien et transformèrent certains d’entre eux en voyelles. Parmi les plus anciennes lettres grecques connues figurent des graffitis sur des coupes et des jarres d’Érétrie et de ses voisines.",
+    context: "Les écritures plus anciennes exigeaient des centaines de signes et des années d’apprentissage. L’alphabet était né de signes employés mille ans plus tôt par des gens de langue sémitique en Égypte et au Levant. Les lettres phéniciennes gagnèrent aussi l’est\u00a0: les écritures araméenne, hébraïque puis arabe sont de la même famille.",
+    whyHere: "L’Eubée borde le chenal abrité qui longe la Grèce continentale, et ses marins commerçaient avec Chypre et la côte syrienne. Nul ne sait où l’emprunt a eu lieu\u00a0: n’importe quel quai partagé par des marchands des deux langues convient.",
+    schematic: { steps: ["Des signes imagés en Égypte", "Vingt-deux consonnes en Phénicie", "Les Grecs ajoutent des voyelles", "Étrusques et Romains les adaptent", "Les lettres que vous lisez"] },
+  },
+  "punic-babylon": {
+    title: "Les treize ans du siège de Tyr",
+    place: "Tyr, Liban",
+    summary: "Selon l’historien Flavius Josèphe, Nabuchodonosor II de Babylone bloqua Tyr pendant treize ans. L’île ne fut jamais prise d’assaut, mais elle se soumit, et sa famille royale fut retenue à Babylone.",
+    context: "Les rois assyriens pressuraient les cités phéniciennes depuis le IXe siècle\u00a0; Sidon fut rasée en 677 av. J.-C. À mesure que Tyr s’affaiblissait, ses filles d’Occident se tournaient vers Carthage, qui continua d’envoyer chaque année une offrande au Melqart de Tyr.",
+    whyHere: "Tyr était une île, et Babylone n’avait pas de flotte à elle. L’armée pouvait prendre les jardins et les puits du rivage, mais des navires continuaient à ravitailler la ville\u00a0: le siège devint une épreuve de patience.",
+  },
+  "punic-alalia": {
+    title: "Carthaginois et Étrusques au large de la Corse",
+    place: "Au large d’Alalia, aujourd’hui Aléria, Corse",
+    summary: "Vers 540 av. J.-C., soixante navires carthaginois et soixante navires étrusques affrontèrent soixante navires de Grecs de Phocée, installés à Alalia et vivant en partie de piraterie. Les Grecs se dirent vainqueurs, mais ils perdirent quarante navires et quittèrent la Corse.",
+    context: "Les Phocéens avaient fui la conquête perse de leur ville d’Asie Mineure. Carthage et les cités étrusques, riches en fer et en cuivre, avaient des cargaisons à protéger et des ennemis communs. Aristote citera leurs traités comme un modèle d’accord entre États.",
+    whyHere: "Alalia se trouve sur la côte basse de l’est de la Corse, face à l’Étrurie, de l’autre côté d’une mer large d’à peine 150 kilomètres. Quelques pirates postés là pouvaient couper la route de Carthage et de la Sardaigne vers les ports étrusques.",
+  },
+  "punic-pyrgi": {
+    title: "Deux langues sur des feuilles d’or",
+    place: "Pyrgi, port de Caere, Italie",
+    summary: "Vers 500 av. J.-C., Thefarie Velianas, qui gouvernait la cité étrusque de Caere, consacra un temple à une déesse. Il le fit inscrire sur trois feuilles d’or, deux en étrusque, où elle s’appelle Uni, et une en phénicien, où elle s’appelle Astarté.",
+    context: "Les feuilles furent retrouvées en 1964, soigneusement roulées avec leurs clous. Elles aident à comprendre l’étrusque et montrent que des gens de langue phénicienne avaient leurs habitudes dans le port. Dans les mêmes années, d’après Polybe, Rome signa son premier traité avec Carthage.",
+    whyHere: "Pyrgi était le port de Caere, l’une des plus riches cités étrusques, sur la côte au nord du Tibre. Un sanctuaire près du mouillage offrait aux marins étrangers un lieu où prêter serment, faire des offrandes et traiter sous une déesse connue des deux côtés.",
+  },
+  "punic-hanno": {
+    title: "Hannon descend l’Atlantique",
+    place: "Cerné, peut-être près de Dakhla",
+    summary: "Vers 500 av. J.-C., un chef nommé Hannon mena une flotte au-delà des Colonnes d’Hercule, fonda des établissements sur la côte du Maroc et continua vers le sud, passant des fleuves pleins de crocodiles et une montagne en flammes. Son récit était affiché dans un temple de Carthage\u00a0; une version grecque a survécu.",
+    context: "Le texte annonce soixante navires et 30\u00a0000 personnes, un chiffre que peu d’historiens acceptent. On discute encore du point atteint, du sud marocain au Cameroun ou au Gabon. Ces côtes étaient habitées de bout en bout\u00a0: les interprètes venaient des Lixites, un peuple de bergers du rivage marocain.",
+    whyHere: "Les alizés et le courant des Canaries poussent un navire vers le sud le long du Sahara, puis font du retour une longue lutte à la rame. Une île proche du rivage désertique, que Hannon nomme Cerné, offrait un mouillage sûr pour traiter avec les gens du continent.",
+  },
+};
