@@ -3,18 +3,21 @@ import { type Camera, Raycaster, Sphere, Vector2, Vector3 } from "three";
 import { GLOBE_RADIUS } from "@/geo/sphericalMath";
 
 const HOLD_SECONDS = 1.3;
-const GAIN = 0.85;
-const LARGEST_TURN = 0.2;
+const GAIN = 0.7;
+const DAMPING = 0.03;
+const TOP_SPEED = 2.4;
+const SETTLED = 1e-5;
 
 const globe = new Sphere(new Vector3(), GLOBE_RADIUS);
 const ray = new Raycaster();
 const pointer = new Vector2();
 const held = new Vector3();
 const under = new Vector3();
+const gap = new Vector3();
+const yaw = new Vector3();
+const pitch = new Vector3();
+const pole = new Vector3(0, 1, 0);
 let remaining = 0;
-
-const wrap = (angle: number): number => Math.atan2(Math.sin(angle), Math.cos(angle));
-const limit = (angle: number): number => Math.min(LARGEST_TURN, Math.max(-LARGEST_TURN, angle));
 
 function surfaceUnder(camera: Camera, out: Vector3): boolean {
   ray.setFromCamera(pointer, camera);
@@ -43,9 +46,18 @@ export function releaseSurface(): void {
 export function holdSurface(rig: CameraControlsImpl, camera: Camera, delta: number): void {
   if (remaining <= 0) return;
   remaining -= Math.min(delta, 0.05);
+  camera.updateMatrixWorld();
   if (!surfaceUnder(camera, under)) return;
-  const turn = wrap(Math.atan2(held.x, held.z) - Math.atan2(under.x, under.z));
-  const climb = Math.asin(Math.min(1, Math.max(-1, under.y))) - Math.asin(Math.min(1, Math.max(-1, held.y)));
-  if (Math.abs(turn) + Math.abs(climb) < 1e-5) return;
-  void rig.rotate(limit(turn * GAIN), limit(climb * GAIN), false);
+  gap.subVectors(held, under);
+  if (gap.length() < SETTLED) return;
+  yaw.crossVectors(pole, under);
+  pitch.setFromMatrixColumn(camera.matrixWorld, 0).cross(under);
+  const yawPower = yaw.lengthSq() + DAMPING;
+  const pitchPower = pitch.lengthSq() + DAMPING;
+  const shared = yaw.dot(pitch);
+  const scale = yawPower * pitchPower - shared * shared;
+  const turn = (yaw.dot(gap) * pitchPower - pitch.dot(gap) * shared) / scale;
+  const climb = (pitch.dot(gap) * yawPower - yaw.dot(gap) * shared) / scale;
+  const slow = Math.min(GAIN, (TOP_SPEED * Math.min(delta, 0.05)) / Math.hypot(turn, climb));
+  void rig.rotate(turn * slow, climb * slow, false);
 }
