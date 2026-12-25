@@ -4,6 +4,7 @@ import { CameraControls, type CameraControlsImpl } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { type Flight, advanceFlight, planFlight } from "@/scene/flight";
 import { DESKTOP_MIN_WIDTH, altitudeToFit, farthestAltitude, freeArea } from "@/scene/framing";
+import { type Sweep, advanceSweep, footOf, planSweep, poseSweep } from "@/scene/sweep";
 import { useQualityStore } from "@/scene/quality";
 import { registerCamera } from "@/scene/cameraRef";
 import { useAtlasStore } from "@/store/useAtlasStore";
@@ -13,9 +14,11 @@ import { GLOBE_RADIUS, cameraPositionFor, lonLatToVector3 } from "@/geo/spherica
 import { useChronosStore } from "@/store/useChronosStore";
 
 const USER_SMOOTH_TIME = 0.32;
+const DRIFT = 0.0042;
+const DRIFT_PERIOD = 46;
 const position = new Vector3();
 const focus = new Vector3();
-const sight = new Vector3();
+const aim = new Vector3();
 const currentPosition = new Vector3();
 const currentFocus = new Vector3();
 
@@ -34,6 +37,8 @@ export function CameraDirector() {
   const narrow = size.width < DESKTOP_MIN_WIDTH;
   const sizeRef = useRef(size);
   const flight = useRef<Flight | null>(null);
+  const sweep = useRef<Sweep | null>(null);
+  const rest = useRef(0);
   const flown = useRef(false);
   const camera = useThree((state) => state.camera);
 
@@ -56,15 +61,18 @@ export function CameraDirector() {
     const framing = Math.min(2.2, Math.max(1, (height * 0.78) / Math.max(180, free)));
     const reach = extent === undefined ? Math.min(altitude * framing, farthestAltitude(width, height, area)) : altitudeToFit(extent, width, height, area);
     cameraPositionFor(target, reach, stagedTilt(tilt, reach), position);
-    lonLatToVector3(target[0], target[1], GLOBE_RADIUS, focus);
-    sight.subVectors(focus, position).normalize();
-    focus.copy(position).addScaledVector(sight, -position.dot(sight));
+    footOf(position, lonLatToVector3(target[0], target[1], GLOBE_RADIUS, aim), focus);
+    sweep.current = null;
+    rest.current = 0;
     if (useAtlasStore.getState().reducedMotion || !flown.current) {
       flown.current = true;
       flight.current = null;
       void rig.setLookAt(position.x, position.y, position.z, focus.x, focus.y, focus.z, false);
       return;
     }
+    const { campaign, mode } = useChronosStore.getState();
+    sweep.current = campaign && mode === "story" ? planSweep(request.keyframe.id, campaign, narrow, position, focus) : null;
+    if (sweep.current) poseSweep(sweep.current, position, focus);
     flight.current = planFlight(rig.getPosition(currentPosition), position, rig.getTarget(currentFocus), focus);
   }, [request, narrow]);
 
@@ -76,8 +84,23 @@ export function CameraDirector() {
       void rig.setLookAt(position.x, position.y, position.z, focus.x, focus.y, focus.z, false);
       return;
     }
+    if (sweep.current && useChronosStore.getState().cameraMode === "free") sweep.current = null;
+    if (sweep.current) {
+      const arrival = advanceSweep(sweep.current, Math.min(delta, 1 / 30), position, focus);
+      if (arrival) {
+        flight.current = arrival;
+        sweep.current = null;
+      }
+      void rig.setLookAt(position.x, position.y, position.z, focus.x, focus.y, focus.z, false);
+      return;
+    }
     const { landingOpen, reducedMotion } = useAtlasStore.getState();
-    if (landingOpen && !reducedMotion) void rig.rotate(delta * 0.05, 0, false);
+    if (reducedMotion) return;
+    if (landingOpen) void rig.rotate(delta * 0.05, 0, false);
+    else if (useChronosStore.getState().cameraMode === "directed") {
+      rest.current += delta;
+      void rig.rotate(delta * DRIFT * Math.min(1, rest.current / 3) * Math.cos((rest.current * 2 * Math.PI) / DRIFT_PERIOD), 0, false);
+    }
   });
 
   useEffect(() => {
@@ -113,6 +136,7 @@ export function CameraDirector() {
   const handleControl = () => {
     const rig = controls.current;
     flight.current = null;
+    sweep.current = null;
     if (!rig || useChronosStore.getState().cameraMode === "free") return;
     rig.stop();
     rig.smoothTime = USER_SMOOTH_TIME;
