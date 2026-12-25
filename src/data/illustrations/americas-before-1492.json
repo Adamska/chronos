@@ -1,0 +1,86 @@
+{
+ "amer-step-setting": {
+  "image": "f17b893dc2",
+  "en": "A standing stone at Caral, Peru",
+  "fr": "Une pierre dressée à Caral, Pérou",
+  "page": "https://commons.wikimedia.org/wiki/File:PeruCaral14.jpg",
+  "licence": "CC BY 2.5",
+  "author": "Håkan Svensson Xauxa"
+ },
+ "amer-step-caral": {
+  "image": "c6c27de335",
+  "en": "The stepped platforms of Caral, Peru",
+  "fr": "Les plates-formes à degrés de Caral, Pérou",
+  "page": "https://commons.wikimedia.org/wiki/File:PeruCaral15.jpg",
+  "licence": "CC BY 2.5",
+  "author": "Håkan Svensson Xauxa"
+ },
+ "amer-step-poverty-point": {
+  "image": "f0664b0e23",
+  "en": "Poverty Point from the air, 1938",
+  "fr": "Poverty Point vu du ciel, 1938",
+  "page": "https://commons.wikimedia.org/wiki/File:Poverty_point_1938_USACE-1_retouched.jpg",
+  "licence": "Public domain"
+ },
+ "amer-step-olmec": {
+  "image": "ad0c091c32",
+  "en": "An Olmec colossal head at La Venta",
+  "fr": "Une tête colossale olmèque à La Venta",
+  "page": "https://commons.wikimedia.org/wiki/File:Complejo_A%2C_Monumentos_4_sitio_la_Venta_Tabasco.jpg",
+  "licence": "CC BY 4.0",
+  "author": "Mario E. Fuente Cid"
+ },
+ "amer-step-zero": {
+  "image": "266c50d5be",
+  "en": "The ball court of Monte Albán",
+  "fr": "Le jeu de balle de Monte Albán",
+  "page": "https://commons.wikimedia.org/wiki/File:Monte_Alb%C3%A1n-12-05oaxaca024.jpg",
+  "licence": "CC BY 2.5",
+  "author": "Bobak Ha'Eri"
+ },
+ "amer-step-teotihuacan": {
+  "image": "c14f2f0bae",
+  "en": "The Great Goddess, mural of Tepantitla, Teotihuacan",
+  "fr": "La Grande Déesse, peinture murale de Tepantitla, Teotihuacan",
+  "page": "https://commons.wikimedia.org/wiki/File:Great_Goddess_of_Teotihuacan_(T_Aleto).jpg",
+  "licence": "CC BY 2.0",
+  "author": "Thomas Aleto from Riverside, PA"
+ },
+ "amer-step-desert": {
+  "image": "dff2994232",
+  "en": "The Lady of Cao, reconstruction, Moche culture",
+  "fr": "La Dame de Cao, reconstitution, culture mochica",
+  "page": "https://commons.wikimedia.org/wiki/File:Reconstitution_de_la_Dame_de_Cao_(Mus%C3%A9e_du_quai_Branly_-_Jacques_Chirac%2C_Paris).jpg",
+  "licence": "CC BY 2.0",
+  "author": "Jean-Pierre Dalbéra from Paris, France"
+ },
+ "amer-step-pakal": {
+  "image": "aa764d2e47",
+  "en": "The jade mask of K'inich Janaab' Pakal, Palenque",
+  "fr": "Le masque de jade de K'inich Janaab' Pakal, Palenque",
+  "page": "https://commons.wikimedia.org/wiki/File:Maya_Jade_Mask_%26_Burial_Artifacts_of_Kinich_Hanab_Pakal%2C_Ruler_of_Palenque%2C_615-683_AD.jpg",
+  "licence": "CC0"
+ },
+ "amer-step-cahokia": {
+  "image": "ce8752d2dc",
+  "en": "Cahokia at its height, reconstruction",
+  "fr": "Cahokia à son apogée, reconstitution",
+  "page": "https://commons.wikimedia.org/wiki/File:Cahokia_Mounds_--_UNESCO_reconstruction.jpg",
+  "licence": "CC BY 2.0",
+  "author": "Thank You (24 Millions ) views"
+ },
+ "amer-step-chaco": {
+  "image": "3cc0f1f640",
+  "en": "Fajada Butte under a summer storm, Chaco Canyon",
+  "fr": "Fajada Butte sous l'orage, Chaco Canyon",
+  "page": "https://commons.wikimedia.org/wiki/File:Chaco_Canyon_Fajada_Butte_summer_stormclouds.jpg",
+  "licence": "Public domain"
+ },
+ "amer-step-chan-chan": {
+  "image": "ffc725d353",
+  "en": "Carved adobe wall of Chan Chan",
+  "fr": "Mur d'adobe sculpté de Chan Chan",
+  "page": "https://commons.wikimedia.org/wiki/File:2026_07_19_Otter_wall_carving.jpg",
+  "licence": "CC0"
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "egypt-step-river": {
+  "image": "ad352bfac8",
+  "en": "Jar painted with boats and river birds, Naqada II, 3500-3300 BCE",
+  "fr": "Jarre peinte de bateaux et d'oiseaux du fleuve, Nagada II, 3500-3300 av. J.-C.",
+  "page": "https://commons.wikimedia.org/wiki/File:Jar%2C_Late_Naqada_II%2C_3500-3300_BCE%2C_Egypt.jpg",
+  "licence": "CC0"
+ },
+ "egypt-step-unification": {
+  "image": "609e4d1a57",
+  "en": "The two faces of the Narmer Palette, about 3000 BCE",
+  "fr": "Les deux faces de la palette de Narmer, vers 3000 av. J.-C.",
+  "page": "https://commons.wikimedia.org/wiki/File:Narmer_Palette.jpg",
+  "licence": "Public domain"
+ },
+ "egypt-step-famine": {
+  "image": "29bec83eeb",
+  "en": "The Ipuwer papyrus, a lament on a land in ruins",
+  "fr": "Le papyrus d'Ipou-Our, lamentation sur un pays en ruine",
+  "page": "https://commons.wikimedia.org/wiki/File:Papyrus_van_Ipoewer_-_Google_Art_Project.jpg",
+  "licence": "Public domain"
+ },
+ "egypt-step-hyksos": {
+  "image": "88e3959379",
+  "en": "Foreign chieftains bearing tribute, tomb of Puyemre, Thebes",
+  "fr": "Chefs étrangers apportant leur tribut, tombe de Pouyemrê, Thèbes",
+  "page": "https://commons.wikimedia.org/wiki/File:Four_Foreign_Chieftains%2C_Tomb_of_Puyemre_MET_DT10871.jpg",
+  "licence": "CC0"
+ },
+ "egypt-step-punt": {
+  "image": "ded9324b87",
+  "en": "Egyptian soldiers on the expedition to Punt, temple of Hatshepsut",
+  "fr": "Soldats égyptiens de l'expédition vers Pount, temple d'Hatchepsout",
+  "page": "https://commons.wikimedia.org/wiki/File:Relief_of_Hatshepsut's_expedition_to_the_Land_of_Punt_by_%CE%A3%CF%84%CE%B1%CF%8D%CF%81%CE%BF%CF%82.jpg",
+  "licence": "CC BY 2.0",
+  "author": "Σταύρος"
+ },
+ "egypt-step-megiddo": {
+  "image": "5fbf40783b",
+  "en": "Thutmose III smiting his enemies, Karnak",
+  "fr": "Thoutmôsis III massacrant ses ennemis, Karnak",
+  "page": "https://commons.wikimedia.org/wiki/File:Thutmose_III_at_Karnak.jpg",
+  "licence": "Public domain"
+ },
+ "egypt-step-kadesh": {
+  "image": "23400c315f",
+  "en": "Ramesses II storming the Hittite fortress of Dapur, copy printed in 1879",
+  "fr": "Ramsès II à l'assaut de la forteresse hittite de Dapour, relevé publié en 1879",
+  "page": "https://commons.wikimedia.org/wiki/File:Ramses_II_besieging_the_Cheta_people_in_Dapur.jpg",
+  "licence": "Public domain"
+ },
+ "egypt-step-abu-simbel": {
+  "image": "2a6188390a",
+  "en": "Abu Simbel, Francis Frith, 1857",
+  "fr": "Abou Simbel, Francis Frith, 1857",
+  "page": "https://commons.wikimedia.org/wiki/File:Abou_Simbel%2C_Nubia_MET_DP116347.jpg",
+  "licence": "CC0"
+ },
+ "egypt-step-collapse": {
+  "image": "44ec9e0fe8",
+  "en": "The sea battle against the Sea Peoples, Medinet Habu, modern drawing",
+  "fr": "La bataille navale contre les Peuples de la mer, Médinet Habou, relevé",
+  "page": "https://commons.wikimedia.org/wiki/File:Medinet_Habu_Ramses_III._Tempel_Nordostwand_Abzeichnung_01.jpg",
+  "licence": "Public domain"
+ },
+ "egypt-step-persia": {
+  "image": "70f45b8c67",
+  "en": "Cambyses at the Siege of Pelusium, Paul-Marie Lenoir, 1872",
+  "fr": "Cambyse au siège de Péluse, Paul-Marie Lenoir, 1872",
+  "page": "https://commons.wikimedia.org/wiki/File:Le_roi_Cambyse_au_si%C3%A8ge_de_P%C3%A9luse_par_Paul-Marie_Lenoir.jpg",
+  "licence": "Public domain"
+ },
+ "egypt-step-alexandria": {
+  "image": "8adc84b7e4",
+  "en": "The Library of Alexandria, engraving by O. Von Corven, 19th century",
+  "fr": "La bibliothèque d'Alexandrie, gravure d'O. Von Corven, XIXe siècle",
+  "page": "https://commons.wikimedia.org/wiki/File:Ancientlibraryalex.jpg",
+  "licence": "Public domain"
+ }
+}

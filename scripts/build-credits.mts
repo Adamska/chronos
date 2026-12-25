@@ -1,4 +1,4 @@
-import { writeFile } from "node:fs/promises";
+import { readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { COVERS } from "../src/data/covers";
@@ -6,6 +6,17 @@ import { aboutEn } from "../src/i18n/content/about/en";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const cell = (value: string): string => value.replaceAll("|", "\\|");
+
+interface Plate {
+  readonly step: string;
+  readonly file: string;
+  readonly licence: string;
+  readonly author: string;
+}
+
+const folder = path.join(root, "scripts", "illustrations");
+const plates = (await Promise.all((await readdir(folder)).filter((file) => file.endsWith(".json")).map(async (file) => JSON.parse(await readFile(path.join(folder, file), "utf8")) as readonly Plate[]))).flat();
+const works = [...new Map(plates.map((plate) => [plate.file, plate])).values()].sort((a, b) => a.file.localeCompare(b.file));
 
 const lines = [
   "# Credits",
@@ -25,6 +36,14 @@ const lines = [
   "| Story | Work | Author | Licence |",
   "|---|---|---|---|",
   ...Object.entries(COVERS).map(([id, cover]) => `| ${id} | [${cell(cover.title.en)}](${cover.page}) | ${cell(cover.author) || "Unknown"} | ${cover.license} |`),
+  "",
+  "## Step illustrations",
+  "",
+  "Files in `public/steps` are cropped and resized from these originals.",
+  "",
+  "| Work | Author | Licence |",
+  "|---|---|---|",
+  ...works.map((work) => `| [${cell(work.file.replace(/\.[a-z]+$/i, ""))}](https://commons.wikimedia.org/wiki/File:${encodeURIComponent(work.file.replaceAll(" ", "_"))}) | ${cell(work.author) || "Unknown"} | ${work.licence} |`),
   "",
 ];
 
