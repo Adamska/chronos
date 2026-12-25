@@ -17,15 +17,22 @@ interface SheetState {
 export const useSheetStore = create<SheetState>()((set) => ({ height: 0, setHeight: (height) => set({ height }) }));
 
 const HALF_FOV_TAN = Math.tan((17 * Math.PI) / 180);
-const FILL = 0.66;
-const MIN_ALTITUDE = 0.42;
+const FILL = 0.7;
+const GLOBE_FILL = 0.94;
+const MIN_ALTITUDE = 0.46;
 const MAX_ALTITUDE = 4.4;
+
+export function farthestAltitude(width: number, height: number, area: FreeArea): number {
+  const free = Math.max(200, Math.min(width - area.left - area.right, height - area.bottom - area.top));
+  const apparent = Math.atan(GLOBE_FILL * (free / height) * HALF_FOV_TAN);
+  return Math.min(MAX_ALTITUDE, 1 / Math.sin(apparent) - 1);
+}
 
 export function altitudeToFit(radiusDegrees: number, width: number, height: number, area: FreeArea): number {
   const free = Math.min(width - area.left - area.right, height - area.bottom - area.top);
   const reach = FILL * (Math.max(200, free) / height) * HALF_FOV_TAN;
   const angle = (radiusDegrees * Math.PI) / 180;
-  return Math.min(MAX_ALTITUDE, Math.max(MIN_ALTITUDE, Math.cos(angle) + Math.sin(angle) / reach - 1));
+  return Math.min(farthestAltitude(width, height, area), Math.max(MIN_ALTITUDE, Math.cos(angle) + Math.sin(angle) / reach - 1));
 }
 
 export interface FreeArea {

@@ -19,9 +19,7 @@ export function PeriodMusic() {
     if (!enabled || typeof AudioContext === "undefined") return;
     const minstrel = new Minstrel(currentMode());
     void minstrel.resume();
-    minstrel.duck(useAtlasStore.getState().narration);
     const unsubscribeAtlas = useAtlasStore.subscribe((state, previous) => {
-      if (state.narration !== previous.narration) minstrel.duck(state.narration);
       if (state.place !== previous.place) minstrel.tune(currentMode());
     });
     const unsubscribeChronos = useChronosStore.subscribe((state, previous) => {

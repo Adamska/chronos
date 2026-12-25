@@ -13,8 +13,8 @@ const FREE = /^(public domain|cc0|cc by \d)/i;
 const WORDS_PER_MINUTE = 170;
 const SECONDS_PER_STEP = 6;
 const SIZES = [
-  { suffix: "", width: 1200, height: 800, quality: 70 },
-  { suffix: "-s", width: 600, height: 400, quality: 68 },
+  { suffix: "", width: 1200, height: 800, quality: 52 },
+  { suffix: "-s", width: 600, height: 400, quality: 50 },
 ] as const;
 
 interface ImageInfo {
@@ -74,8 +74,8 @@ for (const campaign of LIBRARY) {
   const cropHeight = Math.min(height, Math.round(cropWidth / 1.5));
   const region = { left: Math.round((width - cropWidth) * x), top: Math.round((height - cropHeight) * y), width: cropWidth, height: cropHeight };
   for (const size of SIZES) {
-    const image = await sharp(cached).extract(region).resize(size.width, size.height).flatten({ background: "#f0e6d0" }).webp({ quality: size.quality, effort: 5 }).toBuffer();
-    writeFileSync(join(OUT, `${campaign.id}${size.suffix}.webp`), image);
+    const image = await sharp(cached).extract(region).resize(size.width, size.height).flatten({ background: "#f0e6d0" }).avif({ quality: size.quality, effort: 6 }).toBuffer();
+    writeFileSync(join(OUT, `${campaign.id}${size.suffix}.avif`), image);
     bytes += image.length;
   }
   const steps = storyOf(campaign).steps;
@@ -96,7 +96,7 @@ writeFileSync(
   readonly minutes: number;
 }
 
-export const coverUrl = (id: string, small = false): string => \`/covers/\${id}\${small ? "-s" : ""}.webp\`;
+export const coverUrl = (id: string, small = false): string => \`/covers/\${id}\${small ? "-s" : ""}.avif\`;
 
 export const COVERS: Readonly<Record<string, Cover>> = {
 ${entries.join("\n")}

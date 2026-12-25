@@ -88,6 +88,7 @@ async function main(): Promise<void> {
     painted.clone().resize(4096, 2048, { kernel: "lanczos3" }).webp({ quality: 82, effort: 5 }).toFile(path.join(output, "earth-4k.webp")),
     painted.clone().resize(1024, 512, { kernel: "lanczos3" }).webp({ quality: 70, effort: 5 }).toFile(path.join(output, "earth-1k.webp")),
     packed.clone().resize(4096, 2048, { kernel: "cubic" }).webp({ lossless: true, effort: 4 }).toFile(path.join(output, "earth-fields.webp")),
+    packed.clone().resize(2048, 1024, { kernel: "cubic" }).webp({ quality: 92, effort: 6 }).toFile(path.join(output, "earth-fields-2k.webp")),
   ]);
 }
 

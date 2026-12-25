@@ -60,10 +60,9 @@ function useStoryAutoplay(): void {
   const isPlaying = useChronosStore((state) => state.isPlaying);
   const mode = useChronosStore((state) => state.mode);
   const stepIndex = useChronosStore((state) => state.stepIndex);
-  const narrating = useAtlasStore((state) => state.narration);
 
   useEffect(() => {
-    if (!isPlaying || mode !== "story" || narrating) return;
+    if (!isPlaying || mode !== "story") return;
     const { campaign } = useChronosStore.getState();
     const steps = campaign ? storyOf(campaign).steps : [];
     const step = steps[stepIndex];
@@ -74,7 +73,7 @@ function useStoryAutoplay(): void {
       else store.goToStep(stepIndex + 1);
     }, stepDwellSeconds(step.narration) * 1000);
     return () => window.clearTimeout(timer);
-  }, [isPlaying, mode, stepIndex, narrating]);
+  }, [isPlaying, mode, stepIndex]);
 }
 
 function useAtlasPlayback(): void {

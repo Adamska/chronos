@@ -54,7 +54,5 @@ export const atlas = {
   "settings.sound.hint": "Wind, sea and birds of the place, caravan bells and a light sound for each action.",
   "settings.music.label": "Period music",
   "settings.music.hint": "Improvised in a mode that evokes the region and time. An evocation, not a reconstruction.",
-  "settings.narration.label": "Read aloud",
-  "settings.narration.hint": "Reads each step with your device’s voice and highlights the words.",
   "poster.credit": "Borders: Cliopatria (CC BY 4.0) · Relief: NOAA ETOPO 2022 · Land: Natural Earth",
 } as const;

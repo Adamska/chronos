@@ -38,7 +38,6 @@ export class Minstrel {
   private refrain: readonly Note[] = [];
   private phrase = 0;
   private next = 0;
-  private quiet = false;
 
   constructor(mode: Mode) {
     this.mode = mode;
@@ -57,7 +56,7 @@ export class Minstrel {
   }
 
   private settle(): void {
-    this.master.gain.setTargetAtTime(this.quiet ? VOLUME * 0.35 : VOLUME, this.context.currentTime, 0.9);
+    this.master.gain.setTargetAtTime(VOLUME, this.context.currentTime, 0.9);
   }
 
   private schedule(): void {
@@ -107,11 +106,6 @@ export class Minstrel {
 
   tune(mode: Mode): void {
     this.pending = mode.id === this.mode.id ? null : mode;
-  }
-
-  duck(quiet: boolean): void {
-    this.quiet = quiet;
-    this.settle();
   }
 
   resume(): Promise<void> {

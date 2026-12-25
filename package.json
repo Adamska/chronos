@@ -25,7 +25,7 @@
     "data:sky": "tsx scripts/build-sky.mts",
     "data:catalog": "tsx scripts/build-catalog.mts && tsx scripts/build-fr-catalog.mts",
     "data:thumbs": "tsx scripts/build-map-thumbs.mts",
-    "data:models": "blender -b --factory-startup -P scripts/models/build.py -- \"$PWD/public/models\""
+    "data:models": "blender -b --factory-startup -P scripts/models/build.py -- \"$PWD/public/models\" && tsx scripts/models/lods.mts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -56,6 +56,7 @@
     "@types/topojson-specification": "^1.0.5",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.6",
+    "meshoptimizer": "^1.1.1",
     "tailwindcss": "^4.3.5",
     "topojson-server": "^3.0.1",
     "topojson-simplify": "^3.0.3",

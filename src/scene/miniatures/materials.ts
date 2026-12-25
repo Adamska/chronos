@@ -1,4 +1,4 @@
-import { DoubleSide, KeepStencilOp, NotEqualStencilFunc, ReplaceStencilOp, ShaderMaterial } from "three";
+import { DoubleSide, KeepStencilOp, NotEqualStencilFunc, ReplaceStencilOp, ShaderMaterial, Vector2 } from "three";
 import animation from "@/shaders/miniature.glsl";
 import bodyFragment from "@/shaders/miniature.frag";
 import bodyVertex from "@/shaders/miniature.vert";
@@ -7,19 +7,20 @@ import shadowVertex from "@/shaders/miniatureShadow.vert";
 
 export interface MiniatureMaterials {
   readonly clock: { value: number };
-  readonly body: ShaderMaterial;
+  readonly resolution: { readonly value: Vector2 };
+  readonly ratio: { value: number };
+  readonly inked: ShaderMaterial;
+  readonly plain: ShaderMaterial;
   readonly shadow: ShaderMaterial;
 }
 
 export function createMiniatureMaterials(): MiniatureMaterials {
   const clock = { value: 0 };
-  const body = new ShaderMaterial({
-    vertexShader: `${animation}\n${bodyVertex}`,
-    fragmentShader: bodyFragment,
-    side: DoubleSide,
-    transparent: true,
-    uniforms: { uTime: clock },
-  });
+  const resolution = { value: new Vector2(1440, 900) };
+  const ratio = { value: 1 };
+  const uniforms = { uTime: clock, uResolution: resolution, uRatio: ratio };
+  const body = (defines: Record<string, string>) =>
+    new ShaderMaterial({ vertexShader: `${animation}\n${bodyVertex}`, fragmentShader: bodyFragment, side: DoubleSide, transparent: true, defines, uniforms });
   const shadow = new ShaderMaterial({
     vertexShader: `${animation}\n${shadowVertex}`,
     fragmentShader: shadowFragment,
@@ -33,7 +34,7 @@ export function createMiniatureMaterials(): MiniatureMaterials {
     stencilFail: KeepStencilOp,
     stencilZFail: KeepStencilOp,
     stencilZPass: ReplaceStencilOp,
-    uniforms: { uTime: clock },
+    uniforms,
   });
-  return { clock, body, shadow };
+  return { clock, resolution, ratio, inked: body({ INKED: "" }), plain: body({}), shadow };
 }

@@ -4,6 +4,7 @@ import { lonLatToVector3 } from "@/geo/sphericalMath";
 import { populationAt } from "@/scene/cityMetrics";
 import type { Actor } from "@/scene/miniatures/actor";
 import { shipFor, travellerFor } from "@/scene/miniatures/casting";
+import { cityIcon } from "@/scene/miniatures/landmarks";
 import { settlementModel } from "@/scene/miniatures/regions";
 import { buildTrack } from "@/scene/miniatures/route";
 import { useAtlasStore } from "@/store/useAtlasStore";
@@ -29,7 +30,7 @@ export function cityActors(year: number, life: number): readonly Actor[] {
     .map(({ city, population }, index): Actor => {
       return {
         id: `town-${city.id}`,
-        puppets: [{ model: settlementModel(city.coordinates, year, population), medium: "any" }],
+        puppets: [{ model: cityIcon(city.id, year) ?? settlementModel(city.coordinates, year, population), medium: "any" }],
         reach: 20 + Math.min(9, Math.log10(Math.max(1, population)) * 3),
         priority: 30 - index / 10,
         anchor: lonLatToVector3(city.coordinates[0], city.coordinates[1]),

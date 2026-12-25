@@ -56,7 +56,5 @@ export const atlas: Record<keyof typeof en, string> = {
   "settings.sound.hint": "Vent, mer et oiseaux du lieu, clochettes de caravane et un son discret à chaque action.",
   "settings.music.label": "Musique d’époque",
   "settings.music.hint": "Improvisée dans un mode qui évoque la région et la période. Une évocation, pas une reconstitution.",
-  "settings.narration.label": "Lecture à voix haute",
-  "settings.narration.hint": "Lit chaque étape avec la voix de votre appareil et surligne les mots.",
   "poster.credit": "Frontières\u00a0: Cliopatria (CC BY 4.0) · Relief\u00a0: NOAA ETOPO 2022 · Terres\u00a0: Natural Earth",
 };

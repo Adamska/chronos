@@ -27,6 +27,8 @@ const createEarthMaterial = () =>
       uFields: { value: null },
       uRelief: { value: null },
       uReveal: { value: 0 },
+      uTime: { value: 0 },
+      uRatio: { value: 1 },
       uDeep: { value: new Color("#0d181d") },
       uShelf: { value: new Color("#223a3f") },
       uFoam: { value: new Color("#cdbf98") },
@@ -82,9 +84,11 @@ export function EarthGlobe() {
     [earthGeometry, shellGeometry, pickGeometry, earthMaterial, atmosphereMaterial],
   );
 
-  useFrame(({ camera }, delta) => {
+  useFrame(({ camera, gl }, delta) => {
     advanceSun(camera.position, useChronosStore.getState().year, delta);
-    const reveal = earthMaterial.uniforms.uReveal;
+    const { uReveal: reveal, uTime: time, uRatio } = earthMaterial.uniforms;
+    if (uRatio) uRatio.value = gl.getPixelRatio();
+    if (time && !useAtlasStore.getState().reducedMotion) time.value = (time.value as number) + Math.min(delta, 0.05);
     if (reveal && ready) reveal.value = useAtlasStore.getState().reducedMotion ? 1 : Math.min(1, (reveal.value as number) + Math.min(delta, 0.05) / REVEAL_SECONDS);
   });
 

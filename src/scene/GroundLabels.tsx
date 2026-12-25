@@ -2,12 +2,12 @@
 
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useState } from "react";
-import { type CanvasTexture, InstancedBufferAttribute, InstancedBufferGeometry, PlaneGeometry, ShaderMaterial } from "three";
+import { type CanvasTexture, DynamicDrawUsage, InstancedBufferAttribute, InstancedBufferGeometry, type PerspectiveCamera, PlaneGeometry, ShaderMaterial } from "three";
 import { storyOf } from "@/data/story";
 import { DEG2RAD, lonLatToVector3 } from "@/geo/sphericalMath";
 import { type GroundLabel, placeLabels, realmLabels, zoneLabels } from "@/scene/groundModel";
+import { placeGroundLabels, registerSheet } from "@/scene/groundPlacement";
 import { type AtlasCell, buildLabelAtlas } from "@/scene/labelAtlas";
-import { easeToward } from "@/scene/temporal";
 import groundFragment from "@/shaders/ground.frag";
 import groundVertex from "@/shaders/ground.vert";
 import { useAtlasStore } from "@/store/useAtlasStore";
@@ -15,14 +15,15 @@ import { useChronosStore } from "@/store/useChronosStore";
 import { usePolityNames } from "@/i18n/polityNames";
 import { usePolityStore } from "@/store/usePolityStore";
 
-const RANGE: Record<GroundLabel["style"], readonly [number, number, number]> = { sea: [17, 76, 0.72], land: [16, 40, 0.86], realm: [17, 120, 0.96] };
+const RANGE: Record<GroundLabel["style"], readonly [number, number, number, number]> = { sea: [21, 40, 0.78, 0], land: [21, 34, 0.9, 0], realm: [25, 58, 1, 0] };
 
 interface Sheet {
   readonly texture: CanvasTexture;
   readonly geometry: InstancedBufferGeometry;
+  readonly leave: () => void;
 }
 
-function buildGeometry(labels: readonly GroundLabel[], cells: readonly (AtlasCell | null)[]): InstancedBufferGeometry {
+function buildGeometry(labels: readonly GroundLabel[], cells: readonly (AtlasCell | null)[]): Omit<Sheet, "texture"> {
   const plane = new PlaneGeometry(1, 1, 24, 1);
   const geometry = new InstancedBufferGeometry();
   geometry.index = plane.index;
@@ -33,12 +34,30 @@ function buildGeometry(labels: readonly GroundLabel[], cells: readonly (AtlasCel
     return cell ? [{ label, cell }] : [];
   });
   const pack = (size: number, read: (entry: (typeof placed)[number]) => readonly number[]) => new InstancedBufferAttribute(new Float32Array(placed.flatMap((entry) => [...read(entry)])), size);
-  geometry.setAttribute("aCenter", pack(3, ({ label }) => lonLatToVector3(label.at[0], label.at[1], 1).toArray()));
-  geometry.setAttribute("aSize", pack(2, ({ label, cell }) => [label.span * DEG2RAD, (label.span * DEG2RAD) / cell.aspect]));
+  const center = pack(3, ({ label }) => lonLatToVector3(label.at[0], label.at[1], 1).toArray());
+  const shape = pack(4, ({ label, cell }) => [label.span * DEG2RAD, (label.span * DEG2RAD) / cell.aspect, label.angle, label.bend / DEG2RAD]);
+  const style = pack(4, ({ label }) => RANGE[label.style]);
+  const show = new InstancedBufferAttribute(new Float32Array(placed.length), 1);
+  show.setUsage(DynamicDrawUsage);
+  geometry.setAttribute("aCenter", center);
+  geometry.setAttribute("aShape", shape);
   geometry.setAttribute("aRect", pack(4, ({ cell }) => cell.rect));
-  geometry.setAttribute("aStyle", pack(3, ({ label }) => RANGE[label.style]));
+  geometry.setAttribute("aStyle", style);
+  geometry.setAttribute("aShow", show);
   geometry.instanceCount = placed.length;
-  return geometry;
+  const leave = registerSheet({
+    count: placed.length,
+    center: center.array as Float32Array,
+    shape: shape.array as Float32Array,
+    style: style.array as Float32Array,
+    show: show.array as Float32Array,
+    rank: placed.map(({ label }) => label.rank),
+    wanted: new Uint8Array(placed.length),
+    changed: () => {
+      show.needsUpdate = true;
+    },
+  });
+  return { geometry, leave };
 }
 
 function LabelSheet({ labels, order }: { readonly labels: readonly GroundLabel[]; readonly order: number }) {
@@ -51,7 +70,7 @@ function LabelSheet({ labels, order }: { readonly labels: readonly GroundLabel[]
         transparent: true,
         depthTest: false,
         depthWrite: false,
-        uniforms: { uAtlas: { value: null }, uHeight: { value: 900 }, uTime: { value: 0 }, uOpacity: { value: 1 } },
+        uniforms: { uAtlas: { value: null }, uHeight: { value: 900 }, uOpacity: { value: 1 } },
       }),
     [],
   );
@@ -66,25 +85,24 @@ function LabelSheet({ labels, order }: { readonly labels: readonly GroundLabel[]
         texture.dispose();
         return;
       }
-      built = { texture, geometry: buildGeometry(labels, cells) };
-      const { uAtlas, uTime } = material.uniforms;
+      built = { texture, ...buildGeometry(labels, cells) };
+      const { uAtlas } = material.uniforms;
       if (uAtlas) uAtlas.value = texture;
-      if (uTime) uTime.value = 0;
       setSheet(built);
     });
     return () => {
       live = false;
       setSheet(null);
+      built?.leave();
       built?.texture.dispose();
       built?.geometry.dispose();
     };
   }, [labels, material]);
   useEffect(() => () => material.dispose(), [material]);
 
-  useFrame((_, delta) => {
-    const { uHeight, uTime } = material.uniforms;
+  useFrame(() => {
+    const { uHeight } = material.uniforms;
     if (uHeight) uHeight.value = height;
-    if (uTime) uTime.value = easeToward(uTime.value as number, 1, delta, 4);
   });
 
   return sheet ? <mesh geometry={sheet.geometry} material={material} renderOrder={order} frustumCulled={false} /> : null;
@@ -109,6 +127,7 @@ export function GroundLabels() {
     return active.size > 0 ? zoneLabels(campaign.territories.filter((zone) => active.has(zone.id))) : NONE;
   }, [campaign, story, stepIndex]);
   const realms = useMemo(() => (polities.length > 0 ? realmLabels(polities.map((polity) => ({ ...polity, name: nameOf(polity.name) }))) : NONE), [polities, nameOf]);
+  useFrame(({ camera, size }, delta) => placeGroundLabels(camera as PerspectiveCamera, size.width, size.height, delta));
   if (landing) return null;
   return (
     <>

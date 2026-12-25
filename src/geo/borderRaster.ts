@@ -1,4 +1,5 @@
-import { geoArea, geoCentroid, geoEquirectangular, geoPath } from "d3-geo";
+import { geoArea, geoEquirectangular, geoPath } from "d3-geo";
+import { labelShape } from "@/geo/labelShape";
 import type { Feature, MultiPolygon, Polygon } from "geojson";
 import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
@@ -15,6 +16,9 @@ export interface PolityLabel {
   readonly lon: number;
   readonly lat: number;
   readonly area: number;
+  readonly span: number;
+  readonly angle: number;
+  readonly bend: number;
 }
 
 export interface BorderRaster {
@@ -101,8 +105,10 @@ export function rasterizeBorders(polities: readonly PolityFeature[], context: Co
   context.globalAlpha = 1;
 
   const labels = (style === "fill" ? ordered.slice(0, LABEL_COUNT) : []).map((polity) => {
-    const [lon, lat] = geoCentroid(mainland(polity));
-    return { name: polity.properties.name, lon, lat, area: polity.properties.area || geoArea(polity) * 40_589_641 };
+    const body = mainland(polity);
+    const shape = body.type === "Feature" ? body.geometry : body;
+    const ring = (shape.type === "Polygon" ? shape.coordinates[0] : shape.coordinates[0]?.[0]) ?? [];
+    return { name: polity.properties.name, ...labelShape(ring), area: polity.properties.area || geoArea(polity) * 40_589_641 };
   });
   return { key: activeKey(polities), width, height, pixels: context.getImageData(0, 0, width, height).data, labels };
 }

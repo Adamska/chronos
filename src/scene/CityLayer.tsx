@@ -2,7 +2,7 @@
 
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
-import { CircleGeometry, Color, type InstancedMesh, Matrix4, MeshBasicMaterial, Quaternion, Vector3 } from "three";
+import { Color, type InstancedMesh, Matrix4, MeshBasicMaterial, Quaternion, RingGeometry, Vector3 } from "three";
 import { CITIES } from "@/data/cities";
 import { lonLatToVector3 } from "@/geo/sphericalMath";
 import { populationAt } from "@/scene/cityMetrics";
@@ -14,16 +14,16 @@ const SURFACE = 1.0058;
 const zAxis = new Vector3(0, 0, 1);
 const matrix = new Matrix4();
 const scale = new Vector3();
-const INK = new Color("#e9e4d8");
-const CROWN = new Color("#e2c591");
+const INK = new Color("#241709");
+const CROWN = new Color("#8c2f1e");
 
 export function CityLayer() {
   const citiesOn = useAtlasStore((state) => state.overlays.cities);
   const atlasMode = useChronosStore((state) => state.mode === "atlas");
   const visible = citiesOn && atlasMode;
   const mesh = useRef<InstancedMesh>(null);
-  const geometry = useMemo(() => new CircleGeometry(1, 28), []);
-  const material = useMemo(() => new MeshBasicMaterial({ transparent: true, opacity: 0.55, depthWrite: false, toneMapped: false }), []);
+  const geometry = useMemo(() => new RingGeometry(0.74, 1, 40), []);
+  const material = useMemo(() => new MeshBasicMaterial({ transparent: true, opacity: 0.8, depthWrite: false, toneMapped: false }), []);
   const anchors = useMemo(
     () =>
       CITIES.map((city) => {

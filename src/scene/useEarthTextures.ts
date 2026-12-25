@@ -3,6 +3,7 @@
 import { useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useState } from "react";
 import {
+  type Camera,
   ClampToEdgeWrapping,
   type ColorSpace,
   ImageBitmapLoader,
@@ -40,8 +41,31 @@ async function loadMap(url: string, colorSpace: ColorSpace, renderer: WebGLRende
   return texture;
 }
 
+const SETTLE_MS = 1200;
+const CLOSE_DISTANCE = 2.35;
+
+const settled = (): Promise<void> =>
+  new Promise((resolve) => {
+    const later = () => window.setTimeout(resolve, SETTLE_MS);
+    if (document.readyState === "complete") later();
+    else window.addEventListener("load", later, { once: true });
+  });
+
+function whenClose(camera: Camera, live: () => boolean): Promise<void> {
+  return new Promise((resolve) => {
+    const timer = window.setInterval(() => {
+      if (!live()) window.clearInterval(timer);
+      else if (camera.position.length() < CLOSE_DISTANCE) {
+        window.clearInterval(timer);
+        resolve();
+      }
+    }, SETTLE_MS);
+  });
+}
+
 export function useEarthTextures(): EarthTextures {
   const renderer = useThree((state) => state.gl);
+  const camera = useThree((state) => state.camera);
   const tier = useQualityStore((state) => state.tier);
   const sharp = tier === "high" && renderer.capabilities.maxTextureSize >= 8192;
   const [textures, setTextures] = useState<EarthTextures>(EMPTY);
@@ -49,7 +73,7 @@ export function useEarthTextures(): EarthTextures {
 
   useEffect(() => {
     let live = true;
-    const adopt = (key: keyof EarthTextures) => (texture: Texture) => {
+    const adopt = (key: keyof EarthTextures, texture: Texture) => {
       if (!live) {
         texture.dispose();
         return;
@@ -58,20 +82,24 @@ export function useEarthTextures(): EarthTextures {
       owned.add(texture);
       setTextures((current) => ({ ...current, [key]: texture }));
     };
-    const report = (error: unknown) => console.error("Earth texture failed to load", error);
-    void loadReliefGrid().then((grid) => grid && adopt("relief")(createReliefTexture(grid)));
-    void loadMap("/textures/earth-fields.webp", NoColorSpace, renderer).then(adopt("fields")).catch(report);
-    void loadMap("/textures/earth-1k.webp", SRGBColorSpace, renderer)
-      .then(adopt("surface"))
-      .then(() => loadMap(sharp ? "/textures/earth-8k.webp" : "/textures/earth-4k.webp", SRGBColorSpace, renderer))
-      .then(adopt("surface"))
-      .catch(report);
+    const bring = async (key: "surface" | "fields", file: string) => adopt(key, await loadMap(`/textures/${file}.webp`, key === "surface" ? SRGBColorSpace : NoColorSpace, renderer));
+    const unroll = async () => {
+      const relief = loadReliefGrid().then((grid) => grid && adopt("relief", createReliefTexture(grid)));
+      await Promise.all([relief, bring("surface", "earth-1k"), bring("fields", "earth-fields-2k")]);
+      await settled();
+      if (live) await bring("surface", "earth-4k");
+      if (live) await bring("fields", "earth-fields");
+      if (!sharp) return;
+      await whenClose(camera, () => live);
+      if (live) await bring("surface", "earth-8k");
+    };
+    unroll().catch((error: unknown) => console.error("Earth texture failed to load", error));
     return () => {
       live = false;
       owned.forEach((texture) => texture.dispose());
       owned.clear();
     };
-  }, [renderer, sharp, owned]);
+  }, [renderer, camera, sharp, owned]);
 
   return textures;
 }

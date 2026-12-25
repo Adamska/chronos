@@ -10,6 +10,7 @@ export interface Extent {
 const DEGREES = 180 / Math.PI;
 const MIN_RADIUS = 6;
 const MAX_RADIUS = 42;
+const BACKDROP_LIMIT = 15;
 
 function meanPoint(points: readonly LonLat[]): LonLat {
   let x = 0;
@@ -41,7 +42,10 @@ export function stepExtent(campaign: ChronicleCampaign, step: StoryStep): Extent
   const events = campaign.events.filter((event) => step.events.includes(event.id)).map((event) => event.coordinates);
   const arcs = campaign.arcs.filter((arc) => step.arcs.includes(arc.id)).flatMap((arc) => arc.path);
   const zones = campaign.territories.filter((zone) => step.territories.includes(zone.id)).flatMap((zone) => zone.polygon);
-  return extentOf([...events, ...arcs, ...zones]);
+  const core = extentOf([...events, ...arcs]);
+  const whole = extentOf([...events, ...arcs, ...zones]);
+  if (!core || !whole) return core ?? whole;
+  return whole.radius <= Math.max(BACKDROP_LIMIT, core.radius * 1.5) ? whole : { center: core.center, radius: Math.max(core.radius, BACKDROP_LIMIT * 0.8) };
 }
 
 export const figureExtent = (figure: KeyFigure): Extent | null => extentOf(figure.places.map((place) => place.coordinates));

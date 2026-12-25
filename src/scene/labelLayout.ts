@@ -8,6 +8,13 @@ const MARKER_RADIUS = 13;
 const ZONE_REFRESH_FRAMES = 15;
 const EDGE = 10;
 
+const occupied = new Float32Array((MAX_VISIBLE + MAX_ZONES + MAX_MARKERS) * 4);
+let occupiedCount = 0;
+
+export function eachOccupiedRect(visit: (left: number, top: number, right: number, bottom: number) => void): void {
+  for (let slot = 0; slot < occupiedCount * 4; slot += 4) visit(occupied[slot] ?? 0, occupied[slot + 1] ?? 0, occupied[slot + 2] ?? 0, occupied[slot + 3] ?? 0);
+}
+
 export interface LabelLayout {
   readonly begin: () => void;
   readonly rank: (index: number, priority: number) => void;
@@ -105,6 +112,8 @@ export function createLabelLayout(count: number): LabelLayout {
       }
     },
     commit: (nodeAt) => {
+      occupied.set(rects);
+      occupiedCount = used;
       for (let index = 0; index < count; index += 1) {
         if (next[index] === shown[index]) continue;
         const node = nodeAt(index);

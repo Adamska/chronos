@@ -44,7 +44,6 @@ interface AtlasState {
   hover: HoverPoint | null;
   followed: string | null;
   reducedMotion: boolean;
-  narration: boolean;
   contextLost: boolean;
   landingOpen: boolean;
   introOpen: boolean;
@@ -68,7 +67,6 @@ interface AtlasState {
   setHover: (hover: HoverPoint | null) => void;
   follow: (name: string | null) => void;
   setReducedMotion: (value: boolean) => void;
-  setNarration: (value: boolean) => void;
   setContextLost: (value: boolean) => void;
   setLandingOpen: (value: boolean) => void;
   setIntroOpen: (value: boolean) => void;
@@ -97,7 +95,6 @@ export const useAtlasStore = create<AtlasState>()((set, get) => ({
   hover: null,
   followed: null,
   reducedMotion: prefersReducedMotion(),
-  narration: false,
   contextLost: false,
   landingOpen: false,
   introOpen: false,
@@ -124,7 +121,6 @@ export const useAtlasStore = create<AtlasState>()((set, get) => ({
   setHover: (hover) => set({ hover }),
   follow: (name) => set({ followed: name === get().followed ? null : name, ...(name ? { baseMap: "countries" as const } : {}) }),
   setReducedMotion: (reducedMotion) => set({ reducedMotion }),
-  setNarration: (narration) => set({ narration }),
   setContextLost: (contextLost) => set({ contextLost }),
   setLandingOpen: (landingOpen) => set({ landingOpen }),
   setIntroOpen: (introOpen) => set({ introOpen }),

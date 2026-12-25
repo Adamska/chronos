@@ -17,6 +17,7 @@ export interface Actor {
   readonly offset?: number;
   readonly pace?: number;
   readonly ambient?: boolean;
+  readonly rise?: number;
   readonly presence: () => number;
 }
 

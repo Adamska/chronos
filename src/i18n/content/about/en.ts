@@ -34,10 +34,10 @@ export const aboutEn: AboutContent = {
       ],
     },
     {
-      title: "Figures, music and voice",
+      title: "Figures and music",
       paragraphs: [
         "The small ships, armies and buildings were modelled for Chronos. They show the kind of thing that happened, not a portrait of it: a galley stands for a fleet, a walled town for any city of its region and time.",
-        "The music is improvised by the page in a mode that evokes the region. It is not a reconstruction. The recorded voices are synthetic.",
+        "The music is improvised by the page in a mode that evokes the region. It is not a reconstruction.",
       ],
     },
     {
@@ -55,8 +55,6 @@ export const aboutEn: AboutContent = {
     { name: "Lucide", use: "Symbols on the map", license: "ISC", url: "https://lucide.dev/" },
     { name: "d3-celestial, Olaf Frohn", use: "Stars and constellation figures", license: "BSD 3-Clause", url: "https://github.com/ofrohn/d3-celestial" },
     { name: "French Wikipedia", use: "French names of most states", license: "CC BY-SA 4.0", url: "https://fr.wikipedia.org/" },
-    { name: "Kokoro 82M", use: "Synthetic voice of the recorded narrations", license: "Apache 2.0", url: "https://huggingface.co/hexgrad/Kokoro-82M" },
-    { name: "SIWIS French Speech Synthesis Database", use: "Recordings behind the French synthetic voice", license: "CC BY 4.0", url: "https://datashare.ed.ac.uk/handle/10283/2353" },
     { name: "Cormorant Garamond, EB Garamond, Instrument Sans", use: "Typefaces", license: "SIL Open Font License 1.1", url: "https://fonts.google.com/" },
   ],
   coversTitle: "Story covers",

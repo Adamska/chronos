@@ -7,6 +7,8 @@ const VIEW_COSINE = 0.64;
 const FADE = 0.07;
 const LAP_SECONDS = 30;
 
+export const SETTLED_AGE = 900;
+
 const view = new Vector3();
 const screenUp = new Vector3();
 const lean = new Vector3();
@@ -47,7 +49,7 @@ export function locate(actor: Actor, camera: PerspectiveCamera, time: number, wi
 }
 
 
-export function compose(actor: Actor, pose: Pose, camera: PerspectiveCamera, pixels: number, height: number, time: number, target: Matrix4): void {
+export function compose(actor: Actor, pose: Pose, camera: PerspectiveCamera, pixels: number, height: number, time: number, age: number, target: Matrix4): void {
   const { position } = pose;
   view.subVectors(camera.position, position);
   const distance = view.length();
@@ -75,4 +77,6 @@ export function compose(actor: Actor, pose: Pose, camera: PerspectiveCamera, pix
   }
   const scale = (pixels * distance * 2 * HALF_FOV_TAN) / height;
   target.makeBasis(side.multiplyScalar(scale), up.multiplyScalar(scale), forward.multiplyScalar(scale)).setPosition(position);
+  target.elements[3] = age;
+  target.elements[7] = age < SETTLED_AGE ? (actor.rise ?? 0) : 0;
 }

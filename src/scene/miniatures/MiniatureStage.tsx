@@ -6,12 +6,12 @@ import { Matrix4, type PerspectiveCamera } from "three";
 import { type WorldData, loadWorldData } from "@/data/worldLayer";
 import { loadLandMask } from "@/geo/landMask";
 import { getActiveLocale } from "@/i18n/config";
-import { BATCH_CAPACITY, type Batch, ModelBatch } from "@/scene/miniatures/ModelBatch";
+import { type Batch, ModelBatch, addToBatch, flushBatch, resetBatch } from "@/scene/miniatures/ModelBatch";
 import { type Actor, conceal, resetStaging, stage } from "@/scene/miniatures/actor";
 import { cityActors, creatureActors, trafficActors } from "@/scene/miniatures/ambientActors";
 import { createMiniatureMaterials } from "@/scene/miniatures/materials";
-import { MODEL_SCALE, type ModelId } from "@/scene/miniatures/models";
-import { compose, createPose, locate } from "@/scene/miniatures/pose";
+import { MODEL_SCALE, type ModelId, zoomGrowth } from "@/scene/miniatures/models";
+import { SETTLED_AGE, compose, createPose, locate } from "@/scene/miniatures/pose";
 import { storyActors } from "@/scene/miniatures/storyActors";
 import { wandererActors } from "@/scene/miniatures/wanderers";
 import { useQuality } from "@/scene/quality";
@@ -60,25 +60,30 @@ export function MiniatureStage() {
   const materials = useMemo(() => createMiniatureMaterials(), []);
   const batches = useMemo(() => new Map<ModelId, Batch>(), []);
   const shown = useMemo(() => new Map<string, number>(), []);
+  const entered = useMemo(() => new Map<string, number>(), []);
   const occupied = useMemo(() => new Float32Array(MAX_STAGED * 4), []);
 
   useEffect(
     () => () => {
-      materials.body.dispose();
+      materials.inked.dispose();
+      materials.plain.dispose();
       materials.shadow.dispose();
     },
     [materials],
   );
 
-  useFrame(({ camera, size }, delta) => {
+  useFrame(({ camera, size, gl }, delta) => {
     const { reducedMotion: still, landingOpen } = useAtlasStore.getState();
     if (!still) materials.clock.value += Math.min(delta, 0.1);
     const time = materials.clock.value;
+    const { ratio, resolution } = materials;
+    ratio.value = gl.getPixelRatio();
+    gl.getDrawingBufferSize(resolution.value);
     const distance = camera.position.length();
-    const compact = size.width < 768 ? 0.82 : 1;
+    const compact = (size.width < 768 ? 0.82 : 1) * zoomGrowth(distance - 1);
     let taken = 0;
     resetStaging();
-    batches.forEach((batch) => (batch.used = 0));
+    batches.forEach(resetBatch);
     for (const actor of actors) {
       locate(actor, camera as PerspectiveCamera, still ? 11 : time, size.width, size.height, pose);
       const reach = actor.reach * compact;
@@ -95,6 +100,7 @@ export function MiniatureStage() {
         occupied.set([pose.x, pose.y, reach, actor.track ? 1 : 0], taken * 4);
         taken += 1;
       }
+      if (wanted > 0 && (shown.get(actor.id) ?? 0) < 0.03) entered.set(actor.id, time);
       const presence = easeToward(shown.get(actor.id) ?? 0, wanted, delta, wanted > 0 ? 3.4 : 6);
       shown.set(actor.id, presence);
       if (called && wanted === 0 && !actor.track && !actor.ambient) conceal(actor.id);
@@ -103,22 +109,19 @@ export function MiniatureStage() {
       if (!actor.track && !actor.ambient && wanted > 0) stage(actor.id, pose.x, pose.y, reach);
       const puppet = actor.puppets.find(({ medium }) => medium === "any" || (medium === "water") === pose.water > 0.5);
       const batch = puppet && batches.get(puppet.model);
-      if (!batch || batch.used >= BATCH_CAPACITY) continue;
-      compose(actor, pose, camera as PerspectiveCamera, reach * grown * (MODEL_SCALE[puppet.model] ?? 1), size.height, time, matrix);
-      batch.body.setMatrixAt(batch.used, matrix);
-      batch.used += 1;
+      if (!batch) continue;
+      const age = still || actor.ambient || actor.track ? SETTLED_AGE : time - (entered.get(actor.id) ?? 0);
+      const pixels = reach * grown * (MODEL_SCALE[puppet.model] ?? 1);
+      compose(actor, pose, camera as PerspectiveCamera, pixels, size.height, time, age, matrix);
+      addToBatch(batch, matrix, pixels);
     }
-    batches.forEach((batch) => {
-      batch.body.count = batch.used;
-      batch.shadow.count = batch.used;
-      batch.body.instanceMatrix.needsUpdate = batch.used > 0;
-    });
+    batches.forEach(flushBatch);
   });
 
   return (
     <>
       {models.map((model) => (
-        <ModelBatch key={model} model={model} body={materials.body} shadow={materials.shadow} batches={batches} />
+        <ModelBatch key={model} model={model} materials={materials} batches={batches} />
       ))}
     </>
   );

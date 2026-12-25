@@ -32,31 +32,42 @@ export function regionOf(point: LonLat): Region {
 
 const ISLAMIC: ReadonlySet<Region> = new Set(["egypt", "mesopotamia", "persia", "arabia"]);
 const WESTERN: ReadonlySet<Region> = new Set(["europe", "mediterranean", "northAmerica"]);
+const FAMILIES: ReadonlySet<string> = new Set(["sumer", "polis", "castrum", "medina", "changan", "edo", "stonetown", "altepetl", "llacta", "colonia", "millcity", "metropolis", "nagara", "ksour"]);
 
-function ancientTown(region: Region, year: number): ModelId | null {
+function ancientTown(region: Region, year: number, [lon, lat]: LonLat): ModelId | null {
   if (region === "egypt" && year < 350) return year < -300 ? "pyramids" : "temple";
-  if (region === "mesopotamia" && year < 640) return year < -300 ? "ziggurat" : "palace";
-  if (region === "persia" && year < 660) return "palace";
-  if (region === "mediterranean" && year < 500) return year < -750 ? "village" : "temple";
-  if ((region === "americas" || region === "northAmerica") && year < 1530) return region === "americas" ? "steppyramid" : "huts";
+  if (region === "mesopotamia" && year < 640) return year < -500 ? "sumer" : "medina";
+  if (region === "persia" && year < 660) return "apadana";
+  if (region === "mediterranean" && year < 500) return year < -750 ? "village" : lon > 19 && (year < -30 || lon > 26) ? "polis" : year < -400 ? "village" : "castrum";
+  if ((region === "americas" || region === "northAmerica") && year < 1530) return region === "northAmerica" ? "mound" : lon > -83 && lat < 5 ? "llacta" : "altepetl";
   return null;
 }
 
-export function settlementModel(point: LonLat, year: number, thousands = 0): ModelId {
+function family(point: LonLat, year: number, thousands: number): ModelId {
   const region = regionOf(point);
-  if (year >= 1920 && thousands > 900) return "modern";
-  if (year >= 1830 && thousands > 250 && (WESTERN.has(region) || (region === "japan" && year > 1890))) return "factory";
-  const ancient = ancientTown(region, year);
+  if (year >= 1920 && thousands > 900) return "metropolis";
+  if (year >= 1830 && thousands > 250 && (WESTERN.has(region) || (region === "japan" && year > 1890))) return "millcity";
+  const ancient = ancientTown(region, year, point);
   if (ancient) return ancient;
-  if (ISLAMIC.has(region)) return year >= 680 ? "mosque" : "village";
-  if (region === "sahel") return year >= 1000 ? "mudmosque" : "huts";
-  if (region === "africa" || region === "pacific") return "huts";
-  if (region === "steppe") return year < 1750 && point[1] > 43 ? "yurts" : "mosque";
-  if (region === "india") return year < 1200 ? "stupa" : "mosque";
-  if (region === "southeast") return "stupa";
-  if (region === "china" || region === "japan") return year < 400 ? "village" : "pagoda";
+  if (ISLAMIC.has(region)) return year >= 680 ? "medina" : "village";
+  if (region === "sahel") return year >= 800 ? "ksour" : "huts";
+  if (region === "americas" || region === "northAmerica") return "colonia";
+  if (region === "africa") return point[0] > 36 && year > 900 ? "stonetown" : year > 1750 ? "colonia" : "huts";
+  if (region === "pacific") return "huts";
+  if (region === "steppe") return year < 1750 && point[1] > 43 ? "yurts" : "medina";
+  if (region === "india") return "nagara";
+  if (region === "southeast") return year > 1650 ? "colonia" : "angkor";
+  if (region === "china") return year < -300 ? "village" : "changan";
+  if (region === "japan") return year < 600 ? "village" : "edo";
+  if (region === "mediterranean" && point[0] > 26 && year > 1453) return "medina";
+  if (region === "mediterranean" && point[1] < 37.2 && point[0] < 15 && year > 700) return "medina";
   if (region === "europe" && year < 900) return "huts";
   return "town";
+}
+
+export function settlementModel(point: LonLat, year: number, thousands = 0): ModelId {
+  const model = family(point, year, thousands);
+  return FAMILIES.has(model) && Math.floor(Math.abs(point[0] * 7 + point[1] * 13)) % 2 === 1 ? (`${model}b` as ModelId) : model;
 }
 
 export function sanctuaryModel(point: LonLat, year: number, text: string): ModelId {

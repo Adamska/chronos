@@ -7,7 +7,7 @@ export interface Cover {
   readonly minutes: number;
 }
 
-export const coverUrl = (id: string, small = false): string => `/covers/${id}${small ? "-s" : ""}.webp`;
+export const coverUrl = (id: string, small = false): string => `/covers/${id}${small ? "-s" : ""}.avif`;
 
 export const COVERS: Readonly<Record<string, Cover>> = {
   "roman-empire": {"title":{"en":"Pollice Verso, 1872","fr":"Pollice Verso, 1872"},"author":"Jean-Léon Gérôme","license":"Public domain","page":"https://commons.wikimedia.org/wiki/File:Jean-Leon_Gerome_Pollice_Verso.jpg","steps":16,"minutes":7},

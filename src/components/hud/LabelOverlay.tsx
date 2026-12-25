@@ -12,6 +12,25 @@ const KIND_CLASS: Record<LabelKind, string> = {
   city: "map-tag-city",
 };
 
+const LINE_LIMIT = 24;
+
+export function balanced(text: string): string {
+  if (text.length <= LINE_LIMIT) return text;
+  const words = text.split(" ");
+  let best = text;
+  let shortest = text.length;
+  for (let cut = 1; cut < words.length; cut += 1) {
+    const first = words.slice(0, cut).join(" ");
+    const second = words.slice(cut).join(" ");
+    const width = Math.max(first.length, second.length);
+    if (width < shortest) {
+      shortest = width;
+      best = `${first}\n${second}`;
+    }
+  }
+  return best;
+}
+
 export function LabelOverlay() {
   const select = useChronosStore((state) => state.select);
   const labels = useVisibleLabels();
@@ -31,7 +50,7 @@ export function LabelOverlay() {
             else if (label.world) useAtlasStore.getState().showWorldEvent(label.world.id);
           }}
         >
-          {label.text}
+          {balanced(label.text)}
         </div>
       ))}
     </div>

@@ -139,10 +139,6 @@ export class Ambience {
     });
   }
 
-  duck(quiet: boolean): void {
-    this.master.gain.setTargetAtTime(quiet ? 0.09 : 0.32, this.context.currentTime, 0.6);
-  }
-
   resume(): Promise<void> {
     return this.context.resume();
   }

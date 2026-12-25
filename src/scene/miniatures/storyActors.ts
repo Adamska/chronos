@@ -1,14 +1,39 @@
 import { storyOf } from "@/data/story";
 import { lonLatToVector3 } from "@/geo/sphericalMath";
 import type { Actor, Puppet } from "@/scene/miniatures/actor";
+import { siegeHeld } from "@/scene/miniatures/landmarks";
 import { sceneFor, shipFor, travellerFor } from "@/scene/miniatures/casting";
+import { type ModelId, isBuilt } from "@/scene/miniatures/models";
 import { buildTrack } from "@/scene/miniatures/route";
 import { storyFocus } from "@/scene/storyFocus";
 import { revealFactor } from "@/scene/transition";
-import type { ChronicleCampaign, GeoArc } from "@/types/chronicle";
+import type { ChronicleCampaign, GeoArc, HistoricalEvent } from "@/types/chronicle";
 
 const PLACE_REACH = 60;
 const UNIT_REACH = 46;
+const RUIN_REACH = 34;
+const QUICK_RISE = 1.5;
+const BUILD_RISE = 7;
+const HELD_SIEGE = -1;
+const BUILDING_SITE = /found|built|build|construct|canal|cathedral|taj|hagia|dome|wall|pyramid|parthenon|colosseum|apadana|angkor|borobudur|pont|bridge|library|house-of|temple|gate/;
+
+const riseOf = (event: HistoricalEvent, model: ModelId): number => (siegeHeld(event.id) ? HELD_SIEGE : !isBuilt(model) ? 0 : event.layer !== "conflict" && BUILDING_SITE.test(`${event.id} ${event.wikipediaSlug}`.toLowerCase()) ? BUILD_RISE : QUICK_RISE);
+
+function ruinsBefore(campaign: ChronicleCampaign, stepIndex: number): readonly Actor[] {
+  const { steps } = storyOf(campaign);
+  const past = new Set(steps.slice(Math.max(0, stepIndex - 3), stepIndex).flatMap((step) => step.events));
+  const now = new Set(steps[stepIndex]?.events);
+  return campaign.events
+    .filter((event) => past.has(event.id) && !now.has(event.id) && sceneFor(event) === "burning")
+    .map((event): Actor => ({
+      id: `ruin-${event.id}`,
+      puppets: [{ model: "burning", medium: "any" }],
+      reach: RUIN_REACH,
+      priority: 60,
+      anchor: lonLatToVector3(event.coordinates[0], event.coordinates[1]),
+      presence: revealFactor,
+    }));
+}
 
 function describe(campaign: ChronicleCampaign, arc: GeoArc): string {
   return `${campaign.id} ${arc.id} ${arc.eventId ?? ""} ${(arc.cargo ?? []).join(" ")}`.toLowerCase();
@@ -33,9 +58,11 @@ export function storyActors(campaign: ChronicleCampaign, stepIndex: number, mask
   const places = campaign.events
     .filter((event) => eventIds.has(event.id))
     .map((event): Actor => {
+      const model = sceneFor(event);
       return {
         id: event.id,
-        puppets: [{ model: sceneFor(event), medium: "any" }],
+        rise: riseOf(event, model),
+        puppets: [{ model, medium: "any" }],
         reach: PLACE_REACH,
         priority: 100 + event.significance,
         anchor: lonLatToVector3(event.coordinates[0], event.coordinates[1]),
@@ -60,5 +87,5 @@ export function storyActors(campaign: ChronicleCampaign, stepIndex: number, mask
         presence: () => (storyFocus().arcs.has(arc.id) ? revealFactor() : 0),
       }));
     });
-  return [...units, ...places];
+  return [...units, ...places, ...ruinsBefore(campaign, stepIndex)];
 }

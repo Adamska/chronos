@@ -34,10 +34,10 @@ export const aboutFr: AboutContent = {
       ],
     },
     {
-      title: "Figurines, musique et voix",
+      title: "Figurines et musique",
       paragraphs: [
         "Les petits navires, les armées et les bâtiments ont été modélisés pour Chronos. Ils montrent le genre de chose qui se passe, pas son portrait : une galère vaut pour une flotte, un bourg fortifié pour toute ville de sa région et de son temps.",
-        "La musique est improvisée par la page dans un mode qui évoque la région. Ce n’est pas une reconstitution. Les voix enregistrées sont des voix de synthèse.",
+        "La musique est improvisée par la page dans un mode qui évoque la région. Ce n’est pas une reconstitution.",
       ],
     },
     {
@@ -55,8 +55,6 @@ export const aboutFr: AboutContent = {
     { name: "Lucide", use: "Pictogrammes de la carte", license: "ISC", url: "https://lucide.dev/" },
     { name: "d3-celestial, Olaf Frohn", use: "Étoiles et figures des constellations", license: "BSD 3-Clause", url: "https://github.com/ofrohn/d3-celestial" },
     { name: "Wikipédia en français", use: "Noms français de la plupart des États", license: "CC BY-SA 4.0", url: "https://fr.wikipedia.org/" },
-    { name: "Kokoro 82M", use: "Voix de synthèse des narrations enregistrées", license: "Apache 2.0", url: "https://huggingface.co/hexgrad/Kokoro-82M" },
-    { name: "SIWIS French Speech Synthesis Database", use: "Enregistrements à l’origine de la voix française", license: "CC BY 4.0", url: "https://datashare.ed.ac.uk/handle/10283/2353" },
     { name: "Cormorant Garamond, EB Garamond, Instrument Sans", use: "Caractères typographiques", license: "SIL Open Font License 1.1", url: "https://fonts.google.com/" },
   ],
   coversTitle: "Couvertures des récits",

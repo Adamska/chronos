@@ -27,9 +27,6 @@ export function SettingsPanel() {
   const pin = useQualityStore((state) => state.pin);
   const reducedMotion = useAtlasStore((state) => state.reducedMotion);
   const setReducedMotion = useAtlasStore((state) => state.setReducedMotion);
-  const narration = useAtlasStore((state) => state.narration);
-  const setNarration = useAtlasStore((state) => state.setNarration);
-  const speechAvailable = typeof window !== "undefined" && "speechSynthesis" in window;
   const ambientSound = useAtlasStore((state) => state.ambientSound);
   const setAmbientSound = useAtlasStore((state) => state.setAmbientSound);
   const music = useAtlasStore((state) => state.music);
@@ -64,9 +61,6 @@ export function SettingsPanel() {
         <Toggle label={t("settings.motion.label")} hint={t("settings.motion.hint")} checked={reducedMotion} onChange={setReducedMotion} />
         <Toggle label={t("settings.sound.label")} hint={t("settings.sound.hint")} checked={ambientSound} onChange={setAmbientSound} />
         <Toggle label={t("settings.music.label")} hint={t("settings.music.hint")} checked={music} onChange={setMusic} />
-        {speechAvailable ? (
-          <Toggle label={t("settings.narration.label")} hint={t("settings.narration.hint")} checked={narration} onChange={setNarration} />
-        ) : null}
       </div>
       <div className="flex justify-center border-t border-hairline pt-3 md:hidden">
         <LanguageSwitch />

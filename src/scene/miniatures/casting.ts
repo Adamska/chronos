@@ -1,4 +1,5 @@
 import { eventGlyph } from "@/data/glyphs";
+import { landmarkFor } from "@/scene/miniatures/landmarks";
 import type { ModelId } from "@/scene/miniatures/models";
 import { regionOf, sanctuaryModel, settlementModel } from "@/scene/miniatures/regions";
 import type { ArcKind, HistoricalEvent, LonLat } from "@/types/chronicle";
@@ -24,7 +25,7 @@ const LANDMARKS: readonly Rule[] = [
   [/tenochtitlan|teotihuac|tikal|chich|palenque|cahokia|templo|chav|moche|caral|olmec|cusco|cuzco|machu/, "steppyramid", undefined, 1540],
   [/djenn|timbuktu|sankor|mansa/, "mudmosque"],
   [/karakorum|kurultai|genghis|temujin|temüjin/, "yurts"],
-  [/persepolis|susa|pasargad/, "palace"],
+  [/persepolis|susa|pasargad/, "apadana"],
   [/ziggurat|uruk|babylon|\bur\b/, "ziggurat", undefined, 0],
   [/buddh|kanishka|ashoka|bodh|sanchi|borobudur/, "stupa"],
   [/observatory|astrolabe|astronom|copernic|galile|telescope|celestial|al-khwarizmi|algebra|zero|numeral/, "armillary"],
@@ -52,20 +53,30 @@ export function armyFor(point: LonLat, year: number, text = ""): ModelId {
   if (/plague|smallpox|epidemic|influenza/.test(text)) return "walkers";
   if (AIR.test(text) && year > 1910) return "aircraft";
   if (/mongol|hun\b|huns|xiongnu|genghis|timur|scyth|batu|hulagu|golden horde/.test(text)) return "steppe";
-  if (/inca[_ -]civil/.test(text)) return "eagles";
+  if (/inca[_ -]civil/.test(text)) return "incas";
+  if (/guerrilla|partisan|resistance|viet|algeri|mau|maquis/.test(text) && year >= 1900) return "partisans";
   if (year >= 1935) return "tank";
+  if (year >= 1914 && year < 1920 && ["europe", "mediterranean"].includes(region)) return "poilus";
   if (year >= 1900) return "infantry";
-  if ((region === "americas" || region === "northAmerica" || region === "pacific") && year < 1519) return "eagles";
-  if (year < -900) return "chariot";
+  if ((region === "americas" || region === "northAmerica" || region === "pacific") && year < 1534) return point[0] > -83 && point[1] < 5 ? "incas" : "jaguars";
+  if (year < -900) return /hyksos|kadesh|chariot|ramess|assyr/.test(text) || year < -1200 ? "chariot" : "spearmen";
+  if (/alexander|macedon|philip|granicus|issus|gaugamela|diadoch/.test(text) && year < 0) return "sarissas";
   if (/roman|rome|caesar|legion|trajan|scipio|punic/.test(text) && year < 480) return "legion";
-  if (/alexander|greek|greece|spart|athen|macedon|phalanx|persian[_ -]wars/.test(text) && year < 0) return "phalanx";
+  if (/greek|greece|spart|athen|phalanx|persian[_ -]wars/.test(text) && year < 0) return "phalanx";
   if (region === "japan" && year < 1870) return "samurai";
   if (region === "steppe" && year < 1750) return "steppe";
-  if (year < 500) return region === "mediterranean" && year > -300 ? "legion" : ["persia", "mesopotamia", "arabia"].includes(region) ? "horsemen" : "warband";
-  if (/arab|caliph|ottoman|mamluk|seljuk|saladin|almorav|berber|islam|songhai|mali/.test(text) || ["arabia", "persia", "mesopotamia", "egypt", "sahel"].includes(region)) return "horsemen";
+  if (region === "china" || region === "southeast") return year < 1750 ? "crossbows" : "rifles";
+  if (year < 500) return region === "mediterranean" && year > -300 ? "legion" : year < -200 && ["persia", "mesopotamia"].includes(region) ? "archers" : ["persia", "mesopotamia", "arabia"].includes(region) ? "cataphracts" : region === "india" ? "elephants" : "warband";
+  if (region === "sahel" || (region === "africa" && point[0] < 20 && year < 1600)) return "mandekalu";
+  if (region === "africa" && year < 1900) return "impi";
+  if (/ottoman|janiss|suleiman|mehmed/.test(text) && year >= 1380) return "janissaries";
+  if (/arab|caliph|mamluk|seljuk|saladin|almorav|berber|islam/.test(text) || ["arabia", "persia", "mesopotamia", "egypt"].includes(region)) return year < 640 ? "cataphracts" : "horsemen";
   if (year < 1500) return year < 1050 ? "warband" : "knights";
-  if (/british|english|wellington|redcoat/.test(text) && year > 1680) return "redcoats";
-  return year < 1650 ? "knights" : "musketeers";
+  if (year < 1650) return "tercio";
+  if (region === "northAmerica" && year < 1800) return "continentals";
+  if (year >= 1845) return "rifles";
+  if (/british|english|wellington|redcoat/.test(text)) return "redcoats";
+  return year >= 1800 ? "grenadiers" : "musketeers";
 }
 
 export function travellerFor(kind: ArcKind, point: LonLat, year: number, text = ""): ModelId {
@@ -75,10 +86,11 @@ export function travellerFor(kind: ArcKind, point: LonLat, year: number, text = 
   if (/space|orbit|rocket/.test(text)) return "aircraft";
   if (kind === "migration") return region === "steppe" ? "wagon" : year >= 1900 ? "locomotive" : region === "europe" && year < 700 ? "wagon" : "walkers";
   if (year >= 1920 && /flight|air/.test(text)) return "aircraft";
+  if (kind === "knowledge" && /buddh|xuanzang|monk|faxian/.test(text)) return "monks";
   if (year >= 1845 && ["europe", "mediterranean", "northAmerica", "india", "steppe", "japan", "china"].includes(region)) return "locomotive";
   if (kind === "exploration" && ["americas", "northAmerica"].includes(region)) return "porters";
   if (region === "africa" || region === "americas" || region === "northAmerica" || region === "southeast") return "porters";
-  if (kind === "knowledge") return region === "europe" ? "walkers" : "caravan";
+  if (kind === "knowledge") return ["europe", "mediterranean"].includes(region) && year > 500 ? "friars" : region === "india" || region === "japan" ? "monks" : "caravan";
   if (region === "europe" || (region === "mediterranean" && point[1] > 37)) return "wagon";
   return "caravan";
 }
@@ -86,22 +98,24 @@ export function travellerFor(kind: ArcKind, point: LonLat, year: number, text = 
 export function sceneFor(event: HistoricalEvent): ModelId {
   const text = `${event.wikipediaSlug} ${event.id}`.toLowerCase();
   const { coordinates: at, year } = event;
+  const placed = landmarkFor(event.id);
+  if (placed) return placed;
   if (/holocaust|auschwitz|genocide|hiroshima|nagasaki|massacre|slave/.test(text)) return "tomb";
   const landmark = LANDMARKS.find(([pattern, , from = -9999, to = 9999]) => pattern.test(text) && year >= from && year <= to);
   if (landmark) return landmark[1];
   if (NAVAL.test(text)) return shipFor(at, year, true, text);
   const glyph = eventGlyph(event);
-  if (glyph === "battle") return year >= 1900 || AIR.test(text) ? armyFor(at, year, text) : year >= 1500 ? "cannon" : "battle";
-  if (glyph === "siege") return year >= 1900 ? "tank" : year >= 1450 ? "cannon" : /sack|burn/.test(text) ? "burning" : "siege";
+  if (glyph === "battle") return year >= 1900 || AIR.test(text) ? armyFor(at, year, text) : year >= 1600 ? "powder" : year < 400 ? "bronzebattle" : "battle";
+  if (glyph === "siege") return year >= 1900 ? "tank" : year >= 1450 ? "bombard" : /sack|burn/.test(text) ? "burning" : "siege";
   if (glyph === "disaster") return /fire|burn|eruption/.test(text) ? "burning" : "tomb";
   if (glyph === "death") return "tomb";
   if (glyph === "revolt") return /bastille|saint-domingue|haitian/.test(text) ? "burning" : armyFor(at, year, text);
   if (glyph === "treaty") return year < -500 ? "stele" : "scroll";
   if (glyph === "crown") return "crown";
   if (glyph === "faith") return sanctuaryModel(at, year, text);
-  if (glyph === "book") return year < -500 ? "stele" : "library";
-  if (glyph === "idea" || glyph === "discovery") return "armillary";
-  if (glyph === "trade") return year >= 1850 ? "factory" : "market";
+  if (glyph === "book") return year < -500 ? "tablet" : "codex";
+  if (glyph === "idea" || glyph === "discovery") return year < -1000 ? "artisans" : "scribes";
+  if (glyph === "trade") return year >= 1850 ? "factory" : "bazaar";
   if (glyph === "voyage") return event.layer === "conflict" ? armyFor(at, year, text) : shipFor(at, year, false, text);
   if (glyph === "space") return "rocket";
   if (glyph === "people") return "walkers";

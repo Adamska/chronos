@@ -3,7 +3,8 @@
 import { CameraControls, type CameraControlsImpl } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { type Flight, advanceFlight, planFlight } from "@/scene/flight";
-import { DESKTOP_MIN_WIDTH, altitudeToFit, freeArea } from "@/scene/framing";
+import { DESKTOP_MIN_WIDTH, altitudeToFit, farthestAltitude, freeArea } from "@/scene/framing";
+import { useQualityStore } from "@/scene/quality";
 import { registerCamera } from "@/scene/cameraRef";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useEffect, useRef } from "react";
@@ -29,6 +30,7 @@ export function CameraDirector() {
   const request = useChronosStore((state) => state.cameraRequest);
   const yieldCamera = useChronosStore((state) => state.yieldCamera);
   const size = useThree((state) => state.size);
+  const sharp = useQualityStore((state) => state.tier === "high");
   const narrow = size.width < DESKTOP_MIN_WIDTH;
   const sizeRef = useRef(size);
   const flight = useRef<Flight | null>(null);
@@ -52,7 +54,7 @@ export function CameraDirector() {
     const area = freeArea(width);
     const free = Math.min(width - Math.max(0, area.left) - area.right, height - area.bottom);
     const framing = Math.min(2.2, Math.max(1, (height * 0.78) / Math.max(180, free)));
-    const reach = extent === undefined ? altitude * framing : altitudeToFit(extent, width, height, area);
+    const reach = extent === undefined ? Math.min(altitude * framing, farthestAltitude(width, height, area)) : altitudeToFit(extent, width, height, area);
     cameraPositionFor(target, reach, stagedTilt(tilt, reach), position);
     lonLatToVector3(target[0], target[1], GLOBE_RADIUS, focus);
     sight.subVectors(focus, position).normalize();
@@ -121,7 +123,7 @@ export function CameraDirector() {
     <CameraControls
       ref={controls}
       makeDefault
-      minDistance={1.16}
+      minDistance={sharp ? 1.26 : 1.34}
       maxDistance={5.5}
       smoothTime={USER_SMOOTH_TIME}
       draggingSmoothTime={0.12}

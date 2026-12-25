@@ -3,6 +3,8 @@ uniform sampler2D uSurface;
 uniform sampler2D uFields;
 uniform sampler2D uRelief;
 uniform float uReveal;
+uniform float uTime;
+uniform float uRatio;
 uniform vec3 uDeep;
 uniform vec3 uShelf;
 uniform vec3 uFoam;
@@ -35,7 +37,7 @@ float strokes(float coordinate, float width, float pixel) {
 }
 
 float engraving(float coordinate, float perPixel, float width) {
-  float level = log2(max(perPixel, 1e-6) * 4.2);
+  float level = log2(max(perPixel, 1e-6) * uRatio * 4.2);
   float octave = floor(level);
   float blend = smoothstep(0.35, 0.85, level - octave);
   float scale = exp2(-octave);
@@ -77,12 +79,17 @@ void main() {
 
   vec3 ocean = mix(uShelf, uDeep, smoothstep(0.02, 0.7, max(depth, offshore * 0.3)));
   ocean *= 0.86 + paper * 0.28;
-  float swell = 3.0 + 5.0 * offshore;
-  float ripple = abs(fract(-coast / swell) - 0.5) * swell;
-  float ripples = 1.0 - smoothstep(0.05 * texel, 0.75 * texel, swell * 0.5 - ripple);
-  float rippleFade = smoothstep(1.5, 0.7, texel) * step(coast, -1.6) * pow(1.0 - clamp(-coast / 17.0, 0.0, 1.0), 1.2);
-  ocean += uFoam * ripples * rippleFade * 0.17;
-  ocean += uFoam * exp(-offshore * 9.0) * 0.1;
+  float waterline = engraving(-coast * 0.5 + 0.35, texel * 0.5 * 1.15, 0.03 + 0.05 * exp(coast * 0.2));
+  float reachPixels = -coast / (texel * uRatio);
+  ocean += uFoam * waterline * exp(-reachPixels / 19.0) * step(coast, -0.6) * smoothstep(5.0, 2.2, texel * uRatio) * 0.3;
+  ocean += uFoam * exp(-offshore * 9.0) * 0.045;
+  float close = smoothstep(0.085, 0.03, degreePixel * uRatio);
+  if (close > 0.0 && land < 0.99) {
+    float sway = grain(vec2(degrees.x * 0.9 + uTime * 0.02, degrees.y * 0.7)) + 0.35 * sin(degrees.x * 5.0 + degrees.y * 2.0 + uTime * 0.25);
+    float crest = engraving(degrees.y * 4.0 + sway * 0.8, degreePixel * 4.0 * 2.4, 0.07);
+    float broken = smoothstep(0.5, 0.68, grain(vec2(degrees.x * 3.0 - uTime * 0.05, degrees.y * 11.0)) * 0.6 + grain(degrees * 0.8 + uTime * 0.01) * 0.4);
+    ocean += uFoam * crest * broken * close * 0.13 * smoothstep(8.0, 30.0, reachPixels);
+  }
   float ring = max(dot(n.xz, n.xz), 0.002);
   float lonPixel = degreesPerRadian * length(n.z * vec2(dFdx(n.x), dFdy(n.x)) - n.x * vec2(dFdx(n.z), dFdy(n.z))) / ring;
   float latPixel = max(fwidth(degrees.y), 1e-5);
@@ -96,10 +103,16 @@ void main() {
   float verdure = smoothstep(0.0, 0.32, surface.g - surface.r + 0.05);
   vec3 vellum = mix(uVellum, uVerdure, verdure * 0.75) * mix(vec3(1.0), pigment, 0.16);
   vellum *= mix(0.74, 1.08, smoothstep(0.12, 0.85, broad)) * (0.9 + paper * 0.2);
-  float dark = clamp(shade, 0.0, 1.0);
-  float hatch = engraving((degrees.x * cos(latitude) + degrees.y * 1.6) * 6.0, degreePixel * 6.0 * 1.9, 0.08 + dark * 0.62);
-  vec3 ground = vellum * (1.0 - shade * 0.5);
-  ground = mix(ground, uInk * 1.6, hatch * smoothstep(0.2, 0.75, dark) * 0.5 * smoothstep(0.09, 0.03, degreePixel));
+  float near = smoothstep(0.12, 0.035, degreePixel * uRatio);
+  float dark = clamp(shade * (1.0 + near * 1.3) + near * (paper - 0.5) * 0.12, 0.0, 1.0);
+  float form = textureLod(uSurface, uv, max(1.5, log2(max(texel, 1.0)) + 1.0)).g;
+  float run = (degrees.x * cos(latitude) * 0.8 + degrees.y * 1.5) * 6.0 + (form - broad) * 5.0;
+  float hatch = engraving(run, degreePixel * 6.0 * 1.45, 0.03 + dark * 0.36);
+  float weave = engraving((degrees.x * cos(latitude) * 1.5 - degrees.y * 0.7) * 6.0 - (form - broad) * 5.0, degreePixel * 6.0 * 1.45, dark * 0.3);
+  vec3 ground = vellum * (1.0 - shade * mix(0.42, 0.16, near));
+  ground *= 1.0 + clamp(-shade, 0.0, 1.0) * 0.16;
+  float bitten = max(hatch * smoothstep(0.06, 0.24, dark), weave * smoothstep(0.42, 0.75, dark) * 0.8);
+  ground = mix(ground, uInk * 1.5, bitten * 0.7 * smoothstep(0.17, 0.07, degreePixel * uRatio));
   float riverWidth = smoothstep(-0.9, 0.5, river / texel) * smoothstep(5.0, 2.0, texel);
   ground = mix(ground, uRiver, riverWidth * 0.72);
   ground *= mix(0.8, 1.0, smoothstep(0.0, 9.0, coast));

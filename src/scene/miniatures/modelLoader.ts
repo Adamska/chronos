@@ -6,11 +6,14 @@ interface ModelHeader {
   readonly vertices: number;
   readonly indices: number;
   readonly size: number;
+  readonly levels: readonly number[];
 }
 
-const cache = new Map<ModelId, Promise<BufferGeometry | null>>();
+export type ModelLevels = readonly BufferGeometry[];
 
-function decode(buffer: ArrayBuffer): BufferGeometry {
+const cache = new Map<ModelId, Promise<ModelLevels | null>>();
+
+function decode(buffer: ArrayBuffer): ModelLevels {
   const headLength = new DataView(buffer).getUint32(0, true);
   const head = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 4, headLength))) as ModelHeader;
   let offset = 4 + headLength;
@@ -21,20 +24,37 @@ function decode(buffer: ArrayBuffer): BufferGeometry {
   };
   const count = head.vertices * 4;
   const geometry = new BufferGeometry();
-  geometry.setAttribute("position", new BufferAttribute(new Int16Array(buffer, take(count * 2), count), 4, true));
-  geometry.setAttribute("normal", new BufferAttribute(new Int8Array(buffer, take(count), count), 4, true));
+  const positions = new Int16Array(buffer, take(count * 2), count);
+  const normals = new Int8Array(buffer, take(count), count);
+  const extra = new Int16Array(head.vertices * 2);
+  for (let index = 0; index < head.vertices; index += 1) {
+    extra[index * 2] = positions[index * 4 + 3] ?? 0;
+    extra[index * 2 + 1] = normals[index * 4 + 3] ?? 0;
+  }
+  geometry.setAttribute("position", new BufferAttribute(positions, 4, true));
+  geometry.setAttribute("normal", new BufferAttribute(normals, 4, true));
+  geometry.setAttribute("aExtra", new BufferAttribute(extra, 2, false));
   geometry.setAttribute("aPaint", new BufferAttribute(new Uint8Array(buffer, take(count), count), 4, true));
   geometry.setAttribute("aPivot", new BufferAttribute(new Int16Array(buffer, take(count * 2), count), 4, true));
   geometry.setAttribute("aMotion", new BufferAttribute(new Uint8Array(buffer, take(count), count), 4, false));
-  geometry.setIndex(new BufferAttribute(new Uint16Array(buffer, take(head.indices * 2), head.indices), 1));
-  return geometry;
+  return head.levels.map((length) => {
+    const level = new BufferGeometry();
+    for (const [name, attribute] of Object.entries(geometry.attributes)) level.setAttribute(name, attribute);
+    level.setIndex(new BufferAttribute(new Uint16Array(buffer, take(length * 2), length), 1));
+    return level;
+  });
 }
 
-export function loadModel(id: ModelId): Promise<BufferGeometry | null> {
+async function unpack(response: Response): Promise<ArrayBuffer> {
+  if (!response.ok || !response.body) throw new Error(`Model answered ${response.status}`);
+  return new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+}
+
+export function loadModel(id: ModelId): Promise<ModelLevels | null> {
   const known = cache.get(id);
   if (known) return known;
   const pending = fetch(`/models/${id}.bin`)
-    .then((response) => (response.ok ? response.arrayBuffer() : Promise.reject(new Error(`Model ${id} answered ${response.status}`))))
+    .then(unpack)
     .then(decode)
     .catch((error: unknown) => {
       console.error("Miniature failed to load", error);
@@ -45,14 +65,14 @@ export function loadModel(id: ModelId): Promise<BufferGeometry | null> {
   return pending;
 }
 
-export function useModel(id: ModelId): BufferGeometry | null {
-  const [geometry, setGeometry] = useState<BufferGeometry | null>(null);
+export function useModel(id: ModelId): ModelLevels | null {
+  const [levels, setLevels] = useState<ModelLevels | null>(null);
   useEffect(() => {
     let live = true;
-    void loadModel(id).then((loaded) => live && setGeometry(loaded));
+    void loadModel(id).then((loaded) => live && setLevels(loaded));
     return () => {
       live = false;
     };
   }, [id]);
-  return geometry;
+  return levels;
 }

@@ -23,7 +23,6 @@ import { Presentation } from "@/components/story/Presentation";
 import { StoryPanel } from "@/components/story/StoryPanel";
 import { StoryTimeline } from "@/components/story/StoryTimeline";
 import { usePreloadNext } from "@/components/story/usePreloadNext";
-import { useStoryNarration } from "@/components/story/useStoryNarration";
 import { Icon } from "@/components/ui/Icon";
 import { useCompact } from "@/components/ui/useMediaQuery";
 import { useT } from "@/i18n/I18nProvider";
@@ -97,7 +96,6 @@ function AtlasLayout() {
 export function HudOverlay({ search }: { readonly search?: ReactNode }) {
   usePlayback();
   useHotkeys();
-  useStoryNarration();
   usePreloadNext();
   const staged = useAtlasStore((state) => state.landingOpen || state.introOpen);
   const landingOpen = useAtlasStore((state) => state.landingOpen);

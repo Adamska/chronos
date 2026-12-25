@@ -56,9 +56,7 @@ export function AmbientSound() {
       mask = loaded;
       if (live) update();
     });
-    ambience.duck(useAtlasStore.getState().narration);
     const unsubscribeAtlas = useAtlasStore.subscribe((state, previous) => {
-      if (state.narration !== previous.narration) ambience.duck(state.narration);
       if (state.baseMap !== previous.baseMap || state.overlays !== previous.overlays) {
         update();
         ambience.cue("layer");
