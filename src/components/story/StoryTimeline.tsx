@@ -7,8 +7,40 @@ import { storyOf } from "@/data/story";
 import { useT } from "@/i18n/I18nProvider";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
+import type { StoryStep } from "@/types/story";
 
 const tooltipSide = (position: number): string => (position < 0.15 ? "left-0" : position > 0.85 ? "right-0" : "left-1/2 -translate-x-1/2");
+
+interface ActSpan {
+  readonly id: string;
+  readonly title: string;
+  readonly from: number;
+  readonly to: number;
+  readonly current: boolean;
+}
+
+function actSpans(steps: readonly StoryStep[], positions: readonly number[], stepIndex: number): readonly ActSpan[] {
+  const openings = steps.flatMap((step, index) => (step.act ? [{ id: step.id, title: step.act, index }] : []));
+  return openings.map(({ id, title, index }, order) => {
+    const next = openings[order + 1]?.index ?? steps.length;
+    return { id, title, from: positions[index] ?? 0, to: positions[next] ?? 1, current: stepIndex >= index && stepIndex < next };
+  });
+}
+
+function ActBands({ spans, onOpen }: { readonly spans: readonly ActSpan[]; readonly onOpen: (id: string) => void }) {
+  return spans.map((span) => (
+    <button
+      key={span.id}
+      type="button"
+      tabIndex={-1}
+      onClick={() => onOpen(span.id)}
+      style={{ left: `${span.from * 100}%`, width: `${(span.to - span.from) * 100}%` }}
+      className={`absolute top-0 h-5 truncate pr-3 text-left font-display text-[13.5px] italic leading-5 transition-colors duration-300 hover:text-ink ${span.current ? "text-ochre-soft" : "text-ink-muted/80"}`}
+    >
+      {span.title}
+    </button>
+  ));
+}
 
 export function StoryTimeline() {
   const t = useT();
@@ -19,6 +51,7 @@ export function StoryTimeline() {
   const toggleBorders = useAtlasStore((state) => state.toggleStoryBorders);
   const steps = campaign ? storyOf(campaign).steps : undefined;
   const positions = useMemo(() => stepPositions((steps ?? []).map((step) => step.year)), [steps]);
+  const spans = useMemo(() => actSpans(steps ?? [], positions, stepIndex), [steps, positions, stepIndex]);
   const first = steps?.[0];
   const last = steps?.[steps.length - 1];
   if (!steps || !first || !last) return null;
@@ -26,23 +59,24 @@ export function StoryTimeline() {
   return (
     <div data-hud-zone data-hud-fade className="panel-light pointer-events-auto flex items-center gap-5 rounded-[3px] py-1.5 pl-6 pr-2">
       <span className="shrink-0 text-[13px] tabular-nums text-ink-muted">{formatYear(first.year)}</span>
-      <div className="relative h-11 min-w-0 flex-1">
-        <div className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-ink/15" />
-        <div className="absolute left-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-ochre transition-[width] duration-[600ms]" style={{ width: `${(positions[stepIndex] ?? 0) * 100}%` }} />
+      <div className="relative h-[58px] min-w-0 flex-1">
+        <ActBands spans={spans} onOpen={(id) => goToStep(steps.findIndex((step) => step.id === id))} />
+        <div className="absolute inset-x-0 top-[37px] h-[3px] -translate-y-1/2 rounded-full bg-ink/15" />
+        <div className="absolute left-0 top-[37px] h-[3px] -translate-y-1/2 rounded-full bg-ochre transition-[width] duration-[600ms]" style={{ width: `${(positions[stepIndex] ?? 0) * 100}%` }} />
         <ol aria-label={t("story.steps")}>
           {steps.map((step, index) => {
             const current = index === stepIndex;
             const position = positions[index] ?? 0;
             return (
-              <li key={step.id} className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ left: `${position * 100}%` }}>
+              <li key={step.id} className="absolute top-[37px] -translate-x-1/2 -translate-y-1/2" style={{ left: `${position * 100}%` }}>
                 <button
                   type="button"
                   onClick={() => goToStep(index)}
                   aria-current={current ? "step" : undefined}
                   aria-label={`${index + 1}. ${step.title} (${formatYear(step.year)})`}
-                  className="group relative grid h-11 w-7 place-items-center"
+                  className="group relative grid h-9 w-7 place-items-center"
                 >
-                  {step.act && index > 0 ? <span aria-hidden className="absolute right-full top-1/2 mr-0.5 h-4 w-px -translate-y-1/2 bg-ink/35" /> : null}
+                  {step.act && index > 0 ? <span aria-hidden className="absolute right-full top-1/2 mr-0.5 h-3 w-px -translate-y-1/2 bg-ink/35" /> : null}
                   <span
                     className={`block rounded-full transition-all duration-300 ${current ? "size-[18px] border-[4px] border-panel bg-ochre-soft ring-2 ring-ochre-soft" : index < stepIndex ? "size-2.5 bg-ochre group-hover:scale-150" : "size-2.5 bg-[#8d8a7f] group-hover:scale-150 group-hover:bg-ink"}`}
                   />

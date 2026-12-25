@@ -17,7 +17,8 @@ const CREATURES: readonly LonLat[] = [[-38, 34], [-28, -22], [72, -16], [-150, 2
 
 function lively(overlay: "cities" | "trade"): number {
   if (overlay === "trade" && solemnStep()) return 0;
-  const { landingOpen, overlays, baseMap } = useAtlasStore.getState();
+  const { landingOpen, overlays, baseMap, oldMap } = useAtlasStore.getState();
+  if (oldMap) return 0;
   return landingOpen || useChronosStore.getState().mode === "story" || overlays[overlay] || baseMap === "none" ? 1 : 0;
 }
 

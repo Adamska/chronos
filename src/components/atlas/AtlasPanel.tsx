@@ -4,6 +4,7 @@ import { type ReactNode, useState } from "react";
 import { BaseMapLegend } from "@/components/atlas/BaseMapLegend";
 import { CitiesCard, CompareCard, EnvironmentCard, KnownCard, TravelCard } from "@/components/atlas/LensCards";
 import { MapChoices, OverlayToggles } from "@/components/atlas/MapChoices";
+import { OldMapChoices } from "@/components/atlas/OldMapChoices";
 import { LargestStates, StoriesNow } from "@/components/atlas/YearContext";
 import { Icon } from "@/components/ui/Icon";
 import { Sheet } from "@/components/ui/Sheet";
@@ -80,6 +81,7 @@ export function AtlasPanel({ onDismiss }: { readonly onDismiss?: () => void }) {
           {overlays.cities ? <CitiesCard /> : null}
           {overlays.physical ? <EnvironmentCard /> : null}
         </section>
+        <OldMapChoices />
         {baseMap === "countries" ? <LargestStates /> : null}
         <StoriesNow />
         <Tools />

@@ -8,6 +8,7 @@ import { DEG2RAD, lonLatToVector3 } from "@/geo/sphericalMath";
 import { type GroundLabel, placeLabels, realmLabels, zoneLabels } from "@/scene/groundModel";
 import { placeGroundLabels, registerSheet } from "@/scene/groundPlacement";
 import { type AtlasCell, buildLabelAtlas } from "@/scene/labelAtlas";
+import { easeToward } from "@/scene/temporal";
 import groundFragment from "@/shaders/ground.frag";
 import groundVertex from "@/shaders/ground.vert";
 import { useAtlasStore } from "@/store/useAtlasStore";
@@ -100,9 +101,11 @@ function LabelSheet({ labels, order }: { readonly labels: readonly GroundLabel[]
   }, [labels, material]);
   useEffect(() => () => material.dispose(), [material]);
 
-  useFrame(() => {
-    const { uHeight } = material.uniforms;
+  useFrame((_, delta) => {
+    const { uHeight, uOpacity } = material.uniforms;
+    const { oldMap, oldMapOpacity } = useAtlasStore.getState();
     if (uHeight) uHeight.value = height;
+    if (uOpacity) uOpacity.value = easeToward(uOpacity.value as number, oldMap ? 1 - oldMapOpacity : 1, delta, 5);
   });
 
   return sheet ? <mesh geometry={sheet.geometry} material={material} renderOrder={order} frustumCulled={false} /> : null;

@@ -14,6 +14,7 @@ import { EnvironmentLayer } from "@/scene/EnvironmentLayer";
 import { EventBeacons } from "@/scene/EventBeacons";
 import { FigurePath } from "@/scene/FigurePath";
 import { LensOverlay } from "@/scene/LensOverlay";
+import { OldMapLayer } from "@/scene/OldMapLayer";
 import { PoliticalLayer } from "@/scene/PoliticalLayer";
 import { GroundLabels } from "@/scene/GroundLabels";
 import { PopulationLayer } from "@/scene/PopulationLayer";
@@ -42,6 +43,7 @@ const LAYERS: readonly (readonly [name: string, layer: ComponentType])[] = [
   ["PopulationLayer", PopulationLayer],
   ["CompareLayer", CompareLayer],
   ["TerritoryLayer", TerritoryLayer],
+  ["OldMapLayer", OldMapLayer],
   ["LensOverlay", LensOverlay],
   ["EnvironmentLayer", EnvironmentLayer],
   ["CityLayer", CityLayer],

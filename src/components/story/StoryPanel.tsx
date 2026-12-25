@@ -1,7 +1,10 @@
 "use client";
 
 import { actAt } from "@/components/story/acts";
+import { KeyNumberFigure } from "@/components/story/KeyNumberFigure";
 import { LinkedNarration } from "@/components/story/LinkedNarration";
+import { Meanwhile } from "@/components/story/Meanwhile";
+import { OldMapOffer } from "@/components/story/OldMapOffer";
 import { Portrait } from "@/components/story/Portrait";
 import { StepImage } from "@/components/story/StepImage";
 import { StoryControls } from "@/components/story/StoryControls";
@@ -40,6 +43,7 @@ export function StoryPanel() {
   const figures = story.figures.filter((figure) => step.figures.includes(figure.id));
   const lead = step.events[0];
   const act = actAt(story.steps, stepIndex);
+  const closesAct = story.steps[stepIndex + 1]?.act !== undefined;
   const last = stepIndex >= story.steps.length - 1;
   const elapsed = step.year - (story.steps[stepIndex - 1]?.year ?? step.year);
 
@@ -78,7 +82,9 @@ export function StoryPanel() {
             </p>
             <h2 className="mt-1 text-balance font-display text-[27px] font-medium leading-[1.08] text-ink md:text-[32px]">{step.title}</h2>
           </div>
+          <KeyNumberFigure step={step} />
           <LinkedNarration campaign={campaign} story={story} step={step} />
+          <OldMapOffer stepId={step.id} />
           {figures.length > 0 ? (
             <div className="flex flex-wrap gap-2 pt-1">
               {figures.map((figure) => (
@@ -105,6 +111,7 @@ export function StoryPanel() {
               {t("story.more")}
             </button>
           ) : null}
+          {closesAct ? <Meanwhile step={step} /> : null}
           {last ? <StoryEnding id={campaign.id} /> : null}
         </div>
       </article>

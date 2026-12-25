@@ -51,6 +51,9 @@ interface AtlasState {
   posterNonce: number;
   recording: boolean;
   presenting: boolean;
+  oldMap: string | null;
+  oldMapOpacity: number;
+  oldMapTrace: boolean;
   embedded: boolean;
   ambientSound: boolean;
   music: boolean;
@@ -77,6 +80,7 @@ interface AtlasState {
   setMusic: (value: boolean) => void;
   setRecording: (value: boolean) => void;
   setPresenting: (presenting: boolean) => void;
+  showOldMap: (id: string | null) => void;
 }
 
 let placeNonce = 0;
@@ -102,10 +106,14 @@ export const useAtlasStore = create<AtlasState>()((set, get) => ({
   posterNonce: 0,
   recording: false,
   presenting: false,
+  oldMap: null,
+  oldMapOpacity: 1,
+  oldMapTrace: false,
   embedded: false,
   ambientSound: false,
   music: false,
-  setBaseMap: (baseMap) => set({ baseMap }),
+  setBaseMap: (baseMap) => set({ baseMap, oldMap: null }),
+  showOldMap: (oldMap) => set({ oldMap, oldMapOpacity: 1 }),
   toggleOverlay: (overlay) => set({ overlays: { ...get().overlays, [overlay]: !get().overlays[overlay] } }),
   toggleStoryBorders: () => set({ storyBorders: !get().storyBorders }),
   setLens: (lens) => set({ lens: get().lens === lens ? "none" : lens }),

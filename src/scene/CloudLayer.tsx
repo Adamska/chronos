@@ -49,9 +49,9 @@ export function CloudLayer() {
   useFrame(({ camera }, delta) => {
     const { uClouds, uDrift, uStrength } = material.uniforms;
     if (!mesh.current || !uClouds || !uDrift || !uStrength) return;
-    const { landingOpen, introOpen, reducedMotion } = useAtlasStore.getState();
+    const { landingOpen, introOpen, reducedMotion, oldMap } = useAtlasStore.getState();
     const distance = Math.min(1, Math.max(0, (camera.position.length() - NEAR) / (FAR - NEAR)));
-    const wanted = uClouds.value ? (landingOpen || introOpen ? 0.5 : distance * 0.4) : 0;
+    const wanted = uClouds.value && !oldMap ? (landingOpen || introOpen ? 0.5 : distance * 0.4) : 0;
     uStrength.value = easeToward(uStrength.value as number, wanted, delta, 1.4);
     if (!reducedMotion) uDrift.value = ((uDrift.value as number) + delta * DRIFT_PER_SECOND) % 1;
     mesh.current.visible = (uStrength.value as number) > 0.01;
