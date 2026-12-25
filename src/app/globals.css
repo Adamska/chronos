@@ -50,6 +50,60 @@
     color: var(--color-ink-muted);
   }
 
+  .map-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: max-content;
+    max-width: 15rem;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 260ms ease-out,
+      visibility 260ms;
+  }
+
+  .map-label[data-shown="true"] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .map-tag {
+    padding: 4px 10px 5px;
+    border-radius: 7px;
+    background: rgb(13 19 25 / 0.88);
+    box-shadow:
+      0 0 0 1px rgb(255 243 214 / 0.16),
+      0 6px 18px -6px rgb(0 0 0 / 0.7);
+    font-size: 12.5px;
+    font-weight: 550;
+    line-height: 1.25;
+    color: #fff6e2;
+  }
+
+  .map-tag-event[data-shown="true"] {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  .map-tag-city,
+  .map-tag-strait {
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff6e2;
+    text-shadow:
+      0 0 3px rgb(28 20 10 / 0.95),
+      0 0 6px rgb(28 20 10 / 0.8),
+      0 1px 1px rgb(28 20 10 / 0.9);
+  }
+
+  .map-tag-strait {
+    font-style: italic;
+    font-weight: 500;
+    color: #cfe9ee;
+  }
+
   .scrollbar-quiet {
     scrollbar-width: thin;
     scrollbar-color: rgb(233 228 216 / 0.15) transparent;

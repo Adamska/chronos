@@ -3,7 +3,6 @@
 import { type ThreeEvent, useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import {
-  AdditiveBlending,
   Color,
   DynamicDrawUsage,
   type InstancedMesh,
@@ -30,7 +29,8 @@ const head = new Vector3();
 const tangent = new Vector3();
 const radial = new Vector3();
 const side = new Vector3();
-const PARTICLE_SIZE = 0.0034;
+const PARTICLE_SIZE = 0.0026;
+const PAPER = new Color("#fff3d6");
 
 function setCursor(cursor: "pointer" | "auto"): void {
   document.body.style.cursor = cursor;
@@ -51,14 +51,13 @@ export function ArcField({ arcs: source, target, selectedIndex, onSelect }: ArcF
         fragmentShader: arcFragment,
         transparent: true,
         depthWrite: false,
-        blending: AdditiveBlending,
         uniforms: { uPresence: { value: presence }, uSelected: { value: -1 }, uTime: { value: 0 } },
       }),
     [presence],
   );
   const particleGeometry = useMemo(() => createCometGeometry(), []);
   const particleMaterial = useMemo(
-    () => new MeshBasicMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, toneMapped: false, vertexColors: true }),
+    () => new MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, vertexColors: true }),
     [],
   );
 
@@ -80,7 +79,7 @@ export function ArcField({ arcs: source, target, selectedIndex, onSelect }: ArcF
     const tint = new Color();
     for (let i = 0; i < particles.count; i += 1) {
       const color = bundle.colors[particles.arcIndex[i] ?? 0];
-      if (color) mesh.setColorAt(i, tint.copy(color).multiplyScalar(1.8));
+      if (color) mesh.setColorAt(i, tint.copy(color).lerp(PAPER, 0.82));
     }
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
   }, [bundle, particles]);

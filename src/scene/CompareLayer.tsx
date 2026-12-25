@@ -4,7 +4,7 @@ import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useState } from "react";
 import { DataTexture, LinearFilter, LinearMipmapLinearFilter, RGBAFormat, RepeatWrapping, ShaderMaterial, SphereGeometry, UnsignedByteType } from "three";
 import { renderBorders } from "@/geo/borderClient";
-import { sunDirectionUniform } from "@/scene/solar";
+import { coastUniform } from "@/scene/sharedTextures";
 import globeVertex from "@/shaders/globe.vert";
 import politicalFragment from "@/shaders/political.frag";
 import { useAtlasStore } from "@/store/useAtlasStore";
@@ -12,15 +12,16 @@ import { useAtlasStore } from "@/store/useAtlasStore";
 export function CompareLayer() {
   const compareYear = useAtlasStore((state) => state.compareYear);
   const [texture, setTexture] = useState<DataTexture | null>(null);
-  const geometry = useMemo(() => new SphereGeometry(1.0062, 128, 96), []);
+  const geometry = useMemo(() => new SphereGeometry(1.001, 192, 128), []);
   const material = useMemo(
     () =>
       new ShaderMaterial({
         vertexShader: globeVertex,
         fragmentShader: politicalFragment,
         transparent: true,
+        depthTest: false,
         depthWrite: false,
-        uniforms: { uBorders: { value: null }, uSunDirection: sunDirectionUniform, uOpacity: { value: 0 } },
+        uniforms: { uBorders: { value: null }, uPrevious: { value: null }, uMix: { value: 1 }, uCoast: coastUniform, uClip: { value: 0 }, uOpacity: { value: 0 } },
       }),
     [],
   );
@@ -57,6 +58,7 @@ export function CompareLayer() {
   useEffect(() => {
     const uniform = material.uniforms.uBorders;
     if (uniform) uniform.value = texture;
+    if (material.uniforms.uPrevious) material.uniforms.uPrevious.value = texture;
   }, [material, texture]);
 
   useFrame((_, delta) => {

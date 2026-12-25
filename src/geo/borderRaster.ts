@@ -28,8 +28,8 @@ export interface BorderRaster {
 type PolityFeature = Feature<Polygon | MultiPolygon, PolityProperties>;
 type Context2D = OffscreenCanvasRenderingContext2D | CanvasRenderingContext2D;
 
-const PALETTE = ["#b07a45", "#4f8f86", "#a2533f", "#5873a6", "#8f8a3f", "#80608f", "#4d8a5c", "#b9894a", "#4f88aa", "#a8664f", "#6f8f52", "#a95a6e"];
-const LABEL_COUNT = 14;
+const PALETTE = ["#b5532f", "#2f7f78", "#8c3b4a", "#3b64a0", "#8b8a2c", "#74508c", "#3f7d4a", "#c08a2e", "#2e84a6", "#a34f7d", "#5c7f2f", "#c4663f", "#4d5fae", "#93692f", "#2c8f63", "#a03f3f"];
+const LABEL_COUNT = 90;
 
 function colorFor(name: string): string {
   let hash = 0;
@@ -51,6 +51,12 @@ export function activeKey(polities: readonly PolityFeature[]): string {
     .join("|");
 }
 
+function mainland(polity: PolityFeature): PolityFeature | Polygon {
+  if (polity.geometry.type === "Polygon") return polity;
+  const parts = polity.geometry.coordinates.map((coordinates): Polygon => ({ type: "Polygon", coordinates }));
+  return parts.reduce((best, part) => (geoArea(part) > geoArea(best) ? part : best), parts[0] ?? { type: "Polygon", coordinates: [] });
+}
+
 export type BorderStyle = "fill" | "outline";
 
 export function rasterizeBorders(polities: readonly PolityFeature[], context: Context2D, width: number, height: number, style: BorderStyle = "fill"): BorderRaster {
@@ -61,26 +67,39 @@ export function rasterizeBorders(polities: readonly PolityFeature[], context: Co
   context.clearRect(0, 0, width, height);
   const ordered = [...polities].sort((a, b) => b.properties.area - a.properties.area);
 
-  if (style === "fill") {
-    for (const polity of ordered) {
-      context.beginPath();
-      path(polity);
-      context.fillStyle = colorFor(polity.properties.name);
-      context.globalAlpha = 0.36;
-      context.fill();
-    }
-  }
-  context.globalAlpha = 1;
-  context.lineWidth = style === "fill" ? width / 2048 : (width / 2048) * 2.2;
-  context.strokeStyle = style === "fill" ? "rgba(238, 228, 208, 0.75)" : "rgba(126, 214, 236, 0.95)";
+  const unit = width / 2048;
   for (const polity of ordered) {
     context.beginPath();
     path(polity);
+    if (style === "outline") {
+      context.globalAlpha = 1;
+      context.lineWidth = unit * 2.2;
+      context.strokeStyle = "rgba(126, 214, 236, 0.95)";
+      context.stroke();
+      continue;
+    }
+    const color = colorFor(polity.properties.name);
+    context.save();
+    context.clip();
+    context.fillStyle = color;
+    context.strokeStyle = color;
+    context.globalAlpha = 0.4;
+    context.fill();
+    context.globalAlpha = 0.17;
+    for (const spread of [16, 10, 5]) {
+      context.lineWidth = unit * spread;
+      context.stroke();
+    }
+    context.restore();
+    context.globalAlpha = 0.85;
+    context.lineWidth = unit * 0.9;
+    context.strokeStyle = "#2b1d12";
     context.stroke();
   }
+  context.globalAlpha = 1;
 
   const labels = (style === "fill" ? ordered.slice(0, LABEL_COUNT) : []).map((polity) => {
-    const [lon, lat] = geoCentroid(polity);
+    const [lon, lat] = geoCentroid(mainland(polity));
     return { name: polity.properties.name, lon, lat, area: polity.properties.area || geoArea(polity) * 40_589_641 };
   });
   return { key: activeKey(polities), width, height, pixels: context.getImageData(0, 0, width, height).data, labels };

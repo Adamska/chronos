@@ -43,11 +43,11 @@ export function buildArcBundle(arcs: readonly GeoArc[]): ArcBundle | null {
   const colors: Color[] = [];
 
   usable.forEach((arc, index) => {
-    const curve = buildRouteCurve(arc.path, ARC_SURFACE_RADIUS, 0.75 + arc.intensity * 0.35);
+    const curve = buildRouteCurve(arc.path, ARC_SURFACE_RADIUS, 0.22 + arc.intensity * 0.12);
     const length = curve.getLength();
     const color = new Color(ARC_KIND_COLORS[arc.kind]);
     const segments = Math.round(Math.min(260, Math.max(48, length * 110)));
-    const radius = 0.0011 + arc.intensity * 0.0011;
+    const radius = 0.0013 + arc.intensity * 0.0012;
 
     tubeParts.push(tagGeometry(new TubeGeometry(curve, segments, radius, 5, false), index, color, length));
     pickParts.push(tagGeometry(new TubeGeometry(curve, Math.max(24, Math.round(segments / 4)), 0.011, 4, false), index, color, length));

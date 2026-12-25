@@ -35,12 +35,12 @@ export function territoryPresence(zone: TerritoryZone, year: number, fade: numbe
 }
 
 export const ARC_KIND_COLORS: Record<GeoArc["kind"], string> = {
-  trade: "#e2b25a",
-  migration: "#d98a5f",
-  military: "#e0624a",
-  knowledge: "#7cc7b8",
-  communication: "#8fb8e8",
-  exploration: "#c9d4dc",
+  trade: "#c9851f",
+  migration: "#a8552a",
+  military: "#c23a29",
+  knowledge: "#2a8c82",
+  communication: "#3f6fc0",
+  exploration: "#e8eef2",
 };
 
 export const LAYER_COLORS: Record<LayerKind, string> = {

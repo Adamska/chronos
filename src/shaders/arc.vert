@@ -12,6 +12,7 @@ varying float vLength;
 varying float vPresence;
 varying float vSelected;
 varying vec3 vColor;
+varying float vEdge;
 
 void main() {
   int arcIndex = int(aArc + 0.5);
@@ -20,5 +21,7 @@ void main() {
   vPresence = uPresence[arcIndex];
   vSelected = abs(aArc - uSelected) < 0.5 ? 1.0 : 0.0;
   vColor = aColor;
+  vec4 world = modelMatrix * vec4(position, 1.0);
+  vEdge = clamp(dot(normalize(mat3(modelMatrix) * normal), normalize(cameraPosition - world.xyz)), 0.0, 1.0);
   gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
 }

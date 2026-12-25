@@ -1,82 +1,78 @@
 "use client";
 
-import { Html } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
-import { useEffect, useMemo, useRef } from "react";
-import { CircleGeometry, DoubleSide, Mesh, MeshBasicMaterial, Quaternion, TubeGeometry, Vector3 } from "three";
-import { formatYear } from "@/data/campaigns/registry";
+import { useCallback, useEffect, useMemo } from "react";
+import { CatmullRomCurve3, Color, ShaderMaterial, TubeGeometry } from "three";
 import { storyOf } from "@/data/story";
-import { buildRouteCurve, lonLatToVector3 } from "@/geo/sphericalMath";
-import { easeToward } from "@/scene/temporal";
+import { lonLatToVector3, sampleGreatCircle } from "@/geo/sphericalMath";
+import { MarkerField, type MarkerItem } from "@/scene/MarkerField";
+import trailFragment from "@/shaders/trail.frag";
+import trailVertex from "@/shaders/trail.vert";
 import { useChronosStore } from "@/store/useChronosStore";
 import type { KeyFigure } from "@/types/story";
 
-const SURFACE = 1.0068;
-const zAxis = new Vector3(0, 0, 1);
-const toCamera = new Vector3();
+const SURFACE = 1.0035;
+const DRAW_SECONDS = 3.2;
+const TRAIL_COLOR = "#7a3fa0";
 
-function FigureTrail({ figure, accent }: { readonly figure: KeyFigure; readonly accent: string }) {
-  const tube = useRef<Mesh>(null);
-  const labels = useRef<(HTMLDivElement | null)[]>([]);
-  const anchors = useMemo(
+function trailCurve(figure: KeyFigure): CatmullRomCurve3 | null {
+  const stops = figure.places.map((place) => place.coordinates).filter((point, index, all) => index === 0 || point[0] !== all[index - 1]?.[0] || point[1] !== all[index - 1]?.[1]);
+  if (stops.length < 2) return null;
+  const points = stops.flatMap((stop, index) => {
+    const next = stops[index + 1];
+    if (!next) return [stop];
+    const hops = Math.max(1, Math.round(Math.hypot(next[0] - stop[0], next[1] - stop[1]) / 14));
+    return sampleGreatCircle(stop, next, hops).slice(0, -1);
+  });
+  return new CatmullRomCurve3(points.map(([lon, lat]) => lonLatToVector3(lon, lat, SURFACE)), false, "centripetal");
+}
+
+function FigureTrail({ figure }: { readonly figure: KeyFigure }) {
+  const geometry = useMemo(() => {
+    const curve = trailCurve(figure);
+    return curve ? new TubeGeometry(curve, Math.min(600, 60 * figure.places.length), 0.0021, 6, false) : null;
+  }, [figure]);
+  const length = useMemo(() => trailCurve(figure)?.getLength() ?? 1, [figure]);
+  const material = useMemo(
     () =>
-      figure.places.map((place) => {
-        const normal = lonLatToVector3(place.coordinates[0], place.coordinates[1], 1);
-        return { position: normal.clone().multiplyScalar(SURFACE), orientation: new Quaternion().setFromUnitVectors(zAxis, normal), normal };
+      new ShaderMaterial({
+        vertexShader: trailVertex,
+        fragmentShader: trailFragment,
+        transparent: true,
+        depthWrite: false,
+        uniforms: { uColor: { value: new Color(TRAIL_COLOR) }, uPaper: { value: new Color("#fff3d8") }, uDrawn: { value: 0 }, uLength: { value: 1 } },
       }),
+    [],
+  );
+  const items = useMemo<MarkerItem[]>(
+    () => figure.places.map((place, index) => ({ id: `${figure.id}-${index}`, coordinates: place.coordinates, significance: 2, color: TRAIL_COLOR, glyph: "people" })),
     [figure],
   );
-  const geometry = useMemo(() => {
-    const path = figure.places.map((place) => place.coordinates);
-    if (path.length < 2) return null;
-    const curve = buildRouteCurve(path, SURFACE, 0.6);
-    return new TubeGeometry(curve, Math.min(400, 40 * path.length), 0.0016, 5, false);
-  }, [figure]);
-  const material = useMemo(() => new MeshBasicMaterial({ color: accent, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }), [accent]);
-  const markerGeometry = useMemo(() => new CircleGeometry(0.006, 24), []);
-  const markerMaterial = useMemo(() => new MeshBasicMaterial({ color: accent, transparent: true, opacity: 0.95, side: DoubleSide, depthWrite: false, toneMapped: false }), [accent]);
 
-  useEffect(
-    () => () => {
-      geometry?.dispose();
-      material.dispose();
-      markerGeometry.dispose();
-      markerMaterial.dispose();
-    },
-    [geometry, material, markerGeometry, markerMaterial],
-  );
+  useEffect(() => () => geometry?.dispose(), [geometry]);
+  useEffect(() => () => material.dispose(), [material]);
 
-  useFrame(({ camera }, delta) => {
-    material.opacity = easeToward(material.opacity, 0.9, delta, 3);
-    toCamera.copy(camera.position).normalize();
-    anchors.forEach((anchor, index) => {
-      const node = labels.current[index];
-      if (node) node.style.opacity = anchor.normal.dot(toCamera) > 0.25 ? "1" : "0";
-    });
+  useFrame((_, delta) => {
+    const { uDrawn, uLength } = material.uniforms;
+    if (uDrawn) uDrawn.value = Math.min(1.02, (uDrawn.value as number) + delta / DRAW_SECONDS);
+    if (uLength) uLength.value = length;
   });
+
+  const presence = useCallback((index: number) => ((material.uniforms.uDrawn?.value as number) >= index / Math.max(1, items.length - 1) - 0.02 ? 1 : 0), [items, material]);
+  const rank = useCallback(() => 1 as const, []);
+  const onSelect = useCallback(
+    (id: string) => {
+      const place = figure.places[Number(id.split("-").pop())];
+      if (!place) return;
+      useChronosStore.getState().requestCamera({ id, year: place.year, title: place.place, caption: place.note, target: place.coordinates, altitude: 0.95, tilt: 18 });
+    },
+    [figure],
+  );
 
   return (
     <group>
-      {geometry ? <mesh ref={tube} geometry={geometry} material={material} renderOrder={8} /> : null}
-      {anchors.map((anchor, index) => {
-        const place = figure.places[index];
-        if (!place) return null;
-        return (
-          <group key={`${place.year}-${index}`} position={anchor.position} quaternion={anchor.orientation}>
-            <mesh geometry={markerGeometry} material={markerMaterial} renderOrder={9} />
-            <Html zIndexRange={[4, 0]} style={{ pointerEvents: "none" }}>
-              <div
-                ref={(node) => {
-                  labels.current[index] = node;
-                }}
-                className="-translate-y-1/2 whitespace-nowrap pl-3 font-mono text-[10px] text-ochre-soft transition-opacity duration-300 [text-shadow:0_1px_6px_rgb(0_0_0/0.95)]"
-              >
-                {index + 1}. {formatYear(place.year)} · {place.place.split(",")[0]}
-              </div>
-            </Html>
-          </group>
-        );
-      })}
+      {geometry ? <mesh geometry={geometry} material={material} renderOrder={8} /> : null}
+      <MarkerField items={items} presence={presence} rank={rank} onSelect={onSelect} />
     </group>
   );
 }
@@ -86,6 +82,5 @@ export function FigurePath() {
   const figureId = useChronosStore((state) => state.figureId);
   const mode = useChronosStore((state) => state.mode);
   const figure = campaign && figureId && mode === "story" ? storyOf(campaign).figures.find((entry) => entry.id === figureId) : undefined;
-  if (!figure || !campaign) return null;
-  return <FigureTrail key={figure.id} figure={figure} accent={campaign.accent} />;
+  return figure ? <FigureTrail key={figure.id} figure={figure} /> : null;
 }

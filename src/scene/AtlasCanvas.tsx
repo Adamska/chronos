@@ -14,6 +14,7 @@ import { EventBeacons } from "@/scene/EventBeacons";
 import { FigurePath } from "@/scene/FigurePath";
 import { LensOverlay } from "@/scene/LensOverlay";
 import { PoliticalLayer } from "@/scene/PoliticalLayer";
+import { GroundLabels } from "@/scene/GroundLabels";
 import { PopulationLayer } from "@/scene/PopulationLayer";
 import { RegionLayer } from "@/scene/RegionLayer";
 import { PosterCapture } from "@/scene/PosterCapture";
@@ -68,6 +69,7 @@ export default function AtlasCanvas() {
       <EventBeacons />
       <WorldLayers />
       <FigurePath />
+      <GroundLabels />
       <SmartLabels />
       <CameraDirector />
       <DepthRange />

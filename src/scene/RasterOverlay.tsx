@@ -4,7 +4,7 @@ import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useState } from "react";
 import { DataTexture, LinearFilter, LinearMipmapLinearFilter, RGBAFormat, RepeatWrapping, ShaderMaterial, SphereGeometry, UnsignedByteType } from "three";
 import { useQualityStore } from "@/scene/quality";
-import { sunDirectionUniform } from "@/scene/solar";
+import { coastUniform } from "@/scene/sharedTextures";
 import { easeToward } from "@/scene/temporal";
 import globeVertex from "@/shaders/globe.vert";
 import politicalFragment from "@/shaders/political.frag";
@@ -28,27 +28,29 @@ interface RasterOverlayProps {
 }
 
 const DEBOUNCE_MS = 180;
+const RASTER_WIDTH = { high: 4096, balanced: 2048, low: 1024 } as const;
 
-export function RasterOverlay({ visible, produce, radius = 1.0058, onFrame, onHide }: RasterOverlayProps) {
-  const lowTier = useQualityStore((state) => state.tier === "low");
+export function RasterOverlay({ visible, produce, radius = 1.0008, onFrame, onHide }: RasterOverlayProps) {
+  const tier = useQualityStore((state) => state.tier);
   const [ready, setReady] = useState(false);
   const textures = useMemo<{ current: DataTexture | null; previous: DataTexture | null }>(() => ({ current: null, previous: null }), []);
-  const geometry = useMemo(() => new SphereGeometry(radius, 128, 96), [radius]);
+  const geometry = useMemo(() => new SphereGeometry(radius, 192, 128), [radius]);
   const material = useMemo(
     () =>
       new ShaderMaterial({
         vertexShader: globeVertex,
         fragmentShader: politicalFragment,
         transparent: true,
+        depthTest: false,
         depthWrite: false,
-        uniforms: { uBorders: { value: null }, uPrevious: { value: null }, uMix: { value: 1 }, uSunDirection: sunDirectionUniform, uOpacity: { value: 0 } },
+        uniforms: { uBorders: { value: null }, uPrevious: { value: null }, uMix: { value: 1 }, uCoast: coastUniform, uClip: { value: 1 }, uOpacity: { value: 0 } },
       }),
     [],
   );
 
   useEffect(() => {
     if (!visible) return;
-    const width = lowTier ? 1024 : 2048;
+    const width = RASTER_WIDTH[tier];
     let lastKey = "";
     let timer = 0;
     let busy = false;
@@ -101,7 +103,7 @@ export function RasterOverlay({ visible, produce, radius = 1.0058, onFrame, onHi
       unsubscribe();
       onHide?.();
     };
-  }, [visible, lowTier, material, textures, produce, onFrame, onHide]);
+  }, [visible, tier, material, textures, produce, onFrame, onHide]);
 
   useEffect(
     () => () => {

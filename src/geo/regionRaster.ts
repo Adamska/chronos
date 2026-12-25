@@ -14,7 +14,7 @@ export interface RegionShape {
   readonly feature: Feature<Polygon | MultiPolygon>;
 }
 
-const FILL_ALPHA = 0.62;
+const FILL_ALPHA = 0.6;
 let shapes: Promise<RegionShape[]> | null = null;
 
 export function timelineValue<T extends string>(timeline: Timeline<T>, year: number): T | null {
@@ -27,7 +27,7 @@ export function timelineValue<T extends string>(timeline: Timeline<T>, year: num
 }
 
 export function loadRegionShapes(): Promise<RegionShape[]> {
-  shapes ??= import("world-atlas/countries-110m.json").then((module) => {
+  shapes ??= import("world-atlas/countries-50m.json").then((module) => {
     const topology = (module.default ?? module) as unknown as Topology;
     const object = topology.objects.countries as GeometryCollection<{ name: string }>;
     const collection = feature(topology, object) as unknown as { features: (Feature<Polygon | MultiPolygon, { name: string }> & { id?: string })[] };
@@ -60,15 +60,27 @@ export async function rasterizeRegions(kind: RegionKind, year: number, width: nu
   const context = canvas.getContext("2d", { willReadFrequently: true });
   if (!context) return null;
   const path = geoPath(geoEquirectangular().scale(width / (2 * Math.PI)).translate([width / 2, height / 2]), context);
-  context.globalAlpha = FILL_ALPHA;
+  const groups = new Map<string, RegionShape[]>();
   list.forEach((shape, index) => {
     const value = values[index];
-    if (!value) return;
-    context.beginPath();
-    path(shape.feature);
-    context.fillStyle = regionColor(kind, value);
-    context.fill();
+    if (value) groups.set(value, [...(groups.get(value) ?? []), shape]);
   });
+  context.lineJoin = "round";
+  groups.forEach((members, value) => {
+    const color = regionColor(kind, value as ReligionId | LanguageId);
+    const merged: MultiPolygon = { type: "MultiPolygon", coordinates: members.flatMap(({ feature: { geometry } }) => (geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates)) };
+    context.beginPath();
+    path(merged);
+    context.globalAlpha = 1;
+    context.fillStyle = color;
+    context.fill();
+    context.lineWidth = width / 2048;
+    context.strokeStyle = color;
+    context.stroke();
+  });
+  context.globalCompositeOperation = "destination-in";
+  context.globalAlpha = FILL_ALPHA;
+  context.fillRect(0, 0, width, height);
   return { key, width, height, pixels: context.getImageData(0, 0, width, height).data };
 }
 

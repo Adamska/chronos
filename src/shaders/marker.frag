@@ -20,7 +20,7 @@ void main() {
   float shadow = exp(-max(length(vPoint + vec2(0.0, 1.5)) - vRadius, 0.0) * 0.36) * 0.42 * focus;
 
   vec2 cell = vec2(mod(vGlyph, 4.0), floor(vGlyph / 4.0));
-  vec2 local = vPoint / max(vRadius * 1.36, 0.01);
+  vec2 local = vPoint / max(vRadius * 0.8, 0.01);
   vec2 uv = (cell + vec2(local.x, -local.y) * 0.5 + 0.5) / 4.0;
   float field = texture2D(uGlyphs, vec2(uv.x, 1.0 - uv.y)).r - 0.5;
   float inside = step(max(abs(local.x), abs(local.y)), 0.98);

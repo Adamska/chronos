@@ -4,23 +4,20 @@ varying float vProgress;
 varying float vLength;
 varying float vPresence;
 varying float vSelected;
+varying float vEdge;
 varying vec3 vColor;
 
 void main() {
   if (vPresence < 0.002) discard;
-
-  float reveal = 1.0 - smoothstep(vPresence * 1.08 - 0.08, vPresence * 1.08, vProgress);
-  float endFade = smoothstep(0.0, 0.05, vProgress) * smoothstep(1.0, 0.95, vProgress);
-
-  float pulseCoordinate = vProgress * vLength * 9.0 - uTime * (1.4 + vSelected * 0.8);
-  float pulse = pow(1.0 - fract(pulseCoordinate), 7.0);
-
-  float base = 0.26 + vSelected * 0.3;
-  float alpha = vPresence * reveal * endFade * (base + pulse * 0.95);
-  vec3 color = vColor * (0.75 + pulse * 1.9 + vSelected * 0.6);
-
+  float reveal = 1.0 - smoothstep(vPresence * 1.05 - 0.05, vPresence * 1.05, vProgress);
+  float endFade = smoothstep(0.0, 0.02, vProgress) * smoothstep(1.0, 0.98, vProgress);
+  float travel = fract(vProgress * vLength * 6.0 - uTime * (0.35 + vSelected * 0.3));
+  float gleam = smoothstep(0.75, 0.97, travel) * smoothstep(1.0, 0.985, travel);
+  float core = smoothstep(0.35, 0.8, vEdge);
+  vec3 casing = vColor * 0.28;
+  vec3 color = mix(casing, vColor * (1.0 + vSelected * 0.5), core);
+  color = mix(color, vec3(1.0, 0.94, 0.8), gleam * 0.75 * core);
+  float alpha = min(1.0, vPresence * 1.4) * reveal * endFade * mix(0.75, 0.96, core);
   gl_FragColor = vec4(color, alpha);
-  #include <tonemapping_fragment>
   #include <colorspace_fragment>
-  gl_FragColor = any(isnan(gl_FragColor)) || any(isinf(gl_FragColor)) ? vec4(0.0) : gl_FragColor;
 }
