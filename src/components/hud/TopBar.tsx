@@ -19,7 +19,7 @@ function ModeSwitch() {
   const t = useT();
   const mode = useChronosStore((state) => state.mode);
   return (
-    <div role="tablist" aria-label={t("mode.label")} className="panel-light pointer-events-auto flex rounded-full p-1 text-[14px] font-medium">
+    <div role="tablist" aria-label={t("mode.label")} className="panel-light pointer-events-auto flex rounded-[3px] p-1 text-[14px] font-medium">
       {MODES.map((entry) => (
         <button
           key={entry}
@@ -27,7 +27,7 @@ function ModeSwitch() {
           role="tab"
           aria-selected={mode === entry}
           onClick={() => switchMode(entry)}
-          className={`min-h-9 rounded-full px-4 transition ${mode === entry ? "bg-ochre-soft text-[#20160a]" : "text-ink-muted hover:text-ink"}`}
+          className={`min-h-9 rounded-[3px] px-4 transition ${mode === entry ? "bg-ochre-soft text-[#20160a]" : "text-ink-muted hover:text-ink"}`}
         >
           {t(entry === "story" ? "mode.story" : "mode.atlas")}
         </button>
@@ -67,7 +67,7 @@ function RecenterButton() {
     store.goToStep(store.stepIndex);
   };
   return (
-    <button type="button" onClick={recenter} className="fade-rise panel-light pointer-events-auto flex min-h-11 items-center gap-2 rounded-full px-4 text-[13.5px] text-ink transition hover:border-ochre/50 max-md:hidden">
+    <button type="button" onClick={recenter} className="fade-rise panel-light pointer-events-auto flex min-h-11 items-center gap-2 rounded-[3px] px-4 text-[13.5px] text-ink transition hover:border-ochre/50 max-md:hidden">
       <Icon name="target" className="size-4" />
       {t("camera.recenter")}
     </button>

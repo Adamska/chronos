@@ -12,13 +12,13 @@ import { useWorldStore } from "@/store/useWorldStore";
 import type { WorldEventCategory } from "@/types/world";
 
 export const CATEGORY_COLORS: Record<WorldEventCategory, string> = {
-  war: "#e0624a",
-  politics: "#d9a441",
-  religion: "#b48fd6",
-  science: "#7cc7b8",
-  culture: "#e8a0b0",
-  exploration: "#8fb8e8",
-  economy: "#c8b26a",
+  war: "#7c2a1e",
+  politics: "#7a5a26",
+  religion: "#54415f",
+  science: "#2f5b52",
+  culture: "#7a4450",
+  exploration: "#33475e",
+  economy: "#66602e",
 };
 
 function useWorldData(active: boolean) {

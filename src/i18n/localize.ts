@@ -34,7 +34,8 @@ function localizeStory(story: StoryLayer | undefined, translation: StoryTranslat
     ...story,
     steps: story.steps.map((step) => {
       const local = translation.steps?.[step.id];
-      return { ...step, title: local?.title ?? step.title, narration: local?.narration ?? step.narration };
+      const act = step.act ? (local?.act ?? step.act) : undefined;
+      return { ...step, title: local?.title ?? step.title, narration: local?.narration ?? step.narration, ...(act ? { act } : {}) };
     }),
     figures: story.figures.map((figure) => {
       const local = translation.figures?.[figure.id];

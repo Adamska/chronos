@@ -8,6 +8,7 @@ import { populationAt } from "@/scene/cityMetrics";
 import { type LabelSpec, combineLabels, labelNodes, labelsFor, worldLabelsFor } from "@/scene/labelModel";
 import { createLabelLayout } from "@/scene/labelLayout";
 import { facingAmount, hoveredMarker } from "@/scene/markerRegistry";
+import { stagedReach } from "@/scene/miniatures/actor";
 import { storyFocus } from "@/scene/storyFocus";
 import { overlayVisible, useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
@@ -63,7 +64,7 @@ export function SmartLabels() {
       const node = label ? labelNodes.get(label.id) : undefined;
       if (!label || !node) continue;
       projected.copy(label.anchor).project(camera);
-      layout.place(index, node, ((projected.x + 1) / 2) * size.width, ((1 - projected.y) / 2) * size.height, label.event || label.world ? 21 : 18, size);
+      layout.place(index, node, ((projected.x + 1) / 2) * size.width, ((1 - projected.y) / 2) * size.height, Math.max(label.event || label.world ? 21 : 18, stagedReach(label.id) * 0.8 + 4), size);
     }
     layout.commit((index) => {
       const label = labels[index];

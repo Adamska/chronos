@@ -1,0 +1,64 @@
+import { storyOf } from "@/data/story";
+import { lonLatToVector3 } from "@/geo/sphericalMath";
+import type { Actor, Puppet } from "@/scene/miniatures/actor";
+import { sceneFor, shipFor, travellerFor } from "@/scene/miniatures/casting";
+import { buildTrack } from "@/scene/miniatures/route";
+import { storyFocus } from "@/scene/storyFocus";
+import { revealFactor } from "@/scene/transition";
+import type { ChronicleCampaign, GeoArc } from "@/types/chronicle";
+
+const PLACE_REACH = 50;
+const UNIT_REACH = 40;
+
+function describe(campaign: ChronicleCampaign, arc: GeoArc): string {
+  return `${campaign.id} ${arc.id} ${arc.eventId ?? ""} ${(arc.cargo ?? []).join(" ")}`.toLowerCase();
+}
+
+function puppetsFor(campaign: ChronicleCampaign, arc: GeoArc): readonly Puppet[] {
+  const from = arc.path[0] ?? [0, 0];
+  const text = describe(campaign, arc);
+  const year = Math.round((arc.startYear + Math.min(arc.endYear, arc.startYear + 60)) / 2);
+  const land = travellerFor(arc.kind, from, year, text);
+  if (land === "aircraft") return [{ model: land, medium: "any" }];
+  return [
+    { model: land, medium: "land" },
+    { model: shipFor(from, year, arc.kind === "military", text), medium: "water" },
+  ];
+}
+
+export function storyActors(campaign: ChronicleCampaign, stepIndex: number, mask: Uint8Array): readonly Actor[] {
+  const steps = storyOf(campaign).steps.slice(Math.max(0, stepIndex - 1), stepIndex + 2);
+  const eventIds = new Set(steps.flatMap((step) => step.events));
+  const arcIds = new Set(steps.flatMap((step) => step.arcs));
+  const places = campaign.events
+    .filter((event) => eventIds.has(event.id))
+    .map((event): Actor => {
+      return {
+        id: event.id,
+        puppets: [{ model: sceneFor(event), medium: "any" }],
+        reach: PLACE_REACH,
+        priority: 50 + event.significance,
+        anchor: lonLatToVector3(event.coordinates[0], event.coordinates[1]),
+        presence: () => ((storyFocus().events.get(event.id) ?? 0) >= 1 ? revealFactor() * (storyFocus().lead === event.id ? 1.12 : 0.92) : 0),
+      };
+    });
+  const units = campaign.arcs
+    .filter((arc) => arcIds.has(arc.id) && arc.path.length > 1)
+    .flatMap((arc): Actor[] => {
+      const track = buildTrack(arc.path, mask);
+      const puppets = puppetsFor(campaign, arc);
+      const count = track.length > 0.7 ? 3 : track.length > 0.28 ? 2 : 1;
+      return Array.from({ length: count }, (_, index) => ({
+        id: `${arc.id}~${index}`,
+        puppets,
+        reach: UNIT_REACH * (0.85 + arc.intensity * 0.25),
+        priority: 90 - index,
+        anchor: lonLatToVector3(arc.path[0]?.[0] ?? 0, arc.path[0]?.[1] ?? 0),
+        track,
+        offset: index / count,
+        pace: arc.kind === "military" ? 1 : 0.75,
+        presence: () => (storyFocus().arcs.has(arc.id) ? revealFactor() : 0),
+      }));
+    });
+  return [...units, ...places];
+}

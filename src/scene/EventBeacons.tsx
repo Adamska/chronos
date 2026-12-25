@@ -3,6 +3,7 @@
 import { useCallback, useMemo } from "react";
 import { eventGlyph } from "@/data/glyphs";
 import { MarkerField, type MarkerItem, type MarkerRank } from "@/scene/MarkerField";
+import { stagedReach } from "@/scene/miniatures/actor";
 import { storyFocus } from "@/scene/storyFocus";
 import { LAYER_COLORS } from "@/scene/temporal";
 import { revealFactor } from "@/scene/transition";
@@ -28,7 +29,7 @@ export function EventBeacons() {
       const id = items[index]?.id ?? "";
       const selection = useChronosStore.getState().selection;
       if (selection?.kind === "event" && selection.id === id) return 2;
-      return (storyFocus().events.get(id) ?? 0) >= 1 ? 1 : 0;
+      return (storyFocus().events.get(id) ?? 0) >= 1 && stagedReach(id) === 0 ? 1 : 0;
     },
     [items],
   );

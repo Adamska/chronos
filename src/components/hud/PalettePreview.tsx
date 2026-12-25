@@ -59,7 +59,7 @@ export function PalettePreview({ item }: { readonly item: PaletteItem | undefine
           </div>
           <div className="mt-4 flex flex-wrap gap-1">
             {entry.keywords.slice(0, 8).map((keyword) => (
-              <span key={keyword} className="rounded-full border border-hairline px-2 py-0.5 text-[12.5px] text-ink-muted">
+              <span key={keyword} className="rounded-[3px] border border-hairline px-2 py-0.5 text-[12.5px] text-ink-muted">
                 {keyword}
               </span>
             ))}

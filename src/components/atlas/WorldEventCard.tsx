@@ -61,7 +61,7 @@ export function WorldEventCard({ id }: { readonly id: string }) {
       <p className="mt-2.5 text-[14.5px] leading-relaxed text-ink/90">{route.summary}</p>
       <div className="mt-3 flex flex-wrap gap-1">
         {route.goods.map((good) => (
-          <span key={good} className="rounded-full border border-hairline px-2 py-0.5 text-[12.5px] text-ink-muted">
+          <span key={good} className="rounded-[3px] border border-hairline px-2 py-0.5 text-[12.5px] text-ink-muted">
             {good}
           </span>
         ))}

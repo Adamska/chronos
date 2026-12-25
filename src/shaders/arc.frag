@@ -1,23 +1,47 @@
-uniform float uTime;
+#define SPREAD 2.3
 
-varying float vProgress;
+uniform float uTime;
+uniform vec3 uPaper;
+
+varying float vAlong;
 varying float vLength;
+varying float vLane;
+varying float vWidth;
+varying float vSolid;
 varying float vPresence;
 varying float vSelected;
-varying float vEdge;
+varying float vFacing;
 varying vec3 vColor;
 
 void main() {
-  if (vPresence < 0.002) discard;
-  float reveal = 1.0 - smoothstep(vPresence * 1.05 - 0.05, vPresence * 1.05, vProgress);
-  float endFade = smoothstep(0.0, 0.02, vProgress) * smoothstep(1.0, 0.98, vProgress);
-  float travel = fract(vProgress * vLength * 6.0 - uTime * (0.35 + vSelected * 0.3));
-  float gleam = smoothstep(0.75, 0.97, travel) * smoothstep(1.0, 0.985, travel);
-  float core = smoothstep(0.35, 0.8, vEdge);
-  vec3 casing = vColor * 0.28;
-  vec3 color = mix(casing, vColor * (1.0 + vSelected * 0.5), core);
-  color = mix(color, vec3(1.0, 0.94, 0.8), gleam * 0.75 * core);
-  float alpha = min(1.0, vPresence * 1.4) * reveal * endFade * mix(0.75, 0.96, core);
+  float headLength = min(vWidth * mix(4.6, 4.2, vSolid), vLength * 0.35);
+  float front = vLength * smoothstep(0.0, 0.96, vPresence);
+  float fromTip = front - vAlong;
+  float progress = clamp(vAlong / max(front, 1e-5), 0.0, 1.0);
+  float body = vWidth * mix(1.0, mix(0.26, 1.0, smoothstep(0.0, 0.85, progress)), vSolid);
+  float head = vWidth * SPREAD * 0.92 * clamp(fromTip / headLength, 0.0, 1.0);
+  float lane = abs(vLane);
+  float shaft = fromTip > headLength * 0.82 ? body - lane : -1.0;
+  float arrow = fromTip < headLength ? head - lane : -1.0;
+
+  float pixel = max(fwidth(vLane), 1e-6);
+  float period = vWidth * 6.0;
+  float dash = abs(fract((vAlong - uTime * 0.006) / period) - 0.5) * period - period * 0.17;
+  shaft = mix(min(shaft, dash), shaft, vSolid);
+
+  float edge = max(shaft, arrow);
+  float inside = smoothstep(-0.6 * pixel, 0.6 * pixel, edge);
+  float casing = smoothstep(-2.0 * pixel, -0.4 * pixel, edge);
+  if (casing < 0.004) discard;
+
+  float rim = 1.0 - smoothstep(0.6 * pixel, 1.8 * pixel, edge);
+  float chevron = fract((vAlong - uTime * 0.02) / (vWidth * 9.0) + lane / (vWidth * 9.0));
+  float march = smoothstep(0.0, 0.08, chevron) * (1.0 - smoothstep(0.08, 0.34, chevron)) * vSolid;
+  vec3 color = mix(vColor, vColor * 0.62, rim * vSolid);
+  color = mix(color, uPaper, march * 0.16 + vSelected * 0.12);
+  color = mix(uPaper, color, inside);
+  float fade = mix(smoothstep(0.0, vWidth * 5.0, vAlong), smoothstep(0.0, vLength * 0.16, vAlong), vSolid);
+  float alpha = mix(casing * 0.34, 0.9, inside) * fade * vFacing * smoothstep(0.0, 0.12, vPresence);
   gl_FragColor = vec4(color, alpha);
   #include <colorspace_fragment>
 }

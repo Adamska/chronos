@@ -1,7 +1,7 @@
 import { Vector3 } from "three";
 import { describe, expect, it } from "vitest";
 import {
-  ElevatedGreatCircle,
+  SurfaceCurve,
   angularDistance,
   cameraPositionFor,
   lonLatToVector3,
@@ -38,11 +38,12 @@ describe("spherical math", () => {
     }
   });
 
-  it("lifts arcs above the surface while anchoring both endpoints on it", () => {
-    const arc = new ElevatedGreatCircle([116.4, 39.9], [-0.1, 51.5]);
+  it("keeps routes on the surface from the first stop to the last", () => {
+    const arc = new SurfaceCurve([[116.4, 39.9], [60, 40], [-0.1, 51.5]]);
     expect(arc.getPoint(0).length()).toBeCloseTo(1, 6);
     expect(arc.getPoint(1).length()).toBeCloseTo(1, 6);
-    expect(arc.getPoint(0.5).length()).toBeGreaterThan(1.1);
+    expect(arc.getPoint(0.37).length()).toBeCloseTo(1, 6);
+    expect(arc.getPoint(0).distanceTo(lonLatToVector3(116.4, 39.9))).toBeLessThan(1e-4);
   });
 
   it("frames a target from the requested altitude", () => {

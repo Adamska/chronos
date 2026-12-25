@@ -20,6 +20,7 @@ import { GroundLabels } from "@/scene/GroundLabels";
 import { PopulationLayer } from "@/scene/PopulationLayer";
 import { RegionLayer } from "@/scene/RegionLayer";
 import { PosterCapture } from "@/scene/PosterCapture";
+import { MiniatureStage } from "@/scene/miniatures/MiniatureStage";
 import { NightLights } from "@/scene/NightLights";
 import { DepthRange } from "@/scene/DepthRange";
 import { ViewOffset } from "@/scene/ViewOffset";
@@ -42,6 +43,7 @@ const LAYERS: readonly (readonly [name: string, layer: ComponentType])[] = [
   ["NightLights", NightLights],
   ["ChronicleArcs", ChronicleArcs],
   ["EventBeacons", EventBeacons],
+  ["MiniatureStage", MiniatureStage],
   ["WorldLayers", WorldLayers],
   ["FigurePath", FigurePath],
   ["GroundLabels", GroundLabels],
@@ -66,13 +68,13 @@ export default function AtlasCanvas() {
       className="!absolute inset-0"
       dpr={[quality.dpr[0], quality.dpr[1]]}
       camera={{ position: [0.4, 1.1, 3.4], fov: 34, near: 0.01, far: 200 }}
-      gl={{ antialias: true, outputColorSpace: SRGBColorSpace, powerPreference: "high-performance" }}
+      gl={{ antialias: true, stencil: true, outputColorSpace: SRGBColorSpace, powerPreference: "high-performance" }}
       onCreated={({ gl }) => {
         gl.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
         watchContext(gl.domElement);
       }}
     >
-      <color attach="background" args={["#04070b"]} />
+      <color attach="background" args={["#0b0a08"]} />
       <Stars radius={60} depth={40} count={starCount} factor={2.1} saturation={0} fade speed={0.25} />
       <EarthGlobe />
       {LAYERS.map(([name, Layer]) => (

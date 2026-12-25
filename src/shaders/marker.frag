@@ -2,6 +2,7 @@ uniform sampler2D uGlyphs;
 uniform float uRows;
 uniform vec3 uPaper;
 uniform vec3 uInk;
+uniform vec3 uBrass;
 
 varying vec2 vPoint;
 varying vec3 vColor;
@@ -15,7 +16,7 @@ void main() {
   float aa = fwidth(d);
   float focus = vState.y;
   float disc = 1.0 - smoothstep(vRadius - aa, vRadius, d);
-  float ring = mix(0.0, 1.7, focus);
+  float ring = mix(0.0, 1.25, focus);
   float inner = 1.0 - smoothstep(vRadius - ring - aa, vRadius - ring, d);
   float halo = (1.0 - smoothstep(vRadius, vRadius + 1.4 + aa, d)) * 0.75;
   float shadow = exp(-max(length(vPoint + vec2(0.0, 1.5)) - vRadius, 0.0) * 0.36) * 0.42 * focus;
@@ -28,8 +29,12 @@ void main() {
   float inside = step(max(abs(local.x), abs(local.y)), 0.98);
   float glyph = smoothstep(-0.5, 0.5, field / max(fwidth(field), 1e-4)) * inside * focus;
 
-  vec3 fill = mix(uPaper, vColor * 0.82, focus);
-  vec3 color = mix(uPaper, fill, inner);
+  float relief = dot(vPoint / max(vRadius, 0.01), vec2(-0.5, 0.62));
+  vec3 brass = uBrass * (1.0 + relief * 0.55);
+  float groove = (1.0 - smoothstep(0.4, 0.4 + aa, abs(d - vRadius + 3.1))) * focus;
+  vec3 fill = mix(uPaper, vColor * (0.9 + relief * 0.32), focus);
+  fill = mix(fill, brass, groove * 0.5);
+  vec3 color = mix(brass, fill, inner);
   color = mix(color, uPaper, glyph * inner);
   float alpha = max(disc, max(halo, shadow));
   color = mix(uInk, color, disc);
@@ -39,7 +44,7 @@ void main() {
   float pulse = (1.0 - smoothstep(0.6, 0.6 + 2.0 * aa, abs(d - waveRadius))) * (1.0 - wave) * step(0.001, wave) * focus;
   float select = (1.0 - smoothstep(0.7, 0.7 + 1.5 * aa, abs(d - vRadius - 4.5))) * vState.z;
   float rings = max(pulse, select) * (1.0 - disc);
-  color = mix(color, uPaper, rings);
+  color = mix(color, uBrass, rings);
   alpha = max(alpha, rings);
 
   gl_FragColor = vec4(color, alpha * vFacing * min(1.0, vState.x * 1.5));

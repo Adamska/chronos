@@ -24,7 +24,7 @@ export function StoryTimeline() {
   if (!steps || !first || !last) return null;
 
   return (
-    <div data-hud-zone data-hud-fade className="panel-light pointer-events-auto flex items-center gap-5 rounded-full py-1.5 pl-6 pr-2">
+    <div data-hud-zone data-hud-fade className="panel-light pointer-events-auto flex items-center gap-5 rounded-[3px] py-1.5 pl-6 pr-2">
       <span className="shrink-0 text-[13px] tabular-nums text-ink-muted">{formatYear(first.year)}</span>
       <div className="relative h-11 min-w-0 flex-1">
         <div className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-ink/15" />
@@ -60,7 +60,7 @@ export function StoryTimeline() {
         type="button"
         aria-pressed={borders}
         onClick={toggleBorders}
-        className={`min-h-10 shrink-0 rounded-full px-4 text-[13px] font-medium transition ${borders ? "bg-ochre-soft text-[#20160a]" : "bg-raised text-ink-muted hover:text-ink"}`}
+        className={`min-h-10 shrink-0 rounded-[3px] px-4 text-[13px] font-medium transition ${borders ? "bg-ochre-soft text-[#20160a]" : "bg-raised text-ink-muted hover:text-ink"}`}
       >
         {t("story.borders")}
       </button>

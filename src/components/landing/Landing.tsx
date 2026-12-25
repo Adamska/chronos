@@ -75,7 +75,7 @@ function LandingPage() {
 
   return (
     <div ref={root} role="dialog" aria-modal="true" aria-label={t("landing.aria")} className="pointer-events-auto absolute inset-0 z-40 overflow-y-auto overscroll-contain">
-      <div aria-hidden className="pointer-events-none fixed inset-0 bg-gradient-to-t from-abyss via-abyss/60 via-35% to-transparent md:bg-[linear-gradient(90deg,rgb(4_7_11/0.9),rgb(4_7_11/0.5)_38%,transparent_58%)]" />
+      <div aria-hidden className="pointer-events-none fixed inset-0 bg-gradient-to-t from-abyss via-abyss/60 via-35% to-transparent md:bg-[linear-gradient(90deg,rgb(11_10_8/0.9),rgb(11_10_8/0.5)_38%,transparent_58%)]" />
       <header className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-5 py-4 md:px-12 md:py-7">
         <Logo />
         <div className="flex items-center gap-2">

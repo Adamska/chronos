@@ -16,7 +16,7 @@ function LifeStops({ figure }: { readonly figure: KeyFigure }) {
   const [active, setActive] = useState<number | null>(null);
   return (
     <ol className="relative px-3 pb-5">
-      <span aria-hidden className="absolute bottom-10 left-[33px] top-6 w-px bg-[#b08adf]/50" />
+      <span aria-hidden className="absolute bottom-10 left-[33px] top-6 w-px bg-[#9a8568]/50" />
       {figure.places.map((place, index) => (
         <li key={`${place.year}-${index}`}>
           <button
@@ -27,7 +27,7 @@ function LifeStops({ figure }: { readonly figure: KeyFigure }) {
             }}
             className={`relative flex w-full gap-3.5 rounded-xl px-2 py-2.5 text-left transition ${active === index ? "bg-ink/10" : "hover:bg-ink/5"}`}
           >
-            <span className="z-[1] grid size-7 shrink-0 place-items-center rounded-full bg-[#6a4a9c] text-[13px] font-semibold tabular-nums text-ink">{index + 1}</span>
+            <span className="z-[1] grid size-7 shrink-0 place-items-center rounded-full bg-[#5b4a3a] text-[13px] font-semibold tabular-nums text-ink">{index + 1}</span>
             <span className="min-w-0 pt-0.5">
               <span className="block text-[14.5px] font-medium text-ink">
                 {place.place} <span className="ml-1 text-[13px] font-normal tabular-nums text-ochre-soft">{formatYear(place.year)}</span>

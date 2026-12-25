@@ -15,7 +15,7 @@ const zAxis = new Vector3(0, 0, 1);
 const matrix = new Matrix4();
 const scale = new Vector3();
 const INK = new Color("#e9e4d8");
-const CROWN = new Color("#e8c47a");
+const CROWN = new Color("#e2c591");
 
 export function CityLayer() {
   const citiesOn = useAtlasStore((state) => state.overlays.cities);

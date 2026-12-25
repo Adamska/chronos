@@ -27,12 +27,14 @@ const createEarthMaterial = () =>
       uFields: { value: null },
       uRelief: { value: null },
       uReveal: { value: 0 },
-      uDeep: { value: new Color("#0c2233") },
-      uShelf: { value: new Color("#1f5066") },
-      uFoam: { value: new Color("#9cc7cf") },
-      uInk: { value: new Color("#1d2a30") },
-      uRiver: { value: new Color("#3f7f97") },
-      uHaze: { value: new Color("#86b4d8") },
+      uDeep: { value: new Color("#0d181d") },
+      uShelf: { value: new Color("#223a3f") },
+      uFoam: { value: new Color("#cdbf98") },
+      uInk: { value: new Color("#1b130b") },
+      uRiver: { value: new Color("#3c4f50") },
+      uVellum: { value: new Color("#c4b08a") },
+      uVerdure: { value: new Color("#93926c") },
+      uHaze: { value: new Color("#a59b84") },
     },
   });
 
@@ -46,9 +48,9 @@ const createAtmosphereMaterial = () =>
     blending: AdditiveBlending,
     uniforms: {
       uSunDirection: sunDirectionUniform,
-      uRayleigh: { value: new Color("#5d9be0") },
+      uRayleigh: { value: new Color("#8a7f68") },
       uShellRadius: { value: SHELL_RADIUS },
-      uScaleHeight: { value: 0.021 },
+      uScaleHeight: { value: 0.014 },
     },
   });
 

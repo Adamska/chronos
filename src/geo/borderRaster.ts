@@ -28,7 +28,7 @@ export interface BorderRaster {
 type PolityFeature = Feature<Polygon | MultiPolygon, PolityProperties>;
 type Context2D = OffscreenCanvasRenderingContext2D | CanvasRenderingContext2D;
 
-const PALETTE = ["#b5532f", "#2f7f78", "#8c3b4a", "#3b64a0", "#8b8a2c", "#74508c", "#3f7d4a", "#c08a2e", "#2e84a6", "#a34f7d", "#5c7f2f", "#c4663f", "#4d5fae", "#93692f", "#2c8f63", "#a03f3f"];
+const PALETTE = ["#9c4a34", "#4f7267", "#7d3d45", "#4d6480", "#8a7d3e", "#6a5570", "#5c7350", "#b0833f", "#557785", "#8c5a6c", "#71783f", "#a86a4a", "#5d6586", "#8a6a45", "#4c7a66", "#94503f"];
 const LABEL_COUNT = 90;
 
 export function colorFor(name: string): string {

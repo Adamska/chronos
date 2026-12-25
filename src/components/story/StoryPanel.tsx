@@ -55,7 +55,7 @@ export function StoryPanel() {
               <h1 className="font-display text-[15px] font-medium leading-tight text-ink md:text-[16.5px]">{campaign.title}</h1>
               <p className="mt-0.5 text-[12.5px] text-ink-muted">{t("story.stepOf", { index: stepIndex + 1, total: story.steps.length })}</p>
             </div>
-            <button type="button" onClick={() => useAtlasStore.getState().setLandingOpen(true)} className="min-h-11 shrink-0 rounded-full px-3 text-[13px] text-ink-muted transition hover:bg-ink/10 hover:text-ink">
+            <button type="button" onClick={() => useAtlasStore.getState().setLandingOpen(true)} className="min-h-11 shrink-0 rounded-[3px] px-3 text-[13px] text-ink-muted transition hover:bg-ink/10 hover:text-ink">
               {t("story.change")}
             </button>
           </header>
@@ -84,7 +84,7 @@ export function StoryPanel() {
                   type="button"
                   aria-pressed={figureId === figure.id}
                   onClick={() => showFigure(figure.id)}
-                  className={`flex min-h-11 items-center gap-2.5 rounded-full border py-1 pl-1 pr-4 text-[14px] transition ${figureId === figure.id ? "border-ochre-soft bg-ochre/15 text-ochre-soft" : "border-hairline bg-raised text-ink hover:border-ochre/50"}`}
+                  className={`flex min-h-11 items-center gap-2.5 rounded-[3px] border py-1 pl-1 pr-4 text-[14px] transition ${figureId === figure.id ? "border-ochre-soft bg-ochre/15 text-ochre-soft" : "border-hairline bg-raised text-ink hover:border-ochre/50"}`}
                 >
                   <Portrait figure={figure} className="size-9 rounded-full text-[16px]" />
                   {figure.name}

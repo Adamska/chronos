@@ -68,8 +68,9 @@ export function MarkerField({ items, presence, rank, onSelect }: MarkerFieldProp
         uniforms: {
           uGlyphs: { value: null },
           uRows: { value: Math.ceil(GLYPHS.length / GLYPH_COLUMNS) },
-          uPaper: { value: new Color("#fbf3df") },
-          uInk: { value: new Color("#101820") },
+          uPaper: { value: new Color("#efe2c4") },
+          uBrass: { value: new Color("#c39c5c") },
+          uInk: { value: new Color("#120d08") },
           uViewport: { value: new Vector2(1, 1) },
           uPixelRatio: { value: 1 },
         },

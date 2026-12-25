@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Instrument_Sans, Newsreader } from "next/font/google";
+import { Cormorant_Garamond, EB_Garamond, Instrument_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import { DEFAULT_LOCALE, LOCALES, isLocale } from "@/i18n/config";
@@ -7,8 +7,8 @@ import { dictionaries } from "@/i18n/dictionaries";
 import "../globals.css";
 
 const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
-const display = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", axes: ["opsz"], style: ["normal", "italic"], display: "swap" });
-const reading = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", style: ["normal", "italic"], display: "swap" });
+const display = Cormorant_Garamond({ subsets: ["latin", "latin-ext"], variable: "--font-cormorant", weight: ["500", "600", "700"], style: ["normal", "italic"], display: "swap" });
+const reading = EB_Garamond({ subsets: ["latin", "latin-ext"], variable: "--font-garamond", style: ["normal", "italic"], display: "swap" });
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 }
 
 export const viewport: Viewport = {
-  themeColor: "#04070b",
+  themeColor: "#0b0a08",
   colorScheme: "dark",
   viewportFit: "cover",
 };

@@ -15,8 +15,8 @@ void main() {
   float density = (exp(-altitude / uScaleHeight) * 0.62 + exp(-altitude / (uScaleHeight * 0.28)) * 0.5) * ceiling;
   float facing = dot(closest / approach, uSunDirection);
   float illumination = 0.1 + 0.9 * smoothstep(-0.35, 0.5, facing);
-  vec3 tint = mix(uRayleigh, vec3(0.78, 0.9, 1.0), exp(-altitude / (uScaleHeight * 0.3)) * 0.55);
-  float alpha = clamp(density * illumination, 0.0, 1.0);
+  vec3 tint = mix(uRayleigh, vec3(0.86, 0.78, 0.62), exp(-altitude / (uScaleHeight * 0.3)) * 0.55);
+  float alpha = clamp(density * illumination * 0.55, 0.0, 1.0);
   gl_FragColor = vec4(tint * alpha, alpha);
   #include <colorspace_fragment>
   gl_FragColor = any(isnan(gl_FragColor)) || any(isinf(gl_FragColor)) ? vec4(0.0) : gl_FragColor;

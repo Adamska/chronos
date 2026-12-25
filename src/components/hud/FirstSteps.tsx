@@ -65,7 +65,7 @@ export function FirstSteps() {
         <p className="flex-1 text-pretty">
           {t(compact ? "hint.touch" : "hint.mouse")} {t(last)}
         </p>
-        <button type="button" onClick={dismiss} className="min-h-11 shrink-0 rounded-full px-4 font-semibold text-ochre-soft transition hover:bg-ink/10">
+        <button type="button" onClick={dismiss} className="min-h-11 shrink-0 rounded-[3px] px-4 font-semibold text-ochre-soft transition hover:bg-ink/10">
           {t("hint.done")}
         </button>
       </div>

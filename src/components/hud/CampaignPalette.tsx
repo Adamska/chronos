@@ -17,7 +17,7 @@ export function SearchPill() {
   const setPaletteOpen = useChronosStore((state) => state.setPaletteOpen);
   const t = useT();
   return (
-    <button type="button" onClick={() => setPaletteOpen(true)} data-hud-zone aria-label={t("palette.pill.idle")} title={t("palette.pill.idle")} className="panel-light pointer-events-auto flex min-h-11 items-center gap-2.5 rounded-full px-3 text-[15px] text-ink-muted transition hover:border-ochre/50 hover:text-ink xl:px-4">
+    <button type="button" onClick={() => setPaletteOpen(true)} data-hud-zone aria-label={t("palette.pill.idle")} title={t("palette.pill.idle")} className="panel-light pointer-events-auto flex min-h-11 items-center gap-2.5 rounded-[3px] px-3 text-[15px] text-ink-muted transition hover:border-ochre/50 hover:text-ink xl:px-4">
       <Icon name="search" className="size-[18px]" />
       <span className="max-xl:hidden">{t("palette.pill.idle")}</span>
     </button>

@@ -89,8 +89,8 @@ export function AtlasTimeline() {
   };
 
   return (
-    <div data-hud-zone data-hud-fade className="panel pointer-events-auto flex items-center gap-3 rounded-[20px] py-3 pl-3 pr-5 md:gap-5 md:pr-7">
-      <button type="button" onClick={togglePlaying} aria-label={isPlaying ? t("timeline.pause") : t("timeline.play")} className="grid size-12 shrink-0 place-items-center rounded-full bg-ochre-soft text-[#20160a] transition hover:bg-[#ffe2ac] active:scale-95">
+    <div data-hud-zone data-hud-fade className="panel pointer-events-auto flex items-center gap-3 rounded-[4px] py-3 pl-3 pr-5 md:gap-5 md:pr-7">
+      <button type="button" onClick={togglePlaying} aria-label={isPlaying ? t("timeline.pause") : t("timeline.play")} className="grid size-12 shrink-0 place-items-center rounded-full bg-ochre-soft text-[#20160a] transition hover:bg-[#f0d9ac] active:scale-95">
         <PlayIcon playing={isPlaying} />
       </button>
       <YearReadout />

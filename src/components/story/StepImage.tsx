@@ -35,10 +35,10 @@ export function StepImage({ campaign, step }: { readonly campaign: ChronicleCamp
           style={{ objectPosition: portrait ? "50% 22%" : "50% 40%" }}
         />
       )}
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0e181d] via-[#0e181d]/10 to-transparent" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#17130e] via-[#17130e]/10 to-transparent" />
       {source ? (
         <figcaption className="absolute right-2.5 top-2.5">
-          <a href={source.pageUrl} target="_blank" rel="noreferrer" className="rounded-full bg-abyss/70 px-2.5 py-1 text-[11px] text-ink/85 hover:text-ink">
+          <a href={source.pageUrl} target="_blank" rel="noreferrer" className="rounded-[3px] bg-abyss/70 px-2.5 py-1 text-[11px] text-ink/85 hover:text-ink">
             {t("story.imageCredit")}
           </a>
         </figcaption>

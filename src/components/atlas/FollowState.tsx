@@ -10,7 +10,7 @@ export function FollowButton({ name }: { readonly name: string }) {
   const active = useAtlasStore((state) => state.followed === name);
   const follow = useAtlasStore((state) => state.follow);
   return (
-    <button type="button" aria-pressed={active} onClick={() => follow(name)} className="mt-2 block min-h-10 rounded-full border border-hairline px-4 text-[13.5px] text-ochre-soft transition hover:border-ochre/60">
+    <button type="button" aria-pressed={active} onClick={() => follow(name)} className="mt-2 block min-h-10 rounded-[3px] border border-hairline px-4 text-[13.5px] text-ochre-soft transition hover:border-ochre/60">
       {t(active ? "atlas.unfollow" : "atlas.follow")}
     </button>
   );
@@ -23,7 +23,7 @@ export function FollowedState() {
   if (!followed) return null;
   return (
     <div className="mb-2.5 flex md:ml-[22.25rem]">
-      <div className="fade-rise panel pointer-events-auto flex min-h-11 items-center gap-2.5 rounded-full pl-4 text-[14px] text-ink">
+      <div className="fade-rise panel pointer-events-auto flex min-h-11 items-center gap-2.5 rounded-[3px] pl-4 text-[14px] text-ink">
         <span aria-hidden className="size-3 rounded-[3px] ring-1 ring-black/40" style={{ background: colorFor(followed) }} />
         {t("atlas.following", { name: followed })}
         <button type="button" onClick={() => follow(null)} aria-label={t("atlas.unfollow")} title={t("atlas.unfollow")} className="icon-button">

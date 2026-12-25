@@ -44,7 +44,7 @@ export function StoryIntro() {
     <div ref={root} role="dialog" aria-label={campaign.title} className="pointer-events-auto absolute inset-0 z-30 overflow-hidden">
       <div aria-hidden className="absolute inset-0 md:w-[58%] [mask-image:linear-gradient(180deg,#000_30%,transparent_68%)] md:[mask-image:linear-gradient(90deg,#000_46%,transparent)]">
         <img key={campaign.id} src={coverUrl(campaign.id)} alt="" className="image-settle size-full object-cover" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(4_7_11/0.35),rgb(4_7_11/0.55)_40%,rgb(4_7_11/0.92))]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(11_10_8/0.35),rgb(11_10_8/0.55)_40%,rgb(11_10_8/0.92))]" />
       </div>
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-abyss via-abyss/85 to-transparent md:hidden" />
       <div className="cascade absolute inset-x-0 bottom-0 max-h-full overflow-y-auto px-6 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-24 md:inset-y-0 md:right-auto md:flex md:w-[46%] md:max-w-[680px] md:flex-col md:justify-end md:pb-16 md:pl-14">

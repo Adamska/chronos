@@ -42,7 +42,7 @@ export function SettingsPanel() {
     <section aria-label={t("rail.settings.label")} className="glass-panel pointer-events-auto rounded-2xl p-5">
       <h2 className="mb-3 font-display text-[19px] font-medium text-ink">{t("rail.settings.label")}</h2>
       <p className="text-[14px] text-ink">{t("settings.quality")}</p>
-      <div className="mt-1.5 grid grid-cols-4 gap-1 rounded-full bg-white/[0.04] p-0.5 text-[12.5px]">
+      <div className="mt-1.5 grid grid-cols-4 gap-1 rounded-[3px] bg-white/[0.04] p-0.5 text-[12.5px]">
         {TIERS.map((option) => {
           const active = option === "auto" ? !pinned : pinned && tier === option;
           return (
@@ -51,7 +51,7 @@ export function SettingsPanel() {
               type="button"
               aria-pressed={active}
               onClick={() => pin(option === "auto" ? null : option)}
-              className={`min-h-9 rounded-full px-2 transition ${active ? "bg-white/10 text-ink" : "text-ink-muted hover:text-ink"}`}
+              className={`min-h-9 rounded-[3px] px-2 transition ${active ? "bg-white/10 text-ink" : "text-ink-muted hover:text-ink"}`}
             >
               {t(`settings.tier.${option}`)}
             </button>
@@ -73,13 +73,13 @@ export function SettingsPanel() {
         <LanguageSwitch />
       </div>
       <div className="mt-2 flex flex-wrap gap-2 border-t border-hairline pt-3 text-[13px]">
-        <button type="button" onClick={share.copy} className="min-h-10 rounded-full border border-hairline px-4 text-ink-muted hover:text-ink">
+        <button type="button" onClick={share.copy} className="min-h-10 rounded-[3px] border border-hairline px-4 text-ink-muted hover:text-ink">
           {share.copied ? t("rail.share.copied") : t("rail.share.label")}
         </button>
-        <button type="button" onClick={requestPoster} className="min-h-10 rounded-full border border-hairline px-4 text-ink-muted hover:text-ink">
+        <button type="button" onClick={requestPoster} className="min-h-10 rounded-[3px] border border-hairline px-4 text-ink-muted hover:text-ink">
           {t("rail.poster.label")}
         </button>
-        <Link href={`/${locale}/about`} className="grid min-h-10 place-items-center rounded-full border border-hairline px-4 text-ink-muted hover:text-ink">
+        <Link href={`/${locale}/about`} className="grid min-h-10 place-items-center rounded-[3px] border border-hairline px-4 text-ink-muted hover:text-ink">
           {t("about.open")}
         </Link>
       </div>

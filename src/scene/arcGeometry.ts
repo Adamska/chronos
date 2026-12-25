@@ -1,74 +1,80 @@
-import { BufferGeometry, Color, Float32BufferAttribute, TubeGeometry } from "three";
+import { BufferGeometry, Color, Float32BufferAttribute, TubeGeometry, Vector3 } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { buildRouteCurve } from "@/geo/sphericalMath";
+import { SurfaceCurve } from "@/geo/sphericalMath";
 import { ARC_KIND_COLORS } from "@/scene/temporal";
-import type { GeoArc } from "@/types/chronicle";
+import type { ArcKind, GeoArc } from "@/types/chronicle";
 
 export const MAX_ARCS = 64;
-export const ARC_SAMPLES = 192;
-export const ARC_SURFACE_RADIUS = 1.0055;
+export const ARC_SURFACE_RADIUS = 1.0022;
+
+const PICK_RADIUS = 0.011;
+const LANES = 2;
+const ARROW_KINDS: ReadonlySet<ArcKind> = new Set(["military", "migration"]);
 
 export interface ArcBundle {
-  readonly tubes: BufferGeometry;
+  readonly ribbons: BufferGeometry;
   readonly pick: BufferGeometry;
-  readonly samples: readonly Float32Array[];
-  readonly lengths: readonly number[];
-  readonly colors: readonly Color[];
 }
 
-function tagGeometry(geometry: BufferGeometry, index: number, color: Color, length: number, width: number): BufferGeometry {
-  const count = geometry.getAttribute("position").count;
-  const arcIndex = new Float32Array(count).fill(index);
-  const arcLength = new Float32Array(count).fill(length);
-  const arcWidth = new Float32Array(count).fill(width);
-  const colors = new Float32Array(count * 3);
-  for (let i = 0; i < count; i += 1) {
-    colors[i * 3] = color.r;
-    colors[i * 3 + 1] = color.g;
-    colors[i * 3 + 2] = color.b;
+interface RibbonData {
+  readonly position: number[];
+  readonly side: number[];
+  readonly along: number[];
+  readonly style: number[];
+  readonly color: number[];
+  readonly index: number[];
+}
+
+const point = new Vector3();
+const ahead = new Vector3();
+const lateral = new Vector3();
+
+function appendRibbon(data: RibbonData, curve: SurfaceCurve, arc: GeoArc, arcIndex: number): void {
+  const length = curve.getLength();
+  const segments = Math.round(Math.min(480, Math.max(64, length * 220)));
+  const color = new Color(ARC_KIND_COLORS[arc.kind]);
+  const solid = ARROW_KINDS.has(arc.kind) ? 1 : 0;
+  const width = (solid ? 0.0033 : 0.0015) * (0.55 + arc.intensity * 0.75);
+  const base = data.position.length / 3;
+  for (let i = 0; i <= segments; i += 1) {
+    curve.getPointAt(i / segments, point);
+    curve.getPointAt(Math.min(1, (i + 0.5) / segments), ahead);
+    if (i === segments) ahead.copy(point).multiplyScalar(2).sub(curve.getPointAt(1 - 0.5 / segments, lateral));
+    lateral.crossVectors(ahead.sub(point), point).normalize();
+    for (const lane of [-1, 1]) {
+      data.position.push(point.x, point.y, point.z);
+      data.side.push(lateral.x * lane, lateral.y * lane, lateral.z * lane);
+      data.along.push((i / segments) * length, length, lane);
+      data.style.push(arcIndex, width, solid);
+      data.color.push(color.r, color.g, color.b);
+    }
+    if (i === segments) continue;
+    const corner = base + i * LANES;
+    data.index.push(corner, corner + 1, corner + 2, corner + 1, corner + 3, corner + 2);
   }
-  geometry.setAttribute("aArc", new Float32BufferAttribute(arcIndex, 1));
-  geometry.setAttribute("aLength", new Float32BufferAttribute(arcLength, 1));
-  geometry.setAttribute("aWidth", new Float32BufferAttribute(arcWidth, 1));
-  geometry.setAttribute("aColor", new Float32BufferAttribute(colors, 3));
-  return geometry;
 }
 
 export function buildArcBundle(arcs: readonly GeoArc[]): ArcBundle | null {
-  const usable = arcs.slice(0, MAX_ARCS).filter((arc) => arc.path.length >= 2);
-  if (usable.length === 0) return null;
-
-  const tubeParts: BufferGeometry[] = [];
+  const data: RibbonData = { position: [], side: [], along: [], style: [], color: [], index: [] };
   const pickParts: BufferGeometry[] = [];
-  const samples: Float32Array[] = [];
-  const lengths: number[] = [];
-  const colors: Color[] = [];
-
-  usable.forEach((arc, index) => {
-    const curve = buildRouteCurve(arc.path, ARC_SURFACE_RADIUS, 0.22 + arc.intensity * 0.12);
-    const length = curve.getLength();
-    const color = new Color(ARC_KIND_COLORS[arc.kind]);
-    const segments = Math.round(Math.min(260, Math.max(48, length * 110)));
-    const radius = 0.0013 + arc.intensity * 0.0012;
-
-    tubeParts.push(tagGeometry(new TubeGeometry(curve, segments, radius, 6, false), index, color, length, radius));
-    pickParts.push(tagGeometry(new TubeGeometry(curve, Math.max(24, Math.round(segments / 4)), 0.011, 4, false), index, color, length, 0.011));
-
-    const table = new Float32Array(ARC_SAMPLES * 3);
-    curve.getSpacedPoints(ARC_SAMPLES - 1).forEach((point, sample) => {
-      table[sample * 3] = point.x;
-      table[sample * 3 + 1] = point.y;
-      table[sample * 3 + 2] = point.z;
-    });
-    samples.push(table);
-    lengths.push(length);
-    colors.push(color);
+  arcs.slice(0, MAX_ARCS).forEach((arc, index) => {
+    if (arc.path.length < 2) return;
+    const curve = new SurfaceCurve(arc.path, ARC_SURFACE_RADIUS);
+    appendRibbon(data, curve, arc, index);
+    const tube = new TubeGeometry(curve, Math.max(24, Math.round(curve.getLength() * 40)), PICK_RADIUS, 4, false);
+    tube.setAttribute("aArc", new Float32BufferAttribute(new Float32Array(tube.getAttribute("position").count).fill(index), 1));
+    pickParts.push(tube);
   });
-
-  const tubes = mergeGeometries(tubeParts, false);
+  if (pickParts.length === 0) return null;
   const pick = mergeGeometries(pickParts, false);
-  tubeParts.forEach((part) => part.dispose());
   pickParts.forEach((part) => part.dispose());
-  if (!tubes || !pick) return null;
-  return { tubes, pick, samples, lengths, colors };
+  if (!pick) return null;
+  const ribbons = new BufferGeometry();
+  ribbons.setAttribute("position", new Float32BufferAttribute(data.position, 3));
+  ribbons.setAttribute("aSide", new Float32BufferAttribute(data.side, 3));
+  ribbons.setAttribute("aAlong", new Float32BufferAttribute(data.along, 3));
+  ribbons.setAttribute("aStyle", new Float32BufferAttribute(data.style, 3));
+  ribbons.setAttribute("aColor", new Float32BufferAttribute(data.color, 3));
+  ribbons.setIndex(data.index);
+  return { ribbons, pick };
 }

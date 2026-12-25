@@ -3,8 +3,8 @@ import type { CausalSchematic, DossierSchematic, ExchangeSchematic } from "@/typ
 
 const INK = "rgb(233 228 216 / 0.85)";
 const MUTED = "rgb(233 228 216 / 0.45)";
-const OCHRE = "#d9a441";
-const TEAL = "#5fb3a8";
+const OCHRE = "#b88d4a";
+const TEAL = "#6f8f82";
 
 function ExchangeDiagram({ schematic }: { readonly schematic: ExchangeSchematic }) {
   const east = schematic.eastbound.slice(0, 5);
@@ -19,7 +19,7 @@ function ExchangeDiagram({ schematic }: { readonly schematic: ExchangeSchematic 
     <svg viewBox={`0 0 360 ${height}`} className="w-full" role="img" aria-label={t("schematic.exchangeAria", { west: schematic.westLabel, east: schematic.eastLabel })}>
       {[{ x: 8, label: schematic.westLabel }, { x: 272, label: schematic.eastLabel }].map((node) => (
         <g key={node.label}>
-          <rect x={node.x} y={middle - 22} width="80" height="44" rx="8" fill="#0b1016" stroke="rgb(233 228 216 / 0.16)" />
+          <rect x={node.x} y={middle - 22} width="80" height="44" rx="8" fill="#15120d" stroke="rgb(233 228 216 / 0.16)" />
           <text x={node.x + 40} y={middle + 4} textAnchor="middle" fontSize="10.5" fill={INK} fontFamily="var(--font-inter)">
             {node.label.length > 13 ? `${node.label.slice(0, 12)}…` : node.label}
           </text>
@@ -53,7 +53,7 @@ function CausalChain({ schematic }: { readonly schematic: CausalSchematic }) {
         const last = index === steps.length - 1;
         return (
           <g key={step}>
-            <rect x="36" y={y} width="316" height="32" rx="7" fill={last ? "rgb(217 164 65 / 0.12)" : "#0b1016"} stroke={last ? "rgb(217 164 65 / 0.5)" : "rgb(233 228 216 / 0.14)"} />
+            <rect x="36" y={y} width="316" height="32" rx="7" fill={last ? "rgb(217 164 65 / 0.12)" : "#15120d"} stroke={last ? "rgb(217 164 65 / 0.5)" : "rgb(233 228 216 / 0.14)"} />
             <circle cx="16" cy={y + 16} r="10" fill="none" stroke={last ? OCHRE : MUTED} />
             <text x="16" y={y + 19.5} textAnchor="middle" fontSize="10" fill={last ? OCHRE : MUTED} fontFamily="var(--font-instrument)">{index + 1}</text>
             <text x="48" y={y + 20} fontSize="11" fill={INK} fontFamily="var(--font-inter)">{step.length > 52 ? `${step.slice(0, 51)}…` : step}</text>

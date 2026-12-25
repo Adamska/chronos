@@ -1,7 +1,6 @@
 uniform sampler2D uField;
 uniform sampler2D uCoast;
 uniform vec3 uColor;
-uniform vec3 uPaper;
 uniform float uOpacity;
 uniform float uGrowth;
 uniform float uDepth;
@@ -24,16 +23,17 @@ void main() {
   float inside = smoothstep(-0.5 * pixel, 0.5 * pixel, edge);
   if (inside * uOpacity < 0.004) discard;
 
-  float line = 1.0 - smoothstep(1.1 * pixel, 2.1 * pixel, border);
+  float line = 1.0 - smoothstep(0.7 * pixel, 1.7 * pixel, border);
   float wash = exp(-max(border, 0.0) * 0.85);
-  float body = 0.24 + 0.4 * wash;
+  float body = 0.3 + 0.36 * wash;
 
   float diagonal = (gl_FragCoord.x + gl_FragCoord.y) / 7.0;
   float hatch = smoothstep(0.32, 0.18, abs(fract(diagonal) - 0.5)) * uPattern;
   body = mix(body, body * 0.55 + hatch * 0.3, uPattern);
 
-  vec3 color = mix(uColor, uColor * 0.62, wash * 0.35);
-  color = mix(color, uPaper, line * 0.72);
+  vec3 pigment = mix(vec3(dot(uColor, vec3(0.2126, 0.7152, 0.0722))), uColor, 0.82) * vec3(0.78, 0.7, 0.6);
+  vec3 color = mix(pigment, pigment * 0.66, wash * 0.5);
+  color = mix(color, pigment * 0.22, line * 0.85);
   float alpha = max(body, line * 0.95) * inside * uOpacity;
   float facing = smoothstep(0.02, 0.2, dot(n, normalize(cameraPosition - n)));
   gl_FragColor = vec4(color, alpha * facing);

@@ -1,8 +1,9 @@
 import { eachVisibleMarker } from "@/scene/markerRegistry";
+import { eachStagedBox } from "@/scene/miniatures/actor";
 
 const MAX_VISIBLE = 14;
 const MAX_ZONES = 12;
-const MAX_MARKERS = 24;
+const MAX_MARKERS = 32;
 const MARKER_RADIUS = 13;
 const ZONE_REFRESH_FRAMES = 15;
 const EDGE = 10;
@@ -34,6 +35,12 @@ export function createLabelLayout(count: number): LabelLayout {
     blocked += 1;
   };
 
+  const blockBox = (left: number, top: number, right: number, bottom: number) => {
+    if (blocked >= zones + MAX_MARKERS) return;
+    rects.set([left, top, right, bottom], blocked * 4);
+    blocked += 1;
+  };
+
   const refreshZones = () => {
     zones = 0;
     document.querySelectorAll<HTMLElement>("[data-hud-zone]").forEach((element) => {
@@ -56,6 +63,7 @@ export function createLabelLayout(count: number): LabelLayout {
     begin: () => {
       if (frame++ % ZONE_REFRESH_FRAMES === 0) refreshZones();
       blocked = zones;
+      eachStagedBox(blockBox);
       eachVisibleMarker(block);
       used = blocked;
       queue.length = 0;
@@ -77,7 +85,7 @@ export function createLabelLayout(count: number): LabelLayout {
       const candidates: readonly (readonly [number, number])[] = [
         [x + gap, y - height / 2],
         [x - gap - width, y - height / 2],
-        [x - width / 2, y - gap - height],
+        [x - width / 2, y - gap * 1.35 - height],
         [x - width / 2, y + gap],
       ];
       const preferred = side[index] ?? -1;

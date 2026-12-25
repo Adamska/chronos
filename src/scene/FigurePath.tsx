@@ -2,9 +2,9 @@
 
 import { useFrame } from "@react-three/fiber";
 import { useCallback, useEffect, useMemo } from "react";
-import { CatmullRomCurve3, Color, ShaderMaterial, TubeGeometry } from "three";
+import { Color, ShaderMaterial, TubeGeometry } from "three";
 import { storyOf } from "@/data/story";
-import { lonLatToVector3, sampleGreatCircle } from "@/geo/sphericalMath";
+import { SurfaceCurve } from "@/geo/sphericalMath";
 import { MarkerField, type MarkerItem } from "@/scene/MarkerField";
 import trailFragment from "@/shaders/trail.frag";
 import trailVertex from "@/shaders/trail.vert";
@@ -14,18 +14,11 @@ import type { KeyFigure } from "@/types/story";
 const SURFACE = 1.0035;
 const DRAW_SECONDS = 3.2;
 const NUMERALS = ["n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8"] as const;
-const TRAIL_COLOR = "#7a3fa0";
+const TRAIL_COLOR = "#4a2f4f";
 
-function trailCurve(figure: KeyFigure): CatmullRomCurve3 | null {
+function trailCurve(figure: KeyFigure): SurfaceCurve | null {
   const stops = figure.places.map((place) => place.coordinates).filter((point, index, all) => index === 0 || point[0] !== all[index - 1]?.[0] || point[1] !== all[index - 1]?.[1]);
-  if (stops.length < 2) return null;
-  const points = stops.flatMap((stop, index) => {
-    const next = stops[index + 1];
-    if (!next) return [stop];
-    const hops = Math.max(1, Math.round(Math.hypot(next[0] - stop[0], next[1] - stop[1]) / 14));
-    return sampleGreatCircle(stop, next, hops).slice(0, -1);
-  });
-  return new CatmullRomCurve3(points.map(([lon, lat]) => lonLatToVector3(lon, lat, SURFACE)), false, "centripetal");
+  return stops.length < 2 ? null : new SurfaceCurve(stops, SURFACE);
 }
 
 function FigureTrail({ figure }: { readonly figure: KeyFigure }) {
@@ -41,7 +34,7 @@ function FigureTrail({ figure }: { readonly figure: KeyFigure }) {
         fragmentShader: trailFragment,
         transparent: true,
         depthWrite: false,
-        uniforms: { uColor: { value: new Color(TRAIL_COLOR) }, uPaper: { value: new Color("#fff3d8") }, uDrawn: { value: 0 }, uLength: { value: 1 } },
+        uniforms: { uColor: { value: new Color(TRAIL_COLOR) }, uPaper: { value: new Color("#efdfb8") }, uDrawn: { value: 0 }, uLength: { value: 1 } },
       }),
     [],
   );

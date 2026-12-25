@@ -61,7 +61,6 @@ function buildVisual(zone: TerritoryZone): TerritoryVisual {
       uField: { value: texture },
       uCoast: coastUniform,
       uColor: { value: new Color(zone.color) },
-      uPaper: { value: new Color("#fff4d8") },
       uOpacity: { value: 0 },
       uGrowth: { value: 0 },
       uDepth: { value: field.depth },

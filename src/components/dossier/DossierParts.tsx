@@ -12,7 +12,7 @@ export function Section({ label, children }: { readonly label: string; readonly 
 export function Badge({ children, color }: { readonly children: ReactNode; readonly color?: string }) {
   return (
     <span
-      className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-panel/90 px-2.5 py-1 tabular-nums text-[12.5px] text-ink"
+      className="inline-flex items-center gap-1.5 rounded-[3px] border border-hairline bg-panel/90 px-2.5 py-1 tabular-nums text-[12.5px] text-ink"
     >
       {color ? <span className="size-1.5 rounded-full" style={{ background: color }} /> : null}
       {children}
@@ -25,7 +25,7 @@ export function ActionButton({ onClick, children }: { readonly onClick: () => vo
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ochre/35 bg-ochre/10 px-4 text-[13.5px] text-ochre-soft transition hover:bg-ochre/20"
+      className="inline-flex min-h-11 items-center gap-2 rounded-[3px] border border-ochre/35 bg-ochre/10 px-4 text-[13.5px] text-ochre-soft transition hover:bg-ochre/20"
     >
       {children}
     </button>

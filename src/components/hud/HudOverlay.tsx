@@ -66,7 +66,7 @@ function AtlasLayout() {
         </div>
       )}
       <div className="absolute inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] md:inset-x-5 md:bottom-5">
-        <button type="button" onClick={() => setOpen(true)} className="panel-light pointer-events-auto mb-2.5 flex min-h-11 items-center gap-2 rounded-full px-4 text-[14px] font-medium text-ink md:hidden">
+        <button type="button" onClick={() => setOpen(true)} className="panel-light pointer-events-auto mb-2.5 flex min-h-11 items-center gap-2 rounded-[3px] px-4 text-[14px] font-medium text-ink md:hidden">
           <Icon name="layers" className="size-[18px]" />
           {t("atlas.open")}
         </button>

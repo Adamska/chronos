@@ -1,19 +1,19 @@
 import type { GeoArc, LayerKind } from "@/types/chronicle";
 
 export const ARC_KIND_COLORS: Record<GeoArc["kind"], string> = {
-  trade: "#c9851f",
-  migration: "#a8552a",
-  military: "#c23a29",
-  knowledge: "#2a8c82",
-  communication: "#3f6fc0",
-  exploration: "#e8eef2",
+  trade: "#8a5a1c",
+  migration: "#6f4326",
+  military: "#8a2a1c",
+  knowledge: "#2f5b52",
+  communication: "#33475e",
+  exploration: "#d9c9a0",
 };
 
 export const LAYER_COLORS: Record<LayerKind, string> = {
-  borders: "#b7791f",
-  trade: "#2f7f8f",
-  conflict: "#b8382b",
-  science: "#5b4fa0",
+  borders: "#7a5a26",
+  trade: "#2f5558",
+  conflict: "#7c2a1e",
+  science: "#3f3a5c",
 };
 
 export function easeToward(current: number, target: number, delta: number, rate = 5): number {

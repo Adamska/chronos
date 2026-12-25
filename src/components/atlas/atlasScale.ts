@@ -36,8 +36,8 @@ export interface EraBand {
 }
 
 export const ERA_BANDS: readonly EraBand[] = [
-  { id: "antiquity", start: TIMELINE_MIN_YEAR, end: 500, color: "#b4533c" },
-  { id: "middle-ages", start: 500, end: 1450, color: "#6c8fbf" },
-  { id: "early-modern", start: 1450, end: 1789, color: "#5fb3a8" },
-  { id: "modern", start: 1789, end: TIMELINE_MAX_YEAR, color: "#d9a441" },
+  { id: "antiquity", start: TIMELINE_MIN_YEAR, end: 500, color: "#8f4232" },
+  { id: "middle-ages", start: 500, end: 1450, color: "#66798a" },
+  { id: "early-modern", start: 1450, end: 1789, color: "#6f8f82" },
+  { id: "modern", start: 1789, end: TIMELINE_MAX_YEAR, color: "#b88d4a" },
 ];

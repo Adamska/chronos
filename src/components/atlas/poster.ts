@@ -38,10 +38,10 @@ export async function composePoster(globe: string, title: string, year: number, 
   canvas.height = HEIGHT;
   const context = canvas.getContext("2d");
   if (!context) return null;
-  const serif = fontFamily("--font-fraunces", "Georgia, serif");
+  const serif = fontFamily("--font-cormorant", "Georgia, serif");
   const sans = fontFamily("--font-instrument", "sans-serif");
 
-  context.fillStyle = "#05070a";
+  context.fillStyle = "#0b0a08";
   context.fillRect(0, 0, WIDTH, HEIGHT);
   const image = await loadImage(globe);
   const scale = Math.max(WIDTH / image.width, HEIGHT / image.height);
@@ -54,7 +54,7 @@ export async function composePoster(globe: string, title: string, year: number, 
   context.fillRect(0, 0, WIDTH, HEIGHT);
 
   const left = 120;
-  context.fillStyle = "#f3cf8c";
+  context.fillStyle = "#e2c591";
   context.font = `600 34px ${sans}`;
   context.fillText(`Chronos · ${formatYear(year)}`, left, HEIGHT - 430);
   context.fillStyle = "#e9e4d8";

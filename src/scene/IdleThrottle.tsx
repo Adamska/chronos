@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 
-const IDLE_AFTER_MS = 6000;
+const IDLE_AFTER_MS = 90_000;
 const IDLE_FPS = 30;
 const WAKE_EVENTS = ["pointermove", "pointerdown", "wheel", "keydown", "touchstart"] as const;
 

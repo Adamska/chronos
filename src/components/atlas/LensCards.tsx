@@ -63,7 +63,7 @@ export function KnownCard() {
             type="button"
             aria-pressed={entry.id === perspectiveId}
             onClick={() => setPerspective(entry.id)}
-            className={`rounded-full border px-2 py-0.5 text-[12.5px] transition ${
+            className={`rounded-[3px] border px-2 py-0.5 text-[12.5px] transition ${
               entry.id === perspectiveId ? "border-ochre/50 bg-ochre/10 text-ochre-soft" : "border-hairline text-ink-muted hover:text-ink"
             }`}
           >
@@ -102,14 +102,14 @@ export function EnvironmentCard() {
           </li>
         ))}
       </ul>
-      <div className="mt-3 flex gap-1 rounded-full bg-white/[0.04] p-0.5 text-[12.5px]">
+      <div className="mt-3 flex gap-1 rounded-[3px] bg-white/[0.04] p-0.5 text-[12.5px]">
         {(["summer", "winter"] as const).map((value) => (
           <button
             key={value}
             type="button"
             aria-pressed={season === value}
             onClick={() => setSeason(value)}
-            className={`flex-1 rounded-full px-2 py-1 transition ${season === value ? "bg-white/10 text-ink" : "text-ink-muted"}`}
+            className={`flex-1 rounded-[3px] px-2 py-1 transition ${season === value ? "bg-white/10 text-ink" : "text-ink-muted"}`}
           >
             {value === "summer" ? t("lens.env.summer") : t("lens.env.winter")}
           </button>

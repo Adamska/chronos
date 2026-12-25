@@ -14,7 +14,7 @@ export function GraphicsNotice() {
         <p className="mt-2 text-[15px] leading-relaxed text-ink/85">
           {t("graphics.body")}
         </p>
-        <button type="button" onClick={() => window.location.reload()} className="mt-4 rounded-full bg-ochre/15 px-4 py-1.5 text-[14px] text-ochre-soft hover:bg-ochre/25">
+        <button type="button" onClick={() => window.location.reload()} className="mt-4 rounded-[3px] bg-ochre/15 px-4 py-1.5 text-[14px] text-ochre-soft hover:bg-ochre/25">
           {t("graphics.reload")}
         </button>
       </div>

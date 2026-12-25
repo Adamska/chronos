@@ -14,7 +14,7 @@ import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 import { usePolityStore } from "@/store/usePolityStore";
 
-const RANGE: Record<GroundLabel["style"], readonly [number, number, number]> = { sea: [17, 76, 0.72], land: [16, 40, 0.6], realm: [17, 120, 0.96] };
+const RANGE: Record<GroundLabel["style"], readonly [number, number, number]> = { sea: [17, 76, 0.72], land: [16, 40, 0.86], realm: [17, 120, 0.96] };
 
 interface Sheet {
   readonly texture: CanvasTexture;

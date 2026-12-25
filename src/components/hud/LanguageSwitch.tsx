@@ -13,7 +13,7 @@ export function LanguageSwitch() {
   const locale = useLocale();
   const t = useT();
   return (
-    <div role="group" aria-label={t("language.label")} className="panel-light pointer-events-auto flex rounded-full p-1 text-[13px] font-medium">
+    <div role="group" aria-label={t("language.label")} className="panel-light pointer-events-auto flex rounded-[3px] p-1 text-[13px] font-medium">
       {LOCALES.map((option) => (
         <button
           key={option}
@@ -22,7 +22,7 @@ export function LanguageSwitch() {
           aria-pressed={option === locale}
           aria-label={t(option === "en" ? "language.en" : "language.fr")}
           onClick={() => option !== locale && switchLocale(option)}
-          className={`min-h-9 rounded-full px-3 uppercase transition ${option === locale ? "bg-ink/15 text-ink" : "text-ink-muted hover:text-ink"}`}
+          className={`min-h-9 rounded-[3px] px-3 uppercase transition ${option === locale ? "bg-ink/15 text-ink" : "text-ink-muted hover:text-ink"}`}
         >
           {option}
         </button>

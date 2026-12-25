@@ -37,11 +37,11 @@ export async function GET(request: Request): Promise<ImageResponse> {
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: "#04070b", color: "#f7f0e0", fontFamily: "serif", position: "relative" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "#0b0a08", color: "#f2e8d3", fontFamily: "serif", position: "relative" }}>
         {image ? <img src={image} alt="" width={SIZE.width} height={SIZE.height} style={{ position: "absolute", left: 0, top: 0 }} /> : null}
         <div style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%", display: "flex", background: "linear-gradient(180deg, rgba(4,7,11,0.1) 20%, rgba(4,7,11,0.94) 82%)" }} />
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "0 72px 60px", width: "100%" }}>
-          <div style={{ display: "flex", fontSize: 32, color: "#f3cf8c" }}>{date}</div>
+          <div style={{ display: "flex", fontSize: 32, color: "#e2c591" }}>{date}</div>
           <div style={{ display: "flex", fontSize: 76, lineHeight: 1.02, marginTop: 12, maxWidth: 1020 }}>{step?.title ?? entry?.title ?? translate("landing.headline", undefined, locale)}</div>
           <div style={{ display: "flex", fontSize: 30, color: "rgba(247,240,224,0.84)", marginTop: 20 }}>{step && entry ? `${entry.title} · Chronos` : (entry?.subtitle ?? "Chronos")}</div>
         </div>

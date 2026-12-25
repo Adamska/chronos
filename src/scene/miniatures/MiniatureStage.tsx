@@ -1,0 +1,119 @@
+"use client";
+
+import { useFrame } from "@react-three/fiber";
+import { useEffect, useMemo, useState } from "react";
+import { Matrix4, type PerspectiveCamera } from "three";
+import { type WorldData, loadWorldData } from "@/data/worldLayer";
+import { loadLandMask } from "@/geo/landMask";
+import { getActiveLocale } from "@/i18n/config";
+import { BATCH_CAPACITY, type Batch, ModelBatch } from "@/scene/miniatures/ModelBatch";
+import { type Actor, conceal, resetStaging, stage } from "@/scene/miniatures/actor";
+import { cityActors, creatureActors, trafficActors } from "@/scene/miniatures/ambientActors";
+import { createMiniatureMaterials } from "@/scene/miniatures/materials";
+import { MODEL_SCALE, type ModelId } from "@/scene/miniatures/models";
+import { compose, createPose, locate } from "@/scene/miniatures/pose";
+import { storyActors } from "@/scene/miniatures/storyActors";
+import { useQuality } from "@/scene/quality";
+import { easeToward } from "@/scene/temporal";
+import { useAtlasStore } from "@/store/useAtlasStore";
+import { useChronosStore } from "@/store/useChronosStore";
+
+const YEAR_BUCKET = 20;
+const AMBIENT_REACH = 3.9;
+const MAX_STAGED = 64;
+const matrix = new Matrix4();
+const pose = createPose();
+
+function useCast(): readonly Actor[] {
+  const campaign = useChronosStore((state) => state.campaign);
+  const story = useChronosStore((state) => state.mode === "story");
+  const stepIndex = useChronosStore((state) => state.stepIndex);
+  const bucket = useChronosStore((state) => Math.round(state.year / YEAR_BUCKET) * YEAR_BUCKET);
+  const { life } = useQuality();
+  const [mask, setMask] = useState<Uint8Array | null>(null);
+  const [world, setWorld] = useState<WorldData | null>(null);
+
+  useEffect(() => {
+    let live = true;
+    void loadLandMask().then((loaded) => live && setMask(loaded));
+    void loadWorldData(getActiveLocale()).then((loaded) => live && setWorld(loaded));
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  const main = useMemo(() => (campaign && story && mask ? storyActors(campaign, stepIndex, mask) : []), [campaign, story, stepIndex, mask]);
+  const ambient = useMemo(() => [...cityActors(bucket, life), ...creatureActors(bucket)], [bucket, life]);
+  const traffic = useMemo(() => (world && mask ? trafficActors(world.arcs, bucket, mask, life) : []), [world, mask, bucket, life]);
+  return useMemo(() => [...main, ...ambient, ...traffic].sort((a, b) => b.priority - a.priority), [main, ambient, traffic]);
+}
+
+export function MiniatureStage() {
+  const actors = useCast();
+  const models = useMemo(() => [...new Set(actors.flatMap((actor) => actor.puppets.map((puppet) => puppet.model)))].sort(), [actors]);
+  const materials = useMemo(createMiniatureMaterials, []);
+  const batches = useMemo(() => new Map<ModelId, Batch>(), []);
+  const shown = useMemo(() => new Map<string, number>(), []);
+  const occupied = useMemo(() => new Float32Array(MAX_STAGED * 4), []);
+
+  useEffect(
+    () => () => {
+      materials.body.dispose();
+      materials.shadow.dispose();
+    },
+    [materials],
+  );
+
+  useFrame(({ camera, size }, delta) => {
+    const still = useAtlasStore.getState().reducedMotion;
+    if (!still) materials.clock.value += Math.min(delta, 0.1);
+    const time = materials.clock.value;
+    const distance = camera.position.length();
+    const compact = size.width < 768 ? 0.82 : 1;
+    let taken = 0;
+    resetStaging();
+    batches.forEach((batch) => (batch.used = 0));
+    for (const actor of actors) {
+      locate(actor, camera as PerspectiveCamera, still ? 11 : time, size.width, size.height, pose);
+      const reach = actor.reach * compact;
+      let wanted = pose.facing > 0.02 ? actor.presence() : 0;
+      if (actor.ambient && distance > AMBIENT_REACH) wanted = 0;
+      const called = wanted > 0;
+      if (called) {
+        for (let slot = 0; slot < taken; slot += 1) {
+          const gap = ((occupied[slot * 4 + 2] ?? 0) + reach) * (actor.ambient ? 0.9 : (occupied[slot * 4 + 3] ?? 0) === (actor.track ? 1 : 0) ? 0.72 : 0.12);
+          if (Math.hypot((occupied[slot * 4] ?? 0) - pose.x, (occupied[slot * 4 + 1] ?? 0) - pose.y) < gap) wanted = 0;
+        }
+      }
+      if (wanted > 0 && taken < MAX_STAGED) {
+        occupied.set([pose.x, pose.y, reach, actor.track ? 1 : 0], taken * 4);
+        taken += 1;
+      }
+      const presence = easeToward(shown.get(actor.id) ?? 0, wanted, delta, wanted > 0 ? 3.4 : 6);
+      shown.set(actor.id, presence);
+      if (called && wanted === 0 && !actor.track && !actor.ambient) conceal(actor.id);
+      const grown = presence * pose.facing * pose.life;
+      if (grown < 0.02) continue;
+      if (!actor.track && !actor.ambient && wanted > 0) stage(actor.id, pose.x, pose.y, reach);
+      const puppet = actor.puppets.find(({ medium }) => medium === "any" || (medium === "water") === pose.water > 0.5);
+      const batch = puppet && batches.get(puppet.model);
+      if (!batch || batch.used >= BATCH_CAPACITY) continue;
+      compose(actor, pose, camera as PerspectiveCamera, reach * grown * (MODEL_SCALE[puppet.model] ?? 1), size.height, time, matrix);
+      batch.body.setMatrixAt(batch.used, matrix);
+      batch.used += 1;
+    }
+    batches.forEach((batch) => {
+      batch.body.count = batch.used;
+      batch.shadow.count = batch.used;
+      batch.body.instanceMatrix.needsUpdate = batch.used > 0;
+    });
+  });
+
+  return (
+    <>
+      {models.map((model) => (
+        <ModelBatch key={model} model={model} body={materials.body} shadow={materials.shadow} batches={batches} />
+      ))}
+    </>
+  );
+}

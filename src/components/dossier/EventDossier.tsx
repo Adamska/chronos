@@ -36,7 +36,7 @@ function EventBody({ event, campaign }: { readonly event: HistoricalEvent; reado
           <Badge>{eraLabel(event.year)}</Badge>
           <Badge>{event.endYear ? formatSpan(event.year, event.endYear) : formatYear(event.year)}</Badge>
           <Badge color={LAYER_COLORS[event.layer]}>{t(`layer.${event.layer}`)}</Badge>
-          {uncertainty ? <Badge color={uncertainty.level === "debated" ? "#e0624a" : "#9a9789"}>{t(`uncertainty.${uncertainty.level}`)}</Badge> : null}
+          {uncertainty ? <Badge color={uncertainty.level === "debated" ? "#a8442f" : "#9a9789"}>{t(`uncertainty.${uncertainty.level}`)}</Badge> : null}
         </div>
         <h2 tabIndex={-1} className="mt-3 font-display text-[29px] leading-[1.05] text-ink outline-none [text-shadow:0_2px_18px_rgb(0_0_0/0.85)]">{event.title}</h2>
         <p className="mt-2 tabular-nums text-[12.5px] text-ink-muted">

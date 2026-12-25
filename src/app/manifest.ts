@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "An interactive atlas of world history.",
     start_url: "/",
     display: "standalone",
-    background_color: "#04070b",
-    theme_color: "#04070b",
+    background_color: "#0b0a08",
+    theme_color: "#0b0a08",
     icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }],
   };
 }

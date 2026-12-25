@@ -1,5 +1,5 @@
 import { geoDistance, geoInterpolate } from "d3-geo";
-import { Curve, CurvePath, Vector3 } from "three";
+import { CatmullRomCurve3, Curve, Vector3 } from "three";
 import type { LonLat } from "@/types/chronicle";
 
 export const GLOBE_RADIUS = 1;
@@ -61,44 +61,26 @@ export function slerpUnit(from: Vector3, to: Vector3, t: number, target: Vector3
   return target.copy(a).multiplyScalar(wa).addScaledVector(b, wb);
 }
 
-export function arcPeakAltitude(angle: number, scale = 1): number {
-  return Math.min(0.42, 0.035 + angle * 0.16) * scale;
-}
+const HOP_DEGREES = 12;
 
-export class ElevatedGreatCircle extends Curve<Vector3> {
-  private readonly start: Vector3;
-  private readonly end: Vector3;
+export class SurfaceCurve extends Curve<Vector3> {
+  private readonly spline: CatmullRomCurve3;
   private readonly radius: number;
-  private readonly peak: number;
 
-  constructor(from: LonLat, to: LonLat, radius: number = GLOBE_RADIUS, altitudeScale = 1) {
+  constructor(path: readonly LonLat[], radius: number = GLOBE_RADIUS) {
     super();
-    this.start = lonLatToVector3(from[0], from[1], 1);
-    this.end = lonLatToVector3(to[0], to[1], 1);
+    const stops = path.filter((point, index) => index === 0 || angularDistance(point, path[index - 1] ?? point) > 1e-4);
+    const dense = stops.flatMap((stop, index) => {
+      const next = stops[index + 1];
+      return next ? sampleGreatCircle(stop, next, Math.max(1, Math.round((angularDistance(stop, next) * RAD2DEG) / HOP_DEGREES))).slice(0, -1) : [stop];
+    });
+    this.spline = new CatmullRomCurve3(dense.map(([lon, lat]) => lonLatToVector3(lon, lat)), false, "centripetal");
     this.radius = radius;
-    this.peak = arcPeakAltitude(this.start.angleTo(this.end), altitudeScale);
   }
 
   override getPoint(t: number, target: Vector3 = new Vector3()): Vector3 {
-    const lift = 4 * t * (1 - t);
-    const eased = lift * lift * (3 - 2 * lift);
-    slerpUnit(this.start, this.end, t, target);
-    return target.multiplyScalar(this.radius * (1 + this.peak * eased));
+    return this.spline.getPoint(t, target).setLength(this.radius);
   }
-}
-
-export function buildRouteCurve(
-  path: readonly LonLat[],
-  radius: number = GLOBE_RADIUS,
-  altitudeScale = 1,
-): CurvePath<Vector3> {
-  const route = new CurvePath<Vector3>();
-  for (let i = 0; i < path.length - 1; i += 1) {
-    const from = path[i];
-    const to = path[i + 1];
-    if (from && to) route.add(new ElevatedGreatCircle(from, to, radius, altitudeScale));
-  }
-  return route;
 }
 
 export function sampleGreatCircle(from: LonLat, to: LonLat, segments: number): LonLat[] {

@@ -102,7 +102,7 @@ export function Sheet({ label, peek = 190, initial = "half", header, footer, chi
       aria-label={label}
       aria-live={live ? "polite" : undefined}
       style={{ "--sheet-height": compact ? `${heightOf(detent, peek)}px` : "auto" } as CSSProperties}
-      className="sheet panel pointer-events-auto flex min-h-0 max-h-full w-full flex-col overflow-hidden rounded-t-[22px] max-md:border-x-0 max-md:border-b-0 md:rounded-[20px]"
+      className="sheet panel pointer-events-auto flex min-h-0 max-h-full w-full flex-col overflow-hidden rounded-t-[6px] max-md:border-x-0 max-md:border-b-0 md:rounded-[4px]"
     >
       <button
         type="button"

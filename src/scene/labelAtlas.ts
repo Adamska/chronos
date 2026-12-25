@@ -15,17 +15,17 @@ export interface AtlasCell {
 const WIDTH = 2048;
 const HEIGHT = 2048;
 const LINE = 60;
-const FONT_SIZE = 34;
+const FONT_SIZE = 37;
 const PADDING = 14;
 
 const STYLES: Record<GroundStyle, { readonly font: string; readonly spacing: number; readonly upper: boolean; readonly fill: string; readonly halo: string }> = {
-  sea: { font: "italic 500", spacing: 5, upper: false, fill: "#b9dbe4", halo: "rgba(8, 30, 44, 0.55)" },
-  land: { font: "italic 500", spacing: 7, upper: false, fill: "#fff1cf", halo: "rgba(52, 38, 18, 0.8)" },
-  realm: { font: "600", spacing: 11, upper: true, fill: "#fff8e6", halo: "rgba(30, 22, 12, 0.9)" },
+  sea: { font: "italic 500", spacing: 5, upper: false, fill: "#cfc3a2", halo: "rgba(9, 16, 19, 0.6)" },
+  land: { font: "italic 500", spacing: 7, upper: false, fill: "#3a2815", halo: "rgba(222, 196, 148, 0.55)" },
+  realm: { font: "600", spacing: 11, upper: true, fill: "#24170b", halo: "rgba(226, 203, 160, 0.72)" },
 };
 
 function serifFamily(): string {
-  const family = getComputedStyle(document.body).getPropertyValue("--font-display").trim();
+  const family = getComputedStyle(document.body).getPropertyValue("--font-serif").trim();
   return family ? `${family}, Georgia, serif` : "Georgia, serif";
 }
 

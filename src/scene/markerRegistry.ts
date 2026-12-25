@@ -7,7 +7,7 @@ export interface MarkerSource {
   readonly onSelect: (id: string) => void;
 }
 
-const HIT_RADIUS = 22;
+const HIT_RADIUS = 32;
 const sources = new Set<MarkerSource>();
 let hovered: string | null = null;
 

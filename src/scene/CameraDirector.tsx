@@ -18,6 +18,12 @@ const sight = new Vector3();
 const currentPosition = new Vector3();
 const currentFocus = new Vector3();
 
+function stagedTilt(tilt: number, altitude: number): number {
+  if (tilt === 0) return 0;
+  const near = Math.min(1, Math.max(0, (2 - altitude) / 1.4));
+  return tilt * 0.55 + near * 24;
+}
+
 export function CameraDirector() {
   const controls = useRef<CameraControlsImpl>(null);
   const request = useChronosStore((state) => state.cameraRequest);
@@ -46,7 +52,8 @@ export function CameraDirector() {
     const area = freeArea(width);
     const free = Math.min(width - Math.max(0, area.left) - area.right, height - area.bottom);
     const framing = Math.min(2.2, Math.max(1, (height * 0.78) / Math.max(180, free)));
-    cameraPositionFor(target, extent === undefined ? altitude * framing : altitudeToFit(extent, width, height, area), tilt, position);
+    const reach = extent === undefined ? altitude * framing : altitudeToFit(extent, width, height, area);
+    cameraPositionFor(target, reach, stagedTilt(tilt, reach), position);
     lonLatToVector3(target[0], target[1], GLOBE_RADIUS, focus);
     sight.subVectors(focus, position).normalize();
     focus.copy(position).addScaledVector(sight, -position.dot(sight));
