@@ -102,6 +102,11 @@ vec3 perform(vec3 p, inout vec3 n) {
     p.y *= ease(9.4 + delay, 10.4 + delay, age) * (1.0 - held);
   } else if (role > 7.5 && role < 8.5) {
     p.y *= step(3.0, rise) * (1.0 - ease(rise, rise + 1.4, age));
+  } else if (role > 9.5 && role < 10.5) {
+    float list = ease(5.0 + delay * 3.0, 13.0 + delay * 3.0, age);
+    p.z += (1.0 - ease(0.0, 3.2, age)) * 0.25;
+    p = vec3(p.x, 0.0, p.z) + spin(vec3(0.0, p.y, 0.0), vec3(0.0, 0.0, 1.0), list * 0.75);
+    p.y = max(p.y - ease(9.0 + delay * 3.0, 18.0 + delay * 3.0, age) * 1.4, 0.0);
   }
   if (rise > 0.0) p.y = min(p.y, ease(0.0, rise, age) * 1.08);
   return p;

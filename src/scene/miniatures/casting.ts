@@ -32,22 +32,46 @@ const LANDMARKS: readonly Rule[] = [
   [/observatory|astrolabe|astronom|copernic|galile|telescope|celestial|al-khwarizmi|algebra|zero|numeral/, "armillary"],
 ];
 
-const NAVAL = /salamis|actium|lepanto|trafalgar|midway|naval|armada|sea[_ -]battle|jutland|diu|arginus|battle[_ -]of[_ -]the[_ -](?:atlantic|nile)|pearl[_ -]harbor|tsushima|leyte/;
+const NAVAL = /salamis|actium|lepanto|trafalgar|naval|armada|sea[_ -]battle|jutland|\bdiu\b|arginus|aegates|alalia|midway|battle[_ -]of[_ -]the[_ -](?:atlantic|nile)|pearl[_ -]harbor|tsushima|leyte/;
 const AIR = /blitz|air[_ -]raid|bomber|battle[_ -]of[_ -]britain|airlift|flight|aviation/;
 
 export function shipFor(point: LonLat, year: number, military: boolean, text = ""): ModelId {
   const region = regionOf(point);
   if (year >= 1890 && military) return "warship";
+  if (!military && year >= 1960) return "container";
+  if (year >= 1840 && year < 1865 && (military || /steam|packet|mail/.test(text))) return "paddler";
   if (!military && year >= 1835 && year < 1872) return "clipper";
   if (year >= 1840) return "steamer";
   if (region === "pacific" && year < 1750) return "canoe";
   if (/viking|norse|varang|longship|vinland|greenland/.test(text) || (region === "europe" && year > 500 && year < 1100)) return "longship";
   if (/portug|spanish|spain|dutch|columbus|gama|magellan|manila|galleon|cabral|english|french|slave|middle passage/.test(text) && year > 1300) return year < 1640 ? "carrack" : "frigate";
+  if (region === "egypt" && year < -700) return "barque";
+  if (["mediterranean", "mesopotamia"].includes(region) && !military && year < 600) return "roundship";
+  if (["europe", "mediterranean"].includes(region) && !military && year >= 1100 && year < 1400) return "cog";
   if ((region === "china" || region === "japan" || region === "southeast") && year > 200) return "junk";
   if (["arabia", "india", "persia", "africa"].includes(region) && point[0] > 32) return year < -300 ? "galley" : "dhow";
   if (year < 1250 || (region === "mediterranean" && military && year < 1600)) return "galley";
   return year < 1640 ? "carrack" : "frigate";
 }
+
+const SEA_FIGHTS: readonly (readonly [until: number, model: ModelId])[] = [[1575, "ramming"], [1865, "broadside"], [1941, "ironclads"], [2100, "carrier"]];
+
+function seaFight(event: HistoricalEvent, text: string): ModelId {
+  const region = regionOf(event.coordinates);
+  if (["china", "japan", "southeast"].includes(region) && event.year < 1840) return "junk";
+  if (/atlantic|surrender/.test(text) && event.year > 1914) return "warship";
+  return SEA_FIGHTS.find(([until]) => event.year < until)?.[1] ?? "carrier";
+}
+
+const LEADERS: readonly (readonly [who: RegExp, from: number, to: number, model: ModelId])[] = [
+  [/alexander|arc-alex-|gedrosia/, -336, -323, "macedon"],
+  [/hannibal|punic-arc-(?:alps|italy|return)/, -219, -200, "punic"],
+  [/genghis|khwarazm|batu|hulagu|mongol-advance|timur|akhmat/, 1200, 1490, "khan"],
+  [/saladin|hattin|suleiman|danube|mehmed|babur/, 1160, 1570, "crescent"],
+  [/napoleon|napo-arc-(?!valmy|leclerc|trafalgar|wellington)/, 1796, 1815, "emperor"],
+];
+
+export const leaderFor = (year: number, text: string): ModelId | undefined => LEADERS.find(([who, from, to]) => year >= from && year <= to && who.test(text))?.[3];
 
 export function armyFor(point: LonLat, year: number, text = ""): ModelId {
   const region = regionOf(point);
@@ -106,7 +130,7 @@ export function sceneFor(event: HistoricalEvent): ModelId {
   if (/holocaust|auschwitz|genocide|hiroshima|nagasaki|massacre|slave/.test(text)) return "tomb";
   const landmark = LANDMARKS.find(([pattern, , from = -9999, to = 9999]) => pattern.test(text) && year >= from && year <= to);
   if (landmark) return landmark[1];
-  if (NAVAL.test(text)) return shipFor(at, year, true, text);
+  if (NAVAL.test(text)) return seaFight(event, text);
   const glyph = eventGlyph(event);
   if (glyph === "battle") return year >= 1900 || AIR.test(text) ? armyFor(at, year, text) : year >= 1600 ? "powder" : year < 400 ? "bronzebattle" : "battle";
   if (glyph === "siege") return year >= 1900 ? "tank" : year >= 1450 ? "bombard" : /sack|burn/.test(text) ? "burning" : "siege";

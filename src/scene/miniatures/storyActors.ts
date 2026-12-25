@@ -3,7 +3,7 @@ import { storyOf } from "@/data/story";
 import { lonLatToVector3 } from "@/geo/sphericalMath";
 import type { Actor, Puppet } from "@/scene/miniatures/actor";
 import { siegeHeld } from "@/scene/miniatures/landmarks";
-import { sceneFor, shipFor, travellerFor } from "@/scene/miniatures/casting";
+import { leaderFor, sceneFor, shipFor, travellerFor } from "@/scene/miniatures/casting";
 import { type ModelId, isBuilt } from "@/scene/miniatures/models";
 import { buildTrack } from "@/scene/miniatures/route";
 import { storyFocus } from "@/scene/storyFocus";
@@ -76,11 +76,12 @@ export function storyActors(campaign: ChronicleCampaign, stepIndex: number, mask
     .flatMap((arc): Actor[] => {
       const track = buildTrack(arc.path, mask);
       const puppets = puppetsFor(campaign, arc);
+      const leader = arc.kind === "military" ? leaderFor(arc.startYear, `${arc.id} ${arc.label}`.toLowerCase()) : undefined;
       const count = track.length > 0.7 ? 4 : track.length > 0.28 ? 3 : 2;
       return Array.from({ length: count }, (_, index) => ({
         id: `${arc.id}~${index}`,
-        puppets,
-        reach: UNIT_REACH * (0.85 + arc.intensity * 0.25),
+        puppets: index === 0 && leader ? [{ model: leader, medium: "land" }, ...puppets.slice(1)] : puppets,
+        reach: UNIT_REACH * (0.85 + arc.intensity * 0.25) * (index === 0 && leader ? 1.2 : 1),
         priority: 90 - index,
         anchor: lonLatToVector3(arc.path[0]?.[0] ?? 0, arc.path[0]?.[1] ?? 0),
         track,
