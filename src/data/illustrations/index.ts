@@ -16,8 +16,8 @@ const loaded = new Map<string, Plates>();
 
 export async function loadPlates(storyId: string): Promise<void> {
   if (loaded.has(storyId)) return;
-  const module = await PLATE_LOADERS[storyId]?.().catch(() => null);
-  loaded.set(storyId, (module?.default ?? {}) as Plates);
+  const loader = await PLATE_LOADERS[storyId]?.().catch(() => null);
+  loaded.set(storyId, (loader?.default ?? {}) as Plates);
 }
 
 export const plateOf = (storyId: string, stepId: string): StepPlate | undefined => loaded.get(storyId)?.[stepId];

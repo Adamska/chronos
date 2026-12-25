@@ -1,0 +1,46 @@
+{
+ "numerals-step-baghdad": {
+  "image": "5a0fc93a1a",
+  "en": "Arithmetic between Boethius and Pythagoras, Margarita Philosophica, 1503",
+  "fr": "L'Arithmétique entre Boèce et Pythagore, Margarita Philosophica, 1503",
+  "page": "https://commons.wikimedia.org/wiki/File:Houghton_Typ_520.03.736_-_Margarita_philosophica.jpg",
+  "licence": "Public domain"
+ },
+ "numerals-step-gwalior": {
+  "image": "e00c392a4b",
+  "en": "The Chaturbhuj temple of Gwalior, whose wall holds a zero",
+  "fr": "Le temple Chaturbhuj de Gwalior, dont un mur porte un zéro",
+  "page": "https://commons.wikimedia.org/wiki/File:876_CE_monolithic_rock_Chaturbhuj_Hindu_Temple_Gwalior_Fort%2C_Zero_Inscription_2.jpg",
+  "licence": "CC BY 2.0",
+  "author": "Varun Shiv Kapur from New Delhi, India"
+ },
+ "numerals-step-dust": {
+  "image": "57e4906f09",
+  "en": "The prayer hall of the Great Mosque of Córdoba",
+  "fr": "La salle de prière de la Grande Mosquée de Cordoue",
+  "page": "https://commons.wikimedia.org/wiki/File:Colonnes_de_la_Mezquita_(8281472877).jpg",
+  "licence": "CC BY 2.0",
+  "author": "Nicolas Vollmer from Munich [Allemagne]"
+ },
+ "numerals-step-gerbert": {
+  "image": "fdb4d9ef1c",
+  "en": "Geometry of Gerbert of Aurillac, 12th-century manuscript",
+  "fr": "La géométrie de Gerbert d'Aurillac, manuscrit du XIIe siècle",
+  "page": "https://commons.wikimedia.org/wiki/File:Pope_Sylvester_II_(Gerbert_d'Aurillac)_-_De_geometria.jpg",
+  "licence": "Public domain"
+ },
+ "numerals-step-bugia": {
+  "image": "3cd415eae4",
+  "en": "Leonardo Fibonacci, engraving, 19th century",
+  "fr": "Leonardo Fibonacci, gravure, XIXe siècle",
+  "page": "https://commons.wikimedia.org/wiki/File:Fibonacci5.jpg",
+  "licence": "Public domain"
+ },
+ "numerals-step-liber-abaci": {
+  "image": "34f6fac733",
+  "en": "The Liber abaci, with the series of the rabbits, 13th-century copy",
+  "fr": "Le Liber abaci et la suite des lapins, copie du XIIIe siècle",
+  "page": "https://commons.wikimedia.org/wiki/File:Liber_abbaci_magliab_f124r.jpg",
+  "licence": "Public domain"
+ }
+}

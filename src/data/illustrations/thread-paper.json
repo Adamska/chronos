@@ -1,0 +1,46 @@
+{
+ "paper-step-letters": {
+  "image": "02f548b5e5",
+  "en": "A Han watchtower on the edge of the Gansu desert",
+  "fr": "Une tour de guet Han au bord du désert du Gansu",
+  "page": "https://commons.wikimedia.org/wiki/File:Summer_Vacation_2007%2C_263%2C_Watchtower_In_The_Morning_Light%2C_Dunhuang%2C_Gansu_Province.jpg",
+  "licence": "CC BY 2.0",
+  "author": "The Real Bear"
+ },
+ "paper-step-city-of-books": {
+  "image": "f2c6f6ac51",
+  "en": "A library in Basra, Maqamat of al-Hariri, 1237",
+  "fr": "Une bibliothèque de Bassora, Maqamat d'al-Hariri, 1237",
+  "page": "https://commons.wikimedia.org/wiki/File:Maqamat_hariri.jpg",
+  "licence": "Public domain"
+ },
+ "paper-step-damascus": {
+  "image": "fcc460a3db",
+  "en": "A Turkish divan in Damascus, engraving after W. H. Bartlett, 1836",
+  "fr": "Un divan turc à Damas, gravure d'après W. H. Bartlett, 1836",
+  "page": "https://commons.wikimedia.org/wiki/File:A_Turkish_Divan-Damascus_-_Carne_John_-_1836.jpg",
+  "licence": "Public domain"
+ },
+ "paper-step-geniza": {
+  "image": "de93e70a9e",
+  "en": "Solomon Schechter among the Cairo Geniza fragments, about 1898",
+  "fr": "Solomon Schechter parmi les fragments de la Geniza du Caire, vers 1898",
+  "page": "https://commons.wikimedia.org/wiki/File:Solomon_Schechter_studying_the_fragments_of_the_Cairo_Genizah%2C_c._1898.jpg",
+  "licence": "Public domain"
+ },
+ "paper-step-fez": {
+  "image": "e4317f1c21",
+  "en": "Fez, city of mills, and the minaret of Moulay Idris",
+  "fr": "Fès, ville de moulins, et le minaret de Moulay Idris",
+  "page": "https://commons.wikimedia.org/wiki/File:Minaret_of_the_Zawiya_of_Moulay_Idris_II_shrine%2C_F%C3%A8s_El_Bali%2C_Morocco_2005.jpg",
+  "licence": "CC BY 2.5",
+  "author": "Patrick Morin"
+ },
+ "paper-step-stromer": {
+  "image": "5530949390",
+  "en": "Nuremberg and its paper mill, Nuremberg Chronicle, 1493",
+  "fr": "Nuremberg et son moulin à papier, Chronique de Nuremberg, 1493",
+  "page": "https://commons.wikimedia.org/wiki/File:Nuremberg_chronicles_-_Nuremberga.png",
+  "licence": "Public domain"
+ }
+}

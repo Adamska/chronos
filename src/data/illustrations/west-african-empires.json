@@ -1,0 +1,72 @@
+{
+ "sahel-step-shore": {
+  "image": "12fe3844ca",
+  "en": "Seated figure, Inland Niger Delta, 13th century",
+  "fr": "Figure assise, delta intérieur du Niger, XIIIe siècle",
+  "page": "https://commons.wikimedia.org/wiki/File:Seated_figure_grom_Mali%2C_13th_century%2C_Djenn%C3%A9_peoples%2C_Metropolitan_Museum_of_Art%2C_1981.218.JPG",
+  "licence": "CC0"
+ },
+ "sahel-step-almoravids": {
+  "image": "14a88a020f",
+  "en": "Silk with lions and harpies, Almoravid Spain, 12th century",
+  "fr": "Soie aux lions et aux harpies, Espagne almoravide, XIIe siècle",
+  "page": "https://commons.wikimedia.org/wiki/File:Fragment_with_wrestling_lions_and_harpies_-_Google_Art_Project_(cropped).jpg",
+  "licence": "Public domain"
+ },
+ "sahel-step-timbuktu": {
+  "image": "5a409a0508",
+  "en": "Timbuktu seen from a terrace, Heinrich Barth, 1858",
+  "fr": "Tombouctou vue d'une terrasse, Heinrich Barth, 1858",
+  "page": "https://commons.wikimedia.org/wiki/File:Barth_1858_Timbuktu_from_terrace.jpg",
+  "licence": "Public domain"
+ },
+ "sahel-step-mali": {
+  "image": "929f2fa9da",
+  "en": "Mansa Musa, Catalan Atlas, 1375",
+  "fr": "Mansa Moussa, Atlas catalan, 1375",
+  "page": "https://commons.wikimedia.org/wiki/File:Catalan_Atlas_BNF_Sheet_6_Mansa_Musa.jpg",
+  "licence": "Public domain"
+ },
+ "sahel-step-musa": {
+  "image": "f7c93da3fe",
+  "en": "Mansa Musa and his gold, Catalan Atlas, 1375",
+  "fr": "Mansa Moussa et son or, Atlas catalan, 1375",
+  "page": "https://commons.wikimedia.org/wiki/File:Catalan_Atlas_BNF_Sheet_6_Mansa_Musa_(cropped).jpg",
+  "licence": "Public domain"
+ },
+ "sahel-step-mosque": {
+  "image": "e1fd3f142a",
+  "en": "The Djinguereber mosque, Timbuktu, Edmond Fortier, 1905",
+  "fr": "La mosquée Djingareyber, Tombouctou, Edmond Fortier, 1905",
+  "page": "https://commons.wikimedia.org/wiki/File:Fortier_372_Timbuktu_Djingereber_Mosque.jpg",
+  "licence": "Public domain"
+ },
+ "sahel-step-battuta": {
+  "image": "f6be55976f",
+  "en": "The Great Mosque of Mecca, Ottoman tile, 17th century",
+  "fr": "La Grande Mosquée de La Mecque, carreau ottoman, XVIIe siècle",
+  "page": "https://commons.wikimedia.org/wiki/File:Turkish_-_Tile_with_the_Great_Mosque_of_Mecca_-_Walters_481307_-_View_A.jpg",
+  "licence": "Public domain"
+ },
+ "sahel-step-atlas": {
+  "image": "cc3c141f6c",
+  "en": "The Catalan Atlas, Abraham Cresques, 1375",
+  "fr": "L'Atlas catalan, Abraham Cresques, 1375",
+  "page": "https://commons.wikimedia.org/wiki/File:1375_Atlas_Catalan_Abraham_Cresques.jpg",
+  "licence": "Public domain"
+ },
+ "sahel-step-sonni": {
+  "image": "082a5a59ac",
+  "en": "A street in Djenné, Edmond Fortier, 1906",
+  "fr": "Une rue de Djenné, Edmond Fortier, 1906",
+  "page": "https://commons.wikimedia.org/wiki/File:Djenne_Fortier_414_cropped.jpg",
+  "licence": "Public domain"
+ },
+ "sahel-step-scholars": {
+  "image": "e1b74a4820",
+  "en": "Astronomy manuscript from Timbuktu",
+  "fr": "Manuscrit d'astronomie de Tombouctou",
+  "page": "https://commons.wikimedia.org/wiki/File:Timbuktu-manuscripts-astronomy-mathematics.jpg",
+  "licence": "Public domain"
+ }
+}

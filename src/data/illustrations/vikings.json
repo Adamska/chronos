@@ -1,0 +1,87 @@
+{
+ "viking-step-north": {
+  "image": "26d19ac779",
+  "en": "Armed raiders on the Viking Doomsday Stone, Lindisfarne, 9th century",
+  "fr": "Guerriers en armes, pierre du Jugement dernier de Lindisfarne, IXe siècle",
+  "page": "https://commons.wikimedia.org/wiki/File:Viking_Raider_Doomsday_Stone_front.jpg",
+  "licence": "CC0"
+ },
+ "viking-step-ships": {
+  "image": "57f57456aa",
+  "en": "The Oseberg ship emerges from its mound, 1904",
+  "fr": "Le bateau d'Oseberg sort de son tertre, 1904",
+  "page": "https://commons.wikimedia.org/wiki/File:Excavation_Oseberg_ship_1.jpg",
+  "licence": "Public domain"
+ },
+ "viking-step-ireland": {
+  "image": "00d7d0e482",
+  "en": "Silver penny of Sihtric, king of Dublin, about 1000",
+  "fr": "Penny d'argent de Sihtric, roi de Dublin, vers l'an 1000",
+  "page": "https://commons.wikimedia.org/wiki/File:Sihtric_989_1036_ruler_of_Dublin.jpg",
+  "licence": "Public domain"
+ },
+ "viking-step-paris": {
+  "image": "e90d5da944",
+  "en": "The Viking siege of Paris, 19th-century engraving",
+  "fr": "Le siège de Paris par les Vikings, gravure du XIXe siècle",
+  "page": "https://commons.wikimedia.org/wiki/File:Viking_Siege_of_Paris.jpg",
+  "licence": "Public domain"
+ },
+ "viking-step-iceland": {
+  "image": "c57e21a36b",
+  "en": "The Norwegians Land in Iceland, Oscar Wergeland, 1877",
+  "fr": "Les Norvégiens débarquent en Islande, Oscar Wergeland, 1877",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Norwegians_land_in_Iceland_year_872.jpg",
+  "licence": "Public domain"
+ },
+ "viking-step-rus": {
+  "image": "a20eb257aa",
+  "en": "Oleg bids farewell to his horse, Viktor Vasnetsov, 1899",
+  "fr": "Les Adieux d'Oleg à son cheval, Viktor Vasnetsov, 1899",
+  "page": "https://commons.wikimedia.org/wiki/File:Russian_konung_Oleg_by_Vasnetsov_1.jpg",
+  "licence": "Public domain"
+ },
+ "viking-step-normandy": {
+  "image": "85765cab7e",
+  "en": "The Siege of Paris in 885, Jean-Victor Schnetz, 1837",
+  "fr": "Le Siège de Paris en 885, Jean-Victor Schnetz, 1837",
+  "page": "https://commons.wikimedia.org/wiki/File:Siege_of_Paris_(885%E2%80%93886).jpeg",
+  "licence": "Public domain"
+ },
+ "viking-step-jelling": {
+  "image": "fe52a6d2a9",
+  "en": "The great runestone of Harald Bluetooth, Jelling, about 965",
+  "fr": "La grande pierre runique d'Harald à la Dent bleue, Jelling, vers 965",
+  "page": "https://commons.wikimedia.org/wiki/File:Jelling_gr_Stein_2.JPG",
+  "licence": "Public domain"
+ },
+ "viking-step-greenland": {
+  "image": "47259a7309",
+  "en": "Leif Erikson Discovers America, Christian Krohg, 1893",
+  "fr": "Leiv Eiriksson découvre l'Amérique, Christian Krohg, 1893",
+  "page": "https://commons.wikimedia.org/wiki/File:Christian_Krohg_-_Leiv_Eirikson_discovering_America_-_Google_Art_Project.jpg",
+  "licence": "Public domain"
+ },
+ "viking-step-vinland": {
+  "image": "7031d6174a",
+  "en": "The site of L'Anse aux Meadows, Newfoundland",
+  "fr": "Le site de L'Anse aux Meadows, Terre-Neuve",
+  "page": "https://commons.wikimedia.org/wiki/File:Authentic_Viking_recreation.jpg",
+  "licence": "CC BY 2.0",
+  "author": "Dylan Kereluk from White Rock, Canada"
+ },
+ "viking-step-cnut": {
+  "image": "cdd98d8cfb",
+  "en": "King Cnut, initial from a 14th-century manuscript",
+  "fr": "Le roi Knut, initiale d'un manuscrit du XIVe siècle",
+  "page": "https://commons.wikimedia.org/wiki/File:Knut_der_Gro%C3%9Fe_cropped.jpg",
+  "licence": "Public domain"
+ },
+ "viking-step-1066": {
+  "image": "f9df7c3add",
+  "en": "The Battle of Stamford Bridge, Peter Nicolai Arbo, 1870",
+  "fr": "La Bataille de Stamford Bridge, Peter Nicolai Arbo, 1870",
+  "page": "https://commons.wikimedia.org/wiki/File:Arbo_-_Battle_of_Stamford_Bridge_(1870).jpg",
+  "licence": "Public domain"
+ }
+}
