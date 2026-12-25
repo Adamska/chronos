@@ -1,0 +1,94 @@
+{
+ "persia-step-sardis": {
+  "image": "d0000260ee",
+  "en": "Camels break the Lydian cavalry of Croesus, engraving, 1877",
+  "fr": "Les chameaux dispersent la cavalerie de Crésus, gravure, 1877",
+  "page": "https://commons.wikimedia.org/wiki/File:Defeat_of_Croesus_546_BCE.jpg",
+  "licence": "Public domain"
+ },
+ "persia-step-babylon": {
+  "image": "4c94f0e98c",
+  "en": "The Fall of Babylon, after John Martin, 1831",
+  "fr": "La Chute de Babylone, d'après John Martin, 1831",
+  "page": "https://commons.wikimedia.org/wiki/File:The_fall_of_Babylon%3B_Cyrus_the_Great_defeating_the_Chaldean_Wellcome_V0034440.jpg",
+  "licence": "CC BY 4.0",
+  "author": ""
+ },
+ "persia-step-return": {
+  "image": "b2370fa268",
+  "en": "Cyrus Restores the Vessels of the Temple, Gustave Doré, 1866",
+  "fr": "Cyrus restitue les vases du Temple, Gustave Doré, 1866",
+  "page": "https://commons.wikimedia.org/wiki/File:104.Cyrus_Restores_the_Vessels_of_the_Temple.jpg",
+  "licence": "Public domain"
+ },
+ "persia-step-pasargadae": {
+  "image": "b91ca7fc26",
+  "en": "The tomb of Cyrus at Pasargadae, Eugène Flandin, 1840",
+  "fr": "Le tombeau de Cyrus à Pasargades, Eugène Flandin, 1840",
+  "page": "https://commons.wikimedia.org/wiki/File:Passargade_by_Eug%C3%A8ne_Flandin.jpg",
+  "licence": "Public domain"
+ },
+ "persia-step-egypt": {
+  "image": "e3ca653c5c",
+  "en": "The Meeting of Cambyses and Psamtik, Adrien Guignet, about 1841",
+  "fr": "Rencontre de Cambyse et de Psammétique, Adrien Guignet, vers 1841",
+  "page": "https://commons.wikimedia.org/wiki/File:Meeting_Between_Cambyses_II_and_Psammetichus_III.jpg",
+  "licence": "Public domain"
+ },
+ "persia-step-behistun": {
+  "image": "5da84e08d5",
+  "en": "Darius the Great, relief at Behistun",
+  "fr": "Darius le Grand, relief de Béhistoun",
+  "page": "https://commons.wikimedia.org/wiki/File:Behistun_Darius_the_Great.jpg",
+  "licence": "CC0"
+ },
+ "persia-step-satrapies": {
+  "image": "55c9a46438",
+  "en": "A dignitary at a banquet, Karaburun tomb, Lycia, about 470 BCE",
+  "fr": "Un dignitaire au banquet, tombe de Karaburun, Lycie, vers 470 av. J.-C.",
+  "page": "https://commons.wikimedia.org/wiki/File:Karaburun_Elmali_dignitary_470_BCE.jpg",
+  "licence": "Public domain"
+ },
+ "persia-step-persepolis": {
+  "image": "4a4c6178ed",
+  "en": "The Apadana of Persepolis, reconstruction by Charles Chipiez, 1890",
+  "fr": "L'Apadana de Persépolis, restitution de Charles Chipiez, 1890",
+  "page": "https://commons.wikimedia.org/wiki/File:Persepolis_Reconstruction_Apadana_Chipiez.jpg",
+  "licence": "Public domain"
+ },
+ "persia-step-ionia": {
+  "image": "afe8724d18",
+  "en": "The Heroes of Marathon, Georges Rochegrosse, 1859",
+  "fr": "Les Héros de Marathon, Georges Rochegrosse, 1859",
+  "page": "https://commons.wikimedia.org/wiki/File:Les_H%C3%A9ros_de_Marathon_Georges_Rochegrosse_1859.jpg",
+  "licence": "Public domain"
+ },
+ "persia-step-hellespont": {
+  "image": "9bdee3e0ff",
+  "en": "Phoenician sailors build Xerxes' bridge of boats, A. C. Weatherstone, 1915",
+  "fr": "Des marins phéniciens bâtissent le pont de bateaux de Xerxès, A. C. Weatherstone, 1915",
+  "page": "https://commons.wikimedia.org/wiki/File:Construction_of_Xerxes_Bridge_of_boats_by_Phoenician_sailors.jpg",
+  "licence": "Public domain"
+ },
+ "persia-step-salamis": {
+  "image": "018e06c3a1",
+  "en": "The Battle of Salamis, Wilhelm von Kaulbach, 1868",
+  "fr": "La Bataille de Salamine, Wilhelm von Kaulbach, 1868",
+  "page": "https://commons.wikimedia.org/wiki/File:Battle_of_Salamis_by_Wilhelm_von_Kaulbach.jpg",
+  "licence": "Public domain"
+ },
+ "persia-step-gaugamela": {
+  "image": "9cb830d109",
+  "en": "The Alexander Mosaic, House of the Faun, Pompeii, about 100 BCE",
+  "fr": "La mosaïque d'Alexandre, maison du Faune, Pompéi, vers 100 av. J.-C.",
+  "page": "https://commons.wikimedia.org/wiki/File:Battle_of_Issus_mosaic_-_Museo_Archeologico_Nazionale_-_Naples_2013-05-16_16-25-06_BW.jpg",
+  "licence": "Public domain"
+ },
+ "persia-step-end": {
+  "image": "ca7384f989",
+  "en": "The Burning of Persepolis, Georges-Antoine Rochegrosse, 1890",
+  "fr": "L'Incendie de Persépolis, Georges-Antoine Rochegrosse, 1890",
+  "page": "https://commons.wikimedia.org/wiki/File:Georges-Antoine_Rochegrosse_Incendie_de_Persepolis_1890.jpg",
+  "licence": "Public domain"
+ }
+}
