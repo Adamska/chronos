@@ -6,6 +6,13 @@
   "page": "https://commons.wikimedia.org/wiki/File:Wu_bei_zhi_LOC_2004633695-1.jpg",
   "licence": "Public domain"
  },
+ "zhenghe-step-nanjing": {
+  "image": "5df8f01fde",
+  "en": "Model of a treasure ship",
+  "fr": "Maquette d’un bateau-trésor",
+  "page": "https://commons.wikimedia.org/wiki/File:Zheng_He_Treasure_Ship_Model_(15829289311).jpg",
+  "licence": "CC0"
+ },
  "zhenghe-step-champa": {
   "image": "9c212627d4",
   "en": "A couple from Champa, Boxer Codex, about 1590",
@@ -26,6 +33,14 @@
   "fr": "Calicut, Civitates orbis terrarum, 1572",
   "page": "https://commons.wikimedia.org/wiki/File:Calicut_1572.jpg",
   "licence": "Public domain"
+ },
+ "zhenghe-step-palembang": {
+  "image": "81c735d9a0",
+  "en": "Silk shoulder cloth, Palembang, 19th century",
+  "fr": "Étole de soie, Palembang, XIXe siècle",
+  "page": "https://clevelandart.org/art/1991.313",
+  "licence": "CC0",
+  "author": "Cleveland Museum of Art"
  },
  "zhenghe-step-hormuz": {
   "image": "85aef055d3",

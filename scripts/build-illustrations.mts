@@ -8,6 +8,8 @@ import sharp from "sharp";
 interface Source {
   readonly step: string;
   readonly file: string;
+  readonly url?: string;
+  readonly page?: string;
   readonly licence: string;
   readonly author: string;
   readonly focus: number;
@@ -51,10 +53,10 @@ async function download(url: string): Promise<Buffer | null> {
   return null;
 }
 
-async function original(file: string): Promise<Buffer> {
+async function original({ file, url }: Source): Promise<Buffer> {
   const cached = path.join(CACHE, `${digest(file)}.img`);
   if (existsSync(cached)) return readFile(cached);
-  const bytes = (await download(directOf(file))) ?? (await download(redirectOf(file, FETCH_WIDTH))) ?? (await download(redirectOf(file)));
+  const bytes = url ? await download(url) : (await download(directOf(file))) ?? (await download(redirectOf(file, FETCH_WIDTH))) ?? (await download(redirectOf(file)));
   if (!bytes) throw new Error(`cannot fetch ${file}`);
   await writeFile(cached, bytes);
   return bytes;
@@ -64,7 +66,7 @@ async function render(source: Source): Promise<string> {
   const name = digest(`${source.file}|${source.focus}|${QUALITY}`).slice(0, 10);
   const target = path.join(IMAGES, `${name}.avif`);
   if (existsSync(target)) return name;
-  const image = sharp(await original(source.file), { limitInputPixels: false }).rotate().flatten({ background: "#efe6d2" });
+  const image = sharp(await original(source), { limitInputPixels: false }).rotate().flatten({ background: "#efe6d2" });
   const { data, info } = await image.toColourspace("srgb").toBuffer({ resolveWithObject: true });
   const scale = Math.max(WIDTH / info.width, HEIGHT / info.height);
   const width = Math.max(WIDTH, Math.round(info.width * scale));
@@ -86,7 +88,7 @@ for (const story of stories) {
     try {
       const image = await render(source);
       used.add(`${image}.avif`);
-      plates[source.step] = { image, en: source.en, fr: source.fr, page: pageOf(source.file), licence: source.licence, ...(/^cc by/i.test(source.licence) ? { author: source.author } : {}) };
+      plates[source.step] = { image, en: source.en, fr: source.fr, page: source.page ?? pageOf(source.file), licence: source.licence, ...(source.url || /^cc by/i.test(source.licence) ? { author: source.author } : {}) };
     } catch (error) {
       failures.push(`${source.step}: ${error instanceof Error ? error.message : String(error)}`);
     }

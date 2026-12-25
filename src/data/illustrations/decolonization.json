@@ -13,6 +13,13 @@
   "page": "https://commons.wikimedia.org/wiki/File:Indonesia_declaration_of_independence_17_August_1945.jpg",
   "licence": "Public domain"
  },
+ "decol-step-midnight": {
+  "image": "976fd7ce6c",
+  "en": "Nehru sworn in by Mountbatten, 15 August 1947",
+  "fr": "Nehru prête serment devant Mountbatten, 15 août 1947",
+  "page": "https://commons.wikimedia.org/wiki/File:Lord_Mountbatten_swears_in_Jawaharlal_Nehru_as_the_first_Prime_Minister_of_free_India_on_Aug_15%2C_1947.jpg",
+  "licence": "Public domain"
+ },
  "decol-step-kenya": {
   "image": "42ec0b03c7",
   "en": "British patrol in the Kenyan forest, about 1953",
@@ -68,5 +75,20 @@
   "fr": "Amílcar Cabral, 1964",
   "page": "https://commons.wikimedia.org/wiki/File:Cabral_2.png",
   "licence": "Public domain"
+ },
+ "decol-step-zimbabwe": {
+  "image": "828d2c0556",
+  "en": "Robert Mugabe in 1979",
+  "fr": "Robert Mugabe en 1979",
+  "page": "https://commons.wikimedia.org/wiki/File:Robert_Mugabe%2C_Bestanddeelnr_930-4987.jpg",
+  "licence": "CC0"
+ },
+ "decol-step-mandela": {
+  "image": "2ad69758ca",
+  "en": "Nelson Mandela in 2008",
+  "fr": "Nelson Mandela en 2008",
+  "page": "https://commons.wikimedia.org/wiki/File:Nelson_Mandela-2008_(edit).jpg",
+  "licence": "CC BY 2.0",
+  "author": "South Africa The Good News"
  }
 }

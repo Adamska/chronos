@@ -7,6 +7,14 @@
   "licence": "CC BY 2.0",
   "author": "HongKongHuey"
  },
+ "pacific-step-remote": {
+  "image": "51124c8f89",
+  "en": "Sailing canoes of Tonga, engraving from Cook’s voyages",
+  "fr": "Pirogues à voile de Tonga, gravure des voyages de Cook",
+  "page": "https://wellcomecollection.org/works/m7ysb8zx",
+  "licence": "Public domain",
+  "author": "Wellcome Collection"
+ },
  "pacific-step-tonga": {
   "image": "581960c485",
   "en": "Savai'i and Upolu, Samoa, seen from orbit",
@@ -35,6 +43,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:The_Resolution_and_Discovery_off_Huaheine_RMG_PAI0470.jpg",
   "licence": "Public domain"
  },
+ "pacific-step-sweet-potato": {
+  "image": "339c1f2df0",
+  "en": "Canoes in the Marquesas Islands, engraving, 18th century",
+  "fr": "Pirogues aux îles Marquises, gravure du XVIIIe siècle",
+  "page": "https://wellcomecollection.org/works/j9ah2xzy",
+  "licence": "Public domain",
+  "author": "Wellcome Collection"
+ },
  "pacific-step-hawaii": {
   "image": "9d387b740d",
   "en": "The royal temple of Kailua, Hawai'i, Louis Choris, 1816",
@@ -48,6 +64,14 @@
   "fr": "Monuments de l'île de Pâques, William Hodges, vers 1775",
   "page": "https://commons.wikimedia.org/wiki/File:Hodges_easter-island.jpg",
   "licence": "Public domain"
+ },
+ "pacific-step-tui-tonga": {
+  "image": "f1ff21ea16",
+  "en": "Kava ceremony before the king of Tonga, engraving, 18th century",
+  "fr": "Cérémonie du kava devant le roi de Tonga, gravure du XVIIIe siècle",
+  "page": "https://wellcomecollection.org/works/p342kq5t",
+  "licence": "Public domain",
+  "author": "Wellcome Collection"
  },
  "pacific-step-aotearoa": {
   "image": "df19b43693",

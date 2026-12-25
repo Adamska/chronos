@@ -1,4 +1,12 @@
 {
+ "ottoman-step-bursa": {
+  "image": "2b6e88c6d3",
+  "en": "Velvet woven in Bursa, late 16th century",
+  "fr": "Velours tissé à Bursa, fin du XVIe siècle",
+  "page": "https://clevelandart.org/art/1984.27",
+  "licence": "CC0",
+  "author": "Cleveland Museum of Art"
+ },
  "ottoman-step-kosovo": {
   "image": "986978e6bd",
   "en": "The Battle of Kosovo, Adam Stefanović, 1870",
@@ -47,6 +55,14 @@
   "fr": "La Bataille de Préveza, Ohannes Umed Behzad, 1866",
   "page": "https://commons.wikimedia.org/wiki/File:Battle_of_Preveza_(1538).jpg",
   "licence": "Public domain"
+ },
+ "ottoman-step-sinan": {
+  "image": "249389ad4a",
+  "en": "The historic peninsula of Constantinople, engraving",
+  "fr": "La péninsule historique de Constantinople, gravure",
+  "page": "https://wellcomecollection.org/works/wjk9akgh",
+  "licence": "Public domain",
+  "author": "Wellcome Collection"
  },
  "ottoman-step-lepanto": {
   "image": "4bd41fc9b8",

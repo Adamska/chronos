@@ -6,6 +6,22 @@
   "page": "https://commons.wikimedia.org/wiki/File:Jingangjing.jpg",
   "licence": "Public domain"
  },
+ "printing-step-diamond-sutra": {
+  "image": "5a5d5adb24",
+  "en": "Aurel Stein, who bought the scroll in 1907",
+  "fr": "Aurel Stein, qui acheta le rouleau en 1907",
+  "page": "https://wellcomecollection.org/works/hvb3kf2k",
+  "licence": "Public domain",
+  "author": "Wellcome Collection"
+ },
+ "printing-step-bi-sheng": {
+  "image": "5dfe3e93fa",
+  "en": "Wooden movable type, Central Asia",
+  "fr": "Caractère mobile en bois, Asie centrale",
+  "page": "https://clevelandart.org/art/1924.975",
+  "licence": "CC0",
+  "author": "Cleveland Museum of Art"
+ },
  "printing-step-dream-pool": {
   "image": "88c029419a",
   "en": "Song scholars by the water, Ma Lin, about 1250",
@@ -27,6 +43,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:Printer_in_1568-ce.png",
   "licence": "Public domain"
  },
+ "printing-step-gutenberg": {
+  "image": "627638fd48",
+  "en": "Page of a Gutenberg Bible, about 1455",
+  "fr": "Page d’une bible de Gutenberg, vers 1455",
+  "page": "https://clevelandart.org/art/1968.261",
+  "licence": "CC0",
+  "author": "Cleveland Museum of Art"
+ },
  "printing-step-subiaco": {
   "image": "19cac4605e",
   "en": "The Lactantius of Subiaco, one of the first books printed in Italy, 1465",
@@ -40,5 +64,13 @@
   "fr": "Alde Manuce, Bernardino Loschi, vers 1510",
   "page": "https://commons.wikimedia.org/wiki/File:Bernardino_Loschi%2C_Aldo_Manuzio.jpg",
   "licence": "Public domain"
+ },
+ "printing-step-flood": {
+  "image": "1badc900ea",
+  "en": "The Four Horsemen, Albrecht Dürer, 1498",
+  "fr": "Les Quatre Cavaliers, Albrecht Dürer, 1498",
+  "page": "https://clevelandart.org/art/1932.313",
+  "licence": "CC0",
+  "author": "Cleveland Museum of Art"
  }
 }

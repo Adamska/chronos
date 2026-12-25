@@ -6,11 +6,26 @@
   "page": "https://commons.wikimedia.org/wiki/File:PeriplusAncientMap.jpg",
   "licence": "Public domain"
  },
+ "io-step-muziris": {
+  "image": "a91309251e",
+  "en": "Black pepper, Chinese herbal, Ming period",
+  "fr": "Le poivre noir, herbier chinois, époque Ming",
+  "page": "https://wellcomecollection.org/works/sxd4zvxg",
+  "licence": "Public domain",
+  "author": "Wellcome Collection"
+ },
  "io-step-oc-eo": {
   "image": "d54b453a92",
   "en": "Vishnu from Óc Eo, Mekong delta",
   "fr": "Vishnou d'Óc Eo, delta du Mékong",
   "page": "https://commons.wikimedia.org/wiki/File:Visnu_Oc_Eo.jpg",
+  "licence": "Public domain"
+ },
+ "io-step-srivijaya": {
+  "image": "6a097e37ce",
+  "en": "The Talang Tuwo inscription, Sumatra, 684",
+  "fr": "L’inscription de Talang Tuwo, Sumatra, 684",
+  "page": "https://commons.wikimedia.org/wiki/File:Talang_Tuwo.jpg",
   "licence": "Public domain"
  },
  "io-step-chola": {

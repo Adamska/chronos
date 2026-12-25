@@ -1,4 +1,11 @@
 {
+ "xuanzang-step-west": {
+  "image": "438eec5091",
+  "en": "Xuanzang on the road, Dunhuang mural",
+  "fr": "Xuanzang en route, peinture de Dunhuang",
+  "page": "https://commons.wikimedia.org/wiki/File:Xuanzang_returned_from_India._Dunhuang_mural%2C_Cave_103._High_Tang_period_(712-765)..jpg",
+  "licence": "Public domain"
+ },
  "xuanzang-step-ban": {
   "image": "d37584ac35",
   "en": "A Tang watchtower, tomb of Prince Yide, 706",
@@ -12,6 +19,20 @@
   "fr": "Procession à Khotcho, près de Tourfan, peinture murale, VIIIe siècle",
   "page": "https://commons.wikimedia.org/wiki/File:Palm_Sunday_(probably)%2C_Khocho%2C_Nestorian_Temple%2C_683-770_AD%2C_wall_painting_-_Ethnological_Museum%2C_Berlin_-_DSC01741.JPG",
   "licence": "CC0"
+ },
+ "xuanzang-step-ice": {
+  "image": "59ccd7787f",
+  "en": "The central Tian Shan",
+  "fr": "Le Tian Shan central",
+  "page": "https://commons.wikimedia.org/wiki/File:Central_Tien_Shan%2C_China.JPG",
+  "licence": "Public domain"
+ },
+ "xuanzang-step-khagan": {
+  "image": "0ca17fb409",
+  "en": "Turkic attendants, Afrasiab murals, 7th century",
+  "fr": "Dignitaires turcs, peintures d’Afrasiab, VIIe siècle",
+  "page": "https://commons.wikimedia.org/wiki/File:Western_Turk_attendants_on_the_Afrasiab_murals%2C_recognizable_by_their_long_plaits.jpg",
+  "licence": "Public domain"
  },
  "xuanzang-step-bamiyan": {
   "image": "2ee49d6514",
@@ -62,5 +83,12 @@
   "fr": "Le retour d'Inde de Xuanzang, peinture murale de Dunhuang, VIIIe siècle",
   "page": "https://commons.wikimedia.org/wiki/File:Eighth_century_Dunhuang_cave_mural_depicting_Xuanzang_returning_from_India.jpg",
   "licence": "Public domain"
+ },
+ "xuanzang-step-legacy": {
+  "image": "2ac4d87735",
+  "en": "The Big Wild Goose Pagoda, Xi’an",
+  "fr": "La grande pagode de l’Oie sauvage, Xi’an",
+  "page": "https://commons.wikimedia.org/wiki/File:Big_Wild_Goose_Pagoda_1.jpg",
+  "licence": "CC0"
  }
 }

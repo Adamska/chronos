@@ -15,12 +15,34 @@
   "licence": "CC BY 2.0",
   "author": "xiquinhosilva"
  },
+ "china-step-han": {
+  "image": "abf409bb24",
+  "en": "The feast at Hong Gate, tomb mural",
+  "fr": "Le banquet de Hongmen, peinture de tombe",
+  "page": "https://commons.wikimedia.org/wiki/File:Feast_at_Hong_Gate.jpg",
+  "licence": "Public domain"
+ },
  "china-step-hexi": {
   "image": "223dbe8f4b",
   "en": "Horsemen of Zhang Yichao, Mogao Cave 156, 9th century",
   "fr": "Les cavaliers de Zhang Yichao, grotte 156 de Mogao, IXe siècle",
   "page": "https://commons.wikimedia.org/wiki/File:Mogao_Cave_156_battle.jpg",
   "licence": "Public domain"
+ },
+ "china-step-paper": {
+  "image": "32fe29c3a8",
+  "en": "Casting the paper pulp, Chinese woodcut",
+  "fr": "Le moulage de la pâte à papier, gravure chinoise",
+  "page": "https://commons.wikimedia.org/wiki/File:Five_Steps_of_Papermaking_-_Step_3_-_Casting_the_Paper_Pulp_-_As_described_by_Cai_Lun_in_105_CE.jpg",
+  "licence": "Public domain"
+ },
+ "china-step-three-kingdoms": {
+  "image": "6ce220b839",
+  "en": "The oath of the Peach Garden, Japanese print, about 1780",
+  "fr": "Le serment du jardin des pêchers, estampe japonaise, vers 1780",
+  "page": "https://clevelandart.org/art/1987.35",
+  "licence": "CC0",
+  "author": "Cleveland Museum of Art"
  },
  "china-step-buddha-frontier": {
   "image": "6d2c969a3d",
@@ -42,6 +64,21 @@
   "fr": "Le Grand Canal à l'arrivée à Suzhou, Xu Yang, 1770",
   "page": "https://commons.wikimedia.org/wiki/File:%E6%B8%85_%E5%BE%90%E6%8F%9A_%E7%AD%89_%E4%B9%BE%E9%9A%86%E5%8D%97%E5%B7%A1%E5%9C%96_%EF%BC%88%E7%AC%AC%E5%85%AD%E5%8D%B7%EF%B9%95%E5%A4%A7%E9%81%8B%E6%B2%B3%E8%87%B3%E8%98%87%E5%B7%9E%EF%BC%89_%E5%8D%B7-The_Qianlong_Emperor's_Southern_Inspection_Tour%2C_Scroll_Six-_Entering_Suzhou_along_the_Grand_Canal_MET_DP105240_CRD.jpg",
   "licence": "CC0"
+ },
+ "china-step-empress": {
+  "image": "0f5af63838",
+  "en": "Wu Zetian and her attendants, after a Tang painting",
+  "fr": "Wu Zetian et sa suite, d’après une peinture Tang",
+  "page": "https://commons.wikimedia.org/wiki/File:Wu_Zetian_%E5%94%90%E5%BE%8C%E8%A1%8C%E5%BE%9E%E5%9C%962.png",
+  "licence": "Public domain"
+ },
+ "china-step-world-city": {
+  "image": "b6ec6d7cd1",
+  "en": "Harpist, Tang tomb figure, 8th century",
+  "fr": "Harpiste, figurine funéraire Tang, VIIIe siècle",
+  "page": "https://clevelandart.org/art/1931.450",
+  "licence": "CC0",
+  "author": "Cleveland Museum of Art"
  },
  "china-step-rebellion": {
   "image": "5e554e21ef",

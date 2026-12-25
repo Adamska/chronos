@@ -49,6 +49,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:Anthonis_van_Dyck_005.jpg",
   "licence": "Public domain"
  },
+ "rome-late-step-rhine": {
+  "image": "4b0858f675",
+  "en": "Buckle with red stones, 5th century",
+  "fr": "Boucle de ceinture à pierres rouges, Ve siècle",
+  "page": "https://clevelandart.org/art/1981.9",
+  "licence": "CC0",
+  "author": "Cleveland Museum of Art"
+ },
  "rome-late-step-sack": {
   "image": "f74f759682",
   "en": "The Sack of Rome by the Visigoths, Joseph-Noël Sylvestre, 1890",
@@ -75,6 +83,13 @@
   "en": "The Battle of the Catalaunian Plains, Thuróczy Chronicle, 1488",
   "fr": "La bataille des champs Catalauniques, chronique de Thuróczy, 1488",
   "page": "https://commons.wikimedia.org/wiki/File:Thur%C3%B3czy_kr%C3%B3nika_-_Attila_kir%C3%A1ly_csat%C3%A1ja_a_catalaunumi_s%C3%ADkon.jpg",
+  "licence": "Public domain"
+ },
+ "rome-late-step-476": {
+  "image": "cd7c74f65b",
+  "en": "Romulus Augustulus gives up the crown to Odoacer, 19th-century engraving",
+  "fr": "Romulus Augustule cède la couronne à Odoacre, gravure du XIXe siècle",
+  "page": "https://commons.wikimedia.org/wiki/File:Romulus_Augustulus_and_Odoacer.jpg",
   "licence": "Public domain"
  },
  "rome-late-step-kingdoms": {

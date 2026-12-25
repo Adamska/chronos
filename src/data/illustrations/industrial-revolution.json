@@ -6,6 +6,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:BrownManchesterMuralBridgewater.jpg",
   "licence": "Public domain"
  },
+ "ind-step-watt": {
+  "image": "240c0b97bb",
+  "en": "Watt and the steam engine, etching after J. E. Lauder",
+  "fr": "Watt et la machine à vapeur, eau-forte d’après J. E. Lauder",
+  "page": "https://wellcomecollection.org/works/z7zned69",
+  "licence": "Public domain",
+  "author": "Wellcome Collection"
+ },
  "ind-step-gin": {
   "image": "b0ab0df788",
   "en": "The First Cotton Gin, William L. Sheppard, 1869",
@@ -33,6 +41,14 @@
   "fr": "La Galerie du Louvre, Samuel Morse, peintre avant d'être inventeur, 1833",
   "page": "https://commons.wikimedia.org/wiki/File:Gallery_of_the_Louvre_1831-33_Samuel_Morse.jpg",
   "licence": "Public domain"
+ },
+ "ind-step-famine": {
+  "image": "b9de5ede7b",
+  "en": "A mill town in Lancashire, 19th century",
+  "fr": "Une ville de filatures du Lancashire, XIXe siècle",
+  "page": "https://wellcomecollection.org/works/vcvsfxe5",
+  "licence": "CC BY 4.0",
+  "author": "Wellcome Collection"
  },
  "ind-step-cable": {
   "image": "8469df071f",

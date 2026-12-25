@@ -1,10 +1,33 @@
 {
+ "india-step-kalinga": {
+  "image": "be10d80edf",
+  "en": "Ashoka on a visit, gateway of the Sanchi stupa",
+  "fr": "Ashoka en visite, porte du stupa de Sanchi",
+  "page": "https://commons.wikimedia.org/wiki/File:Ashoka's_visit_to_the_Ramagrama_stupa_Sanchi_Stupa_1_Southern_gateway.jpg",
+  "licence": "CC BY 2.0",
+  "author": "Photo Dharma from Sadao, Thailand"
+ },
+ "india-step-edicts": {
+  "image": "1f9127c191",
+  "en": "Capital of the Lauriya Nandangarh pillar",
+  "fr": "Chapiteau du pilier de Lauriya Nandangarh",
+  "page": "https://commons.wikimedia.org/wiki/File:Lauriya-Nandangarh_pillar_capital.jpg",
+  "licence": "Public domain"
+ },
  "india-step-kanishka": {
   "image": "6384ca7b6d",
   "en": "The Buddha teaching, Gandhara, Peshawar Museum",
   "fr": "Le Bouddha enseignant, Gandhara, musée de Peshawar",
   "page": "https://commons.wikimedia.org/wiki/File:Buddhist_Triad_Peshawar_Museum.jpg",
   "licence": "Public domain"
+ },
+ "india-step-gupta": {
+  "image": "c4bc79caba",
+  "en": "Gold coin of Chandragupta II, about 400",
+  "fr": "Monnaie d’or de Chandragupta II, vers 400",
+  "page": "https://clevelandart.org/art/1977.62",
+  "licence": "CC0",
+  "author": "Cleveland Museum of Art"
  },
  "india-step-tarain": {
   "image": "765f300472",
@@ -33,6 +56,14 @@
   "fr": "La bataille de Panipat, Deo Gujarati, vers 1590",
   "page": "https://commons.wikimedia.org/wiki/File:Vaki'at-i_Baburi_-_The_Battle_of_Panipat_(1526)_by_Deo_Gujarati.jpg",
   "licence": "Public domain"
+ },
+ "india-step-fatehpur": {
+  "image": "9eb0563a40",
+  "en": "Akbar at the elephant hunt, Akbarnama, about 1602",
+  "fr": "Akbar à la chasse aux éléphants, Akbarnama, vers 1602",
+  "page": "https://clevelandart.org/art/2013.309",
+  "licence": "CC0",
+  "author": "Cleveland Museum of Art"
  },
  "india-step-taj": {
   "image": "1d6e37e983",

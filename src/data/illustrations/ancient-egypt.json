@@ -13,6 +13,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:Narmer_Palette.jpg",
   "licence": "Public domain"
  },
+ "egypt-step-pyramids": {
+  "image": "1a417f0338",
+  "en": "The Giza pyramids and the Sphinx, 19th-century lithograph",
+  "fr": "Les pyramides de Gizeh et le Sphinx, lithographie du XIXe siècle",
+  "page": "https://wellcomecollection.org/works/exnpzjwc",
+  "licence": "Public domain",
+  "author": "Wellcome Collection"
+ },
  "egypt-step-famine": {
   "image": "29bec83eeb",
   "en": "The Ipuwer papyrus, a lament on a land in ruins",
@@ -41,6 +49,14 @@
   "fr": "Thoutmôsis III massacrant ses ennemis, Karnak",
   "page": "https://commons.wikimedia.org/wiki/File:Thutmose_III_at_Karnak.jpg",
   "licence": "Public domain"
+ },
+ "egypt-step-amarna": {
+  "image": "e4f563d461",
+  "en": "Nefertiti offers to the Aten, block from Karnak, about 1350 BC",
+  "fr": "Néfertiti fait offrande à Aton, bloc de Karnak, vers 1350 av. J.-C.",
+  "page": "https://clevelandart.org/art/1959.186",
+  "licence": "CC0",
+  "author": "Cleveland Museum of Art"
  },
  "egypt-step-kadesh": {
   "image": "23400c315f",

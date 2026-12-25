@@ -6,6 +6,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:Brookes_slave_ship%2C_British_Library_(cropped).jpg",
   "licence": "Public domain"
  },
+ "equiano-step-virginia": {
+  "image": "4315cf1c5e",
+  "en": "Curing tobacco on a plantation, engraving",
+  "fr": "Le séchage du tabac sur une plantation, gravure",
+  "page": "https://wellcomecollection.org/works/ywvvc885",
+  "licence": "Public domain",
+  "author": "Wellcome Collection"
+ },
  "equiano-step-louisbourg": {
   "image": "1aea188b98",
   "en": "Louisbourg taken by the British fleet, engraving, 1762",
@@ -33,5 +41,19 @@
   "fr": "Négriers jetant par-dessus bord les morts et les mourants, J. M. W. Turner, 1840",
   "page": "https://commons.wikimedia.org/wiki/File:Slave-ship.jpg",
   "licence": "Public domain"
+ },
+ "equiano-step-narrative": {
+  "image": "06aefc9f64",
+  "en": "Equiano’s book, portrait and title page",
+  "fr": "Le livre d’Equiano, portrait et page de titre",
+  "page": "https://commons.wikimedia.org/wiki/File:Frontispiece_and_title_page_from-_The_interesting_narrative_of_the_life_of_Olaudah_Equiano_LCCN98501896.jpg",
+  "licence": "Public domain"
+ },
+ "equiano-step-legacy": {
+  "image": "12404e1ed3",
+  "en": "“Am I not a man and a brother?”, Wedgwood medallion",
+  "fr": "« Ne suis-je pas un homme et un frère ? », médaillon Wedgwood",
+  "page": "https://commons.wikimedia.org/wiki/File:Am_I_Not_a_Man_and_a_Brother_-_Wedgwood_jasperware_cameo_(Boston_MFA_96.779).jpg",
+  "licence": "CC0"
  }
 }

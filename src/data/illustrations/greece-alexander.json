@@ -56,6 +56,13 @@
   "page": "https://commons.wikimedia.org/wiki/File:La_mort_d'Alcibiade_Philippe_Ch%C3%A9ry_1791.jpg",
   "licence": "Public domain"
  },
+ "greek-step-chaeronea": {
+  "image": "cc7e0c4103",
+  "en": "The broken Lion of Chaeronea, Louis Dupré, 1827",
+  "fr": "Le lion brisé de Chéronée, Louis Dupré, 1827",
+  "page": "https://commons.wikimedia.org/wiki/File:Tatar%2C_and_members_of_the_Lion_of_Chaeronea%2C_by_Louis_Dupr%C3%A9_-_1827.jpg",
+  "licence": "Public domain"
+ },
  "greek-step-asia": {
   "image": "9cb830d109",
   "en": "The Alexander Mosaic, House of the Faun, Pompeii, about 100 BCE",
@@ -82,6 +89,13 @@
   "en": "Alexander and Porus, Charles Le Brun, 1673",
   "fr": "Alexandre et Porus, Charles Le Brun, 1673",
   "page": "https://commons.wikimedia.org/wiki/File:Le_Brun%2C_Alexander_and_Porus.jpg",
+  "licence": "Public domain"
+ },
+ "greek-step-babylon": {
+  "image": "c26edcce02",
+  "en": "Alexander’s funeral carriage, engraving, about 1880",
+  "fr": "Le char funèbre d’Alexandre, gravure, vers 1880",
+  "page": "https://commons.wikimedia.org/wiki/File:Funeral_wagon_of_Alexander_the_Great_(engraving).jpg",
   "licence": "Public domain"
  },
  "greek-step-alexandria": {

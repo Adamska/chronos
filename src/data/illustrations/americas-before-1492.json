@@ -46,6 +46,14 @@
   "licence": "CC BY 2.0",
   "author": "Thomas Aleto from Riverside, PA"
  },
+ "amer-step-entrada": {
+  "image": "60861bd48d",
+  "en": "Jade nose ornament, Teotihuacan",
+  "fr": "Ornement de nez en jade, Teotihuacan",
+  "page": "https://clevelandart.org/art/1990.263.2",
+  "licence": "CC0",
+  "author": "Cleveland Museum of Art"
+ },
  "amer-step-desert": {
   "image": "dff2994232",
   "en": "The Lady of Cao, reconstruction, Moche culture",
@@ -60,6 +68,22 @@
   "fr": "Le masque de jade de K'inich Janaab' Pakal, Palenque",
   "page": "https://commons.wikimedia.org/wiki/File:Maya_Jade_Mask_%26_Burial_Artifacts_of_Kinich_Hanab_Pakal%2C_Ruler_of_Palenque%2C_615-683_AD.jpg",
   "licence": "CC0"
+ },
+ "amer-step-tikal": {
+  "image": "56ab28c807",
+  "en": "Maya vase, ruler and scribe, 7th to 8th century",
+  "fr": "Vase maya, souverain et scribe, VIIe ou VIIIe siècle",
+  "page": "https://clevelandart.org/art/1990.181",
+  "licence": "CC0",
+  "author": "Cleveland Museum of Art"
+ },
+ "amer-step-collapse": {
+  "image": "6a10dc023c",
+  "en": "Maya monument, after Catherwood, 1844",
+  "fr": "Monument maya, d’après Catherwood, 1844",
+  "page": "https://clevelandart.org/art/2011.488",
+  "licence": "CC0",
+  "author": "Cleveland Museum of Art"
  },
  "amer-step-cahokia": {
   "image": "ce8752d2dc",

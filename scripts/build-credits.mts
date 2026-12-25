@@ -10,6 +10,9 @@ const cell = (value: string): string => value.replaceAll("|", "\\|");
 interface Plate {
   readonly step: string;
   readonly file: string;
+  readonly url?: string;
+  readonly page?: string;
+  readonly en: string;
   readonly licence: string;
   readonly author: string;
 }
@@ -17,6 +20,9 @@ interface Plate {
 const folder = path.join(root, "scripts", "illustrations");
 const plates = (await Promise.all((await readdir(folder)).filter((file) => file.endsWith(".json")).map(async (file) => JSON.parse(await readFile(path.join(folder, file), "utf8")) as readonly Plate[]))).flat();
 const works = [...new Map(plates.map((plate) => [plate.file, plate])).values()].sort((a, b) => a.file.localeCompare(b.file));
+
+const nameOf = (work: Plate): string => (work.url ? work.en : work.file.replace(/\.[a-z]+$/i, ""));
+const pageOf = (work: Plate): string => work.page ?? `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(work.file.replaceAll(" ", "_"))}`;
 
 const lines = [
   "# Credits",
@@ -43,7 +49,7 @@ const lines = [
   "",
   "| Work | Author | Licence |",
   "|---|---|---|",
-  ...works.map((work) => `| [${cell(work.file.replace(/\.[a-z]+$/i, ""))}](https://commons.wikimedia.org/wiki/File:${encodeURIComponent(work.file.replaceAll(" ", "_"))}) | ${cell(work.author) || "Unknown"} | ${work.licence} |`),
+  ...works.map((work) => `| [${cell(nameOf(work))}](${pageOf(work)}) | ${cell(work.author) || "Unknown"} | ${work.licence} |`),
   "",
 ];
 

@@ -6,6 +6,13 @@
   "page": "https://commons.wikimedia.org/wiki/File:Goguryeo_tomb_mural.jpg",
   "licence": "Public domain"
  },
+ "korea-step-unification": {
+  "image": "37a1333c67",
+  "en": "Cheomseongdae observatory, Gyeongju, 7th century",
+  "fr": "L’observatoire de Cheomseongdae, Gyeongju, VIIe siècle",
+  "page": "https://commons.wikimedia.org/wiki/File:Cheomseongdae_Observatory_gyeongju.jpg",
+  "licence": "Public domain"
+ },
  "korea-step-celadon": {
   "image": "3ef50ec88a",
   "en": "Celadon bowl, Goryeo, 12th century",
@@ -34,12 +41,27 @@
   "page": "https://commons.wikimedia.org/wiki/File:Hunminjeongeum_Eonhae_01_(cropped).jpg",
   "licence": "Public domain"
  },
+ "korea-step-hansan": {
+  "image": "408dd7176f",
+  "en": "The siege of Busanjin in 1592, Korean painting",
+  "fr": "Le siège de Busanjin en 1592, peinture coréenne",
+  "page": "https://commons.wikimedia.org/wiki/File:Siege-of-Busanjin-1592.jpg",
+  "licence": "Public domain"
+ },
  "korea-step-myeongnyang": {
   "image": "0f65b28e37",
   "en": "The naval battle of Myeongnyang, Japanese woodcut",
   "fr": "La bataille navale de Myŏngnyang, gravure japonaise",
   "page": "https://commons.wikimedia.org/wiki/File:%ED%9A%8C%EB%B3%B8%ED%83%9C%ED%95%A9%EA%B8%B0%EB%AA%85%EB%9F%89%ED%95%B4%EC%A0%84%EB%8F%84.jpg",
   "licence": "Public domain"
+ },
+ "korea-step-namhan": {
+  "image": "055bb253e0",
+  "en": "The Samjeondo stele, Seoul, 1639",
+  "fr": "La stèle de Samjeondo, Séoul, 1639",
+  "page": "https://commons.wikimedia.org/wiki/File:Samjeondo_Monument.jpg",
+  "licence": "CC BY 3.0",
+  "author": "Kang Byeong Kee"
  },
  "korea-step-closed": {
   "image": "f782b8d813",

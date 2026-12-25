@@ -55,6 +55,13 @@
   "page": "https://commons.wikimedia.org/wiki/File:Congreso_de_Chilpancingo.png",
   "licence": "Public domain"
  },
+ "indep-step-jamaica": {
+  "image": "bfad3cd3fc",
+  "en": "Simón Bolívar, Martín Tovar y Tovar, 1883",
+  "fr": "Simón Bolívar, Martín Tovar y Tovar, 1883",
+  "page": "https://commons.wikimedia.org/wiki/File:Sim%C3%B3n_Bol%C3%ADvar_-_Mart%C3%ADn_Tovar_y_Tovar.jpg",
+  "licence": "Public domain"
+ },
  "indep-step-andes": {
   "image": "d4c2d2cd7d",
   "en": "The Crossing of the Andes, Augusto Ballerini, 1890",
@@ -67,6 +74,13 @@
   "en": "The Battle of Boyacá, Martín Tovar y Tovar",
   "fr": "La Bataille de Boyacá, Martín Tovar y Tovar",
   "page": "https://commons.wikimedia.org/wiki/File:Batalla_de_Boyaca_de_Martin_Tovar_y_Tovar.jpg",
+  "licence": "Public domain"
+ },
+ "indep-step-iguala": {
+  "image": "87114d4e64",
+  "en": "Agustín de Iturbide, print",
+  "fr": "Agustín de Iturbide, estampe",
+  "page": "https://commons.wikimedia.org/wiki/File:Agust%C3%ADn_de_Iturbide_print.jpg",
   "licence": "Public domain"
  },
  "indep-step-brazil": {

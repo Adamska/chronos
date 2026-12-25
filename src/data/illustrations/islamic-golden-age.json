@@ -13,6 +13,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:Baghdad_150_to_300_AH.png",
   "licence": "Public domain"
  },
+ "iga-step-paper": {
+  "image": "23ace8375d",
+  "en": "Leaf of a Qur’an on paper, Iran, 12th century",
+  "fr": "Feuillet de Coran sur papier, Iran, XIIe siècle",
+  "page": "https://clevelandart.org/art/1939.507",
+  "licence": "CC0",
+  "author": "Cleveland Museum of Art"
+ },
  "iga-step-wisdom": {
   "image": "f2c6f6ac51",
   "en": "A library in Basra, Maqamat of al-Hariri, 1237",
@@ -47,6 +55,13 @@
   "en": "Avicenna's Canon of Medicine, copied in 1597",
   "fr": "Le Canon de la médecine d'Avicenne, copié en 1597",
   "page": "https://commons.wikimedia.org/wiki/File:Avicenna_canon_1597.jpg",
+  "licence": "Public domain"
+ },
+ "iga-step-translators": {
+  "image": "aa74311b1e",
+  "en": "Al-Razi in a manuscript of Gerard of Cremona, about 1250",
+  "fr": "Al-Razi dans un manuscrit de Gérard de Crémone, vers 1250",
+  "page": "https://commons.wikimedia.org/wiki/File:Al-RaziInGerardusCremonensis1250.JPG",
   "licence": "Public domain"
  },
  "iga-step-palermo": {

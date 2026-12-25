@@ -14,6 +14,13 @@
   "licence": "CC BY 3.0",
   "author": ""
  },
+ "meso-step-city-states": {
+  "image": "bc552788a5",
+  "en": "The Standard of Ur, war side, about 2600 BC",
+  "fr": "L’étendard d’Ur, face de la guerre, vers 2600 av. J.-C.",
+  "page": "https://commons.wikimedia.org/wiki/File:Standard_of_Ur_-_War.jpg",
+  "licence": "Public domain"
+ },
  "meso-step-gulf": {
   "image": "f053706dfa",
   "en": "Relief of King Ur-Nanshe, whose ships brought timber from Dilmun, about 2500 BCE",
@@ -58,6 +65,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:AmarnaLetterOfMarriageNegotiation-BritishMuseum-August19-08.jpg",
   "licence": "CC BY 2.5",
   "author": "CaptMondo"
+ },
+ "meso-step-assyria": {
+  "image": "43f2f30593",
+  "en": "Protective spirit, relief from Nimrud, 9th century BC",
+  "fr": "Génie protecteur, relief de Nimroud, IXe siècle av. J.-C.",
+  "page": "https://clevelandart.org/art/1943.246",
+  "licence": "CC0",
+  "author": "Cleveland Museum of Art"
  },
  "meso-step-library": {
   "image": "4372da620d",

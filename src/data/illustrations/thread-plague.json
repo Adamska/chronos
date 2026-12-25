@@ -1,4 +1,12 @@
 {
+ "plague-step-one-world": {
+  "image": "3bda80ca27",
+  "en": "Hulagu Khan gives a feast, Mughal painting",
+  "fr": "Hulagu Khan offre un festin, peinture moghole",
+  "page": "https://clevelandart.org/art/2013.304",
+  "licence": "CC0",
+  "author": "Cleveland Museum of Art"
+ },
  "plague-step-golden-horde": {
   "image": "ebe5d77637",
   "en": "The Golden Horde, Catalan Atlas, 1375",
@@ -6,11 +14,35 @@
   "page": "https://commons.wikimedia.org/wiki/File:Golden_Horde_in_the_Catalan_Atlas_(1375).jpg",
   "licence": "Public domain"
  },
+ "plague-step-marseille": {
+  "image": "5674969e8e",
+  "en": "Marseille during the later plague of 1720, etching",
+  "fr": "Marseille lors d’une autre peste, en 1720, eau-forte",
+  "page": "https://wellcomecollection.org/works/a5rqu29c",
+  "licence": "Public domain",
+  "author": "Wellcome Collection"
+ },
  "plague-step-florence": {
   "image": "72d0eb1578",
   "en": "A Tale from the Decameron, John William Waterhouse, 1916",
   "fr": "Un conte du Décaméron, John William Waterhouse, 1916",
   "page": "https://commons.wikimedia.org/wiki/File:1916-a-tale-from-the-decameron-.jpg",
   "licence": "Public domain"
+ },
+ "plague-step-paris": {
+  "image": "2128ffb585",
+  "en": "The planets send down their influence, woodcut",
+  "fr": "Les planètes répandent leur influence, gravure sur bois",
+  "page": "https://wellcomecollection.org/works/ze65gc7m",
+  "licence": "Public domain",
+  "author": "Wellcome Collection"
+ },
+ "plague-step-moscow": {
+  "image": "35f6b9960f",
+  "en": "The Dance of Death of Lübeck, lithograph",
+  "fr": "La danse macabre de Lübeck, lithographie",
+  "page": "https://wellcomecollection.org/works/hmu2dcxu",
+  "licence": "Public domain",
+  "author": "Wellcome Collection"
  }
 }

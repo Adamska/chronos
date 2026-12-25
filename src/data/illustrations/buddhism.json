@@ -7,6 +7,14 @@
   "licence": "CC BY 3.0",
   "author": "Biswarup Ganguly"
  },
+ "buddha-step-sarnath": {
+  "image": "6d1690bd3f",
+  "en": "The Dhamekh stupa at Sarnath",
+  "fr": "Le stupa de Dhamekh, à Sarnath",
+  "page": "https://commons.wikimedia.org/wiki/File:026_Dhamekh_Stupa%2C_Sarnath_(9237176593).jpg",
+  "licence": "CC BY 2.0",
+  "author": "Photo Dharma from Penang, Malaysia"
+ },
  "buddha-step-ashoka": {
   "image": "be10d80edf",
   "en": "Ashoka visits a stupa, relief on the southern gateway of Sanchi",
@@ -77,6 +85,13 @@
   "en": "Lotus Sutra offered by the Taira, painted scroll, about 1150",
   "fr": "Sūtra du lotus offert par les Taira, rouleau peint, vers 1150",
   "page": "https://commons.wikimedia.org/wiki/File:Heike-Nokyo-Chapter-12-Lotus-Sutra.png",
+  "licence": "Public domain"
+ },
+ "buddha-step-samye": {
+  "image": "ff3c97662f",
+  "en": "Samye monastery, Tibet",
+  "fr": "Le monastère de Samyé, Tibet",
+  "page": "https://commons.wikimedia.org/wiki/File:Samye_Monastery%2C_Tibet.jpg",
   "licence": "Public domain"
  },
  "buddha-step-borobudur": {
