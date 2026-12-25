@@ -18,13 +18,15 @@ import { usePolityStore } from "@/store/usePolityStore";
 
 const RANGE: Record<GroundLabel["style"], readonly [number, number, number, number]> = { sea: [21, 40, 0.78, 0], land: [21, 34, 0.9, 0], realm: [25, 58, 1, 0] };
 
+type Side = -1 | 0 | 1;
+
 interface Sheet {
   readonly texture: CanvasTexture;
   readonly geometry: InstancedBufferGeometry;
   readonly leave: () => void;
 }
 
-function buildGeometry(labels: readonly GroundLabel[], cells: readonly (AtlasCell | null)[]): Omit<Sheet, "texture"> {
+function buildGeometry(labels: readonly GroundLabel[], cells: readonly (AtlasCell | null)[], side: Side): Omit<Sheet, "texture"> {
   const plane = new PlaneGeometry(1, 1, 24, 1);
   const geometry = new InstancedBufferGeometry();
   geometry.index = plane.index;
@@ -54,6 +56,7 @@ function buildGeometry(labels: readonly GroundLabel[], cells: readonly (AtlasCel
     show: show.array as Float32Array,
     rank: placed.map(({ label }) => label.rank),
     wanted: new Uint8Array(placed.length),
+    side,
     changed: () => {
       show.needsUpdate = true;
     },
@@ -61,7 +64,7 @@ function buildGeometry(labels: readonly GroundLabel[], cells: readonly (AtlasCel
   return { geometry, leave };
 }
 
-function LabelSheet({ labels, order }: { readonly labels: readonly GroundLabel[]; readonly order: number }) {
+function LabelSheet({ labels, order, side = 0 }: { readonly labels: readonly GroundLabel[]; readonly order: number; readonly side?: Side }) {
   const [sheet, setSheet] = useState<Sheet | null>(null);
   const material = useMemo(
     () =>
@@ -86,7 +89,7 @@ function LabelSheet({ labels, order }: { readonly labels: readonly GroundLabel[]
         texture.dispose();
         return;
       }
-      built = { texture, ...buildGeometry(labels, cells) };
+      built = { texture, ...buildGeometry(labels, cells, side) };
       const { uAtlas } = material.uniforms;
       if (uAtlas) uAtlas.value = texture;
       setSheet(built);
@@ -98,7 +101,7 @@ function LabelSheet({ labels, order }: { readonly labels: readonly GroundLabel[]
       built?.texture.dispose();
       built?.geometry.dispose();
     };
-  }, [labels, material]);
+  }, [labels, material, side]);
   useEffect(() => () => material.dispose(), [material]);
 
   useFrame((_, delta) => {
@@ -118,6 +121,8 @@ export function GroundLabels() {
   const stepIndex = useChronosStore((state) => state.stepIndex);
   const story = useChronosStore((state) => state.mode === "story");
   const polities = usePolityStore((state) => state.labels);
+  const past = usePolityStore((state) => state.past);
+  const comparing = useAtlasStore((state) => state.compareYear !== null);
   const nameOf = usePolityNames();
   const landing = useAtlasStore((state) => state.landingOpen);
   const plain = useAtlasStore((state) => state.baseMap === "none" || state.baseMap === "population");
@@ -130,13 +135,15 @@ export function GroundLabels() {
     return active.size > 0 ? zoneLabels(campaign.territories.filter((zone) => active.has(zone.id))) : NONE;
   }, [campaign, story, stepIndex]);
   const realms = useMemo(() => (polities.length > 0 ? realmLabels(polities.map((polity) => ({ ...polity, name: nameOf(polity.name) }))) : NONE), [polities, nameOf]);
+  const former = useMemo(() => (past.length > 0 ? realmLabels(past.map((polity) => ({ ...polity, name: nameOf(polity.name) }))) : NONE), [past, nameOf]);
   useFrame(({ camera, size }, delta) => placeGroundLabels(camera as PerspectiveCamera, size.width, size.height, delta));
   if (landing) return null;
   return (
     <>
       <LabelSheet labels={places} order={5} />
-      <LabelSheet labels={realms} order={6} />
-      <LabelSheet labels={zones} order={7} />
+      <LabelSheet labels={realms} order={6} side={comparing ? 1 : 0} />
+      <LabelSheet labels={former} order={6} side={-1} />
+      <LabelSheet labels={comparing ? NONE : zones} order={7} />
     </>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { FigureMedallion } from "@/components/hud/FigureMedallion";
 import { type LabelKind, labelNodes } from "@/scene/labelModel";
 import { useVisibleLabels } from "@/scene/SmartLabels";
 import { useAtlasStore } from "@/store/useAtlasStore";
@@ -10,6 +11,7 @@ const KIND_CLASS: Record<LabelKind, string> = {
   world: "map-tag map-tag-event",
   chokepoint: "map-tag-strait",
   city: "map-tag-city",
+  figure: "map-medal",
 };
 
 const LINE_LIMIT = 24;
@@ -47,10 +49,11 @@ export function LabelOverlay() {
           className={`map-label ${KIND_CLASS[label.kind]}`}
           onClick={() => {
             if (label.event) select({ kind: "event", id: label.event.id });
+            else if (label.figure) useChronosStore.getState().showFigure(label.figure.id);
             else if (label.world) useAtlasStore.getState().showWorldEvent(label.world.id);
           }}
         >
-          {balanced(label.text)}
+          {label.figure && label.stepId ? <FigureMedallion figure={label.figure} stepId={label.stepId} /> : balanced(label.text)}
         </div>
       ))}
     </div>

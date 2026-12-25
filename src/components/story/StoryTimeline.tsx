@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { stepPositions } from "@/components/story/stepScale";
+import { plateOf, plateUrl } from "@/data/illustrations";
 import { formatYear } from "@/data/campaigns/registry";
 import { storyOf } from "@/data/story";
 import { useT } from "@/i18n/I18nProvider";
@@ -52,9 +53,10 @@ export function StoryTimeline() {
   const steps = campaign ? storyOf(campaign).steps : undefined;
   const positions = useMemo(() => stepPositions((steps ?? []).map((step) => step.year)), [steps]);
   const spans = useMemo(() => actSpans(steps ?? [], positions, stepIndex), [steps, positions, stepIndex]);
+  const [hovered, setHovered] = useState<number | null>(null);
   const first = steps?.[0];
   const last = steps?.[steps.length - 1];
-  if (!steps || !first || !last) return null;
+  if (!campaign || !steps || !first || !last) return null;
 
   return (
     <div data-hud-zone data-hud-fade className="panel-light pointer-events-auto flex items-center gap-5 rounded-[3px] py-1.5 pl-6 pr-2">
@@ -67,11 +69,14 @@ export function StoryTimeline() {
           {steps.map((step, index) => {
             const current = index === stepIndex;
             const position = positions[index] ?? 0;
+            const plate = hovered === index ? plateOf(campaign.id, step.id) : undefined;
             return (
               <li key={step.id} className="absolute top-[37px] -translate-x-1/2 -translate-y-1/2" style={{ left: `${position * 100}%` }}>
                 <button
                   type="button"
                   onClick={() => goToStep(index)}
+                  onPointerEnter={() => setHovered(index)}
+                  onFocus={() => setHovered(index)}
                   aria-current={current ? "step" : undefined}
                   aria-label={`${index + 1}. ${step.title} (${formatYear(step.year)})`}
                   className="group relative grid h-9 w-7 place-items-center"
@@ -80,9 +85,10 @@ export function StoryTimeline() {
                   <span
                     className={`block rounded-full transition-all duration-300 ${current ? "size-[18px] border-[4px] border-panel bg-ochre-soft ring-2 ring-ochre-soft" : index < stepIndex ? "size-2.5 bg-ochre group-hover:scale-150" : "size-2.5 bg-[#8d8a7f] group-hover:scale-150 group-hover:bg-ink"}`}
                   />
-                  <span className={`panel pointer-events-none absolute bottom-full mb-1.5 w-max max-w-64 rounded-xl px-3.5 py-2 text-left opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 ${tooltipSide(position)}`}>
-                    <span className="block text-[12px] tabular-nums text-ochre-soft">{formatYear(step.year)}</span>
-                    <span className="block font-display text-[15px] leading-snug text-ink">{step.title}</span>
+                  <span className={`panel pointer-events-none absolute bottom-full mb-1.5 w-56 overflow-hidden rounded-[3px] text-left opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 ${tooltipSide(position)}`}>
+                    {plate ? <img src={plateUrl(plate)} alt="" className="aspect-[16/9] w-full object-cover" /> : null}
+                    <span className="block px-3.5 pt-2 text-[12px] tabular-nums text-ochre-soft">{formatYear(step.year)}</span>
+                    <span className="block px-3.5 pb-2.5 font-display text-[15px] leading-snug text-ink">{step.title}</span>
                   </span>
                 </button>
               </li>

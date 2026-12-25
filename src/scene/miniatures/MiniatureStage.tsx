@@ -73,7 +73,7 @@ export function MiniatureStage() {
   );
 
   useFrame(({ camera, size, gl }, delta) => {
-    const { reducedMotion: still, landingOpen } = useAtlasStore.getState();
+    const { reducedMotion: still, landingOpen, compareYear } = useAtlasStore.getState();
     if (!still) materials.clock.value += Math.min(delta, 0.1);
     const time = materials.clock.value;
     const { ratio, resolution } = materials;
@@ -87,7 +87,7 @@ export function MiniatureStage() {
     for (const actor of actors) {
       locate(actor, camera as PerspectiveCamera, still ? 11 : time, size.width, size.height, pose);
       const reach = actor.reach * compact;
-      let wanted = pose.facing > 0.02 ? actor.presence() : 0;
+      let wanted = pose.facing > 0.02 && compareYear === null ? actor.presence() : 0;
       if (actor.ambient && distance > (landingOpen ? LANDING_REACH : AMBIENT_REACH)) wanted = 0;
       const called = wanted > 0;
       if (called) {

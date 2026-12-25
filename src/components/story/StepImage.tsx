@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import { type WikipediaState, useWikipediaSummary } from "@/components/dossier/useWikipediaSummary";
+import { PlateFigure } from "@/components/ui/PlateFigure";
 import { coverUrl } from "@/data/covers";
-import { useT } from "@/i18n/I18nProvider";
+import { plateOf } from "@/data/illustrations";
+import { useLocale, useT } from "@/i18n/I18nProvider";
 import type { ChronicleCampaign } from "@/types/chronicle";
 import type { StoryStep } from "@/types/story";
 
@@ -11,7 +13,7 @@ const DIAGRAM = /(?:map|carte|locat|plan_|flag|coat_of|route|road_system|red_lin
 
 const pictorial = (state: WikipediaState): boolean => state.status === "ready" && state.summary.image !== undefined && !DIAGRAM.test(state.summary.image.source);
 
-export function StepImage({ campaign, step }: { readonly campaign: ChronicleCampaign; readonly step: StoryStep }) {
+function WikipediaImage({ campaign, step }: { readonly campaign: ChronicleCampaign; readonly step: StoryStep }) {
   const t = useT();
   const [first, second] = step.events.map((id) => campaign.events.find((event) => event.id === id));
   const lead = useWikipediaSummary(first?.wikipediaSlug);
@@ -45,4 +47,10 @@ export function StepImage({ campaign, step }: { readonly campaign: ChronicleCamp
       ) : null}
     </figure>
   );
+}
+
+export function StepImage({ campaign, step }: { readonly campaign: ChronicleCampaign; readonly step: StoryStep }) {
+  const locale = useLocale();
+  const plate = plateOf(campaign.id, step.id);
+  return plate ? <PlateFigure plate={plate} locale={locale} /> : <WikipediaImage campaign={campaign} step={step} />;
 }

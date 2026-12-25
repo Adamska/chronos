@@ -158,8 +158,7 @@ export function CompareCard() {
   return (
     <Card title={t("rail.compare.label")}>
       <p className="text-[14px] text-ink">
-        <span className="text-[#7ed6ec]">{t("lens.compare.outlines")}</span>
-        {t("lens.compare.rest", { compare: formatYear(compareYear), year: formatYear(year) })}
+        {t("lens.compare.text", { compare: formatYear(compareYear), year: formatYear(year) })}
       </p>
       <input
         type="range"
@@ -168,7 +167,7 @@ export function CompareCard() {
         value={compareYear}
         aria-label={t("lens.compare.slider")}
         onChange={(event) => setCompareYear(Number(event.target.value))}
-        className="mt-3 w-full accent-[#7ed6ec]"
+        className="mt-3 w-full accent-ochre-soft"
       />
       <div className="mt-1 flex gap-1">
         {[-100, -50, 50, 100].map((step) => (

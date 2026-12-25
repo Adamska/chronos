@@ -61,9 +61,7 @@ function mainland(polity: PolityFeature): PolityFeature | Polygon {
   return parts.reduce((best, part) => (geoArea(part) > geoArea(best) ? part : best), parts[0] ?? { type: "Polygon", coordinates: [] });
 }
 
-export type BorderStyle = "fill" | "outline";
-
-export function rasterizeBorders(polities: readonly PolityFeature[], context: Context2D, width: number, height: number, style: BorderStyle = "fill", followed = ""): BorderRaster {
+export function rasterizeBorders(polities: readonly PolityFeature[], context: Context2D, width: number, height: number, followed = ""): BorderRaster {
   const following = polities.some((polity) => polity.properties.name === followed);
   const projection = geoEquirectangular()
     .scale(width / (2 * Math.PI))
@@ -76,13 +74,6 @@ export function rasterizeBorders(polities: readonly PolityFeature[], context: Co
   for (const polity of ordered) {
     context.beginPath();
     path(polity);
-    if (style === "outline") {
-      context.globalAlpha = 1;
-      context.lineWidth = unit * 2.2;
-      context.strokeStyle = "rgba(126, 214, 236, 0.95)";
-      context.stroke();
-      continue;
-    }
     const color = colorFor(polity.properties.name);
     const weight = following && polity.properties.name !== followed ? 0.22 : 1;
     context.save();
@@ -104,7 +95,7 @@ export function rasterizeBorders(polities: readonly PolityFeature[], context: Co
   }
   context.globalAlpha = 1;
 
-  const labels = (style === "fill" ? ordered.slice(0, LABEL_COUNT) : []).map((polity) => {
+  const labels = ordered.slice(0, LABEL_COUNT).map((polity) => {
     const body = mainland(polity);
     const shape = body.type === "Feature" ? body.geometry : body;
     const ring = (shape.type === "Polygon" ? shape.coordinates[0] : shape.coordinates[0]?.[0]) ?? [];

@@ -3,6 +3,7 @@
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useState } from "react";
 import { DataTexture, LinearFilter, LinearMipmapLinearFilter, RGBAFormat, RepeatWrapping, ShaderMaterial, SphereGeometry, UnsignedByteType } from "three";
+import { curtain, curtainUniform } from "@/scene/curtain";
 import { useQualityStore } from "@/scene/quality";
 import { coastUniform } from "@/scene/sharedTextures";
 import { easeToward } from "@/scene/temporal";
@@ -23,14 +24,19 @@ interface RasterOverlayProps {
   readonly visible: boolean;
   readonly produce: RasterProducer;
   readonly radius?: number;
+  readonly side?: -1 | 0 | 1;
   readonly onFrame?: (frame: RasterFrame) => void;
   readonly onHide?: () => void;
 }
 
-const DEBOUNCE_MS = 180;
+const REST_MS = 180;
+const PLAYING_MS = 520;
+const PLAYING_WIDTH = 2048;
+const REST_RATE = 0.75;
+const PLAYING_RATE = 2.1;
 const RASTER_WIDTH = { high: 4096, balanced: 2048, low: 1024 } as const;
 
-export function RasterOverlay({ visible, produce, radius = 1.0008, onFrame, onHide }: RasterOverlayProps) {
+export function RasterOverlay({ visible, produce, radius = 1.0008, side = 0, onFrame, onHide }: RasterOverlayProps) {
   const tier = useQualityStore((state) => state.tier);
   const [ready, setReady] = useState(false);
   const textures = useMemo<{ current: DataTexture | null; previous: DataTexture | null }>(() => ({ current: null, previous: null }), []);
@@ -43,7 +49,7 @@ export function RasterOverlay({ visible, produce, radius = 1.0008, onFrame, onHi
         transparent: true,
         depthTest: false,
         depthWrite: false,
-        uniforms: { uBorders: { value: null }, uPrevious: { value: null }, uMix: { value: 1 }, uCoast: coastUniform, uClip: { value: 1 }, uOpacity: { value: 0 } },
+        uniforms: { uBorders: { value: null }, uPrevious: { value: null }, uMix: { value: 1 }, uCoast: coastUniform, uCurtain: curtainUniform, uSide: { value: 0 }, uOpacity: { value: 0 } },
       }),
     [],
   );
@@ -63,7 +69,7 @@ export function RasterOverlay({ visible, produce, radius = 1.0008, onFrame, onHi
         return;
       }
       busy = true;
-      const result = await produce(Math.round(useChronosStore.getState().year), width, lastKey);
+      const result = await produce(Math.round(useChronosStore.getState().year), useChronosStore.getState().isPlaying ? Math.min(width, PLAYING_WIDTH) : width, lastKey);
       busy = false;
       if (live && result && result !== "unchanged") {
         lastKey = result.key;
@@ -90,12 +96,18 @@ export function RasterOverlay({ visible, produce, radius = 1.0008, onFrame, onHi
     };
 
     const schedule = () => {
+      const playing = useChronosStore.getState().isPlaying;
+      if (playing && timer) return;
       window.clearTimeout(timer);
-      timer = window.setTimeout(() => void run(), DEBOUNCE_MS);
+      timer = window.setTimeout(() => {
+        timer = 0;
+        void run();
+      }, playing ? PLAYING_MS : REST_MS);
     };
     void run();
     const unsubscribe = useChronosStore.subscribe((state, previous) => {
-      if (Math.round(state.year) !== Math.round(previous.year)) schedule();
+      if (previous.isPlaying && !state.isPlaying) lastKey = "";
+      if (Math.round(state.year) !== Math.round(previous.year) || previous.isPlaying !== state.isPlaying) schedule();
     });
     return () => {
       live = false;
@@ -118,9 +130,11 @@ export function RasterOverlay({ visible, produce, radius = 1.0008, onFrame, onHi
     [geometry, material, textures],
   );
 
-  useFrame((_, delta) => {
-    const { uOpacity, uMix } = material.uniforms;
-    if (uMix) uMix.value = Math.min(1, (uMix.value as number) + delta * 1.6);
+  useFrame(({ gl }, delta) => {
+    const { uOpacity, uMix, uSide } = material.uniforms;
+    if (uSide) uSide.value = side;
+    if (side !== 0) curtainUniform.value = curtain.fraction * gl.domElement.width;
+    if (uMix) uMix.value = Math.min(1, (uMix.value as number) + delta * (useChronosStore.getState().isPlaying ? PLAYING_RATE : REST_RATE));
     if (uOpacity) uOpacity.value = easeToward(uOpacity.value as number, visible && ready ? 1 : 0, delta);
   });
 

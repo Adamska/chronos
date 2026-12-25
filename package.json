@@ -25,6 +25,12 @@
     "data:sky": "tsx scripts/build-sky.mts",
     "data:catalog": "tsx scripts/build-catalog.mts && tsx scripts/build-fr-catalog.mts",
     "data:thumbs": "tsx scripts/build-map-thumbs.mts",
+    "data:territories": "tsx scripts/build-territories.mts",
+    "data:regions": "tsx scripts/build-regions.mts",
+    "data:routes": "tsx scripts/refine-routes.mts",
+    "data:oldmaps": "tsx scripts/build-oldmaps.mts",
+    "data:globe-lines": "tsx scripts/build-globe-lines.mts",
+    "data:illustrations": "tsx scripts/build-illustrations.mts",
     "data:models": "blender -b --factory-startup -P scripts/models/build.py -- \"$PWD/public/models\" && tsx scripts/models/lods.mts"
   },
   "dependencies": {

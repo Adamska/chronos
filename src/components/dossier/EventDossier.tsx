@@ -2,11 +2,11 @@
 
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { ActionButton, Badge, Section } from "@/components/dossier/DossierParts";
+import { EventFigure } from "@/components/dossier/EventFigure";
 import { FlowSchematic } from "@/components/dossier/FlowSchematic";
 import { formatKm, nearestBarrier, nearestChokepoint } from "@/components/dossier/geoInsights";
 import { RouteDossier } from "@/components/dossier/RouteDossier";
 import { TimelineSchematic } from "@/components/dossier/TimelineSchematic";
-import { WikipediaFigure } from "@/components/dossier/WikipediaFigure";
 import { eraLabel, formatSpan, formatYear } from "@/data/campaigns/registry";
 import { uncertaintyFor } from "@/data/uncertainty";
 import { useT } from "@/i18n/I18nProvider";
@@ -30,7 +30,7 @@ function EventBody({ event, campaign }: { readonly event: HistoricalEvent; reado
 
   return (
     <>
-      <WikipediaFigure slug={event.wikipediaSlug} title={event.title} coordinates={event.coordinates} variant="hero" />
+      <EventFigure campaign={campaign} event={event} />
       <header className="relative -mt-14 px-5 pb-4">
         <div className="flex flex-wrap gap-1.5">
           <Badge>{eraLabel(event.year)}</Badge>

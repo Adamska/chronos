@@ -3,6 +3,7 @@
 import { type ReactNode, useRef, useState } from "react";
 import { AtlasPanel } from "@/components/atlas/AtlasPanel";
 import { AtlasTimeline } from "@/components/atlas/AtlasTimeline";
+import { CurtainHandle } from "@/components/atlas/CurtainHandle";
 import { FollowedState } from "@/components/atlas/FollowState";
 import { GlobeHover } from "@/components/atlas/GlobeHover";
 import { PlaceCard } from "@/components/atlas/PlaceCard";
@@ -111,6 +112,7 @@ export function HudOverlay({ search }: { readonly search?: ReactNode }) {
     <div className={`pointer-events-none absolute inset-0 ${staged ? "z-[35]" : "z-10"}`}>
       {embedded ? <EmbedBar /> : <TopBar search={search} />}
       <Settings />
+      {staged ? null : <CurtainHandle />}
       {staged ? null : mode === "story" ? <StoryLayout /> : <AtlasLayout />}
       {staged || embedded ? null : <FirstSteps />}
       {staged ? null : <EventDossier />}

@@ -23,6 +23,7 @@ function encodeState(withCamera: boolean): string {
     params.set("y", String(Math.round(year)));
     params.set("b", atlas.baseMap);
     params.set("o", OVERLAYS.filter((overlay) => atlas.overlays[overlay]).join(","));
+    if (atlas.compareYear !== null) params.set("vs", String(atlas.compareYear));
     if (atlas.lens !== "none") params.set("lens", atlas.lens);
     if (atlas.lens === "travel" && atlas.travelOrigin) params.set("from", atlas.travelOrigin.coordinates.map((value) => round(value)).join(","));
     if (atlas.lens === "known") params.set("p", atlas.knownPerspective);
@@ -65,6 +66,8 @@ function restoreAtlas(params: URLSearchParams): void {
   }
   const origin = parsePoint(params.get("from"));
   if (origin) atlas.setTravelOrigin({ coordinates: origin, label: `${Math.abs(origin[1]).toFixed(1)}°, ${Math.abs(origin[0]).toFixed(1)}°` });
+  const versus = Number(params.get("vs"));
+  if (params.has("vs") && Number.isFinite(versus)) atlas.setCompareYear(versus);
   if (params.get("p")) atlas.setKnownPerspective(params.get("p") ?? "latin-europe");
   const lens = params.get("lens") as Lens | null;
   if (lens === "travel" || lens === "known") useAtlasStore.setState({ lens });

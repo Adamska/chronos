@@ -1,13 +1,16 @@
 import type { Vector3 } from "three";
 import { CITIES } from "@/data/cities";
+import { placeAt } from "@/data/figurePlaces";
 import { CHOKEPOINTS } from "@/data/geography";
+import { storyOf } from "@/data/story";
 import { lonLatToVector3 } from "@/geo/sphericalMath";
 import { localChokepoint, localCityName } from "@/i18n/reference";
 import type { CityRecord } from "@/types/atlas";
 import type { ChronicleCampaign, HistoricalEvent } from "@/types/chronicle";
+import type { KeyFigure } from "@/types/story";
 import type { WorldEvent } from "@/types/world";
 
-export type LabelKind = "event" | "chokepoint" | "city" | "world";
+export type LabelKind = "event" | "chokepoint" | "city" | "world" | "figure";
 
 export interface LabelSpec {
   readonly id: string;
@@ -18,6 +21,8 @@ export interface LabelSpec {
   readonly event?: HistoricalEvent;
   readonly city?: CityRecord;
   readonly world?: WorldEvent;
+  readonly figure?: KeyFigure;
+  readonly stepId?: string;
 }
 
 const cache = new WeakMap<ChronicleCampaign, readonly LabelSpec[]>();
@@ -25,6 +30,19 @@ const cityCache = new WeakMap<ChronicleCampaign, readonly LabelSpec[]>();
 const EMPTY: readonly LabelSpec[] = [];
 
 export const labelNodes = new Map<string, HTMLDivElement>();
+
+function medallions(campaign: ChronicleCampaign): LabelSpec[] {
+  const story = storyOf(campaign);
+  return story.steps.flatMap((step) => {
+    const around = campaign.events.filter((event) => step.events.includes(event.id)).map((event) => event.coordinates);
+    return step.figures.flatMap((id) => {
+      const figure = story.figures.find((entry) => entry.id === id);
+      const place = figure ? placeAt(figure, step.year, around) : null;
+      if (!figure || !place) return [];
+      return [{ id: `medal-${step.id}-${id}`, kind: "figure" as const, text: figure.name, priority: 10, anchor: lonLatToVector3(place[0], place[1], 1.008), figure, stepId: step.id }];
+    });
+  });
+}
 
 function build(campaign: ChronicleCampaign): LabelSpec[] {
   const events: LabelSpec[] = campaign.events.map((event) => ({
@@ -42,7 +60,7 @@ function build(campaign: ChronicleCampaign): LabelSpec[] {
     priority: 8 + point.rank * 4,
     anchor: lonLatToVector3(point.coordinates[0], point.coordinates[1], 1.006),
   }));
-  return [...events, ...straits].sort((a, b) => b.priority - a.priority);
+  return [...events, ...straits, ...medallions(campaign)].sort((a, b) => b.priority - a.priority);
 }
 
 let cityLabelCache: readonly LabelSpec[] | null = null;

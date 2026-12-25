@@ -14,6 +14,7 @@ import { overlayVisible, useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
 import { useWorldStore } from "@/store/useWorldStore";
 
+const REACHES = [26, 52, 84] as const;
 const projected = new Vector3();
 
 export function useVisibleLabels(): readonly LabelSpec[] {
@@ -26,11 +27,12 @@ export function useVisibleLabels(): readonly LabelSpec[] {
 
 function priorityOf(label: LabelSpec, hovered: string | null, selected: string | null, distance: number): number {
   if (label.id === hovered) return 1000;
+  const focus = storyFocus();
   if (label.event) {
-    const focus = storyFocus();
     if ((focus.events.get(label.event.id) ?? 0) < 1) return 0;
     return 200 + label.priority + (label.id === focus.lead ? 100 : 0) + (label.id === selected ? 200 : 0);
   }
+  if (label.figure) return label.stepId === focus.stepId ? 260 : 0;
   if (label.world) {
     if (label.id === useAtlasStore.getState().worldEventId) return 900;
     if (label.world.significance < 4 || !overlayVisible("events")) return 0;
@@ -64,7 +66,10 @@ export function SmartLabels() {
       const node = label ? labelNodes.get(label.id) : undefined;
       if (!label || !node) continue;
       projected.copy(label.anchor).project(camera);
-      layout.place(index, node, ((projected.x + 1) / 2) * size.width, ((1 - projected.y) / 2) * size.height, Math.max(label.event || label.world ? 21 : 18, stagedReach(label.id) * 0.8 + 4), size);
+      const x = ((projected.x + 1) / 2) * size.width;
+      const y = ((1 - projected.y) / 2) * size.height;
+      const gap = Math.max(label.event || label.world || label.figure ? 21 : 18, stagedReach(label.id) * 0.8 + 4);
+      if (!layout.place(index, node, x, y, gap, size) && label.figure) REACHES.some((extra) => layout.place(index, node, x, y, gap + extra, size));
     }
     layout.commit((index) => {
       const label = labels[index];

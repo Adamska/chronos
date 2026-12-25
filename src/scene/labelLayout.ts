@@ -19,7 +19,7 @@ export interface LabelLayout {
   readonly begin: () => void;
   readonly rank: (index: number, priority: number) => void;
   readonly ranked: () => readonly number[];
-  readonly place: (index: number, node: HTMLElement, x: number, y: number, gap: number, size: { readonly width: number; readonly height: number }) => void;
+  readonly place: (index: number, node: HTMLElement, x: number, y: number, gap: number, size: { readonly width: number; readonly height: number }) => boolean;
   readonly commit: (nodeAt: (index: number) => HTMLElement | undefined) => void;
 }
 
@@ -82,7 +82,7 @@ export function createLabelLayout(count: number): LabelLayout {
     },
     ranked: () => queue.sort((a, b) => (priority[b] ?? 0) - (priority[a] ?? 0)).slice(0, MAX_VISIBLE * 2),
     place: (index, node, x, y, gap, size) => {
-      if (used >= MAX_VISIBLE + blocked) return;
+      if (used >= MAX_VISIBLE + blocked) return false;
       if (!widths[index]) {
         widths[index] = node.offsetWidth;
         heights[index] = node.offsetHeight;
@@ -94,6 +94,8 @@ export function createLabelLayout(count: number): LabelLayout {
         [x - gap - width, y - height / 2],
         [x - width / 2, y - gap * 1.35 - height],
         [x - width / 2, y + gap],
+        [x + gap * 0.75, y - gap * 0.75 - height],
+        [x - gap * 0.75 - width, y - gap * 0.75 - height],
       ];
       const preferred = side[index] ?? -1;
       for (let attempt = -1; attempt < candidates.length; attempt += 1) {
@@ -108,8 +110,9 @@ export function createLabelLayout(count: number): LabelLayout {
         side[index] = choice;
         next[index] = 1;
         node.style.transform = `translate3d(${left.toFixed(1)}px, ${top.toFixed(1)}px, 0)`;
-        return;
+        return true;
       }
+      return false;
     },
     commit: (nodeAt) => {
       occupied.set(rects);

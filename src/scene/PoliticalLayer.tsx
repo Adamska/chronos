@@ -15,6 +15,7 @@ export function PoliticalLayer() {
   const mode = useChronosStore((state) => state.mode);
   const visible = useAtlasStore((state) => politicalVisible(mode, state));
   const followed = useAtlasStore((state) => (mode === "atlas" ? (state.followed ?? "") : ""));
-  const produceBorders = useCallback((year: number, width: number, previousKey: string) => renderBorders(year, width, width / 2, previousKey, "fill", followed), [followed]);
-  return <RasterOverlay visible={visible} produce={produceBorders} onFrame={showLabels} onHide={clearLabels} />;
+  const produceBorders = useCallback((year: number, width: number, previousKey: string) => renderBorders(year, width, width / 2, previousKey, followed), [followed]);
+  const comparing = useAtlasStore((state) => state.compareYear !== null);
+  return <RasterOverlay side={comparing ? 1 : 0} visible={visible} produce={produceBorders} onFrame={showLabels} onHide={clearLabels} />;
 }

@@ -1,0 +1,51 @@
+export interface TurningPoint {
+  readonly before: number;
+  readonly after: number;
+}
+
+const turn = (before: number, after: number): TurningPoint => ({ before, after });
+
+export const TURNING_POINTS: Readonly<Record<string, TurningPoint>> = {
+  "meso-step-sargon": turn(-2400, -2280),
+  "meso-step-assyria": turn(-900, -665),
+  "meso-step-cyrus": turn(-560, -530),
+  "egypt-step-cleopatra": turn(-60, -28),
+  "greek-step-east": turn(-337, -323),
+  "persia-step-satrapies": turn(-560, -500),
+  "rome-step-146": turn(-264, -133),
+  "rome-step-trajan": turn(-133, 117),
+  "rome-late-step-476": turn(395, 480),
+  "rome-late-step-justinian": turn(527, 560),
+  "byz-step-yarmouk": turn(600, 650),
+  "byz-step-1453": turn(1350, 1460),
+  "china-step-warring-states": turn(-250, -215),
+  "china-step-fall": turn(750, 915),
+  "iga-step-revolution": turn(630, 750),
+  "viking-step-cnut": turn(1000, 1030),
+  "crusade-step-jerusalem": turn(1090, 1110),
+  "crusade-step-saladin-rise": turn(1140, 1186),
+  "mongol-step-mohi": turn(1206, 1242),
+  "mongol-step-yuan": turn(1206, 1280),
+  "sahel-step-mali": turn(1200, 1300),
+  "sahel-step-tondibi": turn(1580, 1595),
+  "ottoman-step-selim": turn(1510, 1520),
+  "ottoman-step-mohacs": turn(1451, 1530),
+  "ottoman-step-karlowitz": turn(1682, 1700),
+  "rival-step-angevin": turn(1130, 1180),
+  "rival-step-castillon": turn(1425, 1460),
+  "amer-step-siege": turn(1515, 1530),
+  "amer-step-legacy": turn(1515, 1575),
+  "india-step-kalinga": turn(-340, -255),
+  "india-step-golconda": turn(1525, 1700),
+  "japan-step-tsushima": turn(1868, 1912),
+  "sea-step-champa": turn(1400, 1480),
+  "napo-step-tilsit": turn(1789, 1810),
+  "napo-step-helena": turn(1810, 1820),
+  "ww1-step-versailles": turn(1913, 1921),
+  "ww2-step-turn": turn(1936, 1942),
+  "ww2-step-end": turn(1942, 1948),
+  "decol-step-year-of-africa": turn(1945, 1961),
+  "decol-step-mandela": turn(1945, 1994),
+  "cold-step-dissolution": turn(1988, 1993),
+  "cold-war-step-moscow": turn(1988, 1993),
+};

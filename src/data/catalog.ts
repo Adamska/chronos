@@ -1,5 +1,6 @@
 import { CAMPAIGN_ENTRIES } from "@/data/catalogCampaigns";
 import { TRAIL_ENTRIES } from "@/data/catalogTrails";
+import { loadPlates } from "@/data/illustrations";
 import { type Locale, getActiveLocale } from "@/i18n/config";
 import { FR_CATALOG } from "@/i18n/content/fr/catalog";
 import { localizeCampaign } from "@/i18n/localize";
@@ -43,7 +44,7 @@ export function loadChronicle(id: string, locale: Locale = getActiveLocale()): P
   const entry = findCatalogEntry(id);
   if (!entry) return Promise.resolve(null);
   const key = `${locale}:${id}`;
-  const cached = loaded.get(key) ?? entry.load().then((campaign) => localized(campaign, locale));
+  const cached = loaded.get(key) ?? Promise.all([entry.load(), loadPlates(id)]).then(([campaign]) => localized(campaign, locale));
   loaded.set(key, cached);
   return cached;
 }

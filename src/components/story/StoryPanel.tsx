@@ -1,6 +1,7 @@
 "use client";
 
 import { actAt } from "@/components/story/acts";
+import { BeforeAfter } from "@/components/story/BeforeAfter";
 import { KeyNumberFigure } from "@/components/story/KeyNumberFigure";
 import { LinkedNarration } from "@/components/story/LinkedNarration";
 import { Meanwhile } from "@/components/story/Meanwhile";
@@ -84,6 +85,7 @@ export function StoryPanel() {
           </div>
           <KeyNumberFigure step={step} />
           <LinkedNarration campaign={campaign} story={story} step={step} />
+          <BeforeAfter step={step} />
           <OldMapOffer stepId={step.id} />
           {figures.length > 0 ? (
             <div className="flex flex-wrap gap-2 pt-1">

@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { preloadSummary } from "@/components/dossier/useWikipediaSummary";
+import { plateOf, plateUrl } from "@/data/illustrations";
 import { storyOf } from "@/data/story";
 import { useAtlasStore } from "@/store/useAtlasStore";
 import { useChronosStore } from "@/store/useChronosStore";
@@ -19,6 +20,11 @@ export function usePreloadNext(): void {
     if (!campaign || !next) return;
     const controller = new AbortController();
     const timer = window.setTimeout(() => {
+      const plate = plateOf(campaign.id, next.id);
+      if (plate) {
+        new Image().src = plateUrl(plate);
+        return;
+      }
       const slug = campaign.events.find((event) => event.id === next.events[0])?.wikipediaSlug;
       if (slug) preloadSummary(slug, controller.signal).catch(() => undefined);
     }, SETTLE_MS);

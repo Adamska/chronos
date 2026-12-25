@@ -1,4 +1,5 @@
 import { type PerspectiveCamera, Vector3 } from "three";
+import { curtain } from "@/scene/curtain";
 import { eachOccupiedRect } from "@/scene/labelLayout";
 import { easeToward } from "@/scene/temporal";
 
@@ -10,6 +11,7 @@ export interface GroundSheet {
   readonly show: Float32Array;
   readonly rank: readonly number[];
   readonly wanted: Uint8Array;
+  readonly side: -1 | 0 | 1;
   readonly changed: () => void;
 }
 
@@ -97,6 +99,7 @@ function fits(sheet: GroundSheet, index: number, camera: PerspectiveCamera, widt
     const sy = ((1 - point.y) / 2) * height;
     const halfX = reach + slack;
     const halfY = size * 0.32 + Math.abs(Math.sin(angle)) * reach * 0.6 + slack;
+    if (sheet.side !== 0 && (sx - curtain.fraction * width) * sheet.side < halfX) return false;
     if (sx - halfX < EDGE || sx + halfX > width - EDGE || sy - halfY < EDGE || sy + halfY > height - EDGE) return false;
     if (blocked(sx - halfX, sy - halfY, sx + halfX, sy + halfY)) return false;
     boxes.set([sx - halfX, sy - halfY, sx + halfX, sy + halfY], probe * 4);

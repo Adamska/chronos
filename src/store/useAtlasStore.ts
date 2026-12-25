@@ -147,8 +147,8 @@ export const useAtlasStore = create<AtlasState>()((set, get) => ({
   setRecording: (recording) => set({ recording, panel: "none" }),
 }));
 
-export function politicalVisible(mode: AppMode, state: Pick<AtlasState, "baseMap" | "storyBorders"> = useAtlasStore.getState()): boolean {
-  return mode === "atlas" ? state.baseMap === "countries" : state.storyBorders;
+export function politicalVisible(mode: AppMode, state: Pick<AtlasState, "baseMap" | "storyBorders" | "compareYear"> = useAtlasStore.getState()): boolean {
+  return mode === "atlas" ? state.baseMap === "countries" : state.storyBorders || state.compareYear !== null;
 }
 
 export function overlayVisible(overlay: Overlay): boolean {
