@@ -46,5 +46,5 @@ const span = (from: number, to: number, step: number) => Array.from({ length: Ma
 const lattice = [...span(-180, 165, 15).map((lon) => span(-75, 75, 3).map((lat) => [lon, lat])), ...span(-60, 75, 15).map((lat) => span(-180, 180, 3).map((lon) => [lon, lat]))].flatMap(trace);
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SIZE} ${SIZE}" fill="none" stroke-linejoin="round" stroke-linecap="round"><style>path{stroke-dasharray:1;stroke-dashoffset:1;animation:t 2.2s cubic-bezier(.45,.05,.2,1) forwards}.g{animation-delay:.1s;animation-duration:1.6s}@keyframes t{to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){path{animation:none;stroke-dashoffset:0}}</style><circle cx="500" cy="500" r="499" fill="#0a0e10"/><g stroke="#cdbf98" stroke-opacity=".13" stroke-width="1">${lattice.map((d) => `<path class="g" pathLength="1" d="${d}"/>`).join("")}</g><g stroke="#cdbf98" stroke-opacity=".72" stroke-width="1.5">${coasts.map((d) => `<path pathLength="1" d="${d}"/>`).join("")}</g></svg>`;
-writeFileSync("public/generated/globe-lines.svg", svg);
+writeFileSync("public/textures/globe-lines.svg", svg);
 console.log(`${(svg.length / 1024).toFixed(0)} KB, ${coasts.length} coasts`);

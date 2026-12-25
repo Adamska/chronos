@@ -8,7 +8,7 @@ export default function NotFound() {
   const locale = useLocale();
   return (
     <main className="relative grid min-h-dvh place-items-center overflow-hidden bg-abyss px-6 text-center">
-      <img src="/generated/globe-lines.svg" alt="" className="pointer-events-none absolute left-1/2 top-1/2 w-[min(150vw,110vh)] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-25" />
+      <img src="/textures/globe-lines.svg" alt="" className="pointer-events-none absolute left-1/2 top-1/2 w-[min(150vw,110vh)] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-25" />
       <div className="relative max-w-xl">
         <p className="font-display text-[22px] italic text-ochre-soft">Terra incognita</p>
         <h1 className="mt-3 text-balance font-display text-[clamp(44px,7vw,84px)] font-medium leading-[0.98] text-ink">{t("missing.title")}</h1>
