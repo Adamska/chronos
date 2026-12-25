@@ -180,6 +180,6 @@ export const events15: readonly WorldEvent[] = [
     significance: 3,
     wikipediaSlug: "Anawrahta",
     summary:
-      "King Anawrahta united much of the Irrawaddy valley under Bagan. Chronicles credit him with spreading Theravada Buddhism, which some historians doubt. Over the next two centuries thousands of temples and stupas rose on the plain around the city.",
+      "King Anawrahta united much of the Irrawaddy valley under Bagan. Chronicles credit him with spreading Theravada Buddhism, which some historians doubt. In two centuries thousands of temples and stupas rose on the plain.",
   },
 ];

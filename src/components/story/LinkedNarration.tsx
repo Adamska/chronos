@@ -60,7 +60,7 @@ export function LinkedNarration({ campaign, story, step }: { readonly campaign: 
   return (
     <>
       <p className="font-display text-[20px] font-medium leading-[1.4] text-ink">{render(hook)}</p>
-      {rest && rest.length > 0 ? <p className="font-serif text-[18px] leading-[1.58] text-ink/90">{render(rest)}</p> : null}
+      {rest && rest.length > 0 ? <p className="font-serif text-[18px] leading-[1.58] [font-variant-numeric:oldstyle-nums] text-ink/90">{render(rest)}</p> : null}
     </>
   );
 }

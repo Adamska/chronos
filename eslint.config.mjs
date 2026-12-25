@@ -16,5 +16,5 @@ export default defineConfig([
     files: ["src/scene/**/*.{ts,tsx}"],
     rules: { "react-hooks/immutability": "off" },
   },
-  globalIgnores([".claude/**", ".next/**", "out/**", "build/**", "public/**", "next-env.d.ts", "playwright-report/**", "test-results/**"]),
+  globalIgnores([".cache/**", ".claude/**", ".next/**", "out/**", "build/**", "public/**", "next-env.d.ts", "playwright-report/**", "test-results/**"]),
 ]);
