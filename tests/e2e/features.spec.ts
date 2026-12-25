@@ -91,14 +91,15 @@ test("accepts valid error reports only", async ({ request }) => {
 });
 
 test("opens a visited story offline", async ({ page, context }) => {
+  const step = page.getByRole("region", { name: "The Roman Empire" }).getByText(/^Step 2 of \d+/);
   await open(page, "/en?c=roman-empire&s=2");
   await page.evaluate(async () => void (await navigator.serviceWorker.ready));
   await page.reload();
-  await expect(page.getByText(/^Step 2 of \d+/)).toBeVisible();
+  await expect(step).toBeVisible();
   await page.waitForTimeout(3000);
   await context.setOffline(true);
   await page.reload();
-  await expect(page.getByText(/^Step 2 of \d+/)).toBeVisible();
+  await expect(step).toBeVisible();
   await expect(page.locator("canvas")).toBeVisible();
 });
 
