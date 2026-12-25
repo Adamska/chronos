@@ -5,8 +5,9 @@ import { formatYear } from "@/data/campaigns/registry";
 import { LANGUAGE_STYLES, RELIGION_STYLES } from "@/data/world/regionStyles";
 import { colorFor } from "@/geo/borderRaster";
 import { polityAt } from "@/geo/placeLookup";
-import { regionAt, regionValue } from "@/geo/regionRaster";
+import { minorValue, regionAt, regionValue } from "@/geo/regionRaster";
 import type { Locale } from "@/i18n/config";
+import { translate } from "@/i18n/dictionaries";
 import { useLocale } from "@/i18n/I18nProvider";
 import { usePolityNames } from "@/i18n/polityNames";
 import { type BaseMap, useAtlasStore } from "@/store/useAtlasStore";
@@ -29,7 +30,10 @@ async function describe(map: BaseMap, point: LonLat, year: number, locale: Local
   const value = region ? regionValue(region, map === "religions" ? "religion" : "language", year) : null;
   const styles: Readonly<Record<string, { readonly en: string; readonly fr: string; readonly color: string } | undefined>> = map === "religions" ? RELIGION_STYLES : LANGUAGE_STYLES;
   const style = value ? styles[value] : undefined;
-  return style ? { title: style[locale], color: style.color } : null;
+  const minor = region ? minorValue(region, map === "religions" ? "religion" : "language", year) : null;
+  const other = minor ? styles[minor] : undefined;
+  const place = region ? (locale === "fr" ? region.nameFr : undefined) ?? region.name : "";
+  return style ? { title: style[locale], detail: other ? `${place} · ${translate("region.also", { name: other[locale] }, locale)}` : place, color: style.color } : null;
 }
 
 export function GlobeHover() {

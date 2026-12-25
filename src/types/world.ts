@@ -67,11 +67,16 @@ export type LanguageId =
 
 export type Timeline<T extends string> = readonly (readonly [fromYear: number, value: T])[];
 
+export type Minority<T extends string> = T | "none";
+
 export interface RegionHistory {
   readonly id: string;
   readonly name: string;
+  readonly nameFr?: string;
   readonly religion: Timeline<ReligionId>;
   readonly language: Timeline<LanguageId>;
+  readonly minorReligion?: Timeline<Minority<ReligionId>>;
+  readonly minorLanguage?: Timeline<Minority<LanguageId>>;
 }
 
 export interface CategoryStyle {

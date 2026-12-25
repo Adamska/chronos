@@ -5,6 +5,9 @@ import { AFRICA_EAST_SOUTH_REGIONS } from "./africa2";
 import { ASIA_WEST_CENTRAL_REGIONS } from "./asia";
 import { ASIA_SOUTH_EAST_REGIONS } from "./asia2";
 import { AMERICAS_REGIONS } from "./americas";
+import { ASIA_PROVINCES } from "../provinces/asia";
+import { EUROPE_PROVINCES } from "../provinces/europe";
+import { WORLD_PROVINCES } from "../provinces/world";
 import { OCEANIA_REGIONS } from "./oceania";
 
 export const REGION_HISTORIES: readonly RegionHistory[] = [
@@ -15,4 +18,7 @@ export const REGION_HISTORIES: readonly RegionHistory[] = [
   ...ASIA_SOUTH_EAST_REGIONS,
   ...AMERICAS_REGIONS,
   ...OCEANIA_REGIONS,
+  ...EUROPE_PROVINCES,
+  ...ASIA_PROVINCES,
+  ...WORLD_PROVINCES,
 ];

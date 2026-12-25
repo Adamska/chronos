@@ -5,7 +5,7 @@ import { Fact } from "@/components/atlas/Fact";
 import { NearbyEvents } from "@/components/atlas/NearbyEvents";
 import { LANGUAGE_STYLES, RELIGION_STYLES } from "@/data/world/regionStyles";
 import { densityAt, loadPopulationIndex, loadPopulationSlice, populationBracket } from "@/geo/population";
-import { regionAt, timelineValue } from "@/geo/regionRaster";
+import { minorValue, regionAt, timelineValue } from "@/geo/regionRaster";
 import { useLocale, useT } from "@/i18n/I18nProvider";
 import type { LonLat } from "@/types/chronicle";
 import type { RegionHistory } from "@/types/world";
@@ -51,7 +51,9 @@ export function PlaceExtras({ point, year }: { readonly point: LonLat; readonly 
   const ready = extras?.key === key ? extras : null;
   const religion = ready?.region ? timelineValue(ready.region.religion, year) : null;
   const language = ready?.region ? timelineValue(ready.region.language, year) : null;
+  const religionMinor = ready?.region ? minorValue(ready.region, "religion", year) : null;
   const religionStyle = religion ? RELIGION_STYLES[religion] : undefined;
+  const languageMinor = ready?.region ? minorValue(ready.region, "language", year) : null;
   const languageStyle = language ? LANGUAGE_STYLES[language] : undefined;
 
   if (ready && !ready.region && (ready.density ?? 0) < 0.1) {
@@ -67,13 +69,15 @@ export function PlaceExtras({ point, year }: { readonly point: LonLat; readonly 
       {religionStyle ? (
         <Fact label={t("place.religion")}>
           <span className="mr-2 inline-block size-2.5 rounded-sm align-middle" style={{ background: religionStyle.color }} />
-          {locale === "fr" ? religionStyle.fr : religionStyle.en}
+          {religionStyle[locale]}
+          {religionMinor ? <span className="block text-ink-muted">{t("region.also", { name: RELIGION_STYLES[religionMinor as keyof typeof RELIGION_STYLES][locale] })}</span> : null}
         </Fact>
       ) : null}
       {languageStyle ? (
         <Fact label={t("place.language")}>
           <span className="mr-2 inline-block size-2.5 rounded-sm align-middle" style={{ background: languageStyle.color }} />
-          {locale === "fr" ? languageStyle.fr : languageStyle.en}
+          {languageStyle[locale]}
+          {languageMinor ? <span className="block text-ink-muted">{t("region.also", { name: LANGUAGE_STYLES[languageMinor as keyof typeof LANGUAGE_STYLES][locale] })}</span> : null}
         </Fact>
       ) : null}
       {ready && ready.density !== null ? (
